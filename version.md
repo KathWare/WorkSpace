@@ -127,7 +127,7 @@ clonaciones conservan las dependencias generales de vencimiento.
 
 Verificación: cinco suites de DOM, casos de fechas en zona horaria argentina y
 comprobación local de la copia del backup aportado. Chrome/NVDA real pendiente.
-Detalles en [Regresiones Beta 5](REGRESSION-1.4.0-Beta-5.md).
+Detalles en [Regresiones Beta 5](docs/REGRESSION-1.4.0-Beta-5.md).
 
 ## 1.4.0 Beta 4 — Regresiones de interfaz y compatibilidad (27/11/2026)
 
@@ -152,7 +152,7 @@ preferencias. Los datos reales y el programa privado de esa comprobación no
 forman parte del repositorio. No cambié los archivos originales ni las otras
 aplicaciones. Chrome/NVDA/File System Access siguen pendientes.
 
-Detalle de causas, fuentes y límites en [Regresiones Beta 4](REGRESSION-1.4.0-Beta-4.md).
+Detalle de causas, fuentes y límites en [Regresiones Beta 4](docs/REGRESSION-1.4.0-Beta-4.md).
 
 ## 1.4.0 Beta 3 — integración y pruebas internas (26/11/2026)
 
@@ -220,11 +220,11 @@ y su exportación en los backups.
 | **1.1.2 Beta** | Corrección del error de ejecución causado por la llamada a `applyAppearance()` durante la importación de backups. |
 | **1.1.1 Beta** | Importación de backups JSON de Mis Tareas en la base independiente de Workspace, con validación, previsualización, confirmación y exportación de backups; incorporación de registros a las plantillas Mis Tareas y Tickets. |
 | **1.1.0 Beta** | Consolidación de la aplicación activa en `WorkSpace.html`; punto de partida de la evolución unificada desde la beta anterior. |
-| **1.0.4 Beta** | Evolución de la beta anterior y preparación de la arquitectura de Workspace; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.4_Beta.html). |
-| **1.0.3 Beta** | Iteración previa de Workspace; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.3_Beta.html). |
-| **1.0.2 Beta** | Iteración previa de Workspace; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.2_Beta.html). |
-| **1.0.1 Beta** | Iteración previa de Workspace; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.1_Beta.html). |
-| **1.0.0 Beta** | Inicio de la beta con IndexedDB independiente (`kathwareWorkspaceBetaDB`), derivada de Mis Tareas; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.0_Beta.html). |
+| **1.0.4 Beta** | Evolución de la beta anterior y preparación de la arquitectura de Workspace; archivo histórico. |
+| **1.0.3 Beta** | Iteración previa de Workspace; archivo histórico. |
+| **1.0.2 Beta** | Iteración previa de Workspace; archivo histórico. |
+| **1.0.1 Beta** | Iteración previa de Workspace; archivo histórico. |
+| **1.0.0 Beta** | Inicio de la beta con IndexedDB independiente (`kathwareWorkspaceBetaDB`), derivada de Mis Tareas; archivo histórico. |
 
 **Alcance y verificación:** las implementaciones de las versiones 1.1.x están registradas como cambios de desarrollo; no implican validación completa en navegador o con NVDA. Las versiones 1.1.1 a 1.1.4 se desarrollaron antes de resolver la sincronización de GitHub; la versión 1.1.5 incorporó sus cambios al archivo principal versionado. El historial de commits refleja esa consolidación, no necesariamente un commit individual por cada beta intermedia.
 
@@ -249,7 +249,7 @@ y su exportación en los backups.
 - **0.19.15:** columna Sprint retirada de tabla, conservada en expansión, filtro y edición; ajuste de colspan.
 - **0.19.18:** sprints, etiquetas de columnas y vista predeterminada.
 - **0.19.19:** cierre de cronómetro e historial rápido.
-- **0.19.22:** archivo completo y manual; inventario funcional en la [auditoría histórica](../Mis-Tareas/Workspace-Architecture/AUDIT-0.19.22.md).
+- **0.19.22:** archivo completo y manual; inventario funcional en la auditoría histórica.
 - **1.0.4 Beta:** menú de filtros contraído, acciones de vista dentro del menú, limpiar selección independiente, notas Markdown/CSV/JSON, laboratorio de importación sin escritura; migración manual de sprint retirada temporalmente de acciones universales.
 
 Las entradas 0.19.20 y 0.19.21 requieren comprobación de fuentes; no se atribuyen cambios sin evidencia.
