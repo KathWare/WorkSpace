@@ -1,0 +1,19 @@
+# Dependencias y resultados locales
+node_modules/
+tests/artifacts/
+coverage/
+.DS_Store
+Thumbs.db
+__pycache__/
+# Datos y credenciales de instalaciones reales
+BackUp.json
+back.json
+*-backup*.json
+data/
+private/
+*.jsonl
+*.log
+*.db
+*.sqlite*
+*.kath
+.env*

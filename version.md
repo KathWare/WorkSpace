@@ -1,0 +1,257 @@
+# Historial de Workspace
+
+## 15/12/2026 — repositorio público independiente
+
+- Se publica el código de 1.4.0 RC 1 con sus seis suites y definiciones.
+- Se agrega un backup de prueba con ocho registros ficticios.
+- Se actualizan las referencias a KathWare y se reemplaza el dominio interno del ejemplo de tickets por example.atlassian.net.
+- Se conserva la versión funcional RC 1; esta migración no la promueve a estable.
+
+# Historial registrado de KathWare Workspace
+
+## 1.4.0 RC 1 — preparación de publicación (11/12/2026)
+
+Corrijo la edición del campo asociado a una clasificación y la presentación de notas con formato al conservar un tipo textarea histórico. Las reglas manuales validan fechas reales y guardan el resultado de la regla elegida sin ejecutar de nuevo el conjunto de reglas; esto permite conservar las entradas de la búsqueda de registros relacionados. Normalizo las identidades en la escritura y evito reescribir registros ya migrados por vínculos opcionales vacíos.
+
+Actualizo las pruebas que todavía esperaban etiquetas y comportamientos anteriores, mantengo desactivada la automatización de ciclos pendiente y agrego una suite para entradas, vista previa, confirmación, reutilización de relaciones y rechazo de revisiones obsoletas. El candidato necesita la ronda humana con NVDA y datos de prueba antes de promoverse a estable.
+
+
+## 1.4.0 Beta 18 — reglas manuales con entradas y relaciones SQL (10/12/2026)
+
+Agrego entradas para solicitar datos al ejecutar reglas manuales y una acción genérica para encontrar o crear un registro de otra plantilla y relacionar ambos registros. La revisión muestra los cambios y solo los guarda después de confirmar. El README de la aplicación incluye un simulador de Jira con datos ficticios para aprender y probar la sintaxis sin tocar los datos guardados. La activación automática al abrir la aplicación o por fecha sigue pendiente y no aparece como opción disponible.
+
+## 1.4.0 Beta 17 — Relaciones navegables e interfaz más clara (4/12/2026)
+
+Convierto las relaciones visibles entre elementos en enlaces que cambian a la plantilla correcta, despejan filtros que ocultarían el destino y abren su fila. Quito el panel «Ciclo y automatizaciones» de la vista principal y conservo la ejecución manual en su sección plegable con un propósito explícito. Cambio el botón contextual a «Crear registro» y explico el selector de tipo y plantilla. Amplío la guía para que documente cómo crear y administrar elementos, plantillas, campos, clasificaciones y reglas. El motor de reglas y los cálculos integrados se conservan.
+
+La revisión de publicación confirma que el paquete aún debe presentarse como Beta: quedan validaciones de navegador y tecnologías de asistencia en entornos reales. La activación automática al abrir la aplicación o por fecha queda pendiente para una versión futura y no forma parte de Beta 17.
+
+**Aclaración del 6/12/2026:** sincronizo el README y la guía incluida. Aplicar SQL actualiza el borrador y sus tablas; Guardar registro conserva los cambios. Agrego un ejemplo de simulación reproducible con las claves de Mis Tareas. No cambia el motor de reglas ni la versión de los datos.
+
+## 1.4.0 Beta 16 — Edición de reglas completamente tabular (2/12/2026)
+
+Organizo la edición completa de reglas en tablas: datos principales, eventos, plantillas, condiciones, acciones, parámetros, resultados, dependencias, SQL y simulación. El editor visual de expresiones reemplaza sus controles anidados por filas con nivel, argumento, tipo, valor y acciones. La guía incluida y el README del repositorio incorporan un tutorial paso a paso de SQL de reglas, una tabla de cláusulas, ejemplos y una referencia para traducir los operadores del motor al código SQL admitido. La sintaxis sigue limitada a reglas; no agrega edición de consultas ni tablas de datos.
+
+
+## 1.4.0 Beta 15 — Editor SQL sincronizado para reglas (2/12/2026)
+
+Agrego SQL como representación editable de la lógica de reglas, sincronizada con los controles visuales. El lenguaje cubre eventos, plantillas, parámetros, condiciones, acciones ordenadas, resultados y dependencias dentro de las capacidades existentes del motor. Aplicar SQL actualiza las tablas visuales; cambiar las tablas vuelve a generar el código. El SQL de reglas no ejecuta consultas generales ni modifica registros de trabajo. Actualizo el manual incluido y la guía del repositorio.
+
+
+**Autora:** Katherine Vargas
+**Documentación reorganizada:** 25/11/2026
+
+Separé de la portada del repositorio estas notas sobre Workspace. Son el historial
+que tenía registrado allí; no representan una actualización nueva de la aplicación.
+Los cambios de Accessibility Player y de los snippets de WPCode van por separado.
+
+## 1.4.0 Beta 14 — Manual claro y edición tabular de reglas (2/12/2026)
+
+Conecto el botón «Manual / README» con la guía incluida en el HTML y ordeno la documentación para que explique la aplicación actual. Las condiciones sencillas y las acciones se crean y editan en tablas con filas claras; los grupos anidados y cálculos conservan su editor avanzado. Agrego explicaciones de argumentos, valores admitidos, operaciones, eventos, parámetros y orden de ejecución. En el constructor, el contexto y los valores de listas se eligen con controles nombrados.
+
+## 1.4.0 Beta 13 — Administración universal de registros (1/12/2026)
+
+Unifico la gestión de elementos, plantillas, clasificaciones, campos y reglas desde una tabla con búsqueda, filtros, selección múltiple, edición, archivo, eliminación y orden manual. El selector prioriza el tipo de registro y luego la plantilla. Los campos se administran desde un catálogo independiente y pueden asociarse o quitarse de una plantilla sin perderse del catálogo. Se pueden consultar reglas y asignarlas a plantillas. Tickets admite clasificaciones y relaciones configurables. El HTML completo incorpora las definiciones; el JSON portable permite importar, exportar y editar el Workspace.
+
+## 1.4.0 Beta 12 — Administración de campos en tabla (1/12/2026)
+
+Reúno la configuración de los campos de una plantilla en una tabla editable
+dentro de «Administrar plantillas». La opción separada para agregar campos sin
+ver los existentes deja de estar disponible; se agrega desde la misma tabla.
+
+## 1.4.0 Beta 11 — Cálculos claros y reglas manuales válidas (1/12/2026)
+
+Separo los datos generales del calendario de los resultados que dependen de un
+registro seleccionado. Expreso el sprint, la fecha de vencimiento y el estado
+en lenguaje directo; los resultados se actualizan al cambiar la selección.
+La ejecución manual aclara el alcance y diferencia registros revisados,
+coincidencias y cambios. Las reglas que necesitan un cambio previo no aparecen
+como acciones manuales independientes; “Limpiar RITM” conserva su uso al
+cambiar de ciclo o migrar.
+
+## 1.4.0 Beta 10 — Ordenamiento accesible (1/12/2026)
+
+Alineo las prioridades iniciales con el backup para reconocer los valores
+guardados. N/A queda al final en ambos sentidos. Ordenar por otra columna
+reemplaza el criterio anterior; el encabezado activo informa dirección y los
+demás indican que no ordenan, tanto al pasar el puntero como para lectores de
+pantalla.
+
+## 1.4.0 Beta 9 — Categorías e intercambio de reglas (1/12/2026)
+
+Actualizo las categorías de inicio al backup aportado y sincronizo los valores
+en WorkSpace.html y workspace.json. Aclaro que las reglas se exportan dentro de
+las definiciones, explico las opciones de importación y resumo su contenido antes
+de aplicar cambios.
+
+## 1.4.0 Beta 8 — Reglas y acciones más claras (1/12/2026)
+
+La búsqueda general siempre incluye título, descripción y notas. Quito título y
+descripción de las acciones en lote para todos los tipos de registro y elimino
+filtros redundantes, incluidos los que pudieran quedar guardados en vistas
+anteriores. Los resultados que necesitan un registro seleccionado ahora lo
+indican; traduzco los valores comunes a lenguaje cotidiano y calculo el estado
+del vencimiento con la fecha del registro. Aclaro que ejecutar una regla primero
+muestra los cambios y requiere confirmarlos.
+
+## 1.4.0 Beta 7 — Acciones y filtros seguros (30/11/2026)
+
+El contador de selección usa un H2 dentro del panel desplegado, y el conteo de
+registros visibles usa un H2 antes de la tabla. Excluyo Descripción de las
+acciones en lote para evitar cambios masivos riesgosos. Quito los filtros
+adicionales de Título y Descripción porque la búsqueda general ya contempla
+esos campos.
+
+## 1.4.0 Beta 6 — Conteo y acciones en lote (30/11/2026)
+
+Muevo el conteo de registros visibles debajo de Acciones en lote y antes de la
+tabla. El summary contraído no incluye otro encabezado. Aclaro las etiquetas de
+sprint y simplifico las acciones del panel.
+
+## 1.4.0 Beta 5 — Fechas, filtros y lotes directos (30/11/2026)
+
+Unifico los avisos y filtros sobre la misma plantilla, búsqueda y filtros activos,
+con cantidades por opción. Una regla general calcula el vencimiento a partir del
+campo de fecha declarado, sin exigir un sprint. Conservo elegibilidad y revisión
+según las definiciones de la plantilla.
+
+Agrupo Sprint y Asignación de sprint en un solo filtro y adapto las modalidades
+guardadas. Agrego encabezados a las secciones de lote; aplicar los valores
+seleccionados no exige casillas Cambiar ni otra confirmación. No cambiar y Vaciar
+se distinguen de false, cero y listas vacías. Mantengo las operaciones destructivas
+con su confirmación.
+
+Las reglas iniciales conservan fechas expresas y sprints ya asignados al editar
+otros campos. Las personalizaciones de reglas permanecen intactas. Paquetes y
+clonaciones conservan las dependencias generales de vencimiento.
+
+Verificación: cinco suites de DOM, casos de fechas en zona horaria argentina y
+comprobación local de la copia del backup aportado. Chrome/NVDA real pendiente.
+Detalles en [Regresiones Beta 5](REGRESSION-1.4.0-Beta-5.md).
+
+## 1.4.0 Beta 4 — Regresiones de interfaz y compatibilidad (27/11/2026)
+
+Recupero notas Markdown, CSV y JSON en detalle y edición aunque estén ocultas
+como columnas; agrego al editor universal la vista previa del borrador que
+había quedado desconectada. Conservo los enlaces anteriores y los encabezados
+de contenido, cronómetro e historial.
+
+Las relaciones empiezan contraídas y se eligen mediante búsqueda de título,
+descripción o contenido, sin listas completas de casillas ni UID visibles.
+Recupero encabezados de filtros, grupos de sprint declarados en JSON y la
+adaptación de las vistas guardadas anteriores.
+
+Corrijo la importación de listas personalizadas, campos de Tickets y opciones
+de visibilidad. Las actualizaciones de plantillas son aditivas y conservan
+campos y columnas propios. Distingo en la interfaz el backup completo del
+paquete de definiciones sin datos.
+
+Verifico las cuatro suites de DOM, incluida ui-regressions, y una copia local
+del backup aportado con comparación completa de registros, sesiones y
+preferencias. Los datos reales y el programa privado de esa comprobación no
+forman parte del repositorio. No cambié los archivos originales ni las otras
+aplicaciones. Chrome/NVDA/File System Access siguen pendientes.
+
+Detalle de causas, fuentes y límites en [Regresiones Beta 4](REGRESSION-1.4.0-Beta-4.md).
+
+## 1.4.0 Beta 3 — integración y pruebas internas (26/11/2026)
+
+Conservo un solo `WorkSpace.html` activo e incorporo `workspace.json` como
+paquete de definiciones. Integro los avances del repo 1.3.5 y del artefacto
+Beta 2 sin descartar la creación de campos durante importaciones a plantillas
+existentes. Los archivos históricos no se eliminan.
+
+- Adapto configuraciones anteriores a definiciones universales en config.engine,
+  conservando la misma IndexedDB y sin reescribir tareas al abrir.
+- Integro 61 operaciones y 15 reglas iniciales, condiciones anidadas Y/O/NO,
+  parámetros, resultados, dependencias, simulación y acciones ordenadas.
+- Migro los comportamientos operativos de Mis Tareas y Tickets a JSON; el
+  formulario, la edición rápida y los lotes aplican el mismo recorrido de reglas.
+- Unifico edición, visualización, filtros y lotes para los tipos de registro;
+  mantengo título obligatorio y descripción opcional.
+- Agrego campos tipados, clasificaciones simples/múltiples, selección de
+  referencias por título, columnas configurables y relaciones sin ciclos.
+- Conservo el historial manual y de revisión en el editor y la vista previa;
+  el backup completo conserva configuración de inicio, sesiones y datos extra.
+- Incorporo importación/exportación selectiva de workspace.json, revisión de
+  conflictos, clonación con remapeo, restauración atómica y comprobación de
+  cambios concurrentes. Las importaciones no ejecutan reglas de negocio.
+- Reviso las opciones retiradas de clasificaciones antes de reasignar datos;
+  los tipos incompatibles no se cambian silenciosamente. Conservo también las
+  marcas de fecha/hora con zona y las referencias cuyo destino no está disponible.
+- Las reglas de apertura o fecha se revisan antes de aplicar sus cambios.
+  Las ejecuciones manuales tienen un historial separado de las definiciones.
+
+**Validación:** suites reproducibles con jsdom y fake-indexeddb y comprobación
+sintáctica del script. Se utilizaron exclusivamente datos sintéticos, incluyendo
+104 registros históricos. Se cotejó la presencia de las funciones desde
+0.19.14; no se declara paridad exhaustiva ni pruebas NVDA/Chrome con datos reales.
+El navegador del entorno no pudo acceder al servidor de pruebas local.
+
+## 1.4.0 Beta 1 / Beta 2 — antecedentes de conversación (26/11/2026)
+
+Los artefactos compartidos preparaban el intérprete declarativo, persistencia,
+importación/exportación y simulación. La Beta 2 todavía conservaba el motor
+heredado como vía principal. Integro su contenido en la entrega activa; no agrego
+más HTML por versión al repositorio ni atribuyo commits anteriores inexistentes.
+
+## 1.3.5 Beta — inicio configurable
+
+El commit previo del repositorio incorporó inicio en el selector, última
+plantilla o una plantilla específica. La nueva entrega conserva esa preferencia
+y su exportación en los backups.
+
+## Versiones registradas en el README anterior
+
+| Versión | Implementaciones y cambios |
+|---|---|
+| **1.3.4 Beta** | Creación de campos durante el mapeo de importación, nombre y tipo configurables; persisten dependencias de campos heredados y falta validación funcional. |
+| **1.3.3 Beta** | Paquetes JSON de plantillas, importación aditiva, remapeo de relaciones internas y campos nuevos desde columnas. Validación sintáctica; pruebas de navegador pendientes. |
+| **1.3.2 Beta** | Tabla dinámica, aislamiento de clasificaciones y ajustes visuales. |
+| **1.3.1 Beta** | Persistencia, filtros, acciones en lote y editor de reglas. |
+| **1.3.0 Beta** | Administración de plantillas y relaciones. |
+| **1.2.3 Beta** | Recuperación de preferencias de accesibilidad. |
+| **1.1.9 Beta** | Primer núcleo declarativo de clasificaciones y reglas por plantilla, migración no destructiva de las listas de Mis Tareas, validación de operadores y acciones permitidos y ejecución de reglas habilitadas al guardar. El editor visual y la migración completa de reglas heredadas quedan pendientes. |
+| **1.1.9 Beta (continuación)** | Filtro de vencimientos por plantilla; creación y edición de elementos de plantillas distintas de Mis Tareas; campos adicionales configurables por plantilla. Pendiente: reglas y clasificaciones compartidas. |
+| **1.1.6 Beta** | Núcleo declarativo de clasificaciones y reglas por plantilla; ejecución controlada de reglas habilitadas. |
+| **1.1.5 Beta** | Vistas predeterminadas independientes por plantilla; persistencia de preferencias de vista en IndexedDB y backups JSON; recuperación de la configuración al cambiar de plantilla y migración de preferencias globales anteriores. |
+| **1.1.4 Beta** | Importador universal: elección del campo de coincidencia **después** de mapear columnas; actualización de campos seleccionados de registros existentes sin imponer descripción como identificador; conservación de campos no importados. |
+| **1.1.3 Beta** | Incorporación del flujo de importación CSV/JSON/Markdown para agregar o actualizar elementos en plantillas, con asignación de columnas, previsualización, confirmación y protección frente a coincidencias ambiguas. Uso posible con tickets o requerimientos de ServiceNow, sin depender de ese sistema. |
+| **1.1.2 Beta** | Corrección del error de ejecución causado por la llamada a `applyAppearance()` durante la importación de backups. |
+| **1.1.1 Beta** | Importación de backups JSON de Mis Tareas en la base independiente de Workspace, con validación, previsualización, confirmación y exportación de backups; incorporación de registros a las plantillas Mis Tareas y Tickets. |
+| **1.1.0 Beta** | Consolidación de la aplicación activa en `WorkSpace.html`; punto de partida de la evolución unificada desde la beta anterior. |
+| **1.0.4 Beta** | Evolución de la beta anterior y preparación de la arquitectura de Workspace; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.4_Beta.html). |
+| **1.0.3 Beta** | Iteración previa de Workspace; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.3_Beta.html). |
+| **1.0.2 Beta** | Iteración previa de Workspace; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.2_Beta.html). |
+| **1.0.1 Beta** | Iteración previa de Workspace; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.1_Beta.html). |
+| **1.0.0 Beta** | Inicio de la beta con IndexedDB independiente (`kathwareWorkspaceBetaDB`), derivada de Mis Tareas; [archivo histórico](../Mis-Tareas/KathWare_Workspace_1.0.0_Beta.html). |
+
+**Alcance y verificación:** las implementaciones de las versiones 1.1.x están registradas como cambios de desarrollo; no implican validación completa en navegador o con NVDA. Las versiones 1.1.1 a 1.1.4 se desarrollaron antes de resolver la sincronización de GitHub; la versión 1.1.5 incorporó sus cambios al archivo principal versionado. El historial de commits refleja esa consolidación, no necesariamente un commit individual por cada beta intermedia.
+
+## 1.1.9 Beta — corrección de renderizado y UID experimental
+
+- La tabla se actualiza atómicamente para evitar filas duplicadas por renderizados concurrentes.
+- Los campos personalizados reciben automáticamente un UID y una clave técnica derivada del UID, sin pedirla al usuario.
+- Los elementos creados o editados desde el editor universal admiten `uid`, `type`, `parentId` y `related`; el `id` anterior permanece por compatibilidad.
+- **Alcance:** todavía no se han migrado plantillas, clasificaciones y reglas a registros universales. No se modifican automáticamente registros antiguos.
+
+## Antecedentes de Mis Tareas
+
+- **0.19.16:** mejoré la jerarquía de encabezados al expandir tareas y el
+  Markdown con hasta seis niveles. Quedaban pruebas con NVDA y datos reales.
+- **0.19.17:** separé el manual de la vista de tareas y reorganicé la jerarquía
+  de encabezados y el historial. La validación con NVDA seguía pendiente.
+
+
+## Antecedentes adicionales verificados en documentación histórica
+
+- **0.19.14:** línea base conservada como snapshot; inventario detallado pendiente.
+- **0.19.15:** columna Sprint retirada de tabla, conservada en expansión, filtro y edición; ajuste de colspan.
+- **0.19.18:** sprints, etiquetas de columnas y vista predeterminada.
+- **0.19.19:** cierre de cronómetro e historial rápido.
+- **0.19.22:** archivo completo y manual; inventario funcional en la [auditoría histórica](../Mis-Tareas/Workspace-Architecture/AUDIT-0.19.22.md).
+- **1.0.4 Beta:** menú de filtros contraído, acciones de vista dentro del menú, limpiar selección independiente, notas Markdown/CSV/JSON, laboratorio de importación sin escritura; migración manual de sprint retirada temporalmente de acciones universales.
+
+Las entradas 0.19.20 y 0.19.21 requieren comprobación de fuentes; no se atribuyen cambios sin evidencia.
+
+

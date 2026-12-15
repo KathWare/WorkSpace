@@ -1,0 +1,16 @@
+{
+  "name": "kathware-workspace-tests",
+  "private": true,
+  "version": "1.4.0-rc.1",
+  "description": "Pruebas internas con datos sintéticos; el HTML no requiere dependencias.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "test": "node integration.cjs && node regression.cjs && node imports.cjs && node ui-regressions.cjs && node deadlines-bulk.cjs && node manual-rules.cjs && node demo.cjs"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.8",
+    "jsdom": "31.0.1"
+  }
+}
