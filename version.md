@@ -7,6 +7,10 @@
 - Se actualizan las referencias a KathWare y se reemplaza el dominio interno del ejemplo de tickets por example.atlassian.net.
 - Se conserva la versión funcional RC 1; esta migración no la promueve a estable.
 
+## 1.4.0 RC 2 — traslados y copias (15/12/2026)
+
+Se agregan acciones para mover y duplicar registros entre plantillas, duplicar plantillas con sus definiciones y administrar el tipo URL. Las copias de reglas quedan desactivadas hasta su revisión. Se retira la regla automática de ciclos que permanecía pendiente. Los ejemplos públicos usan datos ficticios. La validación con lector de pantalla continúa pendiente.
+
 # Historial registrado de KathWare Workspace
 
 ## 1.4.0 RC 1 — preparación de publicación (11/12/2026)
@@ -253,5 +257,6 @@ y su exportación en los backups.
 - **1.0.4 Beta:** menú de filtros contraído, acciones de vista dentro del menú, limpiar selección independiente, notas Markdown/CSV/JSON, laboratorio de importación sin escritura; migración manual de sprint retirada temporalmente de acciones universales.
 
 Las entradas 0.19.20 y 0.19.21 requieren comprobación de fuentes; no se atribuyen cambios sin evidencia.
+
 
 

@@ -1,13 +1,13 @@
-# KathWare Workspace — 1.4.0 RC 1
+# KathWare Workspace — 1.4.0 RC 2
 
 **Autora:** Katherine Vargas  
-**Actualización:** 11/12/2026
+**Actualización:** 15/12/2026
 
 [Aplicación HTML](../WorkSpace.html) · [Definiciones JSON](../workspace.json) · [Historial de versiones](../version.md)
 
 KathWare Workspace reúne registros, plantillas, clasificaciones, campos y reglas en una sola aplicación. Esta guía explica cómo usarla y cómo crear reglas con tablas visuales o SQL de reglas. La guía de aprendizaje explica las cláusulas, operadores, argumentos, valores y funciones con tablas y ejemplos paso a paso. Los datos siguen guardándose en IndexedDB y se intercambian en JSON.
 
-## Candidato de publicación RC 1
+## Candidato de publicación RC 2
 
 Este candidato incorpora las reglas manuales de Beta 18 y corrige el selector de campos asociados a clasificaciones, la vista de notas Markdown/CSV/JSON, las entradas de fecha y la validación de una regla manual ya ejecutada. La confirmación manual aplica solo la regla elegida: no vuelve a ejecutar todas las reglas ni pierde sus entradas. Las escrituras guardan identidades normalizadas y los registros ya migrados no se reescriben al abrir por carecer de vínculos opcionales.
 
@@ -359,5 +359,12 @@ Workspace funciona en este navegador y guarda sus datos en IndexedDB. Un backup 
 
 ## Historial de versiones
 
-El historial detallado de cambios está en [Workspace/version.md](https://github.com/KathWare/WorkSpace/blob/main/version.md). Esta guía describe 1.4.0 RC 1 y no reemplaza el registro técnico de versiones.
+El historial detallado de cambios está en [Workspace/version.md](https://github.com/KathWare/WorkSpace/blob/main/version.md). Esta guía describe 1.4.0 RC 2 y no reemplaza el registro técnico de versiones.
+
+
+## Mover y duplicar registros
+
+Elegí el tipo y la plantilla de origen, seleccioná filas y abrí **Acciones en lote**. Elegí la plantilla de destino y usá **Mover seleccionados** o **Duplicar en la plantilla de destino**. También podés duplicar en la misma plantilla. Mover un elemento conserva su identidad e historial; una copia recibe una identidad nueva. Las reglas copiadas quedan desactivadas para que puedas revisarlas. Si faltan campos en el destino, asocialos antes de trasladar la regla o clasificación.
+
+Al duplicar una plantilla se copian sus campos, clasificaciones y reglas. Quitar un campo de una plantilla conserva su definición en el catálogo. El tipo URL permite guardar y abrir enlaces web.
 

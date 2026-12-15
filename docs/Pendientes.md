@@ -1,10 +1,10 @@
 # Pendientes de Workspace
 
-15/12/2026. Publicación del código como 1.4.0 RC 1; conserva la condición de candidata.
+15/12/2026. La versión pública 1.4.0 RC 2 sigue siendo una candidata.
 
-- Validación con NVDA, importación y persistencia en un navegador real.
+- Validar navegación, anuncios y acciones por lote con NVDA en un navegador real.
+- Revisar importación, exportación y persistencia con una copia de prueba.
 - Revisar el cierre independiente del cronómetro flotante y la tarea que muestra.
-- Comprobar que los cambios manuales rápidos de estado registren uso/revisión igual que guardar desde el editor. Mantener separada la migración automática de ciclos y las fechas existentes.
-- Activación automática de reglas al abrir o por fecha: permanece desactivada en esta RC.
+- Comprobar el registro de uso y revisión en cambios manuales rápidos de estado.
+- La activación automática al abrir o por fecha queda como funcionalidad futura.
 
-Los pendientes no se consideran resueltos por trasladar el código a este repositorio. La revisión anterior de cronómetro/estado se conserva en el seguimiento privado, con sus ejemplos originales.

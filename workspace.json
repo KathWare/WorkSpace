@@ -1,7 +1,7 @@
 {
   "format": "kathware-workspace",
   "schemaVersion": 2,
-  "workspaceVersion": "1.4.0 RC 1",
+  "workspaceVersion": "1.4.0 RC 2",
   "definitions": {
     "format": "kathware-definitions",
     "schemaVersion": 1,
@@ -2134,273 +2134,6 @@
         }
       },
       {
-        "uid": "builtin-auto-cycle",
-        "type": "rule",
-        "title": "Automatización de ciclo (pendiente)",
-        "description": "La activación automática al abrir la aplicación o por fecha queda pendiente para una versión futura.",
-        "parentId": null,
-        "related": [],
-        "history": [],
-        "data": {
-          "enabled": false,
-          "templates": [
-            "tasks",
-            "tickets"
-          ],
-          "triggers": [],
-          "parameters": {
-            "oldStart": {
-              "op": "if",
-              "args": [
-                {
-                  "op": "isEmpty",
-                  "args": [
-                    {
-                      "field": "sprint"
-                    }
-                  ]
-                },
-                null,
-                {
-                  "rule": "builtin-cycle-start",
-                  "parameters": {
-                    "index": {
-                      "rule": "builtin-selected-cycle"
-                    }
-                  }
-                }
-              ]
-            }
-          },
-          "condition": {
-            "op": "and",
-            "args": [
-              {
-                "op": "isEmpty",
-                "args": [
-                  {
-                    "field": "archivedAt"
-                  }
-                ]
-              },
-              {
-                "op": "equals",
-                "args": [
-                  {
-                    "field": "sprintMode"
-                  },
-                  "auto"
-                ]
-              },
-              {
-                "op": "notEquals",
-                "args": [
-                  {
-                    "field": "sprint"
-                  },
-                  {
-                    "rule": "builtin-cycle-label"
-                  }
-                ]
-              },
-              {
-                "op": "or",
-                "args": [
-                  {
-                    "op": "isEmpty",
-                    "args": [
-                      {
-                        "field": "sprint"
-                      }
-                    ]
-                  },
-                  {
-                    "op": "and",
-                    "args": [
-                      {
-                        "op": "notIn",
-                        "args": [
-                          {
-                            "field": "status"
-                          },
-                          [
-                            "Completada",
-                            "Migrada",
-                            "Closed",
-                            "Completed"
-                          ]
-                        ]
-                      },
-                      {
-                        "op": "greaterThan",
-                        "args": [
-                          {
-                            "op": "count",
-                            "args": [
-                              {
-                                "op": "filter",
-                                "args": [
-                                  {
-                                    "op": "if",
-                                    "args": [
-                                      {
-                                        "op": "exists",
-                                        "args": [
-                                          {
-                                            "field": "changeHistory"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "field": "changeHistory"
-                                      },
-                                      []
-                                    ]
-                                  },
-                                  {
-                                    "op": "and",
-                                    "args": [
-                                      {
-                                        "op": "equals",
-                                        "args": [
-                                          {
-                                            "field": "source"
-                                          },
-                                          "user"
-                                        ]
-                                      },
-                                      {
-                                        "op": "isNotEmpty",
-                                        "args": [
-                                          {
-                                            "field": "at"
-                                          }
-                                        ]
-                                      },
-                                      {
-                                        "op": "greaterThanOrEqual",
-                                        "args": [
-                                          {
-                                            "op": "dateDiff",
-                                            "args": [
-                                              {
-                                                "parameter": "oldStart"
-                                              },
-                                              {
-                                                "field": "at"
-                                              }
-                                            ]
-                                          },
-                                          0
-                                        ]
-                                      },
-                                      {
-                                        "op": "lessThan",
-                                        "args": [
-                                          {
-                                            "op": "dateDiff",
-                                            "args": [
-                                              {
-                                                "parameter": "oldStart"
-                                              },
-                                              {
-                                                "field": "at"
-                                              }
-                                            ]
-                                          },
-                                          {
-                                            "op": "add",
-                                            "args": [
-                                              {
-                                                "op": "get",
-                                                "args": [
-                                                  {
-                                                    "context": "calendar"
-                                                  },
-                                                  "endOffsetDays"
-                                                ]
-                                              },
-                                              1
-                                            ]
-                                          }
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          0
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          "actions": [
-            {
-              "type": "appendField",
-              "field": "bulletHistory",
-              "value": {
-                "object": {
-                  "symbol": ">",
-                  "action": "Migración automática",
-                  "from": {
-                    "field": "sprint"
-                  },
-                  "to": {
-                    "rule": "builtin-cycle-label"
-                  },
-                  "at": {
-                    "context": "now"
-                  }
-                }
-              }
-            },
-            {
-              "type": "setField",
-              "field": "sprint",
-              "value": {
-                "rule": "builtin-cycle-label"
-              }
-            },
-            {
-              "type": "setField",
-              "field": "startDate",
-              "value": {
-                "rule": "builtin-cycle-start"
-              }
-            },
-            {
-              "type": "setField",
-              "field": "dueDate",
-              "value": {
-                "op": "addDays",
-                "args": [
-                  {
-                    "rule": "builtin-cycle-start"
-                  },
-                  {
-                    "op": "get",
-                    "args": [
-                      {
-                        "context": "calendar"
-                      },
-                      "endOffsetDays"
-                    ]
-                  }
-                ]
-              }
-            }
-          ],
-          "order": 10,
-          "dependencies": []
-        }
-      },
-      {
         "uid": "builtin-deadline-state",
         "type": "rule",
         "title": "Estado del vencimiento",
@@ -3294,6 +3027,18 @@
             },
             "catalogUid": "field-tickets-notes"
           }
+        }
+      },
+      {
+        "uid": "field-url",
+        "type": "fieldType",
+        "title": "URL",
+        "description": "Enlace web HTTP o HTTPS",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "valueType": "url"
         }
       }
     ],
