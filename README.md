@@ -2,7 +2,7 @@
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Versión pública actual: 1.4.0 RC 2.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Versión pública actual: 1.4.0 RC 3.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Empezar
 
@@ -31,6 +31,16 @@ npm test
 ```
 
 Las suites usan jsdom y fake-indexeddb con datos sintéticos. Cubren persistencia, filtros, importación, formularios, lotes y reglas manuales.
+
+## Borradores
+
+Abrí **Borradores** junto a Guardar backup completo. El foco va al mensaje y se recupera el último borrador modificado. Usá Shift + Tab para ponerle título. Para escribir otro mensaje, elegí **Nuevo borrador**.
+
+- Se guarda cada cambio en el almacenamiento local del navegador. No se envía texto a terceros. **Copiar texto** conserva el mensaje en el editor.
+- **Guardar versión** protege el contenido actual para el siguiente cambio. Se conservan hasta 20 versiones anteriores por borrador. También se crean puntos de recuperación al cambiar de campo, cortar, pegar, reemplazar y durante la escritura prolongada.
+- Si cortaste el texto y perdiste el portapapeles, abrí **Historial de versiones**, elegí la versión, revisá la vista previa y pulsá **Restaurar versión**.
+- **Descargar .md** guarda solo el cuerpo del mensaje. El título se usa para el nombre del archivo. Escape cierra el diálogo y devuelve el foco al botón.
+- Los borradores quedan fuera del backup JSON de tareas. Están en localStorage sin cifrado, vinculados al perfil y al origen del navegador. Si abrís un HTML local conservá su nombre y ruta. Borrar los datos del sitio o cerrar una sesión privada puede eliminarlos. Si falla el guardado, descargá el texto antes de salir.
 
 ## Datos y licencias
 
