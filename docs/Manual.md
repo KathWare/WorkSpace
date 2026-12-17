@@ -368,3 +368,12 @@ Elegí el tipo y la plantilla de origen, seleccioná filas y abrí **Acciones en
 
 Al duplicar una plantilla se copian sus campos, clasificaciones y reglas. Quitar un campo de una plantilla conserva su definición en el catálogo. El tipo URL permite guardar y abrir enlaces web.
 
+
+
+## Ciclos, Jira e intercambio de registros
+
+En **Acciones en lote**, seleccioná elementos y elegí el sprint de destino. Workspace calcula las fechas a partir del calendario configurado. El modo fijo conserva el sprint elegido. El modo automático actualiza el ciclo al abrir la aplicación y al cambiar el día mientras permanece abierta. Los tickets actualizan su título según su regla y limpian el RITM al cambiar de sprint.
+
+Para relacionar una tarea con Jira, abrí la regla **Relacionar tarea con Jira** y cambiá una sola vez el parámetro **jiraBase** por la URL base de tu proyecto, incluyendo el guion final. El ejemplo público usa un dominio ficticio. Seleccioná una tarea de Mis Tareas y, dentro de **Acciones en lote**, elegí ejecutar la regla. Ingresá solo el número del work item y revisá antes de confirmar. Si existe un Jira con ese WorkItemID se relaciona; si no, se crea con el título de la tarea y la URL completa. No se consulta la API de Jira.
+
+En **Importar y exportar Workspace**, elegí JSON para conservar reglas, estructura e historial. Para compartir campos de elementos, elegí CSV o Markdown y descargá la plantilla o los seleccionados. El importador universal acepta los tres formatos y permite revisar el mapeo antes de guardar.

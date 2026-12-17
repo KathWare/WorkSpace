@@ -1,7 +1,7 @@
 {
   "format": "kathware-workspace",
   "schemaVersion": 2,
-  "workspaceVersion": "1.4.0 RC 2",
+  "workspaceVersion": "1.4.0 RC 4",
   "definitions": {
     "format": "kathware-definitions",
     "schemaVersion": 1,
@@ -527,7 +527,7 @@
                 "fixed": "Fijo",
                 "none": "Sin sprint"
               },
-              "default": "none",
+              "default": "auto",
               "filterAlias": {
                 "field": "sprint",
                 "values": {
@@ -2705,7 +2705,7 @@
               "fixed": "Fijo",
               "none": "Sin sprint"
             },
-            "default": "none",
+            "default": "auto",
             "filterAlias": {
               "field": "sprint",
               "values": {
@@ -3039,6 +3039,229 @@
         "history": [],
         "data": {
           "valueType": "url"
+        }
+      },
+      {
+        "uid": "template-jira-workitems",
+        "type": "template",
+        "title": "Jira",
+        "description": "Work items relacionados con elementos de Workspace.",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "templateId": "jira-workitems",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text",
+              "required": true,
+              "catalogUid": "field-jira-workitems-title"
+            },
+            {
+              "key": "description",
+              "label": "Descripción",
+              "type": "textarea",
+              "catalogUid": "field-jira-workitems-description"
+            },
+            {
+              "key": "workItemID",
+              "label": "WorkItemID",
+              "type": "number",
+              "required": true,
+              "catalogUid": "field-jira-workitems-workItemID"
+            },
+            {
+              "key": "jiraUrl",
+              "label": "URL de Jira",
+              "type": "url",
+              "catalogUid": "field-jira-workitems-jiraUrl"
+            },
+            {
+              "key": "notes",
+              "label": "Notas",
+              "type": "markdown",
+              "catalogUid": "field-jira-workitems-notes"
+            }
+          ],
+          "tableFields": [
+            "title",
+            "workItemID",
+            "jiraUrl"
+          ],
+          "services": []
+        }
+      },
+      {
+        "uid": "rule-jira-workitem",
+        "type": "rule",
+        "title": "Relacionar tarea con Jira",
+        "description": "Busca el WorkItemID en Jira o crea el registro y lo relaciona. Ejecutar desde Acciones en lote.",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "enabled": true,
+          "templates": [
+            "tasks"
+          ],
+          "triggers": [
+            "manual"
+          ],
+          "order": 100,
+          "dependencies": [],
+          "inputs": [
+            {
+              "key": "workItemNumber",
+              "label": "Número del work item (solo el número)",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "parameters": {
+            "jiraBase": "https://example.atlassian.net/browse/DEMO-"
+          },
+          "condition": true,
+          "actions": [
+            {
+              "type": "ensureRelatedRecord",
+              "templateId": "jira-workitems",
+              "matchField": "workItemID",
+              "matchValue": {
+                "parameter": "workItemNumber"
+              },
+              "values": {
+                "title": {
+                  "field": "title"
+                },
+                "description": {
+                  "field": "description"
+                },
+                "workItemID": {
+                  "parameter": "workItemNumber"
+                },
+                "jiraUrl": {
+                  "op": "concat",
+                  "args": [
+                    {
+                      "parameter": "jiraBase"
+                    },
+                    {
+                      "parameter": "workItemNumber"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "uid": "field-jira-workitems-title",
+        "type": "field",
+        "title": "Título",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "key": "title",
+          "templateIds": [
+            "jira-workitems"
+          ],
+          "definition": {
+            "key": "title",
+            "label": "Título",
+            "type": "text",
+            "required": true,
+            "catalogUid": "field-jira-workitems-title"
+          }
+        }
+      },
+      {
+        "uid": "field-jira-workitems-description",
+        "type": "field",
+        "title": "Descripción",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "key": "description",
+          "templateIds": [
+            "jira-workitems"
+          ],
+          "definition": {
+            "key": "description",
+            "label": "Descripción",
+            "type": "textarea",
+            "catalogUid": "field-jira-workitems-description"
+          }
+        }
+      },
+      {
+        "uid": "field-jira-workitems-workItemID",
+        "type": "field",
+        "title": "WorkItemID",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "key": "workItemID",
+          "templateIds": [
+            "jira-workitems"
+          ],
+          "definition": {
+            "key": "workItemID",
+            "label": "WorkItemID",
+            "type": "number",
+            "required": true,
+            "catalogUid": "field-jira-workitems-workItemID"
+          }
+        }
+      },
+      {
+        "uid": "field-jira-workitems-jiraUrl",
+        "type": "field",
+        "title": "URL de Jira",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "key": "jiraUrl",
+          "templateIds": [
+            "jira-workitems"
+          ],
+          "definition": {
+            "key": "jiraUrl",
+            "label": "URL de Jira",
+            "type": "url",
+            "catalogUid": "field-jira-workitems-jiraUrl"
+          }
+        }
+      },
+      {
+        "uid": "field-jira-workitems-notes",
+        "type": "field",
+        "title": "Notas",
+        "description": "",
+        "parentId": null,
+        "related": [],
+        "history": [],
+        "data": {
+          "key": "notes",
+          "templateIds": [
+            "jira-workitems"
+          ],
+          "definition": {
+            "key": "notes",
+            "label": "Notas",
+            "type": "markdown",
+            "catalogUid": "field-jira-workitems-notes"
+          }
         }
       }
     ],

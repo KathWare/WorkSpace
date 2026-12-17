@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 4 — ciclos e intercambio
+
+Se corrige el cambio de sprint en tickets, se sincronizan los ciclos en modo automático mientras Workspace está abierto, se ubican las reglas manuales en acciones en lote y se agregan descargas CSV y Markdown. Se incorpora una plantilla Jira y una regla manual con URL base configurable.
+
 ## 15/12/2026 — repositorio público independiente
 
 - Se publica el código de 1.4.0 RC 1 con sus seis suites y definiciones.
@@ -257,6 +261,7 @@ y su exportación en los backups.
 - **1.0.4 Beta:** menú de filtros contraído, acciones de vista dentro del menú, limpiar selección independiente, notas Markdown/CSV/JSON, laboratorio de importación sin escritura; migración manual de sprint retirada temporalmente de acciones universales.
 
 Las entradas 0.19.20 y 0.19.21 requieren comprobación de fuentes; no se atribuyen cambios sin evidencia.
+
 
 
 

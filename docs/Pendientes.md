@@ -8,3 +8,6 @@
 - Comprobar el registro de uso y revisión en cambios manuales rápidos de estado.
 - La activación automática al abrir o por fecha queda como funcionalidad futura.
 
+
+
+- Revisar con NVDA el selector de sprint, las descargas y la revisión de la regla Jira.
