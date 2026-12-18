@@ -1,0 +1,51 @@
+{
+  "states": [
+    "Pendiente",
+    "Completada",
+    "Migrada",
+    "Programada",
+    "Acontecimiento",
+    "Nota, idea o referencia"
+  ],
+  "priorities": [
+    "Very High",
+    "High",
+    "Moderate",
+    "Low",
+    "Very Low",
+    "N/A"
+  ],
+  "priorityPolicies": [
+    "daily",
+    "halfSprint",
+    "fullSprint",
+    "manualLow",
+    "manualVeryLow",
+    "none"
+  ],
+  "categories": [
+    "Mental Health",
+    "My Work",
+    "1:1",
+    "N/A",
+    "Ticket",
+    "Sprint Task",
+    "En revisión"
+  ],
+  "sprint": {
+    "fiscalYear": 27,
+    "referenceSprint": 3,
+    "referenceStart": "2026-09-21",
+    "lengthDays": 14,
+    "endOffsetDays": 11
+  },
+  "columnLabels": {},
+  "defaultView": null,
+  "templateViews": {},
+  "engine": null,
+  "notifications": {
+    "browserAlerts": false,
+    "hourlyAlerts": true,
+    "sound": false
+  }
+}

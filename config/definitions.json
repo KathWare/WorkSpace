@@ -1,0 +1,2503 @@
+{
+  "format": "kathware-definitions",
+  "schemaVersion": 1,
+  "records": [
+    {
+      "uid": "type-element",
+      "type": "recordType",
+      "title": "Elemento",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "element"
+      }
+    },
+    {
+      "uid": "type-template",
+      "type": "recordType",
+      "title": "Plantilla",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "template"
+      }
+    },
+    {
+      "uid": "type-classification",
+      "type": "recordType",
+      "title": "Clasificación",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "classification"
+      }
+    },
+    {
+      "uid": "type-rule",
+      "type": "recordType",
+      "title": "Regla",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "rule"
+      }
+    },
+    {
+      "uid": "type-field",
+      "type": "recordType",
+      "title": "Campo",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "field"
+      }
+    },
+    {
+      "uid": "type-fieldType",
+      "type": "recordType",
+      "title": "Tipo de campo",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "fieldType"
+      }
+    },
+    {
+      "uid": "field-text",
+      "type": "fieldType",
+      "title": "Texto",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "text"
+      }
+    },
+    {
+      "uid": "field-textarea",
+      "type": "fieldType",
+      "title": "Texto largo",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "textarea"
+      }
+    },
+    {
+      "uid": "field-markdown",
+      "type": "fieldType",
+      "title": "Markdown",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "markdown"
+      }
+    },
+    {
+      "uid": "field-number",
+      "type": "fieldType",
+      "title": "Número",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "number"
+      }
+    },
+    {
+      "uid": "field-checkbox",
+      "type": "fieldType",
+      "title": "Casilla",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "checkbox"
+      }
+    },
+    {
+      "uid": "field-date",
+      "type": "fieldType",
+      "title": "Fecha",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "date"
+      }
+    },
+    {
+      "uid": "field-datetime",
+      "type": "fieldType",
+      "title": "Fecha y hora",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "datetime"
+      }
+    },
+    {
+      "uid": "field-classification",
+      "type": "fieldType",
+      "title": "Clasificación simple",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "classification"
+      }
+    },
+    {
+      "uid": "field-multiselect",
+      "type": "fieldType",
+      "title": "Clasificación múltiple",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "multiselect"
+      }
+    },
+    {
+      "uid": "field-reference",
+      "type": "fieldType",
+      "title": "Relación",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "reference"
+      }
+    },
+    {
+      "uid": "field-json",
+      "type": "fieldType",
+      "title": "JSON",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "json"
+      }
+    },
+    {
+      "uid": "template-tasks",
+      "type": "template",
+      "title": "Mis Tareas",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "templateId": "tasks",
+        "fields": [
+          {
+            "uid": "field-title",
+            "key": "title",
+            "label": "Título",
+            "type": "text",
+            "required": true
+          },
+          {
+            "uid": "field-description",
+            "key": "description",
+            "label": "Descripción",
+            "type": "textarea"
+          },
+          {
+            "uid": "field-status",
+            "key": "status",
+            "label": "Estado",
+            "type": "classification",
+            "classificationId": "tasks-status"
+          },
+          {
+            "uid": "field-priority",
+            "key": "priority",
+            "label": "Prioridad",
+            "type": "classification",
+            "classificationId": "tasks-priority"
+          },
+          {
+            "uid": "field-category",
+            "key": "category",
+            "label": "Categoría",
+            "type": "classification",
+            "classificationId": "tasks-category"
+          },
+          {
+            "uid": "field-sprintMode",
+            "key": "sprintMode",
+            "label": "Asignación de sprint",
+            "type": "classification",
+            "options": [
+              "auto",
+              "fixed",
+              "none"
+            ],
+            "optionLabels": {
+              "auto": "Automático",
+              "fixed": "Fijo",
+              "none": "Sin sprint"
+            },
+            "default": "none",
+            "filterAlias": {
+              "field": "sprint",
+              "values": {
+                "auto": [
+                  "current",
+                  "previous"
+                ],
+                "fixed": [
+                  "fixed"
+                ],
+                "none": [
+                  "none"
+                ]
+              }
+            }
+          },
+          {
+            "uid": "field-sprint",
+            "key": "sprint",
+            "label": "Sprint",
+            "type": "text",
+            "role": "cycle",
+            "visibility": {
+              "editor": true,
+              "detail": true,
+              "filter": true,
+              "bulk": true
+            },
+            "filterGroups": [
+              {
+                "id": "current",
+                "label": "Sprint actual (automático)",
+                "when": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprintMode"
+                        },
+                        "auto"
+                      ]
+                    },
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        },
+                        {
+                          "rule": "builtin-cycle-label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "none",
+                "label": "Sin sprint",
+                "when": {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprintMode"
+                        },
+                        "none"
+                      ]
+                    },
+                    {
+                      "op": "isEmpty",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fixed",
+                "label": "Sprint fijo",
+                "when": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprintMode"
+                        },
+                        "fixed"
+                      ]
+                    },
+                    {
+                      "op": "isNotEmpty",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "previous",
+                "label": "Sprint anterior (automático pendiente de migración)",
+                "when": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprintMode"
+                        },
+                        "auto"
+                      ]
+                    },
+                    {
+                      "op": "isNotEmpty",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "notEquals",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        },
+                        {
+                          "rule": "builtin-cycle-label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "uid": "field-startDate",
+            "key": "startDate",
+            "label": "Inicio",
+            "type": "date",
+            "role": "start"
+          },
+          {
+            "uid": "field-dueDate",
+            "key": "dueDate",
+            "label": "Vencimiento",
+            "type": "date",
+            "role": "due"
+          },
+          {
+            "uid": "field-notes",
+            "key": "notes",
+            "label": "Contenido",
+            "type": "markdown",
+            "formatField": "notesFormat",
+            "visibility": {
+              "editor": true,
+              "detail": true
+            }
+          }
+        ],
+        "services": [
+          "timer",
+          "review",
+          "dueAlerts"
+        ],
+        "review": {
+          "modeField": "sprintMode",
+          "manualValue": "none",
+          "startField": "startDate",
+          "dueField": "dueDate",
+          "activeModes": [
+            "auto",
+            "fixed"
+          ]
+        },
+        "tableFields": [
+          "title",
+          "description",
+          "status",
+          "priority",
+          "category",
+          "startDate",
+          "dueDate"
+        ],
+        "recordLabels": {
+          "singular": "tarea",
+          "plural": "tareas",
+          "gender": "feminine"
+        },
+        "deadlinePolicy": {
+          "stateRule": "builtin-deadline-state",
+          "pendingRule": "builtin-pending"
+        }
+      }
+    },
+    {
+      "uid": "template-tickets",
+      "type": "template",
+      "title": "Tickets",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "templateId": "tickets",
+        "fields": [
+          {
+            "uid": "field-title",
+            "key": "title",
+            "label": "Título",
+            "type": "text",
+            "required": true
+          },
+          {
+            "uid": "field-description",
+            "key": "description",
+            "label": "Descripción",
+            "type": "textarea"
+          },
+          {
+            "uid": "field-ticketBaseTitle",
+            "key": "ticketBaseTitle",
+            "label": "Título base",
+            "type": "text"
+          },
+          {
+            "uid": "field-sprintMode",
+            "key": "sprintMode",
+            "label": "Asignación de sprint",
+            "type": "classification",
+            "options": [
+              "auto",
+              "fixed",
+              "none"
+            ],
+            "optionLabels": {
+              "auto": "Automático",
+              "fixed": "Fijo",
+              "none": "Sin sprint"
+            },
+            "default": "auto",
+            "filterAlias": {
+              "field": "sprint",
+              "values": {
+                "auto": [
+                  "current",
+                  "previous"
+                ],
+                "fixed": [
+                  "fixed"
+                ],
+                "none": [
+                  "none"
+                ]
+              }
+            }
+          },
+          {
+            "uid": "field-sprint",
+            "key": "sprint",
+            "label": "Sprint",
+            "type": "text",
+            "role": "cycle",
+            "visibility": {
+              "editor": true,
+              "detail": true,
+              "filter": true,
+              "bulk": true
+            },
+            "filterGroups": [
+              {
+                "id": "current",
+                "label": "Sprint actual (automático)",
+                "when": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprintMode"
+                        },
+                        "auto"
+                      ]
+                    },
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        },
+                        {
+                          "rule": "builtin-cycle-label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "none",
+                "label": "Sin sprint",
+                "when": {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprintMode"
+                        },
+                        "none"
+                      ]
+                    },
+                    {
+                      "op": "isEmpty",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "fixed",
+                "label": "Sprint fijo",
+                "when": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprintMode"
+                        },
+                        "fixed"
+                      ]
+                    },
+                    {
+                      "op": "isNotEmpty",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "previous",
+                "label": "Sprint anterior (automático pendiente de migración)",
+                "when": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "sprintMode"
+                        },
+                        "auto"
+                      ]
+                    },
+                    {
+                      "op": "isNotEmpty",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "notEquals",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        },
+                        {
+                          "rule": "builtin-cycle-label"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "uid": "field-startDate",
+            "key": "startDate",
+            "label": "Inicio",
+            "type": "date",
+            "role": "start"
+          },
+          {
+            "uid": "field-dueDate",
+            "key": "dueDate",
+            "label": "Vencimiento",
+            "type": "date",
+            "role": "due"
+          },
+          {
+            "uid": "field-ticketDateRule",
+            "key": "ticketDateRule",
+            "label": "Regla de fecha",
+            "type": "classification",
+            "options": [
+              "none",
+              "sprintRange",
+              "weekStart"
+            ],
+            "optionLabels": {
+              "none": "Sin fecha automática",
+              "sprintRange": "Rango del sprint",
+              "weekStart": "Inicio de semana"
+            },
+            "default": "none"
+          },
+          {
+            "uid": "field-ticketWeek",
+            "key": "ticketWeek",
+            "label": "Semana",
+            "type": "classification",
+            "options": [
+              "1",
+              "2"
+            ],
+            "default": "1"
+          },
+          {
+            "uid": "field-ritmId",
+            "key": "ritmId",
+            "label": "Número RITM",
+            "type": "text"
+          },
+          {
+            "uid": "field-notes",
+            "key": "notes",
+            "label": "Contenido",
+            "type": "markdown",
+            "formatField": "notesFormat",
+            "visibility": {
+              "editor": true,
+              "detail": true
+            }
+          }
+        ],
+        "services": [
+          "timer",
+          "review",
+          "dueAlerts"
+        ],
+        "review": {
+          "modeField": "sprintMode",
+          "manualValue": "none",
+          "startField": "startDate",
+          "dueField": "dueDate",
+          "activeModes": [
+            "auto",
+            "fixed"
+          ]
+        },
+        "tableFields": [
+          "title",
+          "description",
+          "ticketBaseTitle",
+          "sprint",
+          "ritmId",
+          "startDate",
+          "dueDate"
+        ],
+        "recordLabels": {
+          "singular": "ticket",
+          "plural": "tickets",
+          "gender": "masculine"
+        },
+        "deadlinePolicy": {
+          "stateRule": "builtin-deadline-state"
+        }
+      }
+    },
+    {
+      "uid": "tasks-status",
+      "type": "classification",
+      "title": "Estados",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "templateId": "tasks",
+        "field": "status",
+        "values": [
+          "Pendiente",
+          "Completada",
+          "Migrada",
+          "Programada",
+          "Acontecimiento",
+          "Nota, idea o referencia"
+        ],
+        "multiple": false
+      }
+    },
+    {
+      "uid": "tasks-priority",
+      "type": "classification",
+      "title": "Prioridades",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "templateId": "tasks",
+        "field": "priority",
+        "values": [
+          "Very High",
+          "High",
+          "Moderate",
+          "Low",
+          "Very Low",
+          "N/A"
+        ],
+        "multiple": false
+      }
+    },
+    {
+      "uid": "tasks-category",
+      "type": "classification",
+      "title": "Categorías",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "templateId": "tasks",
+        "field": "category",
+        "values": [
+          "Mental Health",
+          "My Work",
+          "1:1",
+          "N/A",
+          "Ticket",
+          "Sprint Task",
+          "En revisión"
+        ],
+        "multiple": false
+      }
+    },
+    {
+      "uid": "builtin-current-cycle",
+      "type": "rule",
+      "title": "Ciclo actual",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [],
+        "triggers": [
+          "query"
+        ],
+        "parameters": {},
+        "condition": true,
+        "actions": [],
+        "order": 50,
+        "dependencies": [],
+        "output": {
+          "op": "add",
+          "args": [
+            {
+              "op": "get",
+              "args": [
+                {
+                  "context": "calendar"
+                },
+                "referenceSprint"
+              ]
+            },
+            {
+              "op": "floor",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    {
+                      "op": "dateDiff",
+                      "args": [
+                        {
+                          "op": "get",
+                          "args": [
+                            {
+                              "context": "calendar"
+                            },
+                            "referenceStart"
+                          ]
+                        },
+                        {
+                          "context": "today"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "get",
+                      "args": [
+                        {
+                          "context": "calendar"
+                        },
+                        "lengthDays"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "builtin-cycle-label",
+      "type": "rule",
+      "title": "Nombre del ciclo",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [],
+        "triggers": [
+          "query"
+        ],
+        "parameters": {
+          "index": {
+            "rule": "builtin-current-cycle"
+          }
+        },
+        "condition": true,
+        "actions": [],
+        "order": 50,
+        "dependencies": [],
+        "output": {
+          "op": "concat",
+          "args": [
+            "FY",
+            {
+              "op": "get",
+              "args": [
+                {
+                  "context": "calendar"
+                },
+                "fiscalYear"
+              ]
+            },
+            " Sprint ",
+            {
+              "parameter": "index"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "builtin-cycle-start",
+      "type": "rule",
+      "title": "Inicio del ciclo",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [],
+        "triggers": [
+          "query"
+        ],
+        "parameters": {
+          "index": {
+            "rule": "builtin-current-cycle"
+          }
+        },
+        "condition": true,
+        "actions": [],
+        "order": 50,
+        "dependencies": [],
+        "output": {
+          "op": "addDays",
+          "args": [
+            {
+              "op": "get",
+              "args": [
+                {
+                  "context": "calendar"
+                },
+                "referenceStart"
+              ]
+            },
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "subtract",
+                  "args": [
+                    {
+                      "parameter": "index"
+                    },
+                    {
+                      "op": "get",
+                      "args": [
+                        {
+                          "context": "calendar"
+                        },
+                        "referenceSprint"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "get",
+                  "args": [
+                    {
+                      "context": "calendar"
+                    },
+                    "lengthDays"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "builtin-selected-cycle",
+      "type": "rule",
+      "title": "Número del ciclo seleccionado",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [],
+        "triggers": [
+          "query"
+        ],
+        "parameters": {},
+        "condition": true,
+        "actions": [],
+        "order": 50,
+        "dependencies": [],
+        "output": {
+          "op": "toNumber",
+          "args": [
+            {
+              "op": "get",
+              "args": [
+                {
+                  "op": "split",
+                  "args": [
+                    {
+                      "field": "sprint"
+                    },
+                    " "
+                  ]
+                },
+                2
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "builtin-cycle-selection",
+      "type": "rule",
+      "title": "Asignar ciclo",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tasks",
+          "tickets"
+        ],
+        "triggers": [
+          "create",
+          "update"
+        ],
+        "parameters": {},
+        "condition": {
+          "op": "or",
+          "args": [
+            {
+              "op": "equals",
+              "args": [
+                {
+                  "field": "sprintMode"
+                },
+                "none"
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "equals",
+                  "args": [
+                    {
+                      "field": "sprintMode"
+                    },
+                    "auto"
+                  ]
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "op": "isEmpty",
+                      "args": [
+                        {
+                          "field": "sprint"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "changed",
+                      "args": [
+                        "sprintMode"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "setField",
+            "field": "sprint",
+            "value": {
+              "op": "if",
+              "args": [
+                {
+                  "op": "equals",
+                  "args": [
+                    {
+                      "field": "sprintMode"
+                    },
+                    "none"
+                  ]
+                },
+                "",
+                {
+                  "rule": "builtin-cycle-label"
+                }
+              ]
+            }
+          }
+        ],
+        "order": 10,
+        "dependencies": []
+      }
+    },
+    {
+      "uid": "builtin-cycle-dates",
+      "type": "rule",
+      "title": "Fechas del ciclo",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tasks",
+          "tickets"
+        ],
+        "triggers": [
+          "create",
+          "update",
+          "manual"
+        ],
+        "parameters": {},
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "in",
+              "args": [
+                {
+                  "field": "sprintMode"
+                },
+                [
+                  "auto",
+                  "fixed"
+                ]
+              ]
+            },
+            {
+              "op": "isNotEmpty",
+              "args": [
+                {
+                  "field": "sprint"
+                }
+              ]
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "setField",
+            "field": "startDate",
+            "value": {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "op": "changed",
+                          "args": [
+                            "startDate"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "op": "changed",
+                              "args": [
+                                "sprint"
+                              ]
+                            },
+                            {
+                              "op": "changed",
+                              "args": [
+                                "sprintMode"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "isEmpty",
+                              "args": [
+                                {
+                                  "previous": "id"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "isEmpty",
+                              "args": [
+                                {
+                                  "field": "startDate"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "rule": "builtin-cycle-start",
+                  "parameters": {
+                    "index": {
+                      "rule": "builtin-selected-cycle"
+                    }
+                  }
+                },
+                {
+                  "field": "startDate"
+                }
+              ]
+            }
+          },
+          {
+            "type": "setField",
+            "field": "dueDate",
+            "value": {
+              "op": "if",
+              "args": [
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "not",
+                      "args": [
+                        {
+                          "op": "changed",
+                          "args": [
+                            "dueDate"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "op": "changed",
+                              "args": [
+                                "sprint"
+                              ]
+                            },
+                            {
+                              "op": "changed",
+                              "args": [
+                                "sprintMode"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "isEmpty",
+                              "args": [
+                                {
+                                  "previous": "id"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "isEmpty",
+                              "args": [
+                                {
+                                  "field": "dueDate"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "addDays",
+                  "args": [
+                    {
+                      "rule": "builtin-cycle-start",
+                      "parameters": {
+                        "index": {
+                          "rule": "builtin-selected-cycle"
+                        }
+                      }
+                    },
+                    {
+                      "op": "get",
+                      "args": [
+                        {
+                          "context": "calendar"
+                        },
+                        "endOffsetDays"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "field": "dueDate"
+                }
+              ]
+            }
+          }
+        ],
+        "order": 20,
+        "dependencies": []
+      }
+    },
+    {
+      "uid": "builtin-ticket-base",
+      "type": "rule",
+      "title": "Conservar título base",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tickets"
+        ],
+        "triggers": [
+          "create",
+          "update"
+        ],
+        "parameters": {},
+        "condition": true,
+        "actions": [
+          {
+            "type": "setField",
+            "field": "ticketBaseTitle",
+            "value": {
+              "op": "coalesce",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "field": "ticketBaseTitle"
+                    }
+                  ]
+                },
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "field": "title"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "order": 25,
+        "dependencies": []
+      }
+    },
+    {
+      "uid": "builtin-ticket-title",
+      "type": "rule",
+      "title": "Título del ticket",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tickets"
+        ],
+        "triggers": [
+          "create",
+          "update",
+          "manual"
+        ],
+        "parameters": {},
+        "condition": true,
+        "actions": [
+          {
+            "type": "setField",
+            "field": "title",
+            "value": {
+              "op": "if",
+              "args": [
+                {
+                  "op": "isEmpty",
+                  "args": [
+                    {
+                      "field": "sprint"
+                    }
+                  ]
+                },
+                {
+                  "op": "coalesce",
+                  "args": [
+                    {
+                      "op": "trim",
+                      "args": [
+                        {
+                          "field": "ticketBaseTitle"
+                        }
+                      ]
+                    },
+                    {
+                      "op": "trim",
+                      "args": [
+                        {
+                          "field": "title"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "equals",
+                      "args": [
+                        {
+                          "field": "ticketDateRule"
+                        },
+                        "sprintRange"
+                      ]
+                    },
+                    {
+                      "op": "concat",
+                      "args": [
+                        {
+                          "op": "coalesce",
+                          "args": [
+                            {
+                              "op": "trim",
+                              "args": [
+                                {
+                                  "field": "ticketBaseTitle"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "trim",
+                              "args": [
+                                {
+                                  "field": "title"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        " | ",
+                        {
+                          "op": "formatDate",
+                          "args": [
+                            {
+                              "rule": "builtin-cycle-start",
+                              "parameters": {
+                                "index": {
+                                  "rule": "builtin-selected-cycle"
+                                }
+                              }
+                            },
+                            "MM-DD"
+                          ]
+                        },
+                        " to ",
+                        {
+                          "op": "formatDate",
+                          "args": [
+                            {
+                              "op": "addDays",
+                              "args": [
+                                {
+                                  "rule": "builtin-cycle-start",
+                                  "parameters": {
+                                    "index": {
+                                      "rule": "builtin-selected-cycle"
+                                    }
+                                  }
+                                },
+                                {
+                                  "op": "get",
+                                  "args": [
+                                    {
+                                      "context": "calendar"
+                                    },
+                                    "endOffsetDays"
+                                  ]
+                                }
+                              ]
+                            },
+                            "MM-DD"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "equals",
+                          "args": [
+                            {
+                              "field": "ticketDateRule"
+                            },
+                            "weekStart"
+                          ]
+                        },
+                        {
+                          "op": "concat",
+                          "args": [
+                            {
+                              "op": "formatDate",
+                              "args": [
+                                {
+                                  "op": "addDays",
+                                  "args": [
+                                    {
+                                      "rule": "builtin-cycle-start",
+                                      "parameters": {
+                                        "index": {
+                                          "rule": "builtin-selected-cycle"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "equals",
+                                          "args": [
+                                            {
+                                              "field": "ticketWeek"
+                                            },
+                                            "2"
+                                          ]
+                                        },
+                                        7,
+                                        0
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "MM-DD"
+                              ]
+                            },
+                            " | ",
+                            {
+                              "op": "coalesce",
+                              "args": [
+                                {
+                                  "op": "trim",
+                                  "args": [
+                                    {
+                                      "field": "ticketBaseTitle"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "op": "trim",
+                                  "args": [
+                                    {
+                                      "field": "title"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "coalesce",
+                          "args": [
+                            {
+                              "op": "trim",
+                              "args": [
+                                {
+                                  "field": "ticketBaseTitle"
+                                }
+                              ]
+                            },
+                            {
+                              "op": "trim",
+                              "args": [
+                                {
+                                  "field": "title"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "order": 30,
+        "dependencies": []
+      }
+    },
+    {
+      "uid": "builtin-ticket-ritm",
+      "type": "rule",
+      "title": "Limpiar RITM al cambiar de ciclo",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tickets"
+        ],
+        "triggers": [
+          "update",
+          "manual"
+        ],
+        "parameters": {},
+        "condition": {
+          "op": "changed",
+          "args": [
+            "sprint"
+          ]
+        },
+        "actions": [
+          {
+            "type": "clearField",
+            "field": "ritmId"
+          }
+        ],
+        "order": 40,
+        "dependencies": []
+      }
+    },
+    {
+      "uid": "builtin-closed",
+      "type": "rule",
+      "title": "Registrar cierre",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tasks"
+        ],
+        "triggers": [
+          "create",
+          "update",
+          "manual"
+        ],
+        "parameters": {},
+        "condition": {
+          "op": "and",
+          "args": [
+            {
+              "op": "in",
+              "args": [
+                {
+                  "field": "status"
+                },
+                [
+                  "Completada",
+                  "Closed",
+                  "Completed"
+                ]
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "isEmpty",
+                  "args": [
+                    {
+                      "previous": "status"
+                    }
+                  ]
+                },
+                {
+                  "op": "changed",
+                  "args": [
+                    "status"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "actions": [
+          {
+            "type": "setField",
+            "field": "lastClosedAt",
+            "value": {
+              "context": "now"
+            }
+          }
+        ],
+        "order": 45,
+        "dependencies": []
+      }
+    },
+    {
+      "uid": "builtin-pending",
+      "type": "rule",
+      "title": "Elemento pendiente",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tasks"
+        ],
+        "triggers": [
+          "query"
+        ],
+        "parameters": {},
+        "condition": true,
+        "actions": [],
+        "order": 50,
+        "dependencies": [],
+        "output": {
+          "op": "and",
+          "args": [
+            {
+              "op": "isEmpty",
+              "args": [
+                {
+                  "field": "archivedAt"
+                }
+              ]
+            },
+            {
+              "op": "notIn",
+              "args": [
+                {
+                  "field": "status"
+                },
+                [
+                  "Completada",
+                  "Migrada",
+                  "Closed",
+                  "Completed"
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "builtin-due",
+      "type": "rule",
+      "title": "Días hasta vencimiento",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [],
+        "triggers": [
+          "query"
+        ],
+        "parameters": {},
+        "condition": true,
+        "actions": [],
+        "order": 50,
+        "dependencies": [],
+        "output": {
+          "op": "if",
+          "args": [
+            {
+              "op": "isEmpty",
+              "args": [
+                {
+                  "field": "dueDate"
+                }
+              ]
+            },
+            null,
+            {
+              "op": "dateDiff",
+              "args": [
+                {
+                  "context": "today"
+                },
+                {
+                  "field": "dueDate"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "builtin-review",
+      "type": "rule",
+      "title": "Registrar revisión manual",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tasks",
+          "tickets"
+        ],
+        "triggers": [
+          "review"
+        ],
+        "parameters": {},
+        "condition": true,
+        "actions": [
+          {
+            "type": "setField",
+            "field": "startDate",
+            "value": {
+              "context": "today"
+            }
+          },
+          {
+            "type": "setField",
+            "field": "lastReviewedAt",
+            "value": {
+              "context": "now"
+            }
+          },
+          {
+            "type": "appendField",
+            "field": "reviewHistory",
+            "value": {
+              "object": {
+                "at": {
+                  "context": "now"
+                },
+                "previousStartDate": {
+                  "previous": "startDate"
+                },
+                "previousDueDate": {
+                  "previous": "dueDate"
+                },
+                "newDueDate": {
+                  "field": "dueDate"
+                }
+              }
+            }
+          }
+        ],
+        "order": 20,
+        "dependencies": []
+      }
+    },
+    {
+      "uid": "builtin-migrate",
+      "type": "rule",
+      "title": "Migrar al sprint elegido",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tasks"
+        ],
+        "triggers": [
+          "migrate"
+        ],
+        "parameters": {},
+        "condition": true,
+        "actions": [
+          {
+            "type": "setField",
+            "field": "sprintMode",
+            "value": "fixed"
+          },
+          {
+            "type": "setField",
+            "field": "status",
+            "value": {
+              "op": "if",
+              "args": [
+                {
+                  "op": "greaterThan",
+                  "args": [
+                    {
+                      "op": "subtract",
+                      "args": [
+                        {
+                          "rule": "builtin-selected-cycle"
+                        },
+                        {
+                          "rule": "builtin-current-cycle"
+                        }
+                      ]
+                    },
+                    0
+                  ]
+                },
+                "Migrada",
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "lessThan",
+                      "args": [
+                        {
+                          "op": "subtract",
+                          "args": [
+                            {
+                              "rule": "builtin-selected-cycle"
+                            },
+                            {
+                              "rule": "builtin-current-cycle"
+                            }
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    "Completada",
+                    "Pendiente"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "appendField",
+            "field": "bulletHistory",
+            "value": {
+              "object": {
+                "symbol": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "greaterThan",
+                      "args": [
+                        {
+                          "op": "subtract",
+                          "args": [
+                            {
+                              "rule": "builtin-selected-cycle"
+                            },
+                            {
+                              "rule": "builtin-current-cycle"
+                            }
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    ">",
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "lessThan",
+                          "args": [
+                            {
+                              "op": "subtract",
+                              "args": [
+                                {
+                                  "rule": "builtin-selected-cycle"
+                                },
+                                {
+                                  "rule": "builtin-current-cycle"
+                                }
+                              ]
+                            },
+                            0
+                          ]
+                        },
+                        "X",
+                        "•"
+                      ]
+                    }
+                  ]
+                },
+                "action": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "greaterThan",
+                      "args": [
+                        {
+                          "op": "subtract",
+                          "args": [
+                            {
+                              "rule": "builtin-selected-cycle"
+                            },
+                            {
+                              "rule": "builtin-current-cycle"
+                            }
+                          ]
+                        },
+                        0
+                      ]
+                    },
+                    "Migrada",
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "lessThan",
+                          "args": [
+                            {
+                              "op": "subtract",
+                              "args": [
+                                {
+                                  "rule": "builtin-selected-cycle"
+                                },
+                                {
+                                  "rule": "builtin-current-cycle"
+                                }
+                              ]
+                            },
+                            0
+                          ]
+                        },
+                        "Completada",
+                        "Pendiente"
+                      ]
+                    }
+                  ]
+                },
+                "from": {
+                  "previous": "sprint"
+                },
+                "to": {
+                  "field": "sprint"
+                },
+                "at": {
+                  "context": "now"
+                }
+              }
+            }
+          }
+        ],
+        "order": 5,
+        "dependencies": []
+      }
+    },
+    {
+      "uid": "builtin-deadline-state",
+      "type": "rule",
+      "title": "Estado del vencimiento",
+      "description": "Regla general para cualquier fecha de vencimiento tipada. Recibe el instante de vencimiento y la ventana de aviso.",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [],
+        "triggers": [
+          "query"
+        ],
+        "parameters": {
+          "deadline": null,
+          "windowMs": 172800000
+        },
+        "condition": true,
+        "actions": [],
+        "order": 50,
+        "dependencies": [],
+        "output": {
+          "op": "if",
+          "args": [
+            {
+              "op": "isEmpty",
+              "args": [
+                {
+                  "parameter": "deadline"
+                }
+              ]
+            },
+            "none",
+            {
+              "op": "if",
+              "args": [
+                {
+                  "op": "lessThan",
+                  "args": [
+                    {
+                      "parameter": "deadline"
+                    },
+                    {
+                      "context": "nowMs"
+                    }
+                  ]
+                },
+                "overdue",
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "lessThanOrEqual",
+                      "args": [
+                        {
+                          "op": "subtract",
+                          "args": [
+                            {
+                              "parameter": "deadline"
+                            },
+                            {
+                              "context": "nowMs"
+                            }
+                          ]
+                        },
+                        {
+                          "parameter": "windowMs"
+                        }
+                      ]
+                    },
+                    "near",
+                    "current"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "uid": "field-url",
+      "type": "fieldType",
+      "title": "URL",
+      "description": "Enlace web HTTP o HTTPS",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "valueType": "url"
+      }
+    },
+    {
+      "uid": "template-jira-workitems",
+      "type": "template",
+      "title": "Jira",
+      "description": "Work items relacionados con elementos de Workspace.",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "templateId": "jira-workitems",
+        "fields": [
+          {
+            "key": "title",
+            "label": "Título",
+            "type": "text",
+            "required": true,
+            "catalogUid": "field-jira-workitems-title"
+          },
+          {
+            "key": "description",
+            "label": "Descripción",
+            "type": "textarea",
+            "catalogUid": "field-jira-workitems-description"
+          },
+          {
+            "key": "workItemID",
+            "label": "WorkItemID",
+            "type": "number",
+            "required": true,
+            "catalogUid": "field-jira-workitems-workItemID"
+          },
+          {
+            "key": "jiraUrl",
+            "label": "URL de Jira",
+            "type": "url",
+            "catalogUid": "field-jira-workitems-jiraUrl"
+          },
+          {
+            "key": "notes",
+            "label": "Notas",
+            "type": "markdown",
+            "catalogUid": "field-jira-workitems-notes"
+          }
+        ],
+        "tableFields": [
+          "title",
+          "workItemID",
+          "jiraUrl"
+        ],
+        "services": []
+      }
+    },
+    {
+      "uid": "rule-jira-workitem",
+      "type": "rule",
+      "title": "Relacionar tarea con Jira",
+      "description": "Busca el WorkItemID en Jira o crea el registro y lo relaciona. Ejecutar desde Acciones en lote.",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "enabled": true,
+        "templates": [
+          "tasks"
+        ],
+        "triggers": [
+          "manual"
+        ],
+        "order": 100,
+        "dependencies": [],
+        "inputs": [
+          {
+            "key": "workItemNumber",
+            "label": "Número del work item (solo el número)",
+            "type": "number",
+            "required": true
+          }
+        ],
+        "parameters": {
+          "jiraBase": "https://example.atlassian.net/browse/DEMO-"
+        },
+        "condition": true,
+        "actions": [
+          {
+            "type": "ensureRelatedRecord",
+            "templateId": "jira-workitems",
+            "matchField": "workItemID",
+            "matchValue": {
+              "parameter": "workItemNumber"
+            },
+            "values": {
+              "title": {
+                "field": "title"
+              },
+              "description": {
+                "field": "description"
+              },
+              "workItemID": {
+                "parameter": "workItemNumber"
+              },
+              "jiraUrl": {
+                "op": "concat",
+                "args": [
+                  {
+                    "parameter": "jiraBase"
+                  },
+                  {
+                    "parameter": "workItemNumber"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "uid": "field-jira-workitems-title",
+      "type": "field",
+      "title": "Título",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "key": "title",
+        "templateIds": [
+          "jira-workitems"
+        ],
+        "definition": {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "required": true,
+          "catalogUid": "field-jira-workitems-title"
+        }
+      }
+    },
+    {
+      "uid": "field-jira-workitems-description",
+      "type": "field",
+      "title": "Descripción",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "key": "description",
+        "templateIds": [
+          "jira-workitems"
+        ],
+        "definition": {
+          "key": "description",
+          "label": "Descripción",
+          "type": "textarea",
+          "catalogUid": "field-jira-workitems-description"
+        }
+      }
+    },
+    {
+      "uid": "field-jira-workitems-workItemID",
+      "type": "field",
+      "title": "WorkItemID",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "key": "workItemID",
+        "templateIds": [
+          "jira-workitems"
+        ],
+        "definition": {
+          "key": "workItemID",
+          "label": "WorkItemID",
+          "type": "number",
+          "required": true,
+          "catalogUid": "field-jira-workitems-workItemID"
+        }
+      }
+    },
+    {
+      "uid": "field-jira-workitems-jiraUrl",
+      "type": "field",
+      "title": "URL de Jira",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "key": "jiraUrl",
+        "templateIds": [
+          "jira-workitems"
+        ],
+        "definition": {
+          "key": "jiraUrl",
+          "label": "URL de Jira",
+          "type": "url",
+          "catalogUid": "field-jira-workitems-jiraUrl"
+        }
+      }
+    },
+    {
+      "uid": "field-jira-workitems-notes",
+      "type": "field",
+      "title": "Notas",
+      "description": "",
+      "parentId": null,
+      "related": [],
+      "history": [],
+      "data": {
+        "key": "notes",
+        "templateIds": [
+          "jira-workitems"
+        ],
+        "definition": {
+          "key": "notes",
+          "label": "Notas",
+          "type": "markdown",
+          "catalogUid": "field-jira-workitems-notes"
+        }
+      }
+    }
+  ],
+  "operations": [
+    "and",
+    "or",
+    "not",
+    "if",
+    "equals",
+    "notEquals",
+    "greaterThan",
+    "greaterThanOrEqual",
+    "lessThan",
+    "lessThanOrEqual",
+    "between",
+    "contains",
+    "notContains",
+    "startsWith",
+    "endsWith",
+    "isEmpty",
+    "isNotEmpty",
+    "exists",
+    "in",
+    "notIn",
+    "changed",
+    "add",
+    "subtract",
+    "multiply",
+    "divide",
+    "modulo",
+    "floor",
+    "ceil",
+    "round",
+    "abs",
+    "min",
+    "max",
+    "sum",
+    "average",
+    "count",
+    "concat",
+    "trim",
+    "lower",
+    "upper",
+    "split",
+    "join",
+    "replace",
+    "coalesce",
+    "toNumber",
+    "toString",
+    "toBoolean",
+    "get",
+    "objectKeys",
+    "unique",
+    "sort",
+    "map",
+    "filter",
+    "groupBy",
+    "query",
+    "addDays",
+    "addMonths",
+    "dateDiff",
+    "datePart",
+    "formatDate",
+    "startOf",
+    "endOf"
+  ]
+}

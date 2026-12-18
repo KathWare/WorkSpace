@@ -22,7 +22,7 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 
 ## Desarrollo
 
-El HTML es autocontenido y no necesita compilarse. Las pruebas requieren Node.js 20.19 o posterior:
+El HTML distribuido sigue siendo autocontenido y no necesita compilarse para utilizarlo. Para cambiar valores iniciales o reglas, editá `config/` y ejecutá `node scripts/embed-config.cjs`; `node scripts/embed-config.cjs --check` comprueba que el HTML y las reglas portables estén sincronizados. Consultá [inventario de reglas](docs/Reglas.md). Las pruebas requieren Node.js 20.19 o posterior:
 
 ```sh
 cd tests
