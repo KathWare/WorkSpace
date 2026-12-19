@@ -1,0 +1,27 @@
+name: WorkSpace checks
+on:
+  push:
+    branches: ["dev/declarative-config"]
+  pull_request:
+    paths:
+      - "WorkSpace.html"
+      - "config/**"
+      - "workspace.json"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/workspace-checks.yml"
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/embed-config.cjs --check
+      - run: npm ci --ignore-scripts
+        working-directory: tests
+      - run: npm test
+        working-directory: tests

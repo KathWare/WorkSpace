@@ -1,0 +1,132 @@
+{
+  "builtin-cycle-selection": {
+    "enabled": true,
+    "templates": [
+      "tasks",
+      "tickets"
+    ],
+    "triggers": [
+      "create",
+      "update"
+    ],
+    "parameters": {},
+    "condition": {
+      "op": "in",
+      "args": [
+        {
+          "field": "sprintMode"
+        },
+        [
+          "none",
+          "auto"
+        ]
+      ]
+    },
+    "actions": [
+      {
+        "type": "setField",
+        "field": "sprint",
+        "value": {
+          "op": "if",
+          "args": [
+            {
+              "op": "equals",
+              "args": [
+                {
+                  "field": "sprintMode"
+                },
+                "none"
+              ]
+            },
+            "",
+            {
+              "rule": "builtin-cycle-label"
+            }
+          ]
+        }
+      }
+    ],
+    "order": 10,
+    "dependencies": []
+  },
+  "builtin-cycle-dates": {
+    "enabled": true,
+    "templates": [
+      "tasks",
+      "tickets"
+    ],
+    "triggers": [
+      "create",
+      "update",
+      "manual"
+    ],
+    "parameters": {},
+    "condition": {
+      "op": "and",
+      "args": [
+        {
+          "op": "in",
+          "args": [
+            {
+              "field": "sprintMode"
+            },
+            [
+              "auto",
+              "fixed"
+            ]
+          ]
+        },
+        {
+          "op": "isNotEmpty",
+          "args": [
+            {
+              "field": "sprint"
+            }
+          ]
+        }
+      ]
+    },
+    "actions": [
+      {
+        "type": "setField",
+        "field": "startDate",
+        "value": {
+          "rule": "builtin-cycle-start",
+          "parameters": {
+            "index": {
+              "rule": "builtin-selected-cycle"
+            }
+          }
+        }
+      },
+      {
+        "type": "setField",
+        "field": "dueDate",
+        "value": {
+          "op": "addDays",
+          "args": [
+            {
+              "rule": "builtin-cycle-start",
+              "parameters": {
+                "index": {
+                  "rule": "builtin-selected-cycle"
+                }
+              }
+            },
+            {
+              "op": "get",
+              "args": [
+                {
+                  "context": "calendar"
+                },
+                "endOffsetDays"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "order": 20,
+    "dependencies": []
+  }
+}

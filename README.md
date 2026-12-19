@@ -10,7 +10,7 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [workspace.json](workspace.json): definiciones y reglas, no datos de trabajo.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
-- [Rama declarativa en revisión](https://github.com/KathWare/WorkSpace/pull/1): no mezclar con la entrega de main hasta revisar las pruebas.
+- [Configuración declarativa de esta rama (en revisión)](https://github.com/KathWare/WorkSpace/pull/1): no mezclar con la entrega de main hasta revisar las pruebas.
 
 ## Empezar
 
@@ -30,7 +30,7 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 
 ## Desarrollo
 
-El HTML es autocontenido y no necesita compilarse. Las pruebas requieren Node.js 20.19 o posterior:
+El HTML distribuido sigue siendo autocontenido y no necesita compilarse para utilizarlo. Para cambiar valores iniciales o reglas, editá `config/` y ejecutá `node scripts/embed-config.cjs`; `node scripts/embed-config.cjs --check` comprueba que el HTML y las reglas portables estén sincronizados. Consultá [inventario de reglas](docs/Reglas.md). Las pruebas requieren Node.js 20.19 o posterior:
 
 ```sh
 cd tests
