@@ -7393,14 +7393,10 @@ switchMainView = function (view) {
     wsKind === "element"
   )
     view = "home";
-  $("workspaceLegacy").classList.toggle(
-    "hidden",
-    !$("workspaceSpaceSelect").value && wsKind === "element",
-  );
-  $("workspaceEmpty").classList.toggle(
-    "hidden",
-    Boolean($("workspaceSpaceSelect").value) || wsKind !== "element",
-  );
+  // Configuration and README must be reachable even in a pristine installation.
+  $("workspaceLegacy").classList.toggle("hidden", view === "home" || view === "admin");
+  $("workspaceEmpty").classList.toggle("hidden", view !== "home");
+  $("tasksTitle").classList.toggle("hidden", view !== "tasks");
   legacySwitchMainView(view);
   if (view !== "tasks") $("wsElementEditor").classList.add("hidden");
 };
@@ -7410,6 +7406,7 @@ applyWorkspaceSpace = function (moveFocus = true) {
   if (wsKind !== "element") {
     $("workspaceLegacy").classList.remove("hidden");
     $("workspaceEmpty").classList.add("hidden");
+    $("tasksTitle").classList.remove("hidden");
     legacySwitchMainView("tasks");
   }
   if ($("workspaceSpaceSelect").value)

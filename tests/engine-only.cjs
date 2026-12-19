@@ -31,7 +31,14 @@ async function merge(w,pkg){
   const db=new IDBFactory();
   let app=await load(db), w=app.w;
   try {
-    empty(w);app.close();app=await load(db);w=app.w;empty(w);
+    empty(w);
+    w.document.getElementById('openConfig').click();
+    assert.equal(w.document.getElementById('workspaceLegacy').classList.contains('hidden'),false);
+    assert.equal(w.document.getElementById('configPanel').classList.contains('hidden'),false);
+    w.document.getElementById('openReadme').click();
+    assert.equal(w.document.getElementById('readmePanel').classList.contains('hidden'),false);
+    assert.ok(w.document.querySelector('.wsReadmeSqlPlayground button'));
+    app.close();app=await load(db);w=app.w;empty(w);
     // Create structure deliberately. No business configuration seeded.
     const model={format:'kathware-definitions',schemaVersion:1,records:[
       {uid:'template-example',type:'template',title:'Colección',data:{templateId:'example',services:[],fields:[
