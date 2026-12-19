@@ -4,6 +4,14 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 
 **Versión pública actual: 1.4.0 RC 4.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
+## Acceso rápido
+
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC4; guardá el HTML y abrilo en el navegador.
+- [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
+- [workspace.json](workspace.json): definiciones y reglas, no datos de trabajo.
+- [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
+- [Rama declarativa en revisión](https://github.com/KathWare/WorkSpace/pull/1): no mezclar con la entrega de main hasta revisar las pruebas.
+
 ## Empezar
 
 1. Descargá el repositorio y abrí [WorkSpace.html](WorkSpace.html) con Chrome o Edge, o serví la carpeta con un servidor estático local.

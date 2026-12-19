@@ -1,12 +1,12 @@
 # Pendientes de Workspace
 
-15/12/2026. La versión pública 1.4.0 RC 2 sigue siendo una candidata.
+18/12/2026. La versión pública 1.4.0 RC 4 sigue siendo una candidata.
 
 - Validar navegación, anuncios y acciones por lote con NVDA en un navegador real.
 - Revisar importación, exportación y persistencia con una copia de prueba.
 - Revisar el cierre independiente del cronómetro flotante y la tarea que muestra.
 - Comprobar el registro de uso y revisión en cambios manuales rápidos de estado.
-- La activación automática al abrir o por fecha queda como funcionalidad futura.
+- Verificar el modo automático de ciclo incorporado en RC4. El motor local no ejecuta reglas con la aplicación cerrada.
 
 
 
