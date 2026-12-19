@@ -25,6 +25,7 @@ const html = fs.readFileSync(path.resolve(__dirname, '../WorkSpace.html'), 'utf8
   try {
     for (let i = 0; i < 200 && !w.workspaceReady; i++) await delay(10);
     assert.equal(w.workspaceReady, true, errors.join('; '));
+    await require('./fixture.cjs')(w);
     await ev(`(async () => {
       const pkg = definitionPackage();
       pkg.records.push({uid:'test-jira-template',type:'template',title:'Registro de prueba',data:{templateId:'test-jira',fields:[

@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 5 — motor sin configuración personal (19/12/2026)
+
+El HTML ya no instala reglas, clasificaciones ni plantillas de ejemplo. Las definiciones existentes siguen en IndexedDB. Se separa el esquema del motor del JSON de cada instalación y se agrega exportación e importación de todas las reglas o las seleccionadas, incluyendo sus dependencias, sin elementos. El demo público es ficticio y opcional. Se conserva la validación del motor y la revisión previa a la ejecución.
+
 ## 1.4.0 RC 4 — ciclos e intercambio
 
 Se corrige el cambio de sprint en tickets, se sincronizan los ciclos en modo automático mientras Workspace está abierto, se ubican las reglas manuales en acciones en lote y se agregan descargas CSV y Markdown. Se incorpora una plantilla Jira y una regla manual con URL base configurable.

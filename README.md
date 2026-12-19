@@ -2,20 +2,20 @@
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Versión pública actual: 1.4.0 RC 4.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Versión pública actual: 1.4.0 RC 5.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC4; guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC5; guardá el HTML y abrilo en el navegador.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
-- [workspace.json](workspace.json): definiciones y reglas, no datos de trabajo.
+- [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
 - [Rama declarativa en revisión](https://github.com/KathWare/WorkSpace/pull/1): no mezclar con la entrega de main hasta revisar las pruebas.
 
 ## Empezar
 
 1. Descargá el repositorio y abrí [WorkSpace.html](WorkSpace.html) con Chrome o Edge, o serví la carpeta con un servidor estático local.
-2. Para conocer la aplicación, importá [workspace-demo.json](examples/workspace-demo.json). Incluye ocho registros ficticios y definiciones de tareas y tickets. Usá un perfil de prueba: restaurar un backup reemplaza los datos de esa instalación.
+2. En un perfil nuevo, Workspace empieza vacío. Creá tus propias plantillas o importá un JSON de definiciones. Opcionalmente, importá [workspace-demo.json](examples/workspace-demo.json) para probar una colección ficticia, una regla manual y tres registros de ejemplo. Los ejemplos no se instalan automáticamente.
 3. Elegí el tipo de registro y la plantilla; probá búsqueda, filtros, notas y acciones por lote.
 4. Seleccioná filas y abrí Acciones en lote para mover o duplicar registros entre plantillas. Las reglas copiadas quedan desactivadas hasta su revisión.
 5. Exportá una copia desde la aplicación para conservar tus cambios.
@@ -23,7 +23,7 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 ## Documentación
 
 - [Manual de uso y reglas](docs/Manual.md), con guía SQL y simulador integrado en la aplicación.
-- [Definiciones de plantillas y motor](workspace.json), sin registros personales.
+- [Esquema del motor](engine-schema.json), sin configuraciones personales.
 - [Pruebas de la RC 1](docs/RC-1.4.0-pruebas.md).
 - [Historial de versiones](version.md).
 - [Seguimiento de pendientes](docs/Pendientes.md).
@@ -57,10 +57,15 @@ Los datos del navegador no se sincronizan con GitHub. Los ejemplos del repositor
 Autora: Katherine Vargas · [KathWare](https://kathware.com.ar) · [Portal de proyectos](https://kathware.github.io/).
 
 
-## Ciclos, Jira e intercambio de registros
+## Reglas portables y privacidad
 
-En **Acciones en lote**, seleccioná elementos y elegí el sprint de destino. Workspace calcula las fechas a partir del calendario configurado. El modo fijo conserva el sprint elegido. El modo automático actualiza el ciclo al abrir la aplicación y al cambiar el día mientras permanece abierta. Los tickets actualizan su título según su regla y limpian el RITM al cambiar de sprint.
+El motor público no instala plantillas, campos personalizados, clasificaciones ni reglas. Las definiciones que creás o importás se guardan localmente. Las instalaciones existentes conservan sus definiciones guardadas; actualizar el HTML no las elimina.
 
-Para relacionar una tarea con Jira, abrí la regla **Relacionar tarea con Jira** y cambiá una sola vez el parámetro **jiraBase** por la URL base de tu proyecto, incluyendo el guion final. El ejemplo público usa un dominio ficticio. Seleccioná una tarea de Mis Tareas y, dentro de **Acciones en lote**, elegí ejecutar la regla. Ingresá solo el número del work item y revisá antes de confirmar. Si existe un Jira con ese WorkItemID se relaciona; si no, se crea con el título de la tarea y la URL completa. No se consulta la API de Jira.
+En **Configuración → Importar y exportar Workspace**:
 
-En **Importar y exportar Workspace**, elegí JSON para conservar reglas, estructura e historial. Para compartir campos de elementos, elegí CSV o Markdown y descargá la plantilla o los seleccionados. El importador universal acepta los tres formatos y permite revisar el mapeo antes de guardar.
+- **Todas las reglas** descarga un JSON de reglas, sin elementos, plantillas, sesiones ni configuración del navegador.
+- **Reglas seleccionadas** exporta las reglas que marcaste en la tabla Reglas y las reglas de las cuales dependen.
+- **Reglas y estructura** incluye el esquema de tus plantillas y sus reglas, sin elementos.
+- **Importar archivo JSON de Workspace** analiza un archivo de reglas y sus dependencias antes de agregarlas o actualizarlas por UID. Si faltan plantillas o campos de destino, importá primero la estructura. La importación no ejecuta las reglas y no reemplaza los elementos.
+
+Usá **Guardar backup completo** para un traslado de toda tu instalación. No incluyas esos backups ni JSON de reglas con parámetros privados en un repositorio público. CSV y Markdown se destinan al intercambio de elementos; las reglas requieren JSON.

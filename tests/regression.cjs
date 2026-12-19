@@ -42,6 +42,7 @@ async function env() {
       " " +
       d.window.document.getElementById("statusMessage").textContent,
   );
+  await require("./fixture.cjs")(d.window);
   return { d, w: d.window, errors };
 }
 (async () => {

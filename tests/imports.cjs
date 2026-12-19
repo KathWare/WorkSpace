@@ -36,6 +36,7 @@ const delay = (ms) => new Promise((r) => setTimeout(r, ms));
   try {
     for (let i = 0; i < 100 && !w.workspaceReady; i++) await delay(10);
     assert.ok(w.workspaceReady, errors.join(";"));
+    await require("./fixture.cjs")(w);
     await ev(
       `(async()=>{await wsTransaction([{id:'csv-existing',uid:'existing-uid',type:'element',templateId:'tasks',title:'Registro CSV',description:'Conservar descripción',notes:'Conservar notas',sprintMode:'none',opaque:{keep:true},changeHistory:[]}]);$('workspaceSpaceSelect').value='tasks';applyWorkspaceSpace(false)})()`,
     );
@@ -173,18 +174,8 @@ const delay = (ms) => new Promise((r) => setTimeout(r, ms));
     console.log(
       "PASS cambio de clasificación con revisión, reasignación e historial",
     );
-    const auto = await ev(
-      `(()=>{const r=definitionPackage().records.find(r=>r.uid==='builtin-auto-cycle'),ctx=wsContext([],{today:'2026-11-26',now:'2026-11-26T15:00:00Z'}),record={id:'auto',type:'element',templateId:'tasks',sprintMode:'auto',sprint:'FY27 Sprint 6',status:'Pendiente',changeHistory:[]};const unreviewed=Declarative.run(r,record,record,ctx);record.changeHistory.push({source:'user',at:'2026-11-03T12:00:00Z'});const reviewed=Declarative.run(r,record,record,ctx);return {enabled:r.data.enabled,triggers:r.data.triggers,unreviewed:unreviewed.matched,reviewed:reviewed.matched,sprint:reviewed.record.sprint,old:record.sprint}})()`,
-    );
-    assert.equal(auto.unreviewed, false);
-    assert.equal(auto.enabled, false);
-    assert.equal(JSON.stringify(auto.triggers), '[]');
-    assert.equal(auto.reviewed, false);
-    assert.equal(auto.sprint, "FY27 Sprint 6");
-    assert.equal(auto.old, "FY27 Sprint 6");
-    console.log(
-      "PASS automatización de ciclo pendiente: permanece desactivada y conserva el registro",
-    );
+    assert.equal(ev("definitionPackage().records.some(r=>r.uid==='builtin-auto-cycle')"),false);
+    console.log("PASS no se instala una regla automática de ciclo antigua");
     const temporal = ev(
       `(() => { const f={key:'moment',label:'Momento',type:'datetime'}, original='2026-12-01T23:40:17-03:00', control=wsControl(f,original,'tasks').querySelector('input');return {value:wsReadControl(control,f),parsed:Declarative.day(original),valid:control.checkValidity()}; })()`,
     );

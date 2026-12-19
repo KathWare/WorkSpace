@@ -21,6 +21,7 @@ async function load(indexedDB) {
     },
   });
   await until(() => dom.window.workspaceReady, 'No inició: ' + errors.join('; '));
+  await require('./fixture.cjs')(dom.window);
   return { dom, w: dom.window, errors };
 }
 (async () => {
@@ -146,7 +147,7 @@ async function load(indexedDB) {
     assert.ok(ev("allWsFields('tickets').some(f=>f.key==='category'&&f.label==='Release')"));
     ev("$('workspaceSpaceSelect').value='tasks'");
     assert.ok(ev("wsDetail(window.legacyFixture.tasks[0],wsRecordFields('detail'),'old-source').querySelector('a[href=\"https://example.com/legacy\"]')"));
-    w.oldDefinitions = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../workspace.json'), 'utf8'));
+    w.oldDefinitions = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'fixtures/legacy-synthetic.json'), 'utf8'));
     delete w.oldDefinitions.definitions.records.find((r) => r.uid === 'template-tasks').data.fields.find((f) => f.key === 'notes').visibility;
     await ev('showWorkspaceImport(window.oldDefinitions)');
     await ev("[...importControls.querySelectorAll('button')].find(b=>b.textContent==='Confirmar importación').onclick()");

@@ -17,3 +17,8 @@ private/
 *.sqlite*
 *.kath
 .env*
+
+# Configuración privada exportada por la app
+workspace.json
+workspace-reglas.json
+*-privado.json

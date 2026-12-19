@@ -27,6 +27,7 @@ const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(
   try {
     for (let i = 0; i < 200 && !w.workspaceReady; i++) await pause(10);
     assert.ok(w.workspaceReady, errors.join("; "));
+    await require("./fixture.cjs")(w);
     const base = { type: "element", templateId: "tasks", title: "Registro", status: "Pendiente",
       category: "Visible", priority: "2-High", sprintMode: "none", related: [], parentId: null, notes: "Conservar notas" };
     w.rows = [
@@ -62,7 +63,7 @@ const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(
     await ev("(()=>{const pkg=definitionPackage();pkg.records.push({uid:'tpl-other',type:'template',title:'Otra plantilla',data:{templateId:'other',services:['dueAlerts'],fields:[{key:'title',label:'Documento',type:'text',required:true},{key:'starts',label:'Comienzo',type:'date',role:'start'},{key:'expires',label:'Caduca',type:'datetime',role:'due'},{key:'done',label:'Hecho',type:'checkbox'},{key:'count',label:'Cantidad',type:'number'},{key:'tags',label:'Etiquetas',type:'multiselect',options:['A','B']},{key:'description',label:'Comentario',type:'textarea'}]}});syncDefinitionAdapters();refreshAdminOptions()})()");
     const customStates = ev("(()=>{const now=new Date(),base={templateId:'other',starts:'2020-01-01'},at=offset=>new Date(now.getTime()+offset).toISOString();return [wsTemporalState({...base,expires:at(1)},now).status,wsTemporalState({...base,expires:at(172800000)},now).status,wsTemporalState({...base,expires:at(172800001)},now).status,wsTemporalState({...base,expires:'2026-11-30T11:59:59-03:00'},now).status]})()");
     eq(customStates, ["near", "near", "current", "overdue"]);
-    const configurableWindow = ev("(()=>{const r=definitionPackage().records.find(r=>r.uid==='builtin-deadline-state'),original=r.data.parameters.windowMs;r.data.parameters.windowMs=86400000;const status=wsTemporalState({templateId:'other',expires:new Date(Date.now()+90000000).toISOString()},new Date()).status;r.data.parameters.windowMs=original;return status})()");
+    const configurableWindow = ev("(()=>{const r=definitionPackage().records.find(r=>r.uid==='builtin-deadline-state'),original=r.data.parameters.windowMs;wsTemplate('other').data.deadlinePolicy={stateRule:r.uid};r.data.parameters.windowMs=86400000;const status=wsTemporalState({templateId:'other',expires:new Date(Date.now()+90000000).toISOString()},new Date()).status;r.data.parameters.windowMs=original;return status})()");
     assert.equal(configurableWindow, "current", "La regla general conserva su ventana configurable");
     assert.equal(JSON.stringify(await ev("getAll()")), before);
     console.log("PASS fecha explícita, fin de día local, zona horaria y otra plantilla con nombres propios");

@@ -1,13 +1,17 @@
-# KathWare Workspace — 1.4.0 RC 2
+# KathWare Workspace — 1.4.0 RC 5
 
 **Autora:** Katherine Vargas  
-**Actualización:** 15/12/2026
+**Actualización:** 19/12/2026
 
-[Aplicación HTML](../WorkSpace.html) · [Definiciones JSON](../workspace.json) · [Historial de versiones](../version.md)
+[Aplicación HTML](../WorkSpace.html) · [Esquema del motor](../engine-schema.json) · [Historial de versiones](../version.md)
 
 KathWare Workspace reúne registros, plantillas, clasificaciones, campos y reglas en una sola aplicación. Esta guía explica cómo usarla y cómo crear reglas con tablas visuales o SQL de reglas. La guía de aprendizaje explica las cláusulas, operadores, argumentos, valores y funciones con tablas y ejemplos paso a paso. Los datos siguen guardándose en IndexedDB y se intercambian en JSON.
 
-## Candidato de publicación RC 2
+## Inicio sin configuración instalada
+
+Desde RC 5 el HTML arranca sin plantillas, campos personalizados, clasificaciones ni reglas. Antes de usar los ejemplos de esta guía, creá las plantillas y los campos necesarios o importá una estructura propia. Las instalaciones anteriores conservan sus definiciones ya guardadas. Los ejemplos de esta guía son ficticios y no se instalan automáticamente.
+
+## Candidato de publicación RC 2 (histórico)
 
 Este candidato incorpora las reglas manuales de Beta 18 y corrige el selector de campos asociados a clasificaciones, la vista de notas Markdown/CSV/JSON, las entradas de fecha y la validación de una regla manual ya ejecutada. La confirmación manual aplica solo la regla elegida: no vuelve a ejecutar todas las reglas ni pierde sus entradas. Las escrituras guardan identidades normalizadas y los registros ya migrados no se reescriben al abrir por carecer de vínculos opcionales.
 
@@ -335,14 +339,15 @@ La tabla visual de parámetros, resultados y reglas relacionadas se mantiene sin
 
 El editor valida expresiones, argumentos, valores y referencias. Las reglas pueden usar hasta 100 acciones y la evaluación tiene límites de seguridad. Una lista admite hasta 10.000 valores; las expresiones no pueden superar 32 niveles. Se ejecutan como máximo 500 reglas en un mismo evento.
 
-## Reglas integradas y fechas
+## Reglas configurables y fechas
 
-Las reglas integradas calculan el ciclo actual, las fechas de inicio y vencimiento, el número de ciclo seleccionado, los días hasta vencer y el estado del vencimiento. Los cálculos integrados proporcionan datos de ciclo y vencimiento a las reglas y a los campos que los usan. En la tabla de reglas podés consultar sus definiciones; no hay un panel adicional de calendario en la vista principal. **Días hasta vencimiento** y **Estado del vencimiento** son consultas, no instrucciones para modificar registros.
+Las reglas que crees o importes pueden calcular el ciclo, fechas o estados de vencimiento. En la tabla de reglas podés consultar sus definiciones. No hay reglas de negocio instaladas por defecto. **Días hasta vencimiento** y **Estado del vencimiento** son consultas, no instrucciones para modificar registros.
 
 Para una regla manual, elegí **Regla** en el cuadro **Aplicar una regla manualmente**. Marcá registros en la tabla o activá **Aplicar a todos los registros de esta plantilla**. Elegí **Ver qué cambiaría** para revisar el alcance y los cambios propuestos; **Confirmar estos cambios** los guarda. Hasta confirmar, los registros no se modifican. Las reglas que dependen de un cambio de ciclo no se ofrecen como ejecuciones manuales independientes.
 
 ## Importar, exportar y hacer copias
 
+- **Todas las reglas / Reglas seleccionadas:** exporta exclusivamente reglas y sus dependencias transitivas a un paquete JSON. El JSON no lleva elementos, plantilla, clasificaciones ni configuración local. Importá primero las plantillas necesarias; la revisión rechaza dependencias que falten. Se agregan o actualizan por UID sin ejecutar reglas sobre los datos.
 - **Reglas y estructura:** exporta definiciones de plantillas, campos, clasificaciones y reglas; no incluye elementos ni sesiones.
 - **Una plantilla:** exporta esa plantilla con sus campos, clasificaciones, reglas y, si se solicita, sus elementos.
 - **Elementos seleccionados:** exporta la selección y las definiciones necesarias.
@@ -359,7 +364,7 @@ Workspace funciona en este navegador y guarda sus datos en IndexedDB. Un backup 
 
 ## Historial de versiones
 
-El historial detallado de cambios está en [Workspace/version.md](https://github.com/KathWare/WorkSpace/blob/main/version.md). Esta guía describe 1.4.0 RC 2 y no reemplaza el registro técnico de versiones.
+El historial detallado de cambios está en [Workspace/version.md](https://github.com/KathWare/WorkSpace/blob/main/version.md). Esta guía describe 1.4.0 RC 5 y no reemplaza el registro técnico de versiones.
 
 
 ## Mover y duplicar registros
@@ -370,10 +375,11 @@ Al duplicar una plantilla se copian sus campos, clasificaciones y reglas. Quitar
 
 
 
-## Ciclos, Jira e intercambio de registros
+## Intercambio de reglas y registros
 
-En **Acciones en lote**, seleccioná elementos y elegí el sprint de destino. Workspace calcula las fechas a partir del calendario configurado. El modo fijo conserva el sprint elegido. El modo automático actualiza el ciclo al abrir la aplicación y al cambiar el día mientras permanece abierta. Los tickets actualizan su título según su regla y limpian el RITM al cambiar de sprint.
+1. En el tipo **Reglas**, marcá una o varias filas.
+2. Abrí **Configuración → Importar y exportar Workspace** y elegí **Reglas seleccionadas** o **Todas las reglas**. Seleccioná JSON y descargá el paquete.
+3. En otro Workspace que contenga las plantillas y campos correspondientes, elegí **Importar archivo JSON de Workspace**, revisá coincidencias y confirmá. No se ejecutan reglas sobre elementos al importar.
+4. Para trasladar también el modelo completo, exportá antes **Reglas y estructura**. Para probar la ejecución, seleccioná elementos y usá **Acciones en lote → Ejecutar una regla manualmente**.
 
-Para relacionar una tarea con Jira, abrí la regla **Relacionar tarea con Jira** y cambiá una sola vez el parámetro **jiraBase** por la URL base de tu proyecto, incluyendo el guion final. El ejemplo público usa un dominio ficticio. Seleccioná una tarea de Mis Tareas y, dentro de **Acciones en lote**, elegí ejecutar la regla. Ingresá solo el número del work item y revisá antes de confirmar. Si existe un Jira con ese WorkItemID se relaciona; si no, se crea con el título de la tarea y la URL completa. No se consulta la API de Jira.
-
-En **Importar y exportar Workspace**, elegí JSON para conservar reglas, estructura e historial. Para compartir campos de elementos, elegí CSV o Markdown y descargá la plantilla o los seleccionados. El importador universal acepta los tres formatos y permite revisar el mapeo antes de guardar.
+Las reglas pueden contener URLs, parámetros y nombres internos. Conservalas en archivos privados si son de trabajo. Los CSV y Markdown son formatos para intercambiar elementos, no reglas ejecutables.

@@ -36,6 +36,7 @@ async function load() {
     await delay(20);
     if (dom.window.workspaceReady) break;
   }
+  await require("./fixture.cjs")(dom.window);
   return { dom, w: dom.window, errors };
 }
 (async () => {

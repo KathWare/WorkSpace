@@ -25,13 +25,13 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.ok(w.workspaceReady, errors.join(';'));
     w.demoFixture = structuredClone(demo);
     await w.eval('showWorkspaceImport(window.demoFixture)');
-    w.eval("importControls.querySelector('select').value='restore'");
+    w.eval("importControls.querySelector('select').value='merge'");
     await w.eval("[...importControls.querySelectorAll('button')].find(b=>b.textContent==='Confirmar importación').onclick()");
     const actual = JSON.parse(JSON.stringify(await w.eval('getAll()')));
     const sorted = rows => [...rows].sort((a, b) => a.id.localeCompare(b.id));
-    assert.deepEqual(sorted(actual), sorted(demo.tasks));
+    assert.deepEqual(sorted(actual), sorted(demo.records));
     assert.equal((await w.eval('getAllSessions()')).length, 0);
     assert.equal(errors.length, 0, errors.join(';'));
-    process.stdout.write('PASS public demo: eight synthetic records restored through the real importer\n');
+    process.stdout.write('PASS public demo: three synthetic records merged through the real importer\n');
   } finally { dom.window.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
