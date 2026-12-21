@@ -39,3 +39,7 @@ El asistente solicita un paquete de definiciones. La persona puede editarlo, val
 Un error de red, cuota, modelo o formato deja intacta la configuración local. Cancelar interrumpe la espera en el navegador; el proveedor podría haber recibido la solicitud. El asistente no incluye un servidor intermediario. Para una instalación compartida conviene diseñar un servicio seguro de credenciales antes de distribuir claves.
 
 Referencias de API: [Gemini](https://ai.google.dev/gemini-api/docs/structured-output) y [OpenAI Responses](https://developers.openai.com/api/docs/guides/structured-outputs).
+
+## Diagnóstico de conexión
+
+Si falla la consulta, abrí **Diagnóstico para revisar y compartir**. Seleccioná el texto y compartí el proveedor, modelo, etapa y código HTTP. El diagnóstico omite la clave y el pedido. Un 404 por sí solo no identifica la causa; la lista de modelos tampoco garantiza que todos admitan la operación solicitada.
