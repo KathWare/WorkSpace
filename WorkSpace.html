@@ -75,7 +75,7 @@ body{overflow-wrap:anywhere} .kw-design-controls label{max-width:100%} .kw-desig
 <header>
 <details><summary>Información de la versión beta</summary><p role="note"><strong>Versión unificada experimental:</strong> los datos de esta beta se guardan en una base IndexedDB diferente de Mis Tareas. No importes datos importantes sin una copia de seguridad. Los datos existentes no se importan automáticamente. El análisis de backups es de solo lectura.</p></details>
 <h1>KathWare Workspace</h1>
-<p>1.4.0 RC 7 · revisión 3 · Tu espacio de trabajo configurable.</p>
+<p>1.4.0 RC 7 · revisión 4 · Tu espacio de trabajo configurable.</p>
 <nav aria-label="Acciones principales">
 <details class="menu-group" id="mainActionsMenu"><summary>Menú principal</summary>
 <ul>
@@ -7968,6 +7968,13 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
   const consent = label(dialog, "Revisé el objetivo y el contexto y autorizo este envío", input("checkbox"));
   const status = node("p"); status.setAttribute("role","status"); status.setAttribute("aria-live","polite");
   const actions = node("div"); actions.className = "actions"; dialog.append(actions, status);
+  const diagnosticPanel = node("details");
+  diagnosticPanel.className = "hidden";
+  diagnosticPanel.append(node("summary", "Diagnóstico para revisar y compartir"));
+  const diagnostic = label(diagnosticPanel, "Diagnóstico sin clave ni contenido del pedido", area(5));
+  diagnostic.readOnly = true;
+  button(diagnosticPanel, "Seleccionar diagnóstico", () => { diagnostic.focus(); diagnostic.select(); });
+  dialog.append(diagnosticPanel);
   const draftTitle = node("h3", "Borrador para revisar"); draftTitle.id = "wsAiDraftTitle";
   dialog.append(draftTitle);
   const summary = node("p"); dialog.append(summary);
@@ -7976,7 +7983,30 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
   const approval = label(dialog, "Revisé los cambios y quiero guardarlos en este Workspace", input("checkbox"));
   const reviewActions = node("div"); reviewActions.className = "actions"; dialog.append(reviewActions);
   let controller = null, revision = null, validated = null, validatedText = "", session = 0;
+  let failures = [], requestStage = "", requestModel = "";
   const say = (s) => { status.textContent = s; };
+  function showDiagnostic() {
+    diagnostic.value = failures.join("\n");
+    diagnosticPanel.classList.toggle("hidden", !failures.length);
+  }
+  async function describeFailure(response, stage, model, apiKey) {
+    let body = {};
+    try { body = await response.clone().json(); } catch {}
+    const error = body?.error || {};
+    const allowed = new Set(["NOT_FOUND","PERMISSION_DENIED","UNAUTHENTICATED","INVALID_ARGUMENT",
+      "RESOURCE_EXHAUSTED","UNAVAILABLE","INTERNAL","model_not_found","invalid_api_key",
+      "insufficient_quota","rate_limit_exceeded","permission_denied","unsupported_model"]);
+    const code = [error.code,error.status,error.type, ...(Array.isArray(error.details)
+      ? error.details.map(d => d?.reason) : [])].find(x => allowed.has(x)) || "";
+    const safeModel = model && !model.includes(apiKey) && /^[A-Za-z0-9._-]{1,100}$/.test(model) ? model : "";
+    const modelMissing = code === "model_not_found" || code === "unsupported_model" ||
+      (code === "NOT_FOUND" && /model/i.test(String(error.message || "")));
+    failures.push((provider.value === "gemini" ? "Gemini" : "OpenAI") +
+      " | " + stage + (safeModel ? " | " + safeModel : "") +
+      " | HTTP " + response.status + (code ? " | " + code : ""));
+    showDiagnostic();
+    return {code, modelMissing};
+  }
   const invalidate = () => {
     revision = null; validated = null; validatedText = "";
     approval.checked = false; approval.disabled = true; save.disabled = true;
@@ -8016,7 +8046,9 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
       const url = gemini
         ? "https://generativelanguage.googleapis.com/v1beta/models?pageSize=100" + (page ? "&pageToken=" + encodeURIComponent(page) : "")
         : "https://api.openai.com/v1/models";
+      requestStage = "Lista de modelos"; requestModel = "";
       const res = await fetch(url, {headers,signal,redirect:"error",credentials:"omit"});
+      if (!res.ok) await describeFailure(res, requestStage, "", apiKey);
       if (res.status === 401 || res.status === 403) throw Error("La clave no tiene permiso para consultar modelos. Revisá la clave o elegí un modelo manualmente.");
       if (!res.ok) throw Error("No se pudieron consultar los modelos (HTTP " + res.status + ").");
       const data = await res.json();
@@ -8069,6 +8101,7 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
     } catch (e) { return say("Contexto inválido: " + e.message); }
     const prompt = instructions + JSON.stringify(contract()) + "\nObjetivo: " + objective + "\nContexto JSON: " + JSON.stringify(ctx);
     const current = session;
+    failures = []; requestStage = ""; requestModel = ""; showDiagnostic();
     controller = new AbortController();
     const active = controller;
     const timeout = setTimeout(() => active.abort(), 90000);
@@ -8083,7 +8116,7 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
         say("Consultando modelos disponibles para tu clave…");
         models = await availableModels(gemini, apiKey, active.signal);
       }
-      let response, chosen;
+      let response, chosen, failure;
       for (const candidate of models) {
         chosen = candidate;
         const url = gemini
@@ -8093,16 +8126,17 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
           ? {contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json"}}
           : {model:chosen,input:prompt,store:false,text:{format:{type:"json_object"}}};
         say("Solicitando un borrador con " + chosen + "…");
+        requestStage = "Generación"; requestModel = chosen;
         response = await fetch(url, {method:"POST",headers,body:JSON.stringify(body),signal:active.signal,redirect:"error",credentials:"omit"});
-        // OpenAI lista modelos sin indicar compatibilidad con Responses. Reintentar
-        // solo cuando el proveedor rechaza explícitamente el modelo.
-        if (response.ok || m !== "auto" || response.status !== 404) break;
+        if (response.ok) break;
+        failure = await describeFailure(response, requestStage, chosen, apiKey);
+        if (m !== "auto" || !failure.modelMissing) break;
       }
       if (!response.ok) {
         const code = response.status;
         throw Error(code === 401 || code === 403 ? "Revisá la clave y los permisos del modelo."
           : code === 429 ? "Se alcanzó el límite de solicitudes o cuota."
-          : code === 404 ? "El modelo no está disponible para esta clave."
+          : code === 404 ? "El proveedor respondió que no encontró el recurso. Abrí el diagnóstico para ver el modelo y el código."
           : "El proveedor respondió HTTP " + code + ".");
       }
       const raw = await response.text();
@@ -8121,9 +8155,15 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
       if (current !== session) return;
       summary.textContent = String(parsed.summary || "Borrador generado.").slice(0,4000);
       draft.value = JSON.stringify(parsed.definitions, null, 2);
+      failures = []; showDiagnostic();
       say("Borrador recibido con " + chosen + ". Revisalo y validalo antes de guardar.");
       draft.focus();
     } catch (e) {
+      if (e instanceof TypeError && requestStage) {
+        failures.push((provider.value === "gemini" ? "Gemini" : "OpenAI") + " | " + requestStage +
+          " | Error de red o acceso del navegador");
+        showDiagnostic();
+      }
       if (current === session) say(e.name === "AbortError" ? "Solicitud cancelada o agotó el tiempo."
         : e instanceof SyntaxError ? "El proveedor devolvió JSON inválido. Probá de nuevo."
         : e instanceof TypeError ? "No se pudo conectar. Revisá la red y los permisos del navegador."
@@ -8218,6 +8258,7 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
     if (draft.value && !confirm("¿Cerrar y descartar el borrador sin guardar?")) return;
     session++; if (controller) controller.abort();
     key.value = ""; goal.value = ""; context.value = "{}"; contextChoice.value = "none";
+    failures = []; showDiagnostic();
     draft.value = ""; summary.textContent = ""; consent.checked = false; invalidate(); dialog.close();
   };
   button(reviewActions, "Cerrar asistente", close);
