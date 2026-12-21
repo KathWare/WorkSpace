@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 4
+
+Agrego contexto resumido y operaciones por lote con extracción de sufijos. La migración local a una plantilla permite calcular WorkItemID desde el título y revisar el resultado antes de guardar.
+
 ## 1.4.0 RC 8 — revisión 3
 
 Amplío la búsqueda local del asistente por tipo y campos disponibles de elementos, plantillas, campos, clasificaciones y reglas. Incluyo selección de definiciones y búsqueda sin distinguir tildes.
