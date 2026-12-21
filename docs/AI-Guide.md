@@ -6,7 +6,7 @@ Workspace funciona sin IA. El asistente integrado es opcional y propone un plan 
 
 1. Abrí **Asistente de IA**. Elegí Gemini u OpenAI, modelo automático o manual e ingresá tu clave.
 2. Describí el resultado con un ejemplo de entrada y salida. Para mover tareas, indicá plantilla de origen, destino y cómo se corresponden sus campos.
-3. Elegí contexto: ninguno, definiciones y preferencias, elementos seleccionados o plantilla actual. Los dos últimos incluyen hasta 100 elementos. Seleccionalos antes de abrir el asistente. Revisá y editá el JSON de contexto para quitar datos privados.
+3. Elegí contexto: ninguno, definiciones y preferencias, elegir elementos o elegir una plantilla. El buscador permite seleccionar hasta 100 elementos dentro del asistente. La selección de la tabla principal se precarga si corresponde; también podés cambiarla allí mismo en el asistente. Las plantillas con más de 100 elementos requieren elegir un subconjunto. Revisá y editá el JSON de contexto para quitar datos privados.
 4. Autorizá el envío. El proveedor recibe el objetivo, el contrato y el contexto elegido; puede cobrar por la solicitud.
 5. Revisá la explicación, el JSON y las vistas SQL o visuales disponibles. Elegí **Validar y ver cambios**, desplegá cada comparación, marcá la aprobación y elegí **Aplicar cambios revisados**. Si cambió la base local, validá otra vez.
 
