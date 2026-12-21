@@ -15,3 +15,5 @@
 - Probar con NVDA una instalación vacía y el intercambio de reglas por separado.
 
 - Validar con claves propias la conexión de Gemini y OpenAI en navegadores reales, el manejo de errores y la revisión con NVDA. La integración directa requiere permisos de red del navegador.
+
+- Validar en navegador la bóveda cifrada y los planes de RC 8, incluidos cambios múltiples y revisión con NVDA.
