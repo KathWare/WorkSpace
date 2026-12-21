@@ -12,6 +12,12 @@ Workspace funciona sin IA. El asistente integrado es opcional y propone un plan 
 
 También podés cargar o descargar un plan JSON sin llamar al proveedor. Para cargar operaciones sobre elementos existentes, elegí primero su contexto local. El plan puede contener datos privados: revisalo antes de compartirlo.
 
+## Buscar registros en el asistente
+
+En **Elegir registros y configuración**, filtrá por elementos, plantillas, campos, clasificaciones o reglas. **Buscar en** ofrece los campos disponibles del tipo elegido; elegí todos los campos o uno como título, categoría, descripción o notas. En **Elegir una plantilla y sus elementos**, los campos corresponden a esa plantilla. La búsqueda ignora mayúsculas y tildes.
+
+La búsqueda ocurre localmente. Los resultados no se envían por buscarlos: revisá las casillas seleccionadas y el JSON de contexto. Las definiciones se incluyen por defecto; podés desmarcarlas y elegir las necesarias. En el modo de plantilla se incluyen todas las definiciones. El límite de 100 corresponde a elementos.
+
 ## Contrato de un plan
 
 El objeto admite `definitions` (paquete de definiciones), `sqlRules`, `operations`, `settings` y `runAutomaticRules` (booleano, por defecto sí para crear y editar). Omití las secciones que no necesites. Un paquete de definiciones solo también se acepta. Conservá los UID existentes al actualizar; creá UID únicos para definiciones nuevas. El [Contrato del motor](Engine-Contract.md) describe plantillas, campos, clasificaciones, reglas y expresiones.
