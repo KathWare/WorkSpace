@@ -2,11 +2,11 @@
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Versión pública actual: 1.4.0 RC 7.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Versión pública actual: 1.4.0 RC 8.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC6; guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8; guardá el HTML y abrilo en el navegador.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
@@ -84,4 +84,4 @@ Para guardar tu configuración, abrí **Configuración → Importar y exportar W
 
 La aplicación funciona localmente sin IA. Para crear configuraciones con un asistente externo, compartí el [contrato](docs/Engine-Contract.md) y un ejemplo ficticio junto con el objetivo. Pedí un borrador deshabilitado, revisalo en el editor y simulalo antes de habilitarlo. La [guía para IA](docs/AI-Guide.md) incluye una instrucción reutilizable.
 
-En RC 7, **Asistente de IA** (barra superior o Configuración) permite generar borradores con claves propias de Gemini u OpenAI. Elegí el contexto, autorizá el envío y revisá los cambios antes de guardar. Las claves no se exportan. La aplicación funciona sin IA.
+En RC 8, **Asistente de IA** propone planes de cambios sobre definiciones, elementos y preferencias. Revisá y validá antes de aplicar. La bóveda opcional cifra las claves localmente y las excluye de las exportaciones. La aplicación funciona sin IA.
