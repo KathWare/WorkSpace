@@ -75,7 +75,7 @@ body{overflow-wrap:anywhere} .kw-design-controls label{max-width:100%} .kw-desig
 <header>
 <details><summary>Información de la versión beta</summary><p role="note"><strong>Versión unificada experimental:</strong> los datos de esta beta se guardan en una base IndexedDB diferente de Mis Tareas. No importes datos importantes sin una copia de seguridad. Los datos existentes no se importan automáticamente. El análisis de backups es de solo lectura.</p></details>
 <h1>KathWare Workspace</h1>
-<p>1.4.0 RC 7 · revisión 4 · Tu espacio de trabajo configurable.</p>
+<p>1.4.0 RC 7 · revisión 5 · Tu espacio de trabajo configurable.</p>
 <nav aria-label="Acciones principales">
 <details class="menu-group" id="mainActionsMenu"><summary>Menú principal</summary>
 <ul>
@@ -8015,7 +8015,7 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
   const invalidateConsent = () => { consent.checked = false; };
   const defaults = () => {
     const models = provider.value === "gemini"
-      ? [["gemini-2.5-flash","Gemini 2.5 Flash"],["gemini-2.5-pro","Gemini 2.5 Pro"]]
+      ? [["gemini-3.5-flash-lite","Gemini 3.5 Flash-Lite"],["gemini-3.8-flash","Gemini 3.8 Flash"]]
       : [["gpt-4.1-mini","GPT-4.1 mini"],["gpt-4.1","GPT-4.1"]];
     modelChoice.replaceChildren();
     for (const [value, text] of [["auto","Automático: elegir según mi clave"], ...models, ["custom","Otro modelo"]]) {
@@ -8063,11 +8063,13 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
         break;
       }
     }
+    // Gemini 2.5 Flash y Pro están obsoletos. La lista puede conservar
+    // metadatos de modelos que ya no aceptan generación.
     const preferred = gemini
-      ? ["gemini-2.5-flash","gemini-2.5-pro"]
+      ? ["gemini-3.5-flash-lite","gemini-3.8-flash","gemini-3.5-flash"]
       : ["gpt-4.1-mini","gpt-4.1","gpt-5-mini","gpt-5"];
     const eligible = ids.filter(id => gemini
-      ? /^gemini-[0-9.]+-(?:flash|pro)(?:-lite)?(?:-\d{3})?$/.test(id)
+      ? /^gemini-[3-9][0-9]*(?:\.[0-9]+)?-(?:flash|pro)(?:-lite)?$/.test(id)
       : /^gpt-[0-9]+(?:\.[0-9]+)?(?:-mini|-nano)?$/.test(id));
     const ranked = [...new Set([...preferred.filter(id => eligible.includes(id)), ...eligible])];
     if (!ranked.length) throw Error("No encontré un modelo de texto compatible en la lista. Podés elegir uno manualmente.");
