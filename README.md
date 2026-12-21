@@ -85,3 +85,5 @@ Para guardar tu configuración, abrí **Configuración → Importar y exportar W
 La aplicación funciona localmente sin IA. Para crear configuraciones con un asistente externo, compartí el [contrato](docs/Engine-Contract.md) y un ejemplo ficticio junto con el objetivo. Pedí un borrador deshabilitado, revisalo en el editor y simulalo antes de habilitarlo. La [guía para IA](docs/AI-Guide.md) incluye una instrucción reutilizable.
 
 En RC 8, **Asistente de IA** propone planes de cambios sobre definiciones, elementos y preferencias. Revisá y validá antes de aplicar. La bóveda opcional cifra las claves localmente y las excluye de las exportaciones. La aplicación funciona sin IA.
+
+El asistente permite analizar archivos JSON, CSV y Markdown de hasta 256 MiB localmente, proponer correspondencias y revisar filas antes de importar. Consultá la [guía para IA](docs/AI-Guide.md).
