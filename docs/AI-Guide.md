@@ -43,3 +43,7 @@ Referencias de API: [Gemini](https://ai.google.dev/gemini-api/docs/structured-ou
 ## Diagnóstico de conexión
 
 Si falla la consulta, abrí **Diagnóstico para revisar y compartir**. Seleccioná el texto y compartí el proveedor, modelo, etapa y código HTTP. El diagnóstico omite la clave y el pedido. Un 404 por sí solo no identifica la causa; la lista de modelos tampoco garantiza que todos admitan la operación solicitada.
+
+### Gemini: modelos obsoletos
+
+La revisión 5 excluye Gemini 2.5 del modo automático y prioriza versiones nuevas disponibles en la lista. Google documenta la obsolescencia y sus reemplazos en [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations). La disponibilidad efectiva depende del proyecto y del proveedor.
