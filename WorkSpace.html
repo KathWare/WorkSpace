@@ -75,7 +75,7 @@ body{overflow-wrap:anywhere} .kw-design-controls label{max-width:100%} .kw-desig
 <header>
 <details><summary>Información de la versión beta</summary><p role="note"><strong>Versión unificada experimental:</strong> los datos de esta beta se guardan en una base IndexedDB diferente de Mis Tareas. No importes datos importantes sin una copia de seguridad. Los datos existentes no se importan automáticamente. El análisis de backups es de solo lectura.</p></details>
 <h1>KathWare Workspace</h1>
-<p>1.4.0 RC 7 · Tu espacio de trabajo configurable.</p>
+<p>1.4.0 RC 7 · revisión 2 · Tu espacio de trabajo configurable.</p>
 <nav aria-label="Acciones principales">
 <details class="menu-group" id="mainActionsMenu"><summary>Menú principal</summary>
 <ul>
@@ -86,7 +86,7 @@ body{overflow-wrap:anywhere} .kw-design-controls label{max-width:100%} .kw-desig
 <li><label for="importJson">Importar backup JSON</label><input id="importJson" type="file" accept=".json,application/json" aria-label="Importar backup JSON a KathWare Workspace"></li>
 </ul>
 </details>
-<div class="actions"><button type="button" aria-haspopup="dialog" id="kdOpen">Borradores</button><button id="saveBackup">Guardar backup completo</button><p id="lastBackupInfo" aria-live="polite">Última exportación: sin registro en este navegador.</p></div>
+<div class="actions"><button type="button" id="openAiAssistant" aria-haspopup="dialog">Asistente de IA</button><button type="button" aria-haspopup="dialog" id="kdOpen">Borradores</button><button id="saveBackup">Guardar backup completo</button><p id="lastBackupInfo" aria-live="polite">Última exportación: sin registro en este navegador.</p></div>
 </nav>
 <div id="statusMessage" role="status" aria-live="polite" aria-label="Avisos generales de la aplicación"></div>
 <div class="kw-design-controls" role="group" aria-label="Accesibilidad visual y apariencia">
@@ -293,7 +293,8 @@ body{overflow-wrap:anywhere} .kw-design-controls label{max-width:100%} .kw-desig
 </section>
 <section id="readmePanel" class="hidden" aria-labelledby="readmeTitle"><h2 id="readmeTitle" tabindex="-1">Manual de KathWare Workspace</h2><div id="readmeContent"></div><button type="button" id="closeReadme">Volver a tareas</button></section>
 <section id="configPanel" class="hidden" aria-labelledby="configTitle">
-<h2 id="configTitle" tabindex="-1">Configuración</h2><section><h3>Inicio de la aplicación</h3><label for="startupView">Vista de inicio</label> <select id="startupView"></select></section>
+<h2 id="configTitle" tabindex="-1">Configuración</h2>
+<section aria-labelledby="aiConfigTitle"><h3 id="aiConfigTitle">Asistente de IA</h3><p>Elegí Gemini u OpenAI e ingresá tu clave al abrir el asistente. La clave no se guarda en la configuración ni en el backup.</p><button type="button" id="openAiConfig" aria-haspopup="dialog">Configurar y abrir asistente de IA</button></section><section><h3>Inicio de la aplicación</h3><label for="startupView">Vista de inicio</label> <select id="startupView"></select></section>
 <p>Estos valores se guardan con la aplicación y también viajan en el backup JSON.</p>
 <section aria-labelledby="notifySettingsTitle"><h3 id="notifySettingsTitle">Notificaciones y avisos</h3>
 <p>Los avisos del sistema requieren permiso del navegador y que esta página siga abierta. El sonido y la lectura por NVDA dependen también de Windows y del navegador.</p>
@@ -8174,11 +8175,12 @@ initializeApp().catch(err=>{announce('Error al iniciar KathWare Workspace: '+err
   };
   button(reviewActions, "Cerrar asistente", close);
   dialog.addEventListener("cancel", e => { e.preventDefault(); close(); });
-  const opener = node("button", "Asistente de IA"); opener.type = "button";
-  opener.onclick = () => { dialog.showModal(); title.focus(); };
-  const li = node("li"); li.append(opener);
-  document.getElementById("openReadme").closest("li").after(li);
-  dialog.addEventListener("close", () => opener.focus());
+  let opener = null;
+  for (const id of ["openAiAssistant", "openAiConfig"]) {
+    const control = document.getElementById(id);
+    control.onclick = () => { opener = control; dialog.showModal(); title.focus(); };
+  }
+  dialog.addEventListener("close", () => opener?.focus());
   document.body.append(dialog);
 })();
 
