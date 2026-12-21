@@ -429,3 +429,9 @@ Describí el resultado y seleccioná el contexto. Generá el borrador con el pro
 ### Editor SQL de propuestas
 
 El asistente presenta el plan en SQL editable. Podés cargar o descargar SQL o JSON y comparar los valores antes y después en tablas. Si el asistente infiere un lote sobre los elementos compartidos, revisá especialmente su alcance.
+
+## Importar archivos externos con el asistente
+
+Desde el importador universal elegí **Analizar archivo con el asistente de IA**, o abrí el asistente y desplegá **Importar desde otro archivo**. El análisis local por partes admite JSON, CSV y Markdown de hasta 256 MiB. La importación tradicional mantiene sus límites de 20 MiB y 40 MiB según el formato, porque carga el archivo completo.
+
+Elegí la colección, describí el destino y revisá el contexto que enviarás al proveedor. Generá la propuesta SQL, prepará la vista previa de importación y seleccioná las filas. Validá los cambios y confirmá. La vista previa admite 10.000 coincidencias; cada lote permite seleccionar hasta 2.000 registros o 500 definiciones. Consultá la [guía para IA](AI-Guide.md) para los detalles del formato.
