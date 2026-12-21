@@ -22,6 +22,9 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 ## Documentación
 
 - [Manual de uso y reglas](docs/Manual.md), con guía SQL y simulador integrado en la aplicación.
+- [Contrato del motor](docs/Engine-Contract.md): formato JSON, expresiones y compatibilidad.
+- [Guía para asistentes de IA](docs/AI-Guide.md): creación y revisión de configuraciones.
+- [Contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Instrucciones para agentes](AGENTS.md).
 - [Esquema del motor](engine-schema.json), sin configuraciones personales.
 - [Pruebas de la RC 1](docs/RC-1.4.0-pruebas.md).
 - [Historial de versiones](version.md).
@@ -76,3 +79,9 @@ Usá **Guardar backup completo** para un traslado de toda tu instalación. No in
 En el menú principal elegí **Importar workspace.json**. Seleccioná tu archivo y revisá la importación. **Agregar o actualizar reglas y estructura** conserva los elementos existentes. El archivo se guarda en el navegador después de confirmar; al editarlo fuera de Workspace, volvé a importarlo para aplicar los cambios.
 
 Para guardar tu configuración, abrí **Configuración → Importar y exportar Workspace → Guardar mi workspace.json (reglas y estructura)**. Este archivo incluye plantillas, campos, clasificaciones y reglas, sin elementos ni sesiones. Revisá su contenido antes de compartirlo: las reglas pueden contener valores privados. El HTML es el mismo para todas las instalaciones y no descarga configuraciones privadas.
+
+## Desarrollar reglas con ayuda de IA
+
+La aplicación funciona localmente sin IA. Para crear configuraciones con un asistente externo, compartí el [contrato](docs/Engine-Contract.md) y un ejemplo ficticio junto con el objetivo. Pedí un borrador deshabilitado, revisalo en el editor y simulalo antes de habilitarlo. La [guía para IA](docs/AI-Guide.md) incluye una instrucción reutilizable.
+
+La asistencia integrada con claves de API es una propuesta futura. Su diseño prevé una acción voluntaria, revisión del contexto enviado y claves separadas de las exportaciones. No está disponible en RC 6.
