@@ -14,4 +14,4 @@
 
 - Probar con NVDA una instalación vacía y el intercambio de reglas por separado.
 
-- Evaluar el diseño de asistencia opcional con IA: selección de proveedor y contexto, manejo de claves, validación y revisión de borradores. La integración aún no está implementada.
+- Validar con claves propias la conexión de Gemini y OpenAI en navegadores reales, el manejo de errores y la revisión con NVDA. La integración directa requiere permisos de red del navegador.
