@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 6
+
+Muestro las propuestas del asistente en SQL editable de Workspace, con importación y descarga SQL. Corrijo la resolución de identificadores ausentes y muestro comparaciones en tablas antes de aplicar.
+
 ## 1.4.0 RC 8 — revisión 5
 
 Sustituyo el acceso específico de migración por propuestas de IA basadas en expresiones declarativas reutilizables. Los lotes admiten filtros, condiciones, transformaciones y aplicación de reglas con revisión previa.
