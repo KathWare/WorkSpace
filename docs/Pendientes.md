@@ -1,6 +1,6 @@
 # Pendientes de Workspace
 
-19/12/2026. La versión pública 1.4.0 RC 5 sigue siendo una candidata.
+21/12/2026. La versión pública 1.4.0 RC 6 sigue siendo una candidata.
 
 - Validar navegación, anuncios y acciones por lote con NVDA en un navegador real.
 - Revisar importación, exportación y persistencia con una copia de prueba.
@@ -13,3 +13,5 @@
 - Revisar con NVDA el selector de sprint, las descargas y la importación y revisión de reglas configuradas.
 
 - Probar con NVDA una instalación vacía y el intercambio de reglas por separado.
+
+- Evaluar el diseño de asistencia opcional con IA: selección de proveedor y contexto, manejo de claves, validación y revisión de borradores. La integración aún no está implementada.
