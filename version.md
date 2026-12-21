@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 7 — asistente opcional de IA
+
+Agrego generación a pedido con Gemini u OpenAI, clave en memoria, revisión del contexto y validación de definiciones antes de guardar. Las reglas propuestas quedan deshabilitadas. El motor funciona sin IA y no exporta claves ni configuraciones automáticamente.
+
 ## 21/12/2026 — documentación de RC 6
 
 Agrego el contrato del motor, la guía para asistentes de IA y las instrucciones de contribución y seguridad. Documento la asistencia opcional con API propia como propuesta futura. La lógica del motor no cambia.
