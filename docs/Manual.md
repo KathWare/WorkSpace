@@ -409,3 +409,7 @@ La clave permanece en el campo del asistente mientras está abierto; al cerrarlo
 La respuesta es un borrador: no se ejecuta ni se exporta automáticamente. Las configuraciones se guardan solo tras tu aprobación. Para compartirlas, usá la exportación habitual y revisá sus valores. Para quitar campos existentes o cambiar sus tipos, usá el editor de campos y plantillas.
 
 Si falla la conexión, revisá permisos del navegador, clave, modelo y cuota. Podés cancelar una solicitud. Una respuesta inválida no modifica los datos locales.
+
+### Gemini: modelos obsoletos
+
+La revisión 5 excluye Gemini 2.5 del modo automático y prioriza versiones nuevas disponibles en la lista. Google documenta la obsolescencia y sus reemplazos en [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations). La disponibilidad efectiva depende del proyecto y del proveedor.
