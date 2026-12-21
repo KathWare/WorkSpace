@@ -86,3 +86,13 @@ Abrí **Diagnóstico para revisar y compartir** ante un fallo. Incluye proveedor
 El editor muestra la propuesta en SQL editable. Podés cargar o descargar archivos .sql y conservar la opción JSON para intercambio. El dialecto admite instrucciones como `BULK MOVE SELECTED`, con `FROM TEMPLATE`, `TO TEMPLATE`, `MAP`, `SET`, `WHERE` y `REQUIRE`. Las expresiones comparten funciones con el SQL de reglas. Las propuestas de reglas usan `CREATE RULE ... AS BEGIN RULE ... END RULE;`. Las definiciones y opciones estructuradas se representan con `INSERT INTO` y funciones de objetos; las preferencias usan `UPDATE SETTINGS`.
 
 Si la IA omite un identificador para una acción compatible, el asistente puede convertirla en un lote sobre los elementos compartidos. Revisá su alcance antes de confirmar. Las acciones sin alcance identificable se rechazan con un mensaje descriptivo.
+
+## Importar archivos externos con IA
+
+Abrí **Importar desde otro archivo** en el asistente. Elegí JSON, CSV o Markdown. Workspace analiza el archivo localmente y ofrece sus colecciones. Para JSON admite listas raíz o colecciones de objetos o valores hasta cuatro niveles. Para Markdown cada encabezado inicia un registro; los pares «Campo: valor» se convierten en campos y el resto en notas.
+
+Elegí la colección y describí el destino. Revisá el esquema y la muestra en el contexto antes de autorizar el envío. Solo se comparte la muestra seleccionada, los esquemas de destino y el contexto que autorices. La IA propone un plan `IMPORT` con correspondencias entre claves `c1`, `c2`, etc. y campos de destino. Podés editarlo en SQL. Para definiciones se requieren `uid`, `type`, `title` y `data`; las referencias deben coincidir con la estructura del motor.
+
+Elegí **Preparar vista previa de importación** para leer los registros localmente y seleccionar filas. Después elegí **Validar y ver cambios** y confirmá. `ON CONFLICT 'skip'` o `'update'` para elementos requiere `MATCH` con el campo de coincidencia. Las reglas importadas quedan deshabilitadas para revisión.
+
+El análisis admite hasta 256 MiB, 200 campos por colección y 4 MiB por registro. La vista previa admite 10.000 coincidencias por importación; filtrá con `WHERE` si hace falta. Elegí hasta 2.000 registros por lote y hasta 500 definiciones. El importador tradicional conserva sus límites de 20 MiB para archivos universales y 40 MiB para JSON de Workspace, porque lee el archivo completo en memoria.
