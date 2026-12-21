@@ -1,4 +1,4 @@
-# KathWare Workspace — 1.4.0 RC 6
+# KathWare Workspace — 1.4.0 RC 7
 
 **Autora:** Katherine Vargas  
 **Actualización:** 19/12/2026
@@ -364,7 +364,7 @@ Workspace funciona en este navegador y guarda sus datos en IndexedDB. Un backup 
 
 ## Historial de versiones
 
-El historial detallado de cambios está en [Workspace/version.md](https://github.com/KathWare/WorkSpace/blob/main/version.md). Esta guía describe 1.4.0 RC 6 y no reemplaza el registro técnico de versiones.
+El historial detallado de cambios está en [Workspace/version.md](https://github.com/KathWare/WorkSpace/blob/main/version.md). Esta guía describe 1.4.0 RC 7 y no reemplaza el registro técnico de versiones.
 
 
 ## Mover y duplicar registros
@@ -392,17 +392,20 @@ En el menú principal elegí **Importar workspace.json**. Seleccioná tu archivo
 
 Para guardar tu configuración, abrí **Configuración → Importar y exportar Workspace → Guardar mi workspace.json (reglas y estructura)**. Este archivo incluye plantillas, campos, clasificaciones y reglas, sin elementos ni sesiones. Revisá su contenido antes de compartirlo: las reglas pueden contener valores privados. El HTML es el mismo para todas las instalaciones y no descarga configuraciones privadas.
 
-## Crear configuraciones con ayuda de una IA
 
-Workspace funciona sin IA. Podés pedir a un asistente externo que prepare un borrador de reglas usando el contrato del motor y un ejemplo ficticio. Revisá los campos, eventos y acciones antes de importar. No compartas claves ni datos reales.
+## Asistente de IA (opcional)
 
-1. Exportá reglas y estructura sin elementos o usá el ejemplo ficticio del repositorio.
-2. Indicá el objetivo, los campos disponibles y un ejemplo de resultado.
-3. Pedí una regla deshabilitada y una explicación de cada acción. Si falta una operación, pedí que se señale la limitación.
-4. Importá con Agregar o actualizar, revisá el borrador y simulalo con datos ficticios. Habilitalo solo después de revisarlo.
+Abrí **Menú principal → Asistente de IA** para preparar reglas, plantillas, campos o clasificaciones. Workspace funciona también sin IA.
 
-Instrucción para copiar:
+1. Elegí Google Gemini u OpenAI y un modelo disponible para tu clave. Podés indicar otro identificador si lo necesitás.
+2. Ingresá tu clave de API y describí el objetivo con un ejemplo de entrada y resultado.
+3. Por defecto no se comparte configuración local. Si elegís todas las definiciones, revisá y editá el JSON de contexto: puede contener parámetros privados. Los elementos y sesiones no se incluyen automáticamente.
+4. Autorizá el envío y elegí **Generar borrador y enviar contexto**. La solicitud va directamente al proveedor y puede tener costo.
+5. Leé la explicación y editá el JSON propuesto si hace falta. Elegí **Validar y ver cambios** y desplegá cada comparación.
+6. Marcá la aprobación y elegí **Guardar configuraciones revisadas**. Las reglas nuevas o modificadas quedan deshabilitadas. Abrilas en Reglas, simulá y habilitá las que correspondan.
 
-> Usá el contrato de KathWare Workspace y el ejemplo adjunto. Objetivo: [objetivo]. Plantilla y campos: [campos]. Entrada y salida: [ejemplo]. Prepará una regla deshabilitada, explicá sus acciones y señalá datos faltantes. No inventes operaciones ni ejecutes cambios.
+La clave permanece en el campo del asistente mientras está abierto; al cerrarlo se borra. No se guarda en IndexedDB ni se exporta. El navegador y sus extensiones pueden acceder a la memoria de la página: usá una clave con permisos y límites adecuados. Una página local no protege la clave frente a un equipo comprometido.
 
-El repositorio incluye `docs/Engine-Contract.md` y `docs/AI-Guide.md` para asistentes y desarrolladores. La asistencia integrada con claves de Gemini u otros proveedores está prevista para una versión futura. Esta versión no solicita claves ni envía datos a modelos. Cuando exista, deberá pedir permiso para enviar contexto y mantener las claves fuera de las exportaciones.
+La respuesta es un borrador: no se ejecuta ni se exporta automáticamente. Las configuraciones se guardan solo tras tu aprobación. Para compartirlas, usá la exportación habitual y revisá sus valores. Para quitar campos existentes o cambiar sus tipos, usá el editor de campos y plantillas.
+
+Si falla la conexión, revisá permisos del navegador, clave, modelo y cuota. Podés cancelar una solicitud. Una respuesta inválida no modifica los datos locales.
