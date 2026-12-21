@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 3
+
+Amplío la búsqueda local del asistente por tipo y campos disponibles de elementos, plantillas, campos, clasificaciones y reglas. Incluyo selección de definiciones y búsqueda sin distinguir tildes.
+
 ## 1.4.0 RC 8 — revisión 2
 
 Corrijo la selección de contexto del asistente. Ahora permite elegir plantilla y buscar elementos dentro del diálogo, incluso sin selección previa. El límite de 100 se aplica a los elementos elegidos.
