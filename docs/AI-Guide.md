@@ -20,7 +20,7 @@ La búsqueda ocurre localmente. Los resultados no se envían por buscarlos: revi
 
 ## Pedidos en lenguaje común
 
-Elegí los registros y el contexto resumido. Describí el resultado y los criterios en el objetivo. **Generar borrador y enviar contexto** solicita una propuesta al proveedor elegido. Revisá el JSON y usá **Validar y ver cambios** antes de aplicar. Si el modelo necesita datos, debe explicarlo en el resumen.
+Elegí los registros y el contexto resumido. Describí el resultado y los criterios en el objetivo. **Generar borrador y enviar contexto** solicita una propuesta al proveedor elegido. Revisá el SQL de Workspace y usá **Validar y ver cambios** antes de aplicar. Si el modelo necesita datos, debe explicarlo en el resumen.
 
 Las operaciones por lote usan `scope: "selected"`, `sourceTemplateId` opcional y una expresión `where` opcional. `assert` exige una condición para cada coincidencia. `mapping` relaciona campos de destino con campos de origen. `values` e `inputs` admiten expresiones del motor, por ejemplo `{"op":"upper","args":[{"field":"title"}]}`. El motor las evalúa para cada registro original. `applyRule` recibe `ruleId`; `asManual:true` solicita la ejecución explícita de una regla sin evento manual. El alcance se limita a los elementos compartidos y la revisión muestra las coincidencias.
 
@@ -80,3 +80,9 @@ La bóveda usa AES-GCM y una clave derivada con PBKDF2 SHA-256, 600.000 iteracio
 ## Diagnóstico
 
 Abrí **Diagnóstico para revisar y compartir** ante un fallo. Incluye proveedor, modelo, etapa y código HTTP, sin clave ni pedido. Un 404 no garantiza que la clave sea incorrecta. La lista de modelos tampoco garantiza acceso a generación. Una solicitud cancelada puede haber llegado al proveedor. Ningún fallo de generación guarda cambios locales.
+
+## SQL de propuestas (RC 8, revisión 6)
+
+El editor muestra la propuesta en SQL editable. Podés cargar o descargar archivos .sql y conservar la opción JSON para intercambio. El dialecto admite instrucciones como `BULK MOVE SELECTED`, con `FROM TEMPLATE`, `TO TEMPLATE`, `MAP`, `SET`, `WHERE` y `REQUIRE`. Las expresiones comparten funciones con el SQL de reglas. Las propuestas de reglas usan `CREATE RULE ... AS BEGIN RULE ... END RULE;`. Las definiciones y opciones estructuradas se representan con `INSERT INTO` y funciones de objetos; las preferencias usan `UPDATE SETTINGS`.
+
+Si la IA omite un identificador para una acción compatible, el asistente puede convertirla en un lote sobre los elementos compartidos. Revisá su alcance antes de confirmar. Las acciones sin alcance identificable se rechazan con un mensaje descriptivo.
