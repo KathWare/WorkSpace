@@ -424,4 +424,8 @@ Podés cargar y descargar planes JSON. La bóveda local opcional cifra la clave 
 
 ### Pedidos en lenguaje común
 
-Describí el resultado y seleccioná el contexto. Generá el borrador con el proveedor, revisá las expresiones y validá los cambios. El asistente puede proponer operaciones por lote con filtros y reglas reutilizables. La [guía para IA](AI-Guide.md) explica el contrato.
+Describí el resultado y seleccioná el contexto. Generá el borrador con el proveedor, revisá las expresiones en SQL y validá los cambios. El asistente puede proponer operaciones por lote con filtros y reglas reutilizables. La [guía para IA](AI-Guide.md) explica el contrato.
+
+### Editor SQL de propuestas
+
+El asistente presenta el plan en SQL editable. Podés cargar o descargar SQL o JSON y comparar los valores antes y después en tablas. Si el asistente infiere un lote sobre los elementos compartidos, revisá especialmente su alcance.
