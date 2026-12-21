@@ -421,3 +421,7 @@ Abrí **Asistente de IA** en la barra superior. Elegí proveedor, clave y contex
 Pedí, por ejemplo, mover los elementos seleccionados a otra plantilla y especificá la correspondencia de campos. Revisá el plan JSON, las tablas visuales de reglas disponibles o el SQL. **Validar y ver cambios** muestra las comparaciones; aprobá y elegí **Aplicar cambios revisados**. Las reglas editadas quedan deshabilitadas salvo activación explícita en el plan. Si cambió la base, volvé a validar.
 
 Podés cargar y descargar planes JSON. La bóveda local opcional cifra la clave con una contraseña propia de al menos 12 caracteres. No incluye la clave en backups ni exportaciones. Si olvidás la contraseña, ingresá una clave nueva. Consultá la [guía para IA](AI-Guide.md) para el contrato y los límites.
+
+### Pedidos en lenguaje común
+
+Describí el resultado y seleccioná el contexto. Generá el borrador con el proveedor, revisá las expresiones y validá los cambios. El asistente puede proponer operaciones por lote con filtros y reglas reutilizables. La [guía para IA](AI-Guide.md) explica el contrato.
