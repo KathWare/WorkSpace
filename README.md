@@ -2,7 +2,7 @@
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Versión pública actual: 1.4.0 RC 6.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Versión pública actual: 1.4.0 RC 7.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Acceso rápido
 
@@ -84,4 +84,4 @@ Para guardar tu configuración, abrí **Configuración → Importar y exportar W
 
 La aplicación funciona localmente sin IA. Para crear configuraciones con un asistente externo, compartí el [contrato](docs/Engine-Contract.md) y un ejemplo ficticio junto con el objetivo. Pedí un borrador deshabilitado, revisalo en el editor y simulalo antes de habilitarlo. La [guía para IA](docs/AI-Guide.md) incluye una instrucción reutilizable.
 
-La asistencia integrada con claves de API es una propuesta futura. Su diseño prevé una acción voluntaria, revisión del contexto enviado y claves separadas de las exportaciones. No está disponible en RC 6.
+En RC 7, **Asistente de IA** permite generar borradores con claves propias de Gemini u OpenAI. Elegí el contexto, autorizá el envío y revisá los cambios antes de guardar. Las claves no se exportan. La aplicación funciona sin IA.
