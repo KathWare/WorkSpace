@@ -1,9 +1,8 @@
-# Documentación de WorkSpace
+# Documentación de Workspace
 
-- [Manual de uso y reglas](Manual.md).
-- [Pendientes](Pendientes.md): validar con NVDA y datos de prueba.
-- [Pruebas RC 1](RC-1.4.0-pruebas.md).
-- [Regresión Beta 4](REGRESSION-1.4.0-Beta-4.md) y [Beta 5](REGRESSION-1.4.0-Beta-5.md): antecedentes, no representan la última RC.
-- [Historial de versiones](../version.md).
-- [Aplicación](../WorkSpace.html) · [Definiciones](../engine-schema.json) · [Ejemplo ficticio](../examples/workspace-demo.json).
-- El trabajo declarativo adicional está en [PR #1](https://github.com/KathWare/WorkSpace/pull/1).
+- [Manual de uso y reglas](Manual.md): interfaz, SQL y simulador.
+- [Contrato del motor](Engine-Contract.md): formato e identidades para integraciones.
+- [Guía para IA](AI-Guide.md): instrucciones, revisión y diseño futuro de asistencia.
+- [Pendientes](Pendientes.md): validación de la candidata.
+- [Historial](../version.md) y [pruebas RC 1](RC-1.4.0-pruebas.md) (registro histórico).
+- [Aplicación](../WorkSpace.html) · [Catálogo del motor](../engine-schema.json) · [Ejemplo ficticio](../examples/workspace-demo.json).
