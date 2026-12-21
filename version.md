@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 2
+
+Corrijo la selección de contexto del asistente. Ahora permite elegir plantilla y buscar elementos dentro del diálogo, incluso sin selección previa. El límite de 100 se aplica a los elementos elegidos.
+
 ## 1.4.0 RC 8
 
 Amplío el asistente con planes revisables para elementos, definiciones y preferencias. Incluyo movimiento y copia entre plantillas, reutilización de reglas, edición SQL y tablas visuales para reglas de plantillas existentes. Agrego una bóveda local opcional con cifrado y contraseña, excluida de backups y exportaciones.
