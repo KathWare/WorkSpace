@@ -391,3 +391,18 @@ Las reglas pueden contener URLs, parámetros y nombres internos. Conservalas en 
 En el menú principal elegí **Importar workspace.json**. Seleccioná tu archivo y revisá la importación. **Agregar o actualizar reglas y estructura** conserva los elementos existentes. El archivo se guarda en el navegador después de confirmar; al editarlo fuera de Workspace, volvé a importarlo para aplicar los cambios.
 
 Para guardar tu configuración, abrí **Configuración → Importar y exportar Workspace → Guardar mi workspace.json (reglas y estructura)**. Este archivo incluye plantillas, campos, clasificaciones y reglas, sin elementos ni sesiones. Revisá su contenido antes de compartirlo: las reglas pueden contener valores privados. El HTML es el mismo para todas las instalaciones y no descarga configuraciones privadas.
+
+## Crear configuraciones con ayuda de una IA
+
+Workspace funciona sin IA. Podés pedir a un asistente externo que prepare un borrador de reglas usando el contrato del motor y un ejemplo ficticio. Revisá los campos, eventos y acciones antes de importar. No compartas claves ni datos reales.
+
+1. Exportá reglas y estructura sin elementos o usá el ejemplo ficticio del repositorio.
+2. Indicá el objetivo, los campos disponibles y un ejemplo de resultado.
+3. Pedí una regla deshabilitada y una explicación de cada acción. Si falta una operación, pedí que se señale la limitación.
+4. Importá con Agregar o actualizar, revisá el borrador y simulalo con datos ficticios. Habilitalo solo después de revisarlo.
+
+Instrucción para copiar:
+
+> Usá el contrato de KathWare Workspace y el ejemplo adjunto. Objetivo: [objetivo]. Plantilla y campos: [campos]. Entrada y salida: [ejemplo]. Prepará una regla deshabilitada, explicá sus acciones y señalá datos faltantes. No inventes operaciones ni ejecutes cambios.
+
+El repositorio incluye `docs/Engine-Contract.md` y `docs/AI-Guide.md` para asistentes y desarrolladores. La asistencia integrada con claves de Gemini u otros proveedores está prevista para una versión futura. Esta versión no solicita claves ni envía datos a modelos. Cuando exista, deberá pedir permiso para enviar contexto y mantener las claves fuera de las exportaciones.
