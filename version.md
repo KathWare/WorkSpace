@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 5
+
+Sustituyo el acceso específico de migración por propuestas de IA basadas en expresiones declarativas reutilizables. Los lotes admiten filtros, condiciones, transformaciones y aplicación de reglas con revisión previa.
+
 ## 1.4.0 RC 8 — revisión 4
 
 Agrego contexto resumido y operaciones por lote con extracción de sufijos. La migración local a una plantilla permite calcular WorkItemID desde el título y revisar el resultado antes de guardar.
