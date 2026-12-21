@@ -397,7 +397,7 @@ Para guardar tu configuración, abrí **Configuración → Importar y exportar W
 
 Abrí **Asistente de IA** en la barra superior, junto a Borradores, o **Configuración → Configurar y abrir asistente de IA** para preparar reglas, plantillas, campos o clasificaciones. Workspace funciona también sin IA.
 
-1. Elegí Google Gemini u OpenAI y un modelo disponible para tu clave. Podés indicar otro identificador si lo necesitás.
+1. Elegí Google Gemini u OpenAI. Dejá **Automático** para consultar los modelos disponibles con tu clave al generar el borrador. También podés elegir un modelo manualmente.
 2. Ingresá tu clave de API y describí el objetivo con un ejemplo de entrada y resultado.
 3. Por defecto no se comparte configuración local. Si elegís todas las definiciones, revisá y editá el JSON de contexto: puede contener parámetros privados. Los elementos y sesiones no se incluyen automáticamente.
 4. Autorizá el envío y elegí **Generar borrador y enviar contexto**. La solicitud va directamente al proveedor y puede tener costo.
