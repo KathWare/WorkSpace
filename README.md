@@ -2,20 +2,19 @@
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Versión pública actual: 1.4.0 RC 5.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Versión pública actual: 1.4.0 RC 6.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC5; guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC6; guardá el HTML y abrilo en el navegador.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
-- [Rama declarativa en revisión](https://github.com/KathWare/WorkSpace/pull/1): no mezclar con la entrega de main hasta revisar las pruebas.
 
 ## Empezar
 
 1. Descargá el repositorio y abrí [WorkSpace.html](WorkSpace.html) con Chrome o Edge, o serví la carpeta con un servidor estático local.
-2. En un perfil nuevo, Workspace empieza vacío. Creá tus propias plantillas o importá un JSON de definiciones. Opcionalmente, importá [workspace-demo.json](examples/workspace-demo.json) para probar una colección ficticia, una regla manual y tres registros de ejemplo. Los ejemplos no se instalan automáticamente.
+2. En un perfil nuevo, Workspace empieza sin plantillas ni reglas. Creá tus propias plantillas o importá un JSON de definiciones. Opcionalmente, importá [workspace-demo.json](examples/workspace-demo.json) para probar una colección ficticia, una regla manual y tres registros de ejemplo. Los ejemplos no se instalan automáticamente.
 3. Elegí el tipo de registro y la plantilla; probá búsqueda, filtros, notas y acciones por lote.
 4. Seleccioná filas y abrí Acciones en lote para mover o duplicar registros entre plantillas. Las reglas copiadas quedan desactivadas hasta su revisión.
 5. Exportá una copia desde la aplicación para conservar tus cambios.
@@ -69,3 +68,11 @@ En **Configuración → Importar y exportar Workspace**:
 - **Importar archivo JSON de Workspace** analiza un archivo de reglas y sus dependencias antes de agregarlas o actualizarlas por UID. Si faltan plantillas o campos de destino, importá primero la estructura. La importación no ejecuta las reglas y no reemplaza los elementos.
 
 Usá **Guardar backup completo** para un traslado de toda tu instalación. No incluyas esos backups ni JSON de reglas con parámetros privados en un repositorio público. CSV y Markdown se destinan al intercambio de elementos; las reglas requieren JSON.
+
+
+
+## Tu workspace.json
+
+En el menú principal elegí **Importar workspace.json**. Seleccioná tu archivo y revisá la importación. **Agregar o actualizar reglas y estructura** conserva los elementos existentes. El archivo se guarda en el navegador después de confirmar; al editarlo fuera de Workspace, volvé a importarlo para aplicar los cambios.
+
+Para guardar tu configuración, abrí **Configuración → Importar y exportar Workspace → Guardar mi workspace.json (reglas y estructura)**. Este archivo incluye plantillas, campos, clasificaciones y reglas, sin elementos ni sesiones. Revisá su contenido antes de compartirlo: las reglas pueden contener valores privados. El HTML es el mismo para todas las instalaciones y no descarga configuraciones privadas.

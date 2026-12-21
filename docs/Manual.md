@@ -1,4 +1,4 @@
-# KathWare Workspace — 1.4.0 RC 5
+# KathWare Workspace — 1.4.0 RC 6
 
 **Autora:** Katherine Vargas  
 **Actualización:** 19/12/2026
@@ -364,7 +364,7 @@ Workspace funciona en este navegador y guarda sus datos en IndexedDB. Un backup 
 
 ## Historial de versiones
 
-El historial detallado de cambios está en [Workspace/version.md](https://github.com/KathWare/WorkSpace/blob/main/version.md). Esta guía describe 1.4.0 RC 5 y no reemplaza el registro técnico de versiones.
+El historial detallado de cambios está en [Workspace/version.md](https://github.com/KathWare/WorkSpace/blob/main/version.md). Esta guía describe 1.4.0 RC 6 y no reemplaza el registro técnico de versiones.
 
 
 ## Mover y duplicar registros
@@ -383,3 +383,11 @@ Al duplicar una plantilla se copian sus campos, clasificaciones y reglas. Quitar
 4. Para trasladar también el modelo completo, exportá antes **Reglas y estructura**. Para probar la ejecución, seleccioná elementos y usá **Acciones en lote → Ejecutar una regla manualmente**.
 
 Las reglas pueden contener URLs, parámetros y nombres internos. Conservalas en archivos privados si son de trabajo. Los CSV y Markdown son formatos para intercambiar elementos, no reglas ejecutables.
+
+
+
+## Tu workspace.json
+
+En el menú principal elegí **Importar workspace.json**. Seleccioná tu archivo y revisá la importación. **Agregar o actualizar reglas y estructura** conserva los elementos existentes. El archivo se guarda en el navegador después de confirmar; al editarlo fuera de Workspace, volvé a importarlo para aplicar los cambios.
+
+Para guardar tu configuración, abrí **Configuración → Importar y exportar Workspace → Guardar mi workspace.json (reglas y estructura)**. Este archivo incluye plantillas, campos, clasificaciones y reglas, sin elementos ni sesiones. Revisá su contenido antes de compartirlo: las reglas pueden contener valores privados. El HTML es el mismo para todas las instalaciones y no descarga configuraciones privadas.

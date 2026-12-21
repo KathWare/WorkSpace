@@ -1,5 +1,10 @@
 # Historial de Workspace
 
+## 1.4.0 RC 6 — configuración portátil (21/12/2026)
+
+Agrego acceso directo para importar workspace.json y guardar reglas y estructura sin elementos ni sesiones. El HTML compartido conserva únicamente el esquema del motor; cada instalación importa su configuración.
+
+
 ## 1.4.0 RC 5 — motor sin configuración personal (19/12/2026)
 
 El HTML ya no instala reglas, clasificaciones ni plantillas de ejemplo. Las definiciones existentes siguen en IndexedDB. Se separa el esquema del motor del JSON de cada instalación y se agrega exportación e importación de todas las reglas o las seleccionadas, incluyendo sus dependencias, sin elementos. El demo público es ficticio y opcional. Se conserva la validación del motor y la revisión previa a la ejecución.
@@ -265,6 +270,7 @@ y su exportación en los backups.
 - **1.0.4 Beta:** menú de filtros contraído, acciones de vista dentro del menú, limpiar selección independiente, notas Markdown/CSV/JSON, laboratorio de importación sin escritura; migración manual de sprint retirada temporalmente de acciones universales.
 
 Las entradas 0.19.20 y 0.19.21 requieren comprobación de fuentes; no se atribuyen cambios sin evidencia.
+
 
 
 
