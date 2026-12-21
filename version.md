@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 7
+
+Agrego análisis local por partes de JSON, CSV y Markdown desde el asistente, propuestas SQL de importación y selección de filas con revisión previa. La lectura admite archivos de hasta 256 MiB.
+
 ## 1.4.0 RC 8 — revisión 6
 
 Muestro las propuestas del asistente en SQL editable de Workspace, con importación y descarga SQL. Corrijo la resolución de identificadores ausentes y muestro comparaciones en tablas antes de aplicar.
