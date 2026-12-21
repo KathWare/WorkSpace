@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8
+
+Amplío el asistente con planes revisables para elementos, definiciones y preferencias. Incluyo movimiento y copia entre plantillas, reutilización de reglas, edición SQL y tablas visuales para reglas de plantillas existentes. Agrego una bóveda local opcional con cifrado y contraseña, excluida de backups y exportaciones.
+
 ## 1.4.0 RC 7 — revisión 5
 
 Corrijo la selección automática de Gemini: prioriza modelos actuales de texto y excluye Gemini 2.5, cuyos metadatos pueden seguir apareciendo aunque la generación falle. Las opciones manuales incluyen Gemini 3.5 Flash-Lite y 3.8 Flash.
