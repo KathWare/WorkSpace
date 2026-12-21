@@ -395,7 +395,7 @@ Para guardar tu configuración, abrí **Configuración → Importar y exportar W
 
 ## Asistente de IA (opcional)
 
-Abrí **Menú principal → Asistente de IA** para preparar reglas, plantillas, campos o clasificaciones. Workspace funciona también sin IA.
+Abrí **Asistente de IA** en la barra superior, junto a Borradores, o **Configuración → Configurar y abrir asistente de IA** para preparar reglas, plantillas, campos o clasificaciones. Workspace funciona también sin IA.
 
 1. Elegí Google Gemini u OpenAI y un modelo disponible para tu clave. Podés indicar otro identificador si lo necesitás.
 2. Ingresá tu clave de API y describí el objetivo con un ejemplo de entrada y resultado.
