@@ -6,4 +6,4 @@
 - Para una función expresable con reglas existentes, proponé una configuración exportable. Si hace falta cambiar el motor, explicá qué operación falta y prepará el cambio de código por separado.
 - Conservá UID y referencias al actualizar definiciones. Validá con el editor y con datos sintéticos. No actives reglas nuevas ni ejecutes cambios sobre registros reales sin autorización.
 - Si modificás el contrato, actualizá el manual, el README incluido en HTML, los ejemplos y el historial de versiones. Documentá compatibilidad y accesibilidad.
-- El asistente opcional usa claves en memoria y solicita consentimiento para enviar contexto. No agregues claves al código ni datos privados a ejemplos.
+- El asistente opcional solicita consentimiento para enviar contexto. Las claves pueden guardarse cifradas en una bóveda local fuera de las exportaciones; nunca incluyas secretos en el código. No agregues claves al código ni datos privados a ejemplos.
