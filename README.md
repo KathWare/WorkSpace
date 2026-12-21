@@ -84,4 +84,4 @@ Para guardar tu configuración, abrí **Configuración → Importar y exportar W
 
 La aplicación funciona localmente sin IA. Para crear configuraciones con un asistente externo, compartí el [contrato](docs/Engine-Contract.md) y un ejemplo ficticio junto con el objetivo. Pedí un borrador deshabilitado, revisalo en el editor y simulalo antes de habilitarlo. La [guía para IA](docs/AI-Guide.md) incluye una instrucción reutilizable.
 
-En RC 7, **Asistente de IA** permite generar borradores con claves propias de Gemini u OpenAI. Elegí el contexto, autorizá el envío y revisá los cambios antes de guardar. Las claves no se exportan. La aplicación funciona sin IA.
+En RC 7, **Asistente de IA** (barra superior o Configuración) permite generar borradores con claves propias de Gemini u OpenAI. Elegí el contexto, autorizá el envío y revisá los cambios antes de guardar. Las claves no se exportan. La aplicación funciona sin IA.
