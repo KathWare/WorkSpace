@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 7 — revisión 2
+
+Hago visible Asistente de IA junto a Borradores y agrego acceso desde Configuración. El manual integrado indica ambas ubicaciones.
+
 ## 1.4.0 RC 7 — asistente opcional de IA
 
 Agrego generación a pedido con Gemini u OpenAI, clave en memoria, revisión del contexto y validación de definiciones antes de guardar. Las reglas propuestas quedan deshabilitadas. El motor funciona sin IA y no exporta claves ni configuraciones automáticamente.
