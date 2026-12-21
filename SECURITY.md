@@ -10,4 +10,4 @@ Workspace guarda datos en el navegador. Un perfil compartido, una extensión con
 
 Si GitHub ofrece **Report a vulnerability** en la pestaña Security del repositorio, usá ese canal privado. Si no aparece, abrí un issue que solicite un canal privado sin incluir detalles explotables ni datos sensibles. Incluí versiones y una reproducción con datos ficticios cuando tengas un canal privado.
 
-La asistencia con proveedores de IA está prevista para una versión futura; su diseño se documenta en [Guía para IA](docs/AI-Guide.md).
+El asistente de IA usa claves en memoria y envía contexto al proveedor solo con autorización. Revisá [Guía para IA](docs/AI-Guide.md) antes de usarlo.
