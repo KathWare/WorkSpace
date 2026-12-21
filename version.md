@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 7 — revisión 4
+
+El asistente muestra el proveedor, etapa, modelo y código HTTP del fallo en un diagnóstico seleccionable sin clave ni contenido del pedido. La selección automática reintenta solo ante un error identificado como modelo no disponible.
+
 ## 1.4.0 RC 7 — revisión 3
 
 El asistente elige automáticamente un modelo de texto disponible para la clave al generar. Se conserva la selección manual como alternativa.
