@@ -413,3 +413,11 @@ Si falla la conexión, revisá permisos del navegador, clave, modelo y cuota. Po
 ### Gemini: modelos obsoletos
 
 La revisión 5 excluye Gemini 2.5 del modo automático y prioriza versiones nuevas disponibles en la lista. Google documenta la obsolescencia y sus reemplazos en [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations). La disponibilidad efectiva depende del proyecto y del proveedor.
+
+## Asistente de IA: planes y bóveda (RC 8)
+
+Abrí **Asistente de IA** en la barra superior. Elegí proveedor, clave y contexto. Para modificar tareas existentes, seleccioná primero sus filas y elegí elementos seleccionados en el asistente. También podés compartir hasta 100 elementos de la plantilla actual. Revisá el contexto antes de autorizar el envío.
+
+Pedí, por ejemplo, mover los elementos seleccionados a otra plantilla y especificá la correspondencia de campos. Revisá el plan JSON, las tablas visuales de reglas disponibles o el SQL. **Validar y ver cambios** muestra las comparaciones; aprobá y elegí **Aplicar cambios revisados**. Las reglas editadas quedan deshabilitadas salvo activación explícita en el plan. Si cambió la base, volvé a validar.
+
+Podés cargar y descargar planes JSON. La bóveda local opcional cifra la clave con una contraseña propia de al menos 12 caracteres. No incluye la clave en backups ni exportaciones. Si olvidás la contraseña, ingresá una clave nueva. Consultá la [guía para IA](AI-Guide.md) para el contrato y los límites.
