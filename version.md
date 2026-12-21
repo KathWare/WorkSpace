@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 21/12/2026 — documentación de RC 6
+
+Agrego el contrato del motor, la guía para asistentes de IA y las instrucciones de contribución y seguridad. Documento la asistencia opcional con API propia como propuesta futura. La lógica del motor no cambia.
+
 ## 1.4.0 RC 6 — configuración portátil (21/12/2026)
 
 Agrego acceso directo para importar workspace.json y guardar reglas y estructura sin elementos ni sesiones. El HTML compartido conserva únicamente el esquema del motor; cada instalación importa su configuración.
