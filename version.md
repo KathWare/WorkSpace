@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 7 — revisión 5
+
+Corrijo la selección automática de Gemini: prioriza modelos actuales de texto y excluye Gemini 2.5, cuyos metadatos pueden seguir apareciendo aunque la generación falle. Las opciones manuales incluyen Gemini 3.5 Flash-Lite y 3.8 Flash.
+
 ## 1.4.0 RC 7 — revisión 4
 
 El asistente muestra el proveedor, etapa, modelo y código HTTP del fallo en un diagnóstico seleccionable sin clave ni contenido del pedido. La selección automática reintenta solo ante un error identificado como modelo no disponible.
