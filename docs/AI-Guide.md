@@ -18,6 +18,12 @@ En **Elegir registros y configuración**, filtrá por elementos, plantillas, cam
 
 La búsqueda ocurre localmente. Los resultados no se envían por buscarlos: revisá las casillas seleccionadas y el JSON de contexto. Las definiciones se incluyen por defecto; podés desmarcarlas y elegir las necesarias. En el modo de plantilla se incluyen todas las definiciones. El límite de 100 corresponde a elementos.
 
+## Migrar elementos con un sufijo
+
+Seleccioná los elementos de origen y dejá activado **Contexto resumido para trabajar con elementos**. Escribí, por ejemplo: «Quiero pasar los registros seleccionados a la plantilla Jira. El WorkItemID es el número después del guion al final del título». Elegí **Preparar migración local con sufijo**. No requiere clave ni envía datos. Revisá **Validar y ver cambios** y confirmá. La plantilla debe tener un campo identificable como WorkItemID. Si falta un sufijo, el lote se detiene.
+
+El contexto resumido incluye esquemas de plantillas y un catálogo de reglas y clasificaciones. Recorta textos largos distintos del título a 1.500 caracteres y señala cuáles; el cálculo local usa los registros originales. Podés desactivar el resumen para revisar el contexto completo.
+
 ## Contrato de un plan
 
 El objeto admite `definitions` (paquete de definiciones), `sqlRules`, `operations`, `settings` y `runAutomaticRules` (booleano, por defecto sí para crear y editar). Omití las secciones que no necesites. Un paquete de definiciones solo también se acepta. Conservá los UID existentes al actualizar; creá UID únicos para definiciones nuevas. El [Contrato del motor](Engine-Contract.md) describe plantillas, campos, clasificaciones, reglas y expresiones.
