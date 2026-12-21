@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 7 — revisión 3
+
+El asistente elige automáticamente un modelo de texto disponible para la clave al generar. Se conserva la selección manual como alternativa.
+
 ## 1.4.0 RC 7 — revisión 2
 
 Hago visible Asistente de IA junto a Borradores y agrego acceso desde Configuración. El manual integrado indica ambas ubicaciones.
