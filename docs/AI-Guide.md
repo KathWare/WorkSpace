@@ -4,13 +4,18 @@ Workspace funciona sin IA. El asistente integrado es opcional y propone un plan 
 
 ## Preparar un pedido
 
-1. Abrí **Asistente de IA**. Elegí Gemini u OpenAI, modelo automático o manual e ingresá tu clave.
-2. Describí el resultado con un ejemplo de entrada y salida. Para mover tareas, indicá plantilla de origen, destino y cómo se corresponden sus campos.
-3. Elegí contexto: ninguno, definiciones y preferencias, elegir elementos o elegir una plantilla. El buscador permite seleccionar hasta 100 elementos dentro del asistente. La selección de la tabla principal se precarga si corresponde; también podés cambiarla allí mismo en el asistente. Las plantillas con más de 100 elementos requieren elegir un subconjunto. Revisá y editá el JSON de contexto para quitar datos privados.
-4. Autorizá el envío. El proveedor recibe el objetivo, el contrato y el contexto elegido; puede cobrar por la solicitud.
-5. Revisá la explicación, el JSON y las vistas SQL o visuales disponibles. Elegí **Validar y ver cambios**, desplegá cada comparación, marcá la aprobación y elegí **Aplicar cambios revisados**. Si cambió la base local, validá otra vez.
+1. Abrí **IA integrada** o **Borradores → Preparar solicitud de IA**. También podés usar la acción de IA sobre la selección en **Acciones en lote**.
+2. Escribí el pedido en el borrador. Se guarda automáticamente en este navegador. Podés adjuntar archivos JSON, CSV o Markdown de hasta 256 MiB cada uno. Elegí un adjunto por solicitud en la sección de importación. Los adjuntos quedan fuera del backup de Workspace.
+3. En **Proveedor y clave de IA**, elegí proveedor y modelo. Ingresá una clave y habilitala para la sesión, o recuperala de la bóveda cifrada. Se conserva en memoria al cerrar el diálogo; al recargar la página deberás recuperarla otra vez. Podés bloquear todas las claves de la sesión manualmente.
+4. Elegí los registros y revisá el contexto que se enviará. El buscador permite seleccionar hasta 100 elementos. Autorizá el envío al proveedor; puede cobrar por la solicitud. Guardar el borrador no envía datos.
+5. Para consultas, revisá las tablas de resultados. Podés editar el SQL y elegir **Ejecutar consultas del SQL (solo lectura)**. Las consultas leen solo los registros compartidos.
+6. Para cambios, revisá la propuesta SQL y las tablas visuales disponibles. Elegí **Validar y ver cambios**, desplegá cada comparación, marcá la aprobación y elegí **Aplicar cambios revisados**. Si cambió la base local, validá otra vez.
 
-También podés cargar o descargar un plan JSON sin llamar al proveedor. Para cargar operaciones sobre elementos existentes, elegí primero su contexto local. El plan puede contener datos privados: revisalo antes de compartirlo.
+También podés cargar o descargar un plan SQL o JSON sin llamar al proveedor. Los borradores y adjuntos no están cifrados; evitá guardar secretos allí.
+
+## Consultas de solo lectura
+
+El plan admite `queries` con `scope: "selected"`, `templateId`, `where`, `select`, `groupBy`, `aggregate` y `limit` (1 a 500). `select` relaciona nombres con expresiones; `groupBy` contiene claves de campo. Cada agregado usa `op` (count, sum, average, min o max) y, salvo count, `field`. La sintaxis SQL de Workspace permite `SELECT * FROM SELECTED` o una lista de expresiones con nombre, seguida de cláusulas opcionales `TITLE`, `IN TEMPLATE`, `WHERE`, `GROUP BY`, `AGGREGATE` y `LIMIT`. Las agrupaciones se calculan localmente sobre los registros autorizados.
 
 ## Buscar registros en el asistente
 
@@ -69,7 +74,7 @@ Cada entrada de `sqlRules` contiene `uid`, `title`, `templateId` y `sql`. Se int
 
 ## Bóveda de claves
 
-La clave permanece en memoria durante la sesión del asistente. Opcionalmente, en **Guardar o recuperar la clave localmente**, ingresá una contraseña de al menos 12 caracteres y guardá la clave cifrada. Para recuperarla, ingresá la contraseña; para borrarla, usá la acción de eliminación. La contraseña no se guarda ni se recupera.
+La clave permanece en memoria durante la sesión de la página, incluso si cerrás el diálogo de IA. Opcionalmente, en **Guardar o recuperar la clave localmente**, ingresá una contraseña de al menos 12 caracteres y guardá la clave cifrada. Para recuperarla, ingresá la contraseña; para borrarla, usá la acción de eliminación. La contraseña no se guarda ni se recupera.
 
 La bóveda usa AES-GCM y una clave derivada con PBKDF2 SHA-256, 600.000 iteraciones y sal aleatoria. El contenido cifrado se guarda en IndexedDB del origen del navegador, separado de las exportaciones y backups de Workspace. Cambiar de navegador, perfil u origen puede impedir recuperarlo. Requiere Web Crypto disponible. Una extensión o página comprometida puede leer la clave mientras está desbloqueada. Podés optar por no guardarla y revocarla desde el proveedor si se expone.
 

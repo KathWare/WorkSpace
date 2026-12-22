@@ -1,7 +1,7 @@
-# KathWare Workspace — 1.4.0 RC 7
+# KathWare Workspace — 1.4.0 RC 8
 
 **Autora:** Katherine Vargas  
-**Actualización:** 19/12/2026
+**Actualización:** 21/12/2026
 
 [Aplicación HTML](../WorkSpace.html) · [Esquema del motor](../engine-schema.json) · [Historial de versiones](../version.md)
 
@@ -395,7 +395,7 @@ Para guardar tu configuración, abrí **Configuración → Importar y exportar W
 
 ## Asistente de IA (opcional)
 
-Abrí **Asistente de IA** en la barra superior, junto a Borradores, o **Configuración → Configurar y abrir asistente de IA** para preparar reglas, plantillas, campos o clasificaciones. Workspace funciona también sin IA.
+Abrí **IA integrada** en la barra superior, **Borradores → Preparar solicitud de IA** o la acción de IA en **Acciones en lote** para preparar reglas, plantillas, campos o clasificaciones. Workspace funciona también sin IA.
 
 1. Elegí Google Gemini u OpenAI. Dejá **Automático** para consultar los modelos disponibles con tu clave al generar el borrador. También podés elegir un modelo manualmente.
 2. Ingresá tu clave de API y describí el objetivo con un ejemplo de entrada y resultado.
@@ -404,7 +404,7 @@ Abrí **Asistente de IA** en la barra superior, junto a Borradores, o **Configur
 5. Leé la explicación y editá el JSON propuesto si hace falta. Elegí **Validar y ver cambios** y desplegá cada comparación.
 6. Marcá la aprobación y elegí **Guardar configuraciones revisadas**. Las reglas nuevas o modificadas quedan deshabilitadas. Abrilas en Reglas, simulá y habilitá las que correspondan.
 
-La clave permanece en el campo del asistente mientras está abierto; al cerrarlo se borra. No se guarda en IndexedDB ni se exporta. El navegador y sus extensiones pueden acceder a la memoria de la página: usá una clave con permisos y límites adecuados. Una página local no protege la clave frente a un equipo comprometido.
+La clave desbloqueada permanece en memoria durante la sesión de la página. Podés guardarla cifrada en la bóveda local de IndexedDB; al recargar deberás recuperarla con tu contraseña. La clave no se exporta. El navegador y sus extensiones pueden acceder a la memoria de la página: usá una clave con permisos y límites adecuados. Una página local no protege la clave frente a un equipo comprometido.
 
 La respuesta es un borrador: no se ejecuta ni se exporta automáticamente. Las configuraciones se guardan solo tras tu aprobación. Para compartirlas, usá la exportación habitual y revisá sus valores. Para quitar campos existentes o cambiar sus tipos, usá el editor de campos y plantillas.
 
@@ -435,3 +435,7 @@ El asistente presenta el plan en SQL editable. Podés cargar o descargar SQL o J
 Desde el importador universal elegí **Analizar archivo con el asistente de IA**, o abrí el asistente y desplegá **Importar desde otro archivo**. El análisis local por partes admite JSON, CSV y Markdown de hasta 256 MiB. La importación tradicional mantiene sus límites de 20 MiB y 40 MiB según el formato, porque carga el archivo completo.
 
 Elegí la colección, describí el destino y revisá el contexto que enviarás al proveedor. Generá la propuesta SQL, prepará la vista previa de importación y seleccioná las filas. Validá los cambios y confirmá. La vista previa admite 10.000 coincidencias; cada lote permite seleccionar hasta 2.000 registros o 500 definiciones. Consultá la [guía para IA](AI-Guide.md) para los detalles del formato.
+
+## Pedidos y borradores con IA
+
+Escribí un pedido en Borradores y preparalo para IA. El texto se guarda automáticamente sin enviarse. Adjuntá archivos JSON, CSV o Markdown para analizarlos localmente; elegí uno por solicitud. Los borradores y adjuntos quedan en el navegador, fuera del backup de Workspace y sin cifrado. Revisá el contexto antes de enviarlo. Las consultas de solo lectura muestran tablas; para modificar registros, validá las comparaciones y confirmá los cambios. Consultá [la guía de IA](AI-Guide.md).

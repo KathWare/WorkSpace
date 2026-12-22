@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 8
+
+Integro la IA con borradores y acciones en lote, con adjuntos locales y consultas de solo lectura en tablas. La clave desbloqueada permanece en memoria durante la sesión de la página. Actualizo las guías de uso y de IA.
+
 ## 1.4.0 RC 8 — revisión 7
 
 Agrego análisis local por partes de JSON, CSV y Markdown desde el asistente, propuestas SQL de importación y selección de filas con revisión previa. La lectura admite archivos de hasta 256 MiB.
