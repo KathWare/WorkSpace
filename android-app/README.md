@@ -4,7 +4,7 @@ Este proyecto usa Capacitor para empaquetar el mismo motor de `WorkSpace.html`. 
 
 ## Generar un APK en GitHub
 
-En **Actions → Workspace Android APK**, elegí **Run workflow**. Al terminar, descargá el artefacto **kathware-workspace-debug-apk** de la ejecución. Los cambios en el HTML o en `android-app` también disparan la compilación en las ramas configuradas.
+Los cambios en el HTML o en `android-app` disparan la compilación en `main` y `android-capacitor`. En **Actions → Workspace Android APK**, abrí la ejecución y descargá el artefacto **kathware-workspace-debug-apk**. Una vez incorporado el workflow a la rama predeterminada, también podés elegir **Run workflow** para iniciarlo manualmente.
 
 El APK es de depuración. Para distribuir una versión de producción hay que configurar firma, versión y publicación por separado.
 
