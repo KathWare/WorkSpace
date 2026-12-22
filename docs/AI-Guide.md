@@ -101,3 +101,13 @@ Elegí la colección y describí el destino. Revisá el esquema y la muestra en 
 Elegí **Preparar vista previa de importación** para leer los registros localmente y seleccionar filas. Después elegí **Validar y ver cambios** y confirmá. `ON CONFLICT 'skip'` o `'update'` para elementos requiere `MATCH` con el campo de coincidencia. Las reglas importadas quedan deshabilitadas para revisión.
 
 El análisis admite hasta 256 MiB, 200 campos por colección y 4 MiB por registro. La vista previa admite 10.000 coincidencias por importación; filtrá con `WHERE` si hace falta. Elegí hasta 2.000 registros por lote y hasta 500 definiciones. El importador tradicional conserva sus límites de 20 MiB para archivos universales y 40 MiB para JSON de Workspace, porque lee el archivo completo en memoria.
+
+## Extracción del último fragmento
+
+Usá la misma lista en GET y COUNT. Por ejemplo:
+
+```sql
+TO_NUMBER(GET(SPLIT("title", '-'), SUBTRACT(COUNT(SPLIT("title", '-')), 1)))
+```
+
+Este ejemplo requiere que el título termine en un número tras el guion. Si mezclás el título con una parte de la URL, contá la lista de esa parte. **Revisar índices de fragmentos SQL** ajusta el índice en el borrador cuando detecta dos listas SPLIT distintas con el mismo separador. Revisá la propuesta antes de validar. Los errores indican el campo destino y el registro. Un valor inválido detiene el lote.

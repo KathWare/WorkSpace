@@ -439,3 +439,7 @@ Elegí la colección, describí el destino y revisá el contexto que enviarás a
 ## Pedidos y borradores con IA
 
 Escribí un pedido en Borradores y preparalo para IA. El texto se guarda automáticamente sin enviarse. Adjuntá archivos JSON, CSV o Markdown para analizarlos localmente; elegí uno por solicitud. Los borradores y adjuntos quedan en el navegador, fuera del backup de Workspace y sin cifrado. Revisá el contexto antes de enviarlo. Las consultas de solo lectura muestran tablas; para modificar registros, validá las comparaciones y confirmá los cambios. Consultá [la guía de IA](AI-Guide.md).
+
+## Validación de números en propuestas SQL
+
+Si falla TO_NUMBER, revisá el campo destino y el registro indicados. Para una extracción del último fragmento, GET y COUNT deben usar la misma lista. Podés usar **Revisar índices de fragmentos SQL** para ajustar el borrador y revisar el resultado antes de validar. Si el dato no termina en un número, corregí el filtro o el dato de origen.

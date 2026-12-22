@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 9
+
+Mejoro los errores de evaluación por campo y registro, valido la conversión numérica y agrego una revisión explícita de índices de fragmentos SQL. Ajusto las instrucciones de generación para evitar cambios de configuración no solicitados.
+
 ## 1.4.0 RC 8 — revisión 8
 
 Integro la IA con borradores y acciones en lote, con adjuntos locales y consultas de solo lectura en tablas. La clave desbloqueada permanece en memoria durante la sesión de la página. Actualizo las guías de uso y de IA.
