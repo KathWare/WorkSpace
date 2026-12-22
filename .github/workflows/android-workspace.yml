@@ -1,0 +1,46 @@
+name: Workspace Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, android-capacitor]
+    paths:
+      - WorkSpace.html
+      - 'android-app/**'
+      - '.github/workflows/android-workspace.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: android-app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-37"
+      - name: Install Capacitor
+        working-directory: android-app
+        run: npm ci
+      - name: Sync Workspace web app
+        working-directory: android-app
+        run: npm run android:sync
+      - name: Build debug APK
+        working-directory: android-app/android
+        run: bash gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kathware-workspace-debug-apk
+          path: android-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
