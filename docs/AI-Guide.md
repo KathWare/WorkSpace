@@ -98,7 +98,7 @@ Abrí **Importar desde otro archivo** en el asistente. Elegí JSON, CSV o Markdo
 
 Elegí la colección y describí el destino. Revisá el esquema y la muestra en el contexto antes de autorizar el envío. Solo se comparte la muestra seleccionada, los esquemas de destino y el contexto que autorices. La IA propone un plan `IMPORT` con correspondencias entre claves `c1`, `c2`, etc. y campos de destino. Podés editarlo en SQL. Para definiciones se requieren `uid`, `type`, `title` y `data`; las referencias deben coincidir con la estructura del motor.
 
-Elegí **Preparar vista previa de importación** para leer los registros localmente y seleccionar filas. Después elegí **Validar y ver cambios** y confirmá. `ON CONFLICT 'skip'` o `'update'` para elementos requiere `MATCH` con el campo de coincidencia. Las reglas importadas quedan deshabilitadas para revisión.
+Elegí **Validar y ver cambios** para leer las filas localmente, revisar los resultados y confirmar. `ON CONFLICT 'skip'` o `'update'` para elementos requiere `MATCH` con el campo de coincidencia. Las reglas importadas quedan deshabilitadas para revisión.
 
 El análisis admite hasta 256 MiB, 200 campos por colección y 4 MiB por registro. La vista previa admite 10.000 coincidencias por importación; filtrá con `WHERE` si hace falta. Elegí hasta 2.000 registros por lote y hasta 500 definiciones. El importador tradicional conserva sus límites de 20 MiB para archivos universales y 40 MiB para JSON de Workspace, porque lee el archivo completo en memoria.
 
@@ -110,7 +110,7 @@ Usá la misma lista en GET y COUNT. Por ejemplo:
 TO_NUMBER(GET(SPLIT("title", '-'), SUBTRACT(COUNT(SPLIT("title", '-')), 1)))
 ```
 
-Este ejemplo requiere que el título termine en un número tras el guion. Si mezclás el título con una parte de la URL, contá la lista de esa parte. **Revisar índices de fragmentos SQL** ajusta el índice en el borrador cuando detecta dos listas SPLIT distintas con el mismo separador. Revisá la propuesta antes de validar. Los errores indican el campo destino y el registro. Un valor inválido detiene el lote.
+Si TO_NUMBER falla, revisá el campo y el registro indicados. Para obtener el último fragmento, GET y COUNT deben usar la misma lista SPLIT. Corregí el dato o el filtro antes de validar.
 
 ## Gemini: error 503
 
@@ -120,4 +120,37 @@ El límite total de la solicitud es de 180 segundos. Si se agota, el diagnóstic
 
 ## Copias con identificadores y enlaces
 
-Los campos de origen id y uid son metadatos de solo lectura. Podés asignarlos a campos normales del destino, por ejemplo workspaceSourceId. Si un registro antiguo no tiene uid, se usa id. Las expresiones de SET en una copia se evalúan sobre el origen. Para un campo URL que recibe un título Markdown, elegí **Extraer URL de enlaces Markdown** y revisá el SQL. Los cambios de configuración general requieren marcar la autorización correspondiente.
+Los campos de origen id y uid son metadatos de solo lectura. Podés asignarlos a campos normales del destino, por ejemplo workspaceSourceId. Si un registro antiguo no tiene uid, se usa id. Las expresiones de SET en una copia se evalúan sobre el origen. Para un campo URL que recibe un título Markdown, usá las expresiones generales SPLIT y GET para obtener la URL interior. Los cambios de configuración general requieren marcar la autorización correspondiente.
+
+## Revisar propuestas e importar por coincidencia (revisión 13)
+
+La IA recibe la estructura y los formatos observados de los campos sin recibir todos los elementos. Para trabajar sobre una plantilla completa puede proponer un lote local con filtro. Si elegís una selección, el alcance se limita a esa selección. Revisá siempre el alcance y las filas resultantes.
+
+**Validar y ver cambios** prepara también la importación adjunta. Muestra una tabla por plantilla con los valores resultantes, la acción y el origen; en **Antes y después** podés ver los campos modificados. Si falta un campo, una coincidencia es ambigua o un valor no tiene el tipo requerido, corregí el dato o el plan y volvé a validar. Solo **Aplicar cambios revisados** guarda los cambios.
+
+### Actualizar registros desde un CSV
+
+Adjuntá el CSV y describí qué campo identifica cada registro. Por ejemplo, para actualizar el RITM de tickets por título, el siguiente SQL usa la colección CSV analizada (el ID y las claves deben coincidir con los del contexto):
+
+```sql
+INSERT INTO TEMPLATE 'tickets'
+  SELECT * FROM DATASET 'csv'
+  MAP ("title" = 'c1', "ritm" = 'c2')
+  ON CONFLICT 'update'
+  MATCH 'title'
+  MATCH MODE 'normalized'
+  ON MISSING 'error';
+```
+
+La búsqueda se hace localmente en la plantilla destino. `normalized` ignora mayúsculas y espacios repetidos; `exact` compara el texto tras quitar espacios de los extremos. Si hay títulos duplicados, usá un identificador único. `ON MISSING` admite `error`, `skip` o `create`; crear requiere revisión. Para actualizar solo el RITM, mapeá el título para encontrarlo y el RITM como valor nuevo.
+
+### Copiar desde una plantilla
+
+```sql
+INSERT INTO TEMPLATE 'destino'
+  SELECT * FROM TEMPLATE 'origen'
+  MAP ("title" = 'title')
+  WHERE (TRUE);
+```
+
+`SELECT * FROM SELECTED` usa la selección compartida. `SELECT * FROM TEMPLATE 'origen'` revisa la plantilla localmente. `MAP` asocia claves y `SET` calcula valores con las expresiones del motor. Por ejemplo, si `title` contiene `[Texto](https://example.org/123)`, `GET(SPLIT(GET(SPLIT("title", ']('), 1), ')'), 0)` obtiene la URL. Si GET y COUNT operan sobre una lista, usá la misma expresión SPLIT en ambos. Estas consultas generan propuestas; no ejecutan SQL arbitrario.

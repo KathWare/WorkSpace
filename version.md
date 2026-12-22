@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 13
+
+Reemplazo las acciones específicas del asistente por contexto de esquema y formatos. Agrego INSERT SELECT sobre plantillas y archivos, coincidencias locales y vista previa de resultados por plantilla antes de aplicar.
+
 ## 1.4.0 RC 8 — revisión 12
 
 Permito leer identificadores del origen al copiar o mover, evalúo expresiones por registro y exijo autorización para cambios de configuración general. Agrego una acción para extraer URL de enlaces Markdown en propuestas.

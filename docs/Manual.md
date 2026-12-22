@@ -442,4 +442,37 @@ Escribí un pedido en Borradores y preparalo para IA. El texto se guarda automá
 
 ## Validación de números en propuestas SQL
 
-Si falla TO_NUMBER, revisá el campo destino y el registro indicados. Para una extracción del último fragmento, GET y COUNT deben usar la misma lista. Podés usar **Revisar índices de fragmentos SQL** para ajustar el borrador y revisar el resultado antes de validar. Si el dato no termina en un número, corregí el filtro o el dato de origen.
+Si TO_NUMBER falla, revisá el campo y el registro indicados. Para obtener el último fragmento, GET y COUNT deben usar la misma lista SPLIT. Corregí el dato o el filtro antes de validar.
+
+## Revisar propuestas e importar por coincidencia (revisión 13)
+
+La IA recibe la estructura y los formatos observados de los campos sin recibir todos los elementos. Para trabajar sobre una plantilla completa puede proponer un lote local con filtro. Si elegís una selección, el alcance se limita a esa selección. Revisá siempre el alcance y las filas resultantes.
+
+**Validar y ver cambios** prepara también la importación adjunta. Muestra una tabla por plantilla con los valores resultantes, la acción y el origen; en **Antes y después** podés ver los campos modificados. Si falta un campo, una coincidencia es ambigua o un valor no tiene el tipo requerido, corregí el dato o el plan y volvé a validar. Solo **Aplicar cambios revisados** guarda los cambios.
+
+### Actualizar registros desde un CSV
+
+Adjuntá el CSV y describí qué campo identifica cada registro. Por ejemplo, para actualizar el RITM de tickets por título, el siguiente SQL usa la colección CSV analizada (el ID y las claves deben coincidir con los del contexto):
+
+```sql
+INSERT INTO TEMPLATE 'tickets'
+  SELECT * FROM DATASET 'csv'
+  MAP ("title" = 'c1', "ritm" = 'c2')
+  ON CONFLICT 'update'
+  MATCH 'title'
+  MATCH MODE 'normalized'
+  ON MISSING 'error';
+```
+
+La búsqueda se hace localmente en la plantilla destino. `normalized` ignora mayúsculas y espacios repetidos; `exact` compara el texto tras quitar espacios de los extremos. Si hay títulos duplicados, usá un identificador único. `ON MISSING` admite `error`, `skip` o `create`; crear requiere revisión. Para actualizar solo el RITM, mapeá el título para encontrarlo y el RITM como valor nuevo.
+
+### Copiar desde una plantilla
+
+```sql
+INSERT INTO TEMPLATE 'destino'
+  SELECT * FROM TEMPLATE 'origen'
+  MAP ("title" = 'title')
+  WHERE (TRUE);
+```
+
+`SELECT * FROM SELECTED` usa la selección compartida. `SELECT * FROM TEMPLATE 'origen'` revisa la plantilla localmente. `MAP` asocia claves y `SET` calcula valores con las expresiones del motor. Por ejemplo, si `title` contiene `[Texto](https://example.org/123)`, `GET(SPLIT(GET(SPLIT("title", ']('), 1), ')'), 0)` obtiene la URL. Si GET y COUNT operan sobre una lista, usá la misma expresión SPLIT en ambos. Estas consultas generan propuestas; no ejecutan SQL arbitrario.

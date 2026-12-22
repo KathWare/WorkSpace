@@ -6,7 +6,7 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 8); guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 13); guardá el HTML y abrilo en el navegador.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
@@ -91,3 +91,5 @@ El asistente permite analizar archivos JSON, CSV y Markdown de hasta 256 MiB loc
 ## IA integrada
 
 La aplicación funciona sin IA. Desde la barra superior, los borradores o las acciones en lote podés preparar pedidos, adjuntar archivos y consultar registros. La clave desbloqueada se conserva en memoria mientras la página está abierta; su bóveda cifrada es opcional. Los cambios requieren revisión y confirmación. [Guía de IA](docs/AI-Guide.md).
+
+La revisión 13 permite validar propuestas en tablas por plantilla y actualizar registros por coincidencia local desde CSV. El SQL admite `INSERT INTO TEMPLATE … SELECT …`. Consultá el [manual](docs/Manual.md) y la [guía de IA](docs/AI-Guide.md).
