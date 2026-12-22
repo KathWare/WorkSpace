@@ -115,3 +115,9 @@ Este ejemplo requiere que el título termine en un número tras el guion. Si mez
 ## Gemini: error 503
 
 El modo automático consulta los modelos de la clave y prefiere modelos Flash. Un 503 indica disponibilidad temporal del servicio. Workspace espera y reintenta; en automático puede pasar al siguiente modelo. Se limitan los intentos de generación a cuatro. Si falla la lista con 503, se prueban modelos preferidos. El modo manual reintenta el mismo modelo. Revisá el diagnóstico para ver los modelos y códigos. Cada solicitud puede generar costos. Un 429 requiere revisar la cuota; un 401 o 403 requiere revisar clave y permisos.
+
+El límite total de la solicitud es de 180 segundos. Si se agota, el diagnóstico indica la etapa y el modelo en espera. Una cancelación manual se informa por separado.
+
+## Copias con identificadores y enlaces
+
+Los campos de origen id y uid son metadatos de solo lectura. Podés asignarlos a campos normales del destino, por ejemplo workspaceSourceId. Si un registro antiguo no tiene uid, se usa id. Las expresiones de SET en una copia se evalúan sobre el origen. Para un campo URL que recibe un título Markdown, elegí **Extraer URL de enlaces Markdown** y revisá el SQL. Los cambios de configuración general requieren marcar la autorización correspondiente.

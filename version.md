@@ -1,5 +1,13 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 12
+
+Permito leer identificadores del origen al copiar o mover, evalúo expresiones por registro y exijo autorización para cambios de configuración general. Agrego una acción para extraer URL de enlaces Markdown en propuestas.
+
+## 1.4.0 RC 8 — revisión 11
+
+Distingo la cancelación del tiempo máximo de la solicitud y muestro el modelo en espera en el diagnóstico de IA.
+
 ## 1.4.0 RC 8 — revisión 10
 
 Agrego reintentos limitados con espera ante HTTP 503 de Gemini y selección de otro modelo en modo automático. Mejoro los avisos y documento el posible costo de los reintentos.
