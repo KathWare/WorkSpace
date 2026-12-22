@@ -17,3 +17,7 @@
 - Validar con claves propias la conexión de Gemini y OpenAI en navegadores reales, el manejo de errores y la revisión con NVDA. La integración directa requiere permisos de red del navegador.
 
 - Validar en navegador la bóveda cifrada y los planes de RC 8, incluidos cambios múltiples y revisión con NVDA.
+
+## Próxima exploración
+
+- Evaluar alternativas a Android Studio para convertir Workspace en una app Android. Comparar facilidad de desarrollo, accesibilidad con TalkBack, funcionamiento sin conexión y distribución. Retomar más adelante.
