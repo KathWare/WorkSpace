@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 10
+
+Agrego reintentos limitados con espera ante HTTP 503 de Gemini y selección de otro modelo en modo automático. Mejoro los avisos y documento el posible costo de los reintentos.
+
 ## 1.4.0 RC 8 — revisión 9
 
 Mejoro los errores de evaluación por campo y registro, valido la conversión numérica y agrego una revisión explícita de índices de fragmentos SQL. Ajusto las instrucciones de generación para evitar cambios de configuración no solicitados.

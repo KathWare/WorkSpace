@@ -111,3 +111,7 @@ TO_NUMBER(GET(SPLIT("title", '-'), SUBTRACT(COUNT(SPLIT("title", '-')), 1)))
 ```
 
 Este ejemplo requiere que el título termine en un número tras el guion. Si mezclás el título con una parte de la URL, contá la lista de esa parte. **Revisar índices de fragmentos SQL** ajusta el índice en el borrador cuando detecta dos listas SPLIT distintas con el mismo separador. Revisá la propuesta antes de validar. Los errores indican el campo destino y el registro. Un valor inválido detiene el lote.
+
+## Gemini: error 503
+
+El modo automático consulta los modelos de la clave y prefiere modelos Flash. Un 503 indica disponibilidad temporal del servicio. Workspace espera y reintenta; en automático puede pasar al siguiente modelo. Se limitan los intentos de generación a cuatro. Si falla la lista con 503, se prueban modelos preferidos. El modo manual reintenta el mismo modelo. Revisá el diagnóstico para ver los modelos y códigos. Cada solicitud puede generar costos. Un 429 requiere revisar la cuota; un 401 o 403 requiere revisar clave y permisos.
