@@ -10,7 +10,7 @@ El APK es de depuración. Para distribuir una versión de producción hay que co
 
 ## Desarrollo local
 
-Requiere Node.js 24, JDK 21, Android SDK con plataforma 37 y las herramientas de compilación de Android. Desde `android-app`:
+Requiere Node.js 24, JDK 21, Android SDK con plataforma 36 y las herramientas de compilación de Android. Desde `android-app`:
 
 ```sh
 npm ci

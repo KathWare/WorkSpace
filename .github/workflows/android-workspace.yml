@@ -30,7 +30,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: "platform-tools platforms;android-37"
+          packages: "platform-tools platforms;android-36"
       - name: Install Capacitor
         working-directory: android-app
         run: npm ci
