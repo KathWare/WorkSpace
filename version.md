@@ -1,3 +1,9 @@
+## 1.4.0 RC 8 · revisión 21
+
+- Bóveda opcional del navegador con Web Crypto e IndexedDB.
+- Recuerdo opcional de la conexión Dropbox y guardado local de su App key público.
+- Se conserva el almacenamiento nativo Android y la bóveda con contraseña.
+
 ## 1.4.0 RC 8 · revisión 20
 
 - Guardado de claves de IA y conexión Dropbox mediante Android Keystore.
