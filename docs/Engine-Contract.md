@@ -52,3 +52,12 @@ Este registro supone que existe la plantilla `collection-demo` y el campo boolea
 Incluí definiciones de las plantillas, campos, clasificaciones y reglas referenciadas. No cambies identidades para forzar una actualización. Importá con Agregar o actualizar y revisá el resumen; Restaurar backup reemplaza datos. Ante una versión desconocida, detené la importación y adaptá una copia mediante el editor. Conservá un backup antes de cambios importantes.
 
 La validación estructural no garantiza que la regla refleje la intención. Probá casos positivos, negativos y valores vacíos con registros ficticios. No incluyas secretos en parámetros o ejemplos.
+
+
+## Importar un JSON que contiene registros existentes — revisión 19
+
+**Agregar o actualizar por identidad** agrega los elementos nuevos y reemplaza el contenido de los que coinciden por ID. Conserva el ID, UID y código del registro local; no borra elementos que no estén en el archivo. Los campos ausentes en el registro importado se quitan de esa coincidencia: no es una mezcla de campos. Los elementos idénticos no se reescriben. También agrega o actualiza sesiones por ID, sin eliminar las sesiones locales restantes.
+
+La revisión anuncia cuántos elementos y sesiones son nuevos, se actualizarán o están sin cambios. El resumen se actualiza al cambiar el modo o la casilla de inclusión y es legible con lector de pantalla. Confirmá la importación para aplicar el archivo; no hace falta vaciar la base ni crear copias. Las identidades incompatibles se rechazan antes de escribir. No se ejecutan reglas sobre los elementos importados.
+
+**Crear copia** sigue generando una plantilla independiente. **Restaurar backup** sigue reemplazando el Workspace completo. Podés descargar un backup antes de confirmar.

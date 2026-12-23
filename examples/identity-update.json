@@ -1,0 +1,22 @@
+{
+  "format": "kathware-workspace",
+  "schemaVersion": 2,
+  "definitions": {
+    "format": "kathware-definitions",
+    "schemaVersion": 1,
+    "records": []
+  },
+  "records": [
+    {
+      "id": "demo-existing",
+      "uid": "demo-existing",
+      "type": "element",
+      "templateId": "collection-demo",
+      "title": "Título actualizado",
+      "description": "El archivo reemplaza esta descripción.",
+      "parentId": null,
+      "related": []
+    }
+  ],
+  "timeSessions": []
+}

@@ -1,0 +1,56 @@
+name: Validar importacion RC8 rev19
+on:
+  push:
+    branches:
+      - codex/rc8-rev19-importar-por-identidad
+  pull_request:
+    paths:
+      - WorkSpace.html
+      - 'tests/**'
+      - '.github/workflows/validate-rev19.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [engine-only, integration, regression, imports, identity-import, ui-regressions, deadlines-bulk, manual-rules, demo]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Instalar dependencias de pruebas
+        working-directory: tests
+        run: npm ci
+      - name: Ejecutar pruebas
+        working-directory: tests
+        run: node ${{ matrix.test }}.cjs
+  baseline:
+    name: Comparar revision 18 (${{ matrix.test }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [engine-only, deadlines-bulk, demo, ui-regressions]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'b478d114936a0e300f22d39b23185fac9505370e'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Instalar dependencias de pruebas
+        working-directory: tests
+        run: npm ci
+      - name: Comprobar fallo en la version original
+        working-directory: tests
+        run: node ${{ matrix.test }}.cjs

@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 19
+
+La importación de JSON actualiza elementos y sesiones existentes por identidad y agrega los nuevos. Omite elementos idénticos, conserva las identidades y códigos locales y mantiene los registros ajenos al archivo. Agrega un resumen accesible de altas, actualizaciones y registros sin cambios. No exige restaurar ni vaciar la base.
+
 ## 1.4.0 RC 8 — revisión 18
 
 Agrego el diario local de consultas, el modo de desarrollo, la entrada de lenguaje natural y el contexto SQL de reglas autorizadas.
