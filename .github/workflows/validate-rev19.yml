@@ -1,0 +1,29 @@
+name: Validar importacion RC8 rev19
+on:
+  push:
+    branches:
+      - codex/rc8-rev19-importar-por-identidad
+  pull_request:
+    paths:
+      - WorkSpace.html
+      - 'tests/**'
+      - '.github/workflows/validate-rev19.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Instalar dependencias de pruebas
+        working-directory: tests
+        run: npm ci
+      - name: Ejecutar pruebas
+        working-directory: tests
+        run: npm test
