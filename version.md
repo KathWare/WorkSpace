@@ -1,3 +1,9 @@
+## 1.4.0 RC 8 · revisión 20
+
+- Guardado de claves de IA y conexión Dropbox mediante Android Keystore.
+- Flujo de firma persistente para actualizaciones Android.
+- Configuración pública de Dropbox al compilar Android.
+
 ## 1.4.0 RC 8 · revisión 19
 
 - Importación con vista previa y combinación de coincidencias.
