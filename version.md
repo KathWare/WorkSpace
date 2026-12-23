@@ -1,3 +1,10 @@
+## 1.4.0 RC 8 · revisión 19
+
+- Importación con vista previa y combinación de coincidencias.
+- Configuración separada por ámbito y calendario opcional.
+- Dropbox: autorización por cuenta con configuración de distribución.
+- Se retiró el aviso antiguo de beta y se actualizaron mensajes.
+
 # Historial de Workspace
 
 ## 1.4.0 RC 8 — revisión 18
@@ -350,6 +357,7 @@ y su exportación en los backups.
 - **1.0.4 Beta:** menú de filtros contraído, acciones de vista dentro del menú, limpiar selección independiente, notas Markdown/CSV/JSON, laboratorio de importación sin escritura; migración manual de sprint retirada temporalmente de acciones universales.
 
 Las entradas 0.19.20 y 0.19.21 requieren comprobación de fuentes; no se atribuyen cambios sin evidencia.
+
 
 
 

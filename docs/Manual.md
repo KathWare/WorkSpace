@@ -484,3 +484,10 @@ INSERT INTO TEMPLATE 'destino'
 ```
 
 `SELECT * FROM SELECTED` usa la selección compartida. `SELECT * FROM TEMPLATE 'origen'` revisa la plantilla localmente. `MAP` asocia claves y `SET` calcula valores con las expresiones del motor. Por ejemplo, si `title` contiene `[Texto](https://example.org/123)`, `GET(SPLIT(GET(SPLIT("title", ']('), 1), ')'), 0)` obtiene la URL. Si GET y COUNT operan sobre una lista, usá la misma expresión SPLIT en ambos. Estas consultas generan propuestas; no ejecutan SQL arbitrario.
+
+
+## Configuración e importación en la revisión 19
+
+En Configuración, usá los accesos a plantillas, campos, clasificaciones y reglas. El calendario se habilita solo si lo necesitás. En Herramientas → Importador universal, elegí el archivo y revisá los registros nuevos y los que se actualizarán antes de confirmar. Los códigos de registro se conservan al actualizar coincidencias.
+
+La conexión Dropbox requiere una aplicación registrada por quien distribuye Workspace. La clave pública se puede configurar en el modo de desarrollo; los usuarios autorizan su cuenta. La conexión cifrada se recupera con la contraseña elegida.
