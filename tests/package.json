@@ -7,7 +7,7 @@
     "node": ">=20.19"
   },
   "scripts": {
-    "test": "node engine-only.cjs && node integration.cjs && node regression.cjs && node imports.cjs && node ui-regressions.cjs && node deadlines-bulk.cjs && node manual-rules.cjs && node demo.cjs"
+    "test": "node engine-only.cjs && node integration.cjs && node regression.cjs && node imports.cjs && node identity-import.cjs && node ui-regressions.cjs && node deadlines-bulk.cjs && node manual-rules.cjs && node demo.cjs"
   },
   "devDependencies": {
     "fake-indexeddb": "6.2.8",

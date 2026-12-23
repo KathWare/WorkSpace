@@ -484,3 +484,12 @@ INSERT INTO TEMPLATE 'destino'
 ```
 
 `SELECT * FROM SELECTED` usa la selección compartida. `SELECT * FROM TEMPLATE 'origen'` revisa la plantilla localmente. `MAP` asocia claves y `SET` calcula valores con las expresiones del motor. Por ejemplo, si `title` contiene `[Texto](https://example.org/123)`, `GET(SPLIT(GET(SPLIT("title", ']('), 1), ')'), 0)` obtiene la URL. Si GET y COUNT operan sobre una lista, usá la misma expresión SPLIT en ambos. Estas consultas generan propuestas; no ejecutan SQL arbitrario.
+
+
+## Importar un JSON que contiene registros existentes — revisión 19
+
+**Agregar o actualizar por identidad** agrega los elementos nuevos y reemplaza el contenido de los que coinciden por ID. Conserva el ID, UID y código del registro local; no borra elementos que no estén en el archivo. Los campos ausentes en el registro importado se quitan de esa coincidencia: no es una mezcla de campos. Los elementos idénticos no se reescriben. También agrega o actualiza sesiones por ID, sin eliminar las sesiones locales restantes.
+
+La revisión anuncia cuántos elementos y sesiones son nuevos, se actualizarán o están sin cambios. El resumen se actualiza al cambiar el modo o la casilla de inclusión y es legible con lector de pantalla. Confirmá la importación para aplicar el archivo; no hace falta vaciar la base ni crear copias. Las identidades incompatibles se rechazan antes de escribir. No se ejecutan reglas sobre los elementos importados.
+
+**Crear copia** sigue generando una plantilla independiente. **Restaurar backup** sigue reemplazando el Workspace completo. Podés descargar un backup antes de confirmar.

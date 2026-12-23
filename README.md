@@ -101,3 +101,12 @@ El asistente permite analizar archivos JSON, CSV y Markdown de hasta 256 MiB loc
 La aplicación funciona sin IA. Desde la barra superior, los borradores o las acciones en lote podés preparar pedidos, adjuntar archivos y consultar registros. La clave desbloqueada se conserva en memoria mientras la página está abierta; su bóveda cifrada es opcional. Los cambios requieren revisión y confirmación. [Guía de IA](docs/AI-Guide.md).
 
 La revisión 18 permite validar propuestas en tablas por plantilla y actualizar registros por coincidencia local desde CSV. El SQL admite `INSERT INTO TEMPLATE … SELECT …`. Consultá el [manual](docs/Manual.md) y la [guía de IA](docs/AI-Guide.md).
+
+
+## Importar un JSON que contiene registros existentes — revisión 19
+
+**Agregar o actualizar por identidad** agrega los elementos nuevos y reemplaza el contenido de los que coinciden por ID. Conserva el ID, UID y código del registro local; no borra elementos que no estén en el archivo. Los campos ausentes en el registro importado se quitan de esa coincidencia: no es una mezcla de campos. Los elementos idénticos no se reescriben. También agrega o actualiza sesiones por ID, sin eliminar las sesiones locales restantes.
+
+La revisión anuncia cuántos elementos y sesiones son nuevos, se actualizarán o están sin cambios. El resumen se actualiza al cambiar el modo o la casilla de inclusión y es legible con lector de pantalla. Confirmá la importación para aplicar el archivo; no hace falta vaciar la base ni crear copias. Las identidades incompatibles se rechazan antes de escribir. No se ejecutan reglas sobre los elementos importados.
+
+**Crear copia** sigue generando una plantilla independiente. **Restaurar backup** sigue reemplazando el Workspace completo. Podés descargar un backup antes de confirmar.
