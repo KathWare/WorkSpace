@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 — revisión 18
+
+Agrego el diario local de consultas, el modo de desarrollo, la entrada de lenguaje natural y el contexto SQL de reglas autorizadas.
+
 ## 1.4.0 RC 8 — revisión 13
 
 Reemplazo las acciones específicas del asistente por contexto de esquema y formatos. Agrego INSERT SELECT sobre plantillas y archivos, coincidencias locales y vista previa de resultados por plantilla antes de aplicar.

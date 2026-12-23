@@ -6,10 +6,18 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 13); guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 18); guardá el HTML y abrilo en el navegador.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
+
+## Consultas, aprendizaje y modo de desarrollo
+
+La entrada **Consultar o pedir un cambio** acepta instrucciones en lenguaje natural. Las búsquedas sencillas y las agrupaciones se calculan localmente. Para otros pedidos, revisá el contexto y autorizá el envío al proveedor de IA. Las reglas autorizadas se incluyen en SQL y los cambios se validan y confirman antes de guardarse.
+
+Las solicitudes a la IA se registran como elementos de **Aprendizaje de IA** en la base local: consulta, respuesta Markdown, fecha y acción. El backup completo puede incluir información privada. El diario no entrena automáticamente al proveedor.
+
+En **Configuración → Modo de desarrollo** podés mostrar los editores SQL. Las tablas visuales siguen disponibles. Las plantillas y reglas de negocio son datos del usuario; podés importarlas y exportarlas.
 
 ## Empezar
 
@@ -92,4 +100,4 @@ El asistente permite analizar archivos JSON, CSV y Markdown de hasta 256 MiB loc
 
 La aplicación funciona sin IA. Desde la barra superior, los borradores o las acciones en lote podés preparar pedidos, adjuntar archivos y consultar registros. La clave desbloqueada se conserva en memoria mientras la página está abierta; su bóveda cifrada es opcional. Los cambios requieren revisión y confirmación. [Guía de IA](docs/AI-Guide.md).
 
-La revisión 13 permite validar propuestas en tablas por plantilla y actualizar registros por coincidencia local desde CSV. El SQL admite `INSERT INTO TEMPLATE … SELECT …`. Consultá el [manual](docs/Manual.md) y la [guía de IA](docs/AI-Guide.md).
+La revisión 18 permite validar propuestas en tablas por plantilla y actualizar registros por coincidencia local desde CSV. El SQL admite `INSERT INTO TEMPLATE … SELECT …`. Consultá el [manual](docs/Manual.md) y la [guía de IA](docs/AI-Guide.md).

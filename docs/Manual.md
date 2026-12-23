@@ -1,3 +1,11 @@
+## Consultas, aprendizaje y modo de desarrollo
+
+La entrada **Consultar o pedir un cambio** acepta instrucciones en lenguaje natural. Las búsquedas sencillas y las agrupaciones se calculan localmente. Para otros pedidos, revisá el contexto y autorizá el envío al proveedor de IA. Las reglas autorizadas se incluyen en SQL y los cambios se validan y confirman antes de guardarse.
+
+Las solicitudes a la IA se registran como elementos de **Aprendizaje de IA** en la base local: consulta, respuesta Markdown, fecha y acción. El backup completo puede incluir información privada. El diario no entrena automáticamente al proveedor.
+
+En **Configuración → Modo de desarrollo** podés mostrar los editores SQL. Las tablas visuales siguen disponibles. Las plantillas y reglas de negocio son datos del usuario; podés importarlas y exportarlas.
+
 # KathWare Workspace — 1.4.0 RC 8
 
 **Autora:** Katherine Vargas  
