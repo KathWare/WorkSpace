@@ -7326,6 +7326,7 @@ async function showWorkspaceImport(
         if (rulesOnly) wsValidateRulePackage(data,p);
         for (const r of pkg.records) {
           const current = map.get(r.uid);
+          if (current?.recordCode !== undefined) r.recordCode = current.recordCode;
           if (r.type === "template" && current?.type === "template") {
             // Actualizar definiciones es aditivo: un paquete antiguo no elimina
             // campos personalizados ni preferencias de columnas ya guardadas.
