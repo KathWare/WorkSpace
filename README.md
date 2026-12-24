@@ -1,3 +1,17 @@
+# WorkSpace 1.4.0 RC 8 · revisión 27
+
+Sincronización manual y automática del backup con Dropbox mientras la app esté abierta; configuración contraída, entrada de solicitudes que se limpia, revisión masiva resumida y editor SQL local para elementos y definiciones. El importador conserva identidades y registra procedencia de copias. Los IDs están ocultos por defecto y las relaciones muestran nombres.
+
+- [Manual vigente](docs/Manual.md)
+- [Contrato del motor](docs/Engine-Contract.md)
+- [Guía para IA](docs/AI-Guide.md)
+- [Pruebas y límites de la entrega](docs/Testing-rev27.md)
+- [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
+
+La distribución Android mantiene el applicationId real de la revisión 26 (`com.kathware.workspace.clean`) y su certificado. Se instala sobre la anterior para conservar los datos y conexiones. Las claves y backups privados no pertenecen a este repositorio.
+
+Las secciones históricas siguientes contienen contexto y ejemplos anteriores.
+
 # KathWare Workspace
 
 # Revisión 26: Android

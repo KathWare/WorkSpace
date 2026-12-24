@@ -1,3 +1,35 @@
+## Revisión 27: sincronización, solicitudes y SQL local
+
+**Sincronizar** guarda el backup completo en Dropbox sin pedir permiso para escribir archivos del teléfono. La configuración de Dropbox está contraída en Configuración → Conexiones y APIs → Configurar Dropbox. El control de sincronización automática queda junto al botón principal. Al actualizar a esta revisión se habilita una vez; después se respeta tu elección. Se recupera al abrir la app y envía cambios mientras esté abierta. Los cambios sin red permanecen en el dispositivo y se reintentan al recuperar conexión. Si hay otra revisión en Dropbox, se detiene el envío y se ofrece descargar y revisar. No hay fusión silenciosa entre dispositivos ni tareas de sincronización con la app cerrada.
+
+El cuadro común se limpia después de guardar un borrador, guardar una solicitud o buscar. El borrador es un registro de la sección actual; Guardar solicitud crea una solicitud Pendiente. Al iniciar el envío al proveedor se registra como Enviada y se limpia el texto enviado. La respuesta o el intento fallido quedan en el historial. Cerrar el asistente limpia el cuadro y conserva las propuestas registradas. Solo pide confirmación si editaste una propuesta que todavía no está guardada. Guardar configuración vuelve a la vista anterior.
+
+Podés pedir transformaciones por sección, tipo y criterio, sin enumerar registros. La IA recibe la estructura y los contadores por defecto; el motor busca y modifica localmente. Una selección explícita limita el alcance. La revisión muestra la acción, la cantidad y los tipos o secciones afectados. El botón Mostrar registros y campos modificados amplía el detalle. Las escrituras siguen requiriendo tu aprobación.
+
+Los KathWare ID están ocultos por defecto en las tablas; podés mostrarlos desde Configuración. En las clasificaciones se muestran el nombre de la sección y la etiqueta del campo asociado. Los UID y códigos siguen protegidos en formularios y propuestas. El importador puede reconciliar identidades y asignar códigos a registros nuevos. Un UID explícito tiene precedencia sobre un ID numérico antiguo; al actualizar una coincidencia se conserva su código local.
+
+### Editor de la base local
+
+Activá Modo de desarrollo, guardá y abrí el menú principal → **Editor SQL de la base local**. Consulta elementos y definiciones mediante el dialecto de WorkSpace. No necesita IA ni clave de API. Podés consultar las secciones y sus campos desde el propio editor. Las escrituras se validan primero y no se aplican hasta marcar la aprobación y pulsar Aplicar cambios. Si la base cambió desde la validación, tenés que validar otra vez.
+
+```sql
+SELECT * FROM WORKSPACE LIMIT 100;
+SELECT * FROM TYPE 'template' LIMIT 100;
+SELECT * FROM TEMPLATE 'seccion-ejemplo' LIMIT 100;
+
+BULK UPDATE FROM TYPE 'template'
+  SET ("title" = REPLACE("title", ' (copia)', ''))
+  WHERE (CONTAINS("title", ' (copia)'));
+```
+
+`WORKSPACE` consulta elementos de todas las secciones; `TYPE` consulta definiciones: `template`, `field`, `classification`, `rule`, `fieldType` o `all`. `TEMPLATE` usa el identificador que aparece en Secciones y campos disponibles. Los cambios de definición admiten los campos del formulario; los IDs internos no se cambian con SET. Se conserva el editor separado de reglas para modificar su lógica. El dialecto no es un servidor SQL general ni ejecuta JavaScript.
+
+### Actualización Android
+
+Instalá la revisión nueva sobre la anterior. La distribución de prueba vigente usa `com.kathware.workspace.clean` y la firma persistente de la revisión 26; ambas identidades deben conservarse. Una actualización compatible mantiene IndexedDB, la conexión Dropbox y las claves recordadas en el dispositivo. No desinstales para actualizar. Las pruebas físicas con TalkBack y la autorización real se completan en el teléfono.
+
+Las secciones siguientes conservan las guías y ejemplos de revisiones anteriores. Las indicaciones de esta revisión tienen precedencia.
+
 ## Revisión 25: uso de la interfaz
 
 ## Revisión 26: avisos Android

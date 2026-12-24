@@ -1,3 +1,14 @@
+# Revisión 27 · 24/12/2026
+
+- Sincronizar reemplaza la descarga del backup principal en Android. El modo automático se recupera y reintenta cambios pendientes con la app abierta, incluye cambios guardados por las vistas anteriores y detiene sobreescrituras ante un conflicto de revisión.
+- Borradores en la sección actual, solicitudes Pendiente/Enviada con historial y cuadro limpio después de guardar, enviar, buscar o cerrar. Guardar configuración vuelve a la vista anterior.
+- Conjuntos locales por sección, tipo o Workspace, sin IDs individuales. Se valida antes de aplicar y se muestra un resumen con cantidades; el detalle se solicita aparte.
+- Editor SQL de la base local en modo desarrollador. SELECT por sección, tipo y Workspace; lotes con filtros y expresiones; protección contra confirmaciones obsoletas.
+- KathWare ID oculto por defecto, encabezados de fila basados en el título, nombres visibles en las asociaciones de clasificaciones y enlaces a KathWare/GitHub.
+- Importación: UID antes que ID legado, códigos locales conservados, colisiones nuevas renumeradas y procedencia de copias para reconciliar futuras combinaciones. Restaurar valida códigos internamente.
+- Roadmap de Drive, OneDrive, PDFs de MyTherapy y distribución de actualizaciones.
+- versionCode 27, misma firma e identificador Android que la APK 26.
+
 # Historial de Workspace
 
 ## 1.4.0 RC 8 · revisión 26

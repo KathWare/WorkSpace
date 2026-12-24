@@ -1,3 +1,19 @@
+## Revisión 27: conjuntos locales y revisión resumida
+
+No solicites nombres ni IDs de cada registro para una acción masiva. Usá el catálogo, `workspaceView` y los criterios del pedido. El contexto inicial contiene estructura, campos y contadores, sin los elementos. Una selección explícita limita el pedido a ella. Para una sección completa usá `scope: template` y su `sourceTemplateId`; para elementos de todas las secciones, `scope: workspace`. Los filtros y expresiones se evalúan sobre los datos locales completos. El límite de 100 elementos compartidos no limita estos lotes.
+
+Para actualizar definiciones por tipo, usá `scope: definitions`, `recordType: template|field|classification|rule|fieldType` y `values` con las claves de `definitionFields`. El motor aplica los valores a las mismas rutas del formulario, mantiene las referencias y valida la estructura. No propongas editar recordCode, UID ni claves internas como datos comunes. Para nuevas estructuras o copias completas, prepará un paquete de definiciones consistente.
+
+```json
+{"bulkOperations":[{"action":"update","scope":"definitions","recordType":"template","where":{"op":"contains","args":[{"field":"title"}," (copia)"]},"values":{"title":{"op":"replace","args":[{"field":"title"}," (copia)",""]}}}]}
+```
+
+Las consultas pueden usar `scope: template` con `templateId`, `workspace` o `definitions` con `recordType`. Se ejecutan localmente. La respuesta debe explicar la acción y sus criterios en pocas frases, sin listar todos los registros. La app obtiene las cantidades exactas al validar; el detalle se despliega si la persona lo pide. Las escrituras se revisan y aprueban antes de guardar.
+
+Guardar borrador conserva el texto en la sección actual y limpia el cuadro. Guardar solicitud crea un registro Pendiente y limpia el cuadro. Enviar lo registra como Enviada al iniciar la petición al proveedor; una falla conserva el intento. Buscar limpia el cuadro sin crear registros. Las propuestas recibidas quedan en el historial, así que cerrar sin aplicarlas no equivale a perder un borrador. Los cambios manuales sin guardar sí requieren confirmación.
+
+El editor SQL local está disponible en el menú principal al activar Modo de desarrollo y no requiere enviar solicitudes a la IA. El manual incluye ejemplos. Las secciones siguientes conservan referencias de revisiones anteriores; esta sección prevalece para el flujo actual.
+
 ## Revisión 25: contexto y solicitudes
 
 ## Revisión 26: entrada y validación

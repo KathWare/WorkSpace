@@ -1,5 +1,17 @@
 # Contrato de configuración del motor
 
+## Revisión 27
+
+La identidad pública sigue siendo de solo lectura para formularios y planes. La restauración completa valida la numeración del archivo de forma interna; una combinación conserva el código del registro local y asigna uno nuevo cuando el código entrante ya está ocupado. Un UID explícito prevalece sobre coincidencias de IDs legados. Una importación como copia guarda `importSource` con `uid`, `id` y `templateId` de origen según corresponda. Las combinaciones posteriores pueden reconciliar esos alias sin comparar títulos. Si hay varias copias del mismo origen, la operación se detiene ante la ambigüedad.
+
+Una migración verificada puede guardar `config.importAliases`, con mapas `definitions` y `records` de UID de origen a UID local y `version: 1`. Se usa solo para conciliar importaciones; no cambia la identidad local. Se restaura con el backup completo. Un destino ausente se rechaza. Al combinar campos se conservan sus asociaciones a secciones ajenas al paquete entrante.
+
+`bulkOperations` admite `scope: selected`, `template`, `workspace` y `definitions`. `template` exige `sourceTemplateId`; `workspace` opera sobre elementos de todas las secciones; `definitions` usa `recordType` opcional y campos visibles del editor. Estos últimos lotes admiten update, archive, restore y delete. Para crear o copiar estructuras se usa el paquete de definiciones con sus referencias. Los campos anidados del formulario se asignan a sus rutas de datos y se validan con el mismo motor. Los lotes se limitan a 10.000 operaciones. Las notas Markdown conservan la edición individual.
+
+Las consultas admiten los mismos alcances; para `template` usan `templateId`. En `definitions`, `recordType` omite el filtro si no se especifica. Las consultas locales no implican enviar resultados al proveedor. La vista previa cuenta cambios reales, sin contar los resúmenes de filtros como registros. Las escrituras requieren aprobación y una base sin cambios desde la validación.
+
+El texto del cuadro común es transitorio: solo se persiste mediante Guardar borrador, Guardar solicitud o al iniciar un envío autorizado. Los borradores pertenecen a la sección actual. Los envíos intentados se conservan como Enviada aun si falla la respuesta, con el resultado del intento en el diario local. Las preferencias del proveedor y las conexiones viven fuera del backup; las claves nunca se exportan.
+
 ## Revisión 26: integración Android
 
 La programación de avisos usa Capacitor Local Notifications y permisos Android. El HTML conserva reglas locales de avisos y referencias a campos de fecha. No se requiere permiso de alarmas exactas. La clave pública de Dropbox se incorpora en el paquete Android durante la compilación; los tokens de cada cuenta quedan fuera de las exportaciones.
