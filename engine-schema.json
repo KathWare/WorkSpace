@@ -1,7 +1,7 @@
 {
   "format": "kathware-workspace",
   "schemaVersion": 2,
-  "workspaceVersion": "1.4.0-rc.8-rev27",
+  "workspaceVersion": "1.4.0-rc.8-rev28",
   "definitions": {
     "format": "kathware-definitions",
     "schemaVersion": 1,
@@ -266,6 +266,7 @@
       "split",
       "join",
       "replace",
+      "removeSuffix",
       "coalesce",
       "toNumber",
       "toString",

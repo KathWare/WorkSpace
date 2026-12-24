@@ -1,5 +1,15 @@
 # Contrato de configuración del motor
 
+## Revisión 28: selección de definiciones y parches
+
+El contexto de una selección incluye `selection.definitionIds` y `selection.elementIds`. Las identidades de definiciones se conservan también en contexto resumido (`selectedDefinitions`); cada sección del catálogo tiene `id` (templateId), `uid` y `recordCode`. No son intercambiables al interpretar un elemento. Los lotes `scope: selected` operan sobre las definiciones elegidas cuando se seleccionan secciones, campos, reglas o clasificaciones. `recordType` permite limitar el tipo; un lote `definitions` dentro de una selección respeta sus límites. Una referencia individual a una definición ajena se rechaza. Sin selección explícita, `definitions` conserva el alcance por tipo completo.
+
+Una actualización de definición admite un parche `{uid,type,title}`: se completa con la definición local antes de validar. Los datos omitidos y las referencias se conservan; no equivalen a borrarlos. Se resuelven UID, código público o templateId existente y único para secciones. No se busca por título ni se inventa la identidad. Se rechazan alias ambiguos, duplicados, cambios de tipo o de claves internas. Una definición nueva necesita su estructura completa. Cambiar solo el título de una regla conserva su estado de activación.
+
+`removeSuffix(texto,sufijo,distinguirMayúsculas)` quita una aparición final exacta. El tercer argumento es opcional y vale true por defecto; false compara sin distinguir mayúsculas. Un sufijo vacío o ausente deja el texto intacto. SQL: `REMOVE_SUFFIX("title", ' (Copia)', FALSE)`. `replace` conserva su comportamiento de reemplazar todas las apariciones. La validación sin cambios reales mantiene deshabilitada la aprobación.
+
+Se mantienen los formatos y versiones de los paquetes. Las expresiones que usen `removeSuffix` requieren revisión 28 o posterior; un motor anterior las rechaza. No hay migración de registros ni cambio de identidades.
+
 ## Revisión 27
 
 La identidad pública sigue siendo de solo lectura para formularios y planes. La restauración completa valida la numeración del archivo de forma interna; una combinación conserva el código del registro local y asigna uno nuevo cuando el código entrante ya está ocupado. Un UID explícito prevalece sobre coincidencias de IDs legados. Una importación como copia guarda `importSource` con `uid`, `id` y `templateId` de origen según corresponda. Las combinaciones posteriores pueden reconciliar esos alias sin comparar títulos. Si hay varias copias del mismo origen, la operación se detiene ante la ambigüedad.

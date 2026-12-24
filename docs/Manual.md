@@ -1,3 +1,18 @@
+## Revisión 28: renombrar secciones con IA
+
+En la tabla de **Secciones**, seleccioná las filas que querés modificar y elegí **Acciones en lote → Pedir una acción con IA sobre la selección**. Escribí, por ejemplo: «Quitá el sufijo ` (Copia)` de los nombres de las secciones seleccionadas». Revisá el contexto, autorizá el envío y enviá la solicitud. La selección conserva su tipo: la IA recibe secciones, no elementos de la sección activa.
+
+El motor valida la propuesta sobre las definiciones completas guardadas localmente. Un cambio de título conserva los campos, UID, KathWare ID, referencias y registros. Al validar se muestra cuántos cambios hay y de qué tipo; **Mostrar registros y campos modificados** despliega el detalle. Marcá **Revisé los cambios** y elegí **Aplicar cambios revisados** para guardar. Si no hay nombres coincidentes, la aplicación lo informa y no habilita aplicar.
+
+La función `removeSuffix` permite quitar solo una aparición al final del texto. El tercer argumento false reconoce tanto «Copia» como «copia». Un nombre como «Archivo (Copia) interno» queda intacto. Para hacerlo desde el editor SQL local sobre todas las secciones:
+
+```sql
+BULK UPDATE FROM TYPE 'template'
+  SET ("title" = REMOVE_SUFFIX("title", ' (Copia)', FALSE));
+```
+
+No se instala una regla permanente ni se modifican los datos hasta aprobar. Android y navegador incluyen el mismo motor de la revisión 28. Instalá la nueva APK sobre la anterior para conservar conexiones y datos.
+
 ## Revisión 27: sincronización, solicitudes y SQL local
 
 **Sincronizar** guarda el backup completo en Dropbox sin pedir permiso para escribir archivos del teléfono. La configuración de Dropbox está contraída en Configuración → Conexiones y APIs → Configurar Dropbox. El control de sincronización automática queda junto al botón principal. Al actualizar a esta revisión se habilita una vez; después se respeta tu elección. Se recupera al abrir la app y envía cambios mientras esté abierta. Los cambios sin red permanecen en el dispositivo y se reintentan al recuperar conexión. Si hay otra revisión en Dropbox, se detiene el envío y se ofrece descargar y revisar. No hay fusión silenciosa entre dispositivos ni tareas de sincronización con la app cerrada.
@@ -342,6 +357,7 @@ Los nombres entre paréntesis identifican cada operación en el constructor. Las
 - **Quitar espacios al inicio y al final (trim, 1); pasar a minúsculas o mayúsculas (lower, upper, 1).**
 - **Separar texto (split, 2):** texto y separador; **unir una lista (join, 2):** lista y separador.
 - **Reemplazar (replace, 3):** texto, parte que se busca, reemplazo.
+- **Quitar sufijo (removeSuffix, 2 o 3, desde revisión 28):** texto, sufijo y, opcionalmente, distinguir mayúsculas (true por defecto). Solo quita una aparición final; false permite comparar sin distinguir mayúsculas.
 - **Convertir a número, texto o verdadero/falso (toNumber, toString, toBoolean, 1).**
 
 **Listas, objetos y registros**

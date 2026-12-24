@@ -1,5 +1,17 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 28
+
+24/12/2026. Candidata en pruebas. Corrige la revisión 27 publicada en `9c809337722be953b37e3ce269113f0eddbde599` (motor `0951f978238a3e2b5d560797380bac6ae4c3e021`), sin borrar su historial.
+
+- Corrige la selección de secciones para solicitudes de IA: conserva solo las definiciones elegidas, su tipo y sus identidades en el contexto completo y resumido.
+- Los lotes seleccionados pueden editar definiciones. Se rechazan referencias individuales fuera de selección; los lotes por tipo respetan la selección explícita.
+- Los cambios parciales de definición se completan con el registro local antes de validar. Renombrar conserva campos, referencias, contenido e identidades. Se resuelven alias de templateId existentes sin buscar por nombre.
+- Agrega `removeSuffix` / `REMOVE_SUFFIX`, con comparación opcional sin distinguir mayúsculas y eliminación solo al final. El ejemplo de « (Copia)» usa una expresión general, sin regla permanente.
+- La aprobación permanece deshabilitada cuando no hay cambios reales. El contrato para la IA ya no incluye preferencias predeterminadas que el proveedor podía copiar a una propuesta ajena a la configuración.
+- Nueva regresión completa desde selección → proveedor simulado → validación → aprobación → aplicación y reapertura, con 123 secciones. [Pruebas y límites](docs/Testing-rev28.md).
+- HTML y APK 28 se entregan juntos en main, con versionCode 28, misma identidad y firma. Sustituye a la revisión 27 para pruebas; no es un retroceso ni una declaración de estabilidad.
+
 ## 1.4.0 RC 8 · revisión 27
 
 24/12/2026. Candidata en pruebas.

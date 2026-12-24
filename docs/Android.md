@@ -1,16 +1,16 @@
 # Android: compilación y conexiones
 
-La revisión vigente es **1.4.0 RC 8 · revisión 27**, con versionCode **27**.
+La revisión vigente es **1.4.0 RC 8 · revisión 28**, con versionCode **28**.
 El contenedor Capacitor usa el mismo WorkSpace.html que la versión para navegador.
 La APK de prueba distribuida desde la revisión 26 usa
-`com.kathware.workspace.clean`; la revisión 27 conserva ese identificador y su
+`com.kathware.workspace.clean`; la revisión 28 conserva ese identificador y su
 certificado. Para actualizar una instalación deben coincidir ambas identidades.
 El appId histórico de Capacitor y los paquetes de la rama android-capacitor no
 sustituyen la comprobación del manifiesto de la APK distribuida.
 
-- [APK de la revisión 27](../releases/WorkSpace-rev27.apk?raw=true).
-- [Versiones y hashes de la entrega](../releases/rev27.json).
-- [Pruebas de esta revisión](Testing-rev27.md).
+- [APK de la revisión 28](../releases/WorkSpace-rev28.apk?raw=true).
+- [Versiones y hashes de la entrega](../releases/rev28.json).
+- [Pruebas de esta revisión](Testing-rev28.md).
 
 Instalá la APK nueva sobre la anterior. Conservá el origen WebView, IndexedDB y
 el almacén seguro para recuperar los datos y conexiones. Verificá la actualización
@@ -53,8 +53,8 @@ del almacén y WORKSPACE_SIGNING_PASSWORD con su contraseña. Luego ejecutá
 gradlew assembleRelease desde android/. La salida está en
 android/app/build/outputs/apk/release/app-release.apk.
 
-La entrega 27 actualiza únicamente el motor web y la versión del manifiesto sobre
-el contenedor nativo verificado de la revisión 26. Se empaquetó con
+La entrega 28 actualiza únicamente el motor web y la versión del manifiesto sobre
+el contenedor nativo verificado de la revisión 27. Se empaquetó con
 `scripts/repackage-android.py`, que verifica el certificado y la igualdad del HTML.
 Los cambios nativos posteriores requieren la compilación Gradle habitual.
 

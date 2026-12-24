@@ -1,3 +1,17 @@
+## Revisión 28: cambiar nombres de secciones seleccionadas
+
+Las secciones o plantillas son definiciones de tipo `template`. Sus nombres no son los títulos de los elementos de la sección activa. `selection.definitionIds` identifica las definiciones elegidas, y `selectedDefinitions` conserva su tipo e identidad aun al resumir el contexto. El catálogo de secciones incluye templateId (`id`), UID y código público para evitar confundir sus identidades.
+
+Para «Quitá el sufijo (Copia) de las secciones seleccionadas», proponé un lote, sin enumerar todas las definiciones:
+
+```json
+{"bulkOperations":[{"action":"update","scope":"selected","recordType":"template","values":{"title":{"op":"removeSuffix","args":[{"field":"title"}," (Copia)",false]}}}]}
+```
+
+El motor usa los títulos locales completos, reconoce también « (copia)» y no quita apariciones en medio del nombre. Para todas las secciones sin selección explícita, usá `scope: definitions` y el mismo `recordType`. No uses `sourceTemplateId` de la sección activa para cambiar nombres de otras secciones. Un cambio individual de nombre admite `{uid,type,title}`; no reenvíes campos, claves ni esquemas enteros para renombrar. El motor conserva lo omitido y valida la estructura combinada.
+
+Si hay selección, no amplíes el alcance. La app muestra cantidad y tipo de cambios; el detalle sigue siendo opcional y la aprobación es obligatoria. Un plan sin cambios reales no habilita aplicar. Omití `settings` salvo pedido explícito: renombrar no requiere cambiar apariencia, avisos ni sprint. Ejemplo descargable: [plan de renombrado](../examples/rev28-rename-sections.json).
+
 ## Revisión 27: conjuntos locales y revisión resumida
 
 No solicites nombres ni IDs de cada registro para una acción masiva. Usá el catálogo, `workspaceView` y los criterios del pedido. El contexto inicial contiene estructura, campos y contadores, sin los elementos. Una selección explícita limita el pedido a ella. Para una sección completa usá `scope: template` y su `sourceTemplateId`; para elementos de todas las secciones, `scope: workspace`. Los filtros y expresiones se evalúan sobre los datos locales completos. El límite de 100 elementos compartidos no limita estos lotes.

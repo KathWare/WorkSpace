@@ -41,3 +41,14 @@ La corrección incorpora a main la revisión entregada, su APK y su documentaci�
 sin cambiar el motor de la APK. La comparación byte a byte confirma que el HTML
 publicado es el mismo que contiene la aplicación Android. Esta corrección registra
 una entrega incompleta; no es un retroceso de código ni declara estable la revisión.
+
+## Corrección funcional en la revisión 28
+
+Sustituye para pruebas a la revisión 27 de main (`9c809337722be953b37e3ce269113f0eddbde599`).
+El lote por tipo funcionaba desde SQL, pero el asistente perdía la selección de
+definiciones y exigía estructuras completas para un cambio parcial de título.
+Se corrige el recorrido y se agrega una regresión con selección de 123 secciones,
+respuesta simulada, revisión, aprobación, aplicación y reapertura. La revisión 27
+y sus artefactos se conservan. La APK 28 mantiene identidad, firma y origen web;
+el HTML entregado es el mismo que el publicado en main. Los límites físicos se
+registran en [Testing-rev28.md](Testing-rev28.md).

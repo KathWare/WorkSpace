@@ -1,0 +1,15 @@
+{
+  "bulkOperations": [
+    {
+      "action": "update",
+      "scope": "selected",
+      "recordType": "template",
+      "values": {
+        "title": {
+          "op": "removeSuffix",
+          "args": [{"field": "title"}, " (Copia)", false]
+        }
+      }
+    }
+  ]
+}

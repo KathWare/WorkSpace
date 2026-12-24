@@ -1,13 +1,14 @@
-# WorkSpace 1.4.0 RC 8 · revisión 27
+# WorkSpace 1.4.0 RC 8 · revisión 28
 
-Sincronización manual y automática del backup con Dropbox mientras la app esté abierta; configuración contraída, entrada de solicitudes que se limpia, revisión masiva resumida y editor SQL local para elementos y definiciones. El importador conserva identidades y registra procedencia de copias. Los IDs están ocultos por defecto y las relaciones muestran nombres.
+Corrige la validación de solicitudes de IA sobre secciones seleccionadas: renombrado masivo, parches de título sin perder campos y eliminación de sufijos al final del nombre. La selección conserva su tipo e identidad. Se mantienen la sincronización con Dropbox, la revisión resumida y el editor SQL local.
 
 - [Manual vigente](docs/Manual.md)
 - [Contrato del motor](docs/Engine-Contract.md)
 - [Guía para IA](docs/AI-Guide.md)
-- [Pruebas y límites de la entrega](docs/Testing-rev27.md)
+- [Pruebas y límites de la entrega](docs/Testing-rev28.md)
 - [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
-- [APK de Android 27](releases/WorkSpace-rev27.apk?raw=true) · [Hashes de la entrega](releases/rev27.json).
+- [APK de Android 28](releases/WorkSpace-rev28.apk?raw=true) · [Hashes de la entrega](releases/rev28.json).
+- [Ejemplo: renombrar secciones seleccionadas](examples/rev28-rename-sections.json) · [SQL local](examples/rev28-local.sql).
 - [Proceso de publicación y retrocesos](docs/Release-Process.md).
 
 La distribución Android mantiene el applicationId real de la revisión 26 (`com.kathware.workspace.clean`) y su certificado. Se instala sobre la anterior para conservar los datos y conexiones. Las claves y backups privados no pertenecen a este repositorio.
@@ -18,7 +19,7 @@ La app Android incluye avisos locales para campos de fecha y usa la misma interf
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Versión pública actual: 1.4.0 RC 8 · revisión 27.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Versión pública actual: 1.4.0 RC 8 · revisión 28.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 
@@ -28,7 +29,7 @@ El código de registro es de solo lectura y se oculta por defecto. Las notas Mar
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 27); guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 28); guardá el HTML y abrilo en el navegador.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
