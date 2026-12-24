@@ -1,9 +1,20 @@
 # Android: compilación y conexiones
 
-El contenedor Capacitor usa el mismo WorkSpace.html. El identificador de aplicación es
-`com.kathware.workspace` y el código de versión es 25. Para actualizar una
-instalación existente deben coincidir el identificador y el certificado de firma.
-El proyecto de la rama android-capacitor usaba ese identificador. Si la instalación anterior usa otra identidad o certificado, esta APK no la actualizará. Las APK de depuración anteriores pueden tener una firma distinta.
+La revisión vigente es **1.4.0 RC 8 · revisión 27**, con versionCode **27**.
+El contenedor Capacitor usa el mismo WorkSpace.html que la versión para navegador.
+La APK de prueba distribuida desde la revisión 26 usa
+`com.kathware.workspace.clean`; la revisión 27 conserva ese identificador y su
+certificado. Para actualizar una instalación deben coincidir ambas identidades.
+El appId histórico de Capacitor y los paquetes de la rama android-capacitor no
+sustituyen la comprobación del manifiesto de la APK distribuida.
+
+- [APK de la revisión 27](../releases/WorkSpace-rev27.apk?raw=true).
+- [Versiones y hashes de la entrega](../releases/rev27.json).
+- [Pruebas de esta revisión](Testing-rev27.md).
+
+Instalá la APK nueva sobre la anterior. Conservá el origen WebView, IndexedDB y
+el almacén seguro para recuperar los datos y conexiones. Verificá la actualización
+en el dispositivo; las comprobaciones del paquete no reemplazan la prueba con TalkBack.
 
 ## GitHub Actions
 
@@ -15,12 +26,12 @@ Configuración de Actions:
 - Secreto `WORKSPACE_SIGNING_PASSWORD`: contraseña del almacén de firma.
 - Secreto `WORKSPACE_SIGNING_KEYSTORE_B64`: archivo PKCS#12 de firma codificado en Base64. Debe contener el alias `workspace`, con la misma contraseña para el almacén y la clave.
 
-Usá el almacén de firma persistente de las versiones anteriores si querés actualizarlas.
-Si todavía no existe, generá uno una sola vez con keytool, usando la contraseña del
-gestor. Guardá el archivo y una copia de seguridad en un lugar privado. No subas
-el archivo al repositorio ni lo incluyas en exportaciones de Workspace.
+Usá el almacén de firma persistente de la distribución existente. Si falta su
+archivo privado, recuperá el respaldo antes de compilar; no generes una firma nueva
+para sustituirlo. Guardá el archivo y su copia de seguridad en un lugar privado.
+No subas el almacén al repositorio ni lo incluyas en exportaciones de Workspace.
 
-En Windows, para generar uno nuevo si no hay una firma previa:
+Solo para una distribución nueva sin instalaciones que deban actualizarse, en Windows:
 
     keytool -genkeypair -alias workspace -keyalg RSA -keysize 4096 -validity 10000 -storetype PKCS12 -keystore workspace.p12
 
@@ -42,6 +53,11 @@ del almacén y WORKSPACE_SIGNING_PASSWORD con su contraseña. Luego ejecutá
 gradlew assembleRelease desde android/. La salida está en
 android/app/build/outputs/apk/release/app-release.apk.
 
+La entrega 27 actualiza únicamente el motor web y la versión del manifiesto sobre
+el contenedor nativo verificado de la revisión 26. Se empaquetó con
+`scripts/repackage-android.py`, que verifica el certificado y la igualdad del HTML.
+Los cambios nativos posteriores requieren la compilación Gradle habitual.
+
 ## Dropbox
 
 En Android, la autorización se abre en el navegador del sistema. Copiá el código
@@ -51,3 +67,8 @@ en un archivo local se usa el código de autorización cuando el navegador lo pe
 Cada instalación autoriza su propia cuenta. Los datos de conexión se guardan
 mediante Android Keystore o la bóveda web opcional. La sincronización detiene
 la subida si detecta un conflicto de versiones.
+
+El botón principal **Sincronizar** guarda el backup completo en Dropbox. El control
+automático queda fuera de la configuración y recupera su estado al abrir la app.
+Los envíos se realizan mientras la app esté abierta. Las claves y tokens quedan
+fuera de las exportaciones.

@@ -1,0 +1,19 @@
+{
+  "revision": 27,
+  "version": "1.4.0-rc.8-rev27",
+  "status": "testing",
+  "web": {
+    "path": "WorkSpace.html",
+    "sha256": "e8125d8ae210882073e5cfc9b0232ae89702780c42c857a7c8400ada02123c72"
+  },
+  "android": {
+    "path": "releases/WorkSpace-rev27.apk",
+    "applicationId": "com.kathware.workspace.clean",
+    "versionCode": 27,
+    "versionName": "1.4.0-rc.8-rev27",
+    "sha256": "a5f562fe77580f3a2e84240f92066d7bd4b288af55ef93734c4141999930a54d",
+    "certificateSha256": "5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a"
+  },
+  "validation": "docs/Testing-rev27.md",
+  "releaseProcess": "docs/Release-Process.md"
+}

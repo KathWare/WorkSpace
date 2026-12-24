@@ -1,4 +1,8 @@
-# Revisión 27 · 24/12/2026
+# Historial de Workspace
+
+## 1.4.0 RC 8 · revisión 27
+
+24/12/2026. Candidata en pruebas.
 
 - Sincronizar reemplaza la descarga del backup principal en Android. El modo automático se recupera y reintenta cambios pendientes con la app abierta, incluye cambios guardados por las vistas anteriores y detiene sobreescrituras ante un conflicto de revisión.
 - Borradores en la sección actual, solicitudes Pendiente/Enviada con historial y cuadro limpio después de guardar, enviar, buscar o cerrar. Guardar configuración vuelve a la vista anterior.
@@ -9,7 +13,7 @@
 - Roadmap de Drive, OneDrive, PDFs de MyTherapy y distribución de actualizaciones.
 - versionCode 27, misma firma e identificador Android que la APK 26.
 
-# Historial de Workspace
+Corrección de publicación: se incorporan a main el HTML 27, la APK entregada y sus manuales, que habían quedado en una rama. Se actualizan los enlaces, el catálogo, los ejemplos y la guía Android. El motor publicado coincide byte a byte con el HTML incluido en la APK. El [proceso de publicación y retrocesos](docs/Release-Process.md) registra la causa y el criterio para futuras entregas.
 
 ## 1.4.0 RC 8 · revisión 26
 
