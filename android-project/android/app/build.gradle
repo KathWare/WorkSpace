@@ -4,7 +4,7 @@ android {
     namespace = "com.kathware.workspace"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.kathware.workspace.clean"
+        applicationId "com.kathware.workspace"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 25

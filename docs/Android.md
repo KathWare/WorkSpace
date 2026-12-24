@@ -1,9 +1,9 @@
 # Android: compilación y conexiones
 
 El contenedor Capacitor usa el mismo WorkSpace.html. El identificador de aplicación es
-`com.kathware.workspace.clean` y el código de versión es 25. Para actualizar una
+`com.kathware.workspace` y el código de versión es 25. Para actualizar una
 instalación existente deben coincidir el identificador y el certificado de firma.
-Si la instalación anterior usa otra identidad, esta APK no la actualizará.
+El proyecto de la rama android-capacitor usaba ese identificador. Si la instalación anterior usa otra identidad o certificado, esta APK no la actualizará. Las APK de depuración anteriores pueden tener una firma distinta.
 
 ## GitHub Actions
 
