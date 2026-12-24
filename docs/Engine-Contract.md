@@ -1,6 +1,6 @@
 # Contrato de configuración del motor
 
-Referencia de integración para 1.4.0 RC 7. La implementación autoritativa es [WorkSpace.html](../WorkSpace.html), en particular Declarative.validate, Declarative.run y el analizador SQL de reglas. El [catálogo](../engine-schema.json) enumera tipos y operaciones; no es un JSON Schema formal ni sustituye la validación del motor.
+Referencia de integración para 1.4.0 RC 8, revisión 25. La implementación autoritativa es [WorkSpace.html](../WorkSpace.html), en particular Declarative.validate, Declarative.run y el analizador SQL de reglas. El [catálogo](../engine-schema.json) enumera tipos y operaciones; no es un JSON Schema formal ni sustituye la validación del motor.
 
 ## Paquetes e identidades
 
@@ -52,3 +52,7 @@ Este registro supone que existe la plantilla `collection-demo` y el campo boolea
 Incluí definiciones de las plantillas, campos, clasificaciones y reglas referenciadas. No cambies identidades para forzar una actualización. Importá con Agregar o actualizar y revisá el resumen; Restaurar backup reemplaza datos. Ante una versión desconocida, detené la importación y adaptá una copia mediante el editor. Conservá un backup antes de cambios importantes.
 
 La validación estructural no garantiza que la regla refleje la intención. Probá casos positivos, negativos y valores vacíos con registros ficticios. No incluyas secretos en parámetros o ejemplos.
+
+## Solicitudes y borradores
+
+La sección de solicitudes usa el identificador de plantilla `ai-requests`. Sus elementos incluyen `requestStatus` (Pendiente, Enviada o Archivada), `notes` para el historial y `lastSentAt` cuando corresponde. Los borradores se guardan como elementos de la sección actual con `workspaceDraftText`. Estos datos son locales y pueden contener información sensible. Los identificadores internos y códigos generados no se editan desde la interfaz.

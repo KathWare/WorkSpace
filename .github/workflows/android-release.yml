@@ -1,0 +1,50 @@
+name: WorkSpace Android firmado
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: android-project/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Instalar SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Preparar HTML y configuración
+        working-directory: android-project
+        env:
+          WORKSPACE_DROPBOX_APP_KEY: ${{ vars.WORKSPACE_DROPBOX_APP_KEY }}
+        run: |
+          npm ci
+          npm run android:sync
+          python3 scripts/configure-release.py
+      - name: Firmar APK
+        working-directory: android-project/android
+        env:
+          KEYSTORE_B64: ${{ secrets.WORKSPACE_SIGNING_KEYSTORE_B64 }}
+          WORKSPACE_SIGNING_PASSWORD: ${{ secrets.WORKSPACE_SIGNING_PASSWORD }}
+        run: |
+          set -eu
+          test -n "$KEYSTORE_B64" && test -n "$WORKSPACE_SIGNING_PASSWORD" || { echo "Falta la clave de firma persistente."; exit 1; }
+          umask 077
+          export WORKSPACE_SIGNING_FILE="$RUNNER_TEMP/workspace.p12"
+          trap 'rm -f "$WORKSPACE_SIGNING_FILE"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$WORKSPACE_SIGNING_FILE"
+          bash gradlew assembleRelease
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify app/build/outputs/apk/release/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KathWare-WorkSpace-rev25-Android
+          path: android-project/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

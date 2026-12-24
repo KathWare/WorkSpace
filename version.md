@@ -1,3 +1,13 @@
+# Historial de Workspace
+
+## 1.4.0 RC 8 · revisión 25
+
+- Selector de sección en la parte superior y elementos como vista inicial.
+- Campo común para buscar, guardar borradores, enviar y guardar solicitudes de IA.
+- Solicitudes con estados e historial; notas Markdown individuales y códigos de solo lectura.
+- Proyecto Android con Capacitor sobre el mismo HTML y flujo de firma persistente.
+- Compilación Android pendiente de verificar en un entorno con SDK y clave de firma.
+
 ## 1.4.0 RC 8 · revisión 21
 
 - Bóveda opcional del navegador con Web Crypto e IndexedDB.

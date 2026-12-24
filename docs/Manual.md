@@ -1,3 +1,7 @@
+## Revisión 25: uso de la interfaz
+
+Elegí la sección en el selector superior para ver sus elementos. Para administrar reglas, campos, tipos de campo y clasificaciones, elegí el tipo de registro correspondiente. El campo común ofrece **Guardar borrador**, **Enviar solicitud**, **Guardar solicitud** y **Buscar**. El borrador queda en la sección actual; la solicitud pendiente queda en Solicitudes de IA. Desde allí se puede consultar el historial y cambiar su estado. El código generado es de solo lectura; las notas Markdown se editan por registro.
+
 ## Consultas, aprendizaje y modo de desarrollo
 
 La entrada **Consultar o pedir un cambio** acepta instrucciones en lenguaje natural. Las búsquedas sencillas y las agrupaciones se calculan localmente. Para otros pedidos, revisá el contexto y autorizá el envío al proveedor de IA. Las reglas autorizadas se incluyen en SQL y los cambios se validan y confirman antes de guardarse.

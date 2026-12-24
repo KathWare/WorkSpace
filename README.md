@@ -4,9 +4,15 @@ Aplicación local para organizar registros mediante plantillas, campos, clasific
 
 **Versión pública actual: 1.4.0 RC 8.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
+## Revisión 25: secciones y consultas
+
+El selector superior elige la sección (plantilla en el motor). Al elegirla se muestran sus elementos. El campo común permite buscar, guardar un borrador en la sección, enviar una consulta a la IA o guardarla como solicitud pendiente. Las solicitudes conservan su historial y pueden archivarse o volver a pendientes. La IA es opcional.
+
+El código de registro es de solo lectura y se oculta por defecto. Las notas Markdown de cada elemento se editan individualmente. El proyecto Android usa el mismo HTML; la firma y la clave pública de Dropbox se configuran fuera del código. Consultá [Android](docs/Android.md).
+
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 21); guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 25); guardá el HTML y abrilo en el navegador.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).

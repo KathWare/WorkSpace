@@ -1,3 +1,7 @@
+## Revisión 25: contexto y solicitudes
+
+El campo común permite enviar o guardar una solicitud. Las solicitudes pendientes, enviadas o archivadas se administran en la sección Solicitudes de IA. Revisá el contexto autorizado y la propuesta antes de aplicar cambios. No envíes claves ni datos ajenos al pedido. El historial local no implica entrenamiento automático del proveedor.
+
 # Guía para asistentes de IA y autores de configuraciones
 
 Workspace funciona sin IA. El asistente integrado es opcional y propone un plan revisable. El motor interpreta definiciones declarativas; no ejecuta JavaScript generado ni SQL general sobre IndexedDB.

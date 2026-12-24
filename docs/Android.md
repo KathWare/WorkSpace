@@ -1,23 +1,53 @@
-# Android: firma y conexiones
+# Android: compilación y conexiones
 
-## Firma de actualizaciones
+El contenedor Capacitor usa el mismo WorkSpace.html. El identificador de aplicación es
+`com.kathware.workspace.clean` y el código de versión es 25. Para actualizar una
+instalación existente deben coincidir el identificador y el certificado de firma.
+Si la instalación anterior usa otra identidad, esta APK no la actualizará.
 
-Android exige el mismo identificador de aplicación y certificado para actualizar una instalación. El código de versión debe aumentar. Las revisiones 18 y 19 se firmaron con claves de depuración diferentes. La primera instalación firmada con la nueva clave requerirá desinstalar la revisión 19. Exportá el backup antes de hacerlo.
+## GitHub Actions
 
-El flujo privado de publicación requiere un secreto de repositorio de GitHub Actions llamado `WORKSPACE_SIGNING_PASSWORD` (al menos 16 caracteres). Elegí una contraseña aleatoria en tu gestor de contraseñas y guardala allí. En GitHub: Settings → Secrets and variables → Actions → New repository secret. No publiques la contraseña ni la agregues al HTML.
+El flujo `.github/workflows/android-release.yml` se ejecuta manualmente desde Actions. Usa WorkSpace.html y android-project/ de este repositorio.
 
-Con el secreto configurado, ejecutá nuevamente el flujo de Android. En el primer uso genera una clave de firma y guarda el archivo PKCS#12 cifrado en la rama privada `workspace-signing-key`. Las compilaciones posteriores reutilizan esa misma clave. El flujo necesita permiso de escritura de contenidos para crear la rama. Conservá una copia segura del archivo cifrado y la contraseña; no borres ni reemplaces la rama. Si perdés la clave, no podrás actualizar instalaciones firmadas con ella.
+Configuración de Actions:
 
-No publiques esa rama ni el secreto. El motor HTML público no contiene material de firma.
+- Variable `WORKSPACE_DROPBOX_APP_KEY`: App key público de Dropbox.
+- Secreto `WORKSPACE_SIGNING_PASSWORD`: contraseña del almacén de firma.
+- Secreto `WORKSPACE_SIGNING_KEYSTORE_B64`: archivo PKCS#12 de firma codificado en Base64. Debe contener el alias `workspace`, con la misma contraseña para el almacén y la clave.
 
-## Claves de IA en Android
+Usá el almacén de firma persistente de las versiones anteriores si querés actualizarlas.
+Si todavía no existe, generá uno una sola vez con keytool, usando la contraseña del
+gestor. Guardá el archivo y una copia de seguridad en un lugar privado. No subas
+el archivo al repositorio ni lo incluyas en exportaciones de Workspace.
 
-En el asistente, abrí Proveedor y clave de IA → Clave guardada en Android. Ingresá la clave y elegí Guardar clave en este dispositivo. Workspace la recupera al abrir el asistente. Podés eliminarla en el mismo menú. Android cifra el valor con una clave de Android Keystore; el valor no se incluye en exportaciones. Al desinstalar se pierde el almacenamiento local. En el navegador sigue disponible la bóveda con contraseña.
+En Windows, para generar uno nuevo si no hay una firma previa:
+
+    keytool -genkeypair -alias workspace -keyalg RSA -keysize 4096 -validity 10000 -storetype PKCS12 -keystore workspace.p12
+
+Para copiar su contenido codificado directamente al portapapeles:
+
+    [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path .\workspace.p12))) | Set-Clipboard
+
+Pegalo como valor del secreto de Actions y limpiá el portapapeles después. No lo
+pegues en el chat. El flujo necesita ambos secretos; la contraseña sola no contiene
+la clave privada.
+
+## Compilar localmente
+
+Requiere Node 24, JDK 21, Android SDK 36 y Gradle descargable. Desde
+android-project, ejecutá npm ci, npm run android:sync y
+python scripts/configure-release.py. Definí WORKSPACE_DROPBOX_APP_KEY como variable
+de entorno antes de configurar. Para firmar, definí WORKSPACE_SIGNING_FILE con la ruta
+del almacén y WORKSPACE_SIGNING_PASSWORD con su contraseña. Luego ejecutá
+gradlew assembleRelease desde android/. La salida está en
+android/app/build/outputs/apk/release/app-release.apk.
 
 ## Dropbox
 
-Quien distribuye Workspace registra una aplicación en la consola de Dropbox, elige Scoped access y App folder, y habilita los permisos de archivos necesarios para leer y escribir el backup. Copia el App key público. Para el flujo Android se configura como variable de repositorio `WORKSPACE_DROPBOX_APP_KEY` en Settings → Secrets and variables → Actions → Variables. Volvé a ejecutar la compilación después de configurarla. Nunca ingreses el App secret en Workspace.
-
-En la app: Configuración → Conexiones y APIs → Sincronización con Dropbox → Conectar cuenta de Dropbox. Iniciá sesión y autorizá los permisos. En Android la versión actual pide copiar el código de autorización mostrado por Dropbox y pegarlo en Workspace; luego elegí Completar conexión. Si activaste Recordar conexión, se guarda cifrada en el dispositivo. Podés enviar o descargar y revisar el backup desde esa sección. Si Dropbox limita la app a cuentas de desarrollo, el propietario debe solicitar acceso de producción para otros usuarios.
-
-La autorización en un sitio HTTPS usa una URL de retorno exacta que debe registrarse en Dropbox. Una distribución web puede definir `globalThis.WS_DROPBOX_APP_KEY` con el App key público.
+En Android, la autorización se abre en el navegador del sistema. Copiá el código
+que muestra Dropbox y completá la conexión desde Workspace. En el HTML web,
+configurá una URL HTTPS de retorno exacta en Dropbox para el regreso automático;
+en un archivo local se usa el código de autorización cuando el navegador lo permite.
+Cada instalación autoriza su propia cuenta. Los datos de conexión se guardan
+mediante Android Keystore o la bóveda web opcional. La sincronización detiene
+la subida si detecta un conflicto de versiones.
