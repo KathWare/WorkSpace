@@ -1,5 +1,9 @@
 # KathWare Workspace
 
+# Revisión 26: Android
+
+La app Android incluye avisos locales para campos de fecha y usa la misma interfaz HTML. En Configuración → Avisos de fechas en Android, solicitá el permiso y elegí sección, campo y anticipación. Android puede retrasar los avisos. Dropbox usa la clave pública de la aplicación registrada; cada persona autoriza su propia cuenta.
+
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
 **Versión pública actual: 1.4.0 RC 8.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.

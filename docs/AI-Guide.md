@@ -1,5 +1,9 @@
 ## Revisión 25: contexto y solicitudes
 
+## Revisión 26: entrada y validación
+
+Usá el campo principal para buscar o enviar una solicitud. Una respuesta puede ser Markdown o una propuesta SQL editable: revisá las tablas y la vista previa antes de aplicar cambios. La auditoría del código público utiliza secciones delimitadas por comentarios y ejemplos ficticios. Los hallazgos de IA son propuestas; revisá la evidencia y las pruebas. Un issue se prepara para revisión en GitHub y no se publica automáticamente. No incluyas datos privados en el objetivo de auditoría.
+
 El campo común permite enviar o guardar una solicitud. Las solicitudes pendientes, enviadas o archivadas se administran en la sección Solicitudes de IA. Revisá el contexto autorizado y la propuesta antes de aplicar cambios. No envíes claves ni datos ajenos al pedido. El historial local no implica entrenamiento automático del proveedor.
 
 # Guía para asistentes de IA y autores de configuraciones

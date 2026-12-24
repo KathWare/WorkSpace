@@ -1,5 +1,9 @@
 # Contrato de configuración del motor
 
+## Revisión 26: integración Android
+
+La programación de avisos usa Capacitor Local Notifications y permisos Android. El HTML conserva reglas locales de avisos y referencias a campos de fecha. No se requiere permiso de alarmas exactas. La clave pública de Dropbox se incorpora en el paquete Android durante la compilación; los tokens de cada cuenta quedan fuera de las exportaciones.
+
 Referencia de integración para 1.4.0 RC 8, revisión 25. La implementación autoritativa es [WorkSpace.html](../WorkSpace.html), en particular Declarative.validate, Declarative.run y el analizador SQL de reglas. El [catálogo](../engine-schema.json) enumera tipos y operaciones; no es un JSON Schema formal ni sustituye la validación del motor.
 
 ## Paquetes e identidades

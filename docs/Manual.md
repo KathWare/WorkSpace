@@ -1,5 +1,11 @@
 ## Revisión 25: uso de la interfaz
 
+## Revisión 26: avisos Android
+
+En Configuración → Avisos de fechas en Android, activá el permiso y agregá un aviso eligiendo sección, campo de fecha y anticipación. Una fecha sin hora se programa a las 09:00 locales. Al editar o archivar un registro se actualizan sus avisos. Android puede retrasarlos; revisá los permisos del sistema si no aparecen. En el navegador la página debe seguir abierta.
+
+En Configuración → Sincronización con Dropbox, elegí Conectar cuenta de Dropbox, autorizá la aplicación y completá el código que muestra Dropbox. La conexión se guarda en el dispositivo si elegís recordarla. El backup no incluye tokens.
+
 Elegí la sección en el selector superior para ver sus elementos. Para administrar reglas, campos, tipos de campo y clasificaciones, elegí el tipo de registro correspondiente. El campo común ofrece **Guardar borrador**, **Enviar solicitud**, **Guardar solicitud** y **Buscar**. El borrador queda en la sección actual; la solicitud pendiente queda en Solicitudes de IA. Desde allí se puede consultar el historial y cambiar su estado. El código generado es de solo lectura; las notas Markdown se editan por registro.
 
 ## Consultas, aprendizaje y modo de desarrollo

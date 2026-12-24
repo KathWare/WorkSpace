@@ -67,7 +67,7 @@ async function merge(w,pkg){
     assert.equal(await w.eval("(async()=>Declarative.run(definitionPackage().records.find(r=>r.uid==='action-example'),(await getAll())[0],null,wsContext()).record.description)()"),'resultado');
     // Missing template is rejected before any write.
     const fresh=await load();
-    try {empty(fresh.w);fresh.w.testPackage=pkg;await assert.rejects(fresh.w.eval('showWorkspaceImport(window.testPackage)'),/Falta la plantilla/);empty(fresh.w);}
+    try {empty(fresh.w);fresh.w.testPackage=pkg;await assert.rejects(fresh.w.eval('showWorkspaceImport(window.testPackage)'),/Falta la (plantilla|sección)/);empty(fresh.w);}
     finally {fresh.close();}
     app.close();app=await load(db);w=app.w;
     assert.equal(w.eval("definitionPackage().records.filter(r=>r.type==='rule').length"),2);

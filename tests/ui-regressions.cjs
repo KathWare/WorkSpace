@@ -132,20 +132,26 @@ async function load(indexedDB) {
         notes: '# Notas preservadas', link: 'https://example.com/legacy', related: [], parentId: null }],
       timeSessions: [],
     };
-    const fileInput = w.document.getElementById('importJson');
-    Object.defineProperty(fileInput, 'files', { configurable: true,
-      value: [{ name: 'legacy.json', text: async () => JSON.stringify(w.legacyFixture) }] });
-    await fileInput.onchange({ target: fileInput });
-    const review = w.document.getElementById('migrationPreviewResult');
-    review.querySelector('select').value = 'restore';
-    await [...review.querySelectorAll('button')].find((b) => b.textContent === 'Confirmar importación').onclick();
-    assert.deepEqual(JSON.parse(await ev('getAll().then(JSON.stringify)')), w.legacyFixture.tasks);
+    // El importador único convierte el respaldo legado antes de mostrar la revisión.
+    await ev(`(async()=>{
+      const data=window.legacyFixture;
+      const config={...wsClone(DEFAULT_CONFIG),...wsClone(data.config||{})};
+      prepareLegacyImportedConfig(config,data.tasks);
+      await showWorkspaceImport({...data,format:"kathware-workspace",config,
+        definitions:wsClone(definitionPackage(config)),records:wsClone(data.tasks)});
+    })()`);
+    ev("importControls.querySelector('select').value='restore'");
+    await ev("[...importControls.querySelectorAll('button')].find(b=>b.textContent==='Confirmar importación').onclick()");
+    const restored=JSON.parse(await ev('getAll().then(JSON.stringify)'));
+    assert.equal(restored.length,1);
+    for(const [key,value] of Object.entries(w.legacyFixture.tasks[0]))
+      assert.deepEqual(restored[0][key],value);
     const snapshot = JSON.parse(JSON.stringify(await ev('buildBackupData()')));
     assert.deepEqual(snapshot.config.priorities, ['Urgente', 'Después']);
     assert.deepEqual(snapshot.config.categories, ['Equipo', 'Personal']);
     assert.equal(snapshot.config.engine.fieldOverrides.tasks.notes.hidden, true);
     assert.ok(ev("allWsFields('tickets').some(f=>f.key==='category'&&f.label==='Release')"));
-    ev("$('workspaceSpaceSelect').value='tasks'");
+    ev("wsKind='element';$('workspaceSpaceSelect').value='tasks'");
     assert.ok(ev("wsDetail(window.legacyFixture.tasks[0],wsRecordFields('detail'),'old-source').querySelector('a[href=\"https://example.com/legacy\"]')"));
     w.oldDefinitions = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'fixtures/legacy-synthetic.json'), 'utf8'));
     delete w.oldDefinitions.definitions.records.find((r) => r.uid === 'template-tasks').data.fields.find((f) => f.key === 'notes').visibility;

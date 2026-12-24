@@ -1,5 +1,12 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 26
+
+- Integra notificaciones locales de Capacitor en Android y restaura el icono de KathWare WorkSpace.
+- Corrige la importación de paquetes de definiciones y la reconstrucción de secciones de respaldos antiguos.
+- Actualiza la documentación y las pruebas sintéticas de importación, visibilidad y numeración.
+- La compilación firmada requiere el almacén persistente y su contraseña correspondiente.
+
 ## 1.4.0 RC 8 · revisión 25
 
 - Selector de sección en la parte superior y elementos como vista inicial.

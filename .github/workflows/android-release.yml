@@ -23,11 +23,16 @@ jobs:
           packages: 'platform-tools'
       - name: Instalar SDK
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Verificar motor con datos ficticios
+        run: |
+          npm ci --prefix tests
+          npm test --prefix tests
       - name: Preparar HTML y configuración
         working-directory: android-project
         env:
           WORKSPACE_DROPBOX_APP_KEY: ${{ vars.WORKSPACE_DROPBOX_APP_KEY }}
         run: |
+          test -n "$WORKSPACE_DROPBOX_APP_KEY" || { echo 'Falta la clave pública de la aplicación Dropbox.'; exit 1; }
           npm ci
           npm run android:sync
           python3 scripts/configure-release.py
@@ -43,10 +48,11 @@ jobs:
           export WORKSPACE_SIGNING_FILE="$RUNNER_TEMP/workspace.p12"
           trap 'rm -f "$WORKSPACE_SIGNING_FILE"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$WORKSPACE_SIGNING_FILE"
+          keytool -list -keystore "$WORKSPACE_SIGNING_FILE" -storetype PKCS12 -storepass:env WORKSPACE_SIGNING_PASSWORD -alias workspace > /dev/null || { echo 'El almacén y la contraseña de firma no coinciden.'; exit 1; }
           bash gradlew assembleRelease
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: KathWare-WorkSpace-rev25-Android
+          name: KathWare-WorkSpace-rev26-Android
           path: android-project/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error

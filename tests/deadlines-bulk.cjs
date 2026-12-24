@@ -82,6 +82,7 @@ const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(
     eq(emptyDates, ["", "", ""]);
     console.log("PASS cambiar otra propiedad conserva vencimiento explícito y ciclo ya asignado");
 
+    await ev("wsTransaction([],appConfig)");
     w.otherRows = ["one", "two"].map((id) => ({ id, uid: id, type: "element", templateId: "other",
       title: "Registro " + id, expires: "2026-12-20T18:00:00-03:00", done: true, count: 5,
       tags: ["A"], description: "No modificar", related: [], notes: "Notas históricas" }));

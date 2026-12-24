@@ -3,14 +3,17 @@
   "version": "1.4.0-rc.8",
   "private": true,
   "description": "Contenedor Android de KathWare Workspace",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "web:prepare": "node scripts/prepare-web.mjs",
     "android:sync": "npm run web:prepare && cap sync android"
   },
   "dependencies": {
     "@capacitor/android": "8.7.1",
-    "@capacitor/core": "8.7.1"
+    "@capacitor/core": "8.7.1",
+    "@capacitor/local-notifications": "8.3.2"
   },
   "devDependencies": {
     "@capacitor/cli": "8.7.1"
