@@ -7,7 +7,7 @@
     "sha256": "be0176f0f1e2eada67acf8ada033861ad5ee9aab13559206a24084fce91c5755"
   },
   "android": {
-    "path": "releases/WorkSpace-rev28.apk",
+    "path": "releases/WorkSpace.apk",
     "applicationId": "com.kathware.workspace.clean",
     "versionCode": 28,
     "versionName": "1.4.0-rc.8-rev28",

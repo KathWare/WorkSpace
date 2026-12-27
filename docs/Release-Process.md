@@ -2,8 +2,7 @@
 
 Cada revisión que Katherine recibe para probar debe estar en `main`, incluso si
 todavía tiene errores. El estado de candidata o prueba se documenta por separado.
-Una rama de trabajo puede servir durante el desarrollo; la entrega no termina
-hasta que el código y los archivos distribuidos estén en main.
+Trabajar sobre main en commits incrementales. No abrir ramas por cada revisión mientras el proyecto siga en pruebas.
 
 ## Antes de entregar
 
@@ -14,8 +13,7 @@ hasta que el código y los archivos distribuidos estén en main.
 4. Actualizar README, version.md, manuales afectados, catálogo, ejemplos y pruebas.
 5. Validar con fixtures ficticios y declarar por separado las comprobaciones hechas
    y las que requieren el teléfono, conexiones reales o lector de pantalla.
-6. Guardar la APK pública en releases/ y un manifiesto de entrega con sus hashes y
-   el hash del HTML. Las configuraciones y registros personales se guardan fuera
+6. Sustituir releases/WorkSpace.apk y releases/manifest.json con los nuevos bytes y hashes, conservando los anteriores en el historial de Git. Las configuraciones y registros personales se guardan fuera
    del repositorio público.
 7. Incorporar los cambios a main y verificar por lectura desde GitHub que los
    archivos publicados coinciden con los entregados. Después avisar a Katherine.
@@ -48,7 +46,10 @@ Sustituye para pruebas a la revisión 27 de main (`9c809337722be953b37e3ce269113
 El lote por tipo funcionaba desde SQL, pero el asistente perdía la selección de
 definiciones y exigía estructuras completas para un cambio parcial de título.
 Se corrige el recorrido y se agrega una regresión con selección de 123 secciones,
-respuesta simulada, revisión, aprobación, aplicación y reapertura. La revisión 27
-y sus artefactos se conservan. La APK 28 mantiene identidad, firma y origen web;
+respuesta simulada, revisión, aprobación, aplicación y reapertura. La revisión 27 y sus artefactos se conservan en el commit histórico. La APK 28 mantiene identidad, firma y origen web;
 el HTML entregado es el mismo que el publicado en main. Los límites físicos se
 registran en [Testing-rev28.md](Testing-rev28.md).
+
+## Nombres fijos de entrega — 27/12/2026
+
+La revisión 28 no cambia de código ni firma. Se conserva como `releases/WorkSpace.apk` junto a `releases/manifest.json`. Los artefactos anteriores se recuperan desde el [commit previo a la reorganización](https://github.com/KathWare/WorkSpace/tree/2d520959d2603aa57085fce875c5c6642ccb0138), sin reescribir main. Las pruebas de regresión y el changelog siguen presentes.

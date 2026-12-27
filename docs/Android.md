@@ -5,11 +5,11 @@ El contenedor Capacitor usa el mismo WorkSpace.html que la versión para navegad
 La APK de prueba distribuida desde la revisión 26 usa
 `com.kathware.workspace.clean`; la revisión 28 conserva ese identificador y su
 certificado. Para actualizar una instalación deben coincidir ambas identidades.
-El appId histórico de Capacitor y los paquetes de la rama android-capacitor no
+El appId histórico de Capacitor y los paquetes de desarrollo históricos no
 sustituyen la comprobación del manifiesto de la APK distribuida.
 
-- [APK de la revisión 28](../releases/WorkSpace-rev28.apk?raw=true).
-- [Versiones y hashes de la entrega](../releases/rev28.json).
+- [APK de la revisión 28](../releases/WorkSpace.apk?raw=true).
+- [Versiones y hashes de la entrega](../releases/manifest.json).
 - [Pruebas de esta revisión](Testing-rev28.md).
 
 Instalá la APK nueva sobre la anterior. Conservá el origen WebView, IndexedDB y

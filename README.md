@@ -7,7 +7,7 @@ Corrige la validación de solicitudes de IA sobre secciones seleccionadas: renom
 - [Guía para IA](docs/AI-Guide.md)
 - [Pruebas y límites de la entrega](docs/Testing-rev28.md)
 - [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
-- [APK de Android 28](releases/WorkSpace-rev28.apk?raw=true) · [Hashes de la entrega](releases/rev28.json).
+- [APK de Android 28](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
 - [Ejemplo: renombrar secciones seleccionadas](examples/rev28-rename-sections.json) · [SQL local](examples/rev28-local.sql).
 - [Proceso de publicación y retrocesos](docs/Release-Process.md).
 
@@ -137,3 +137,5 @@ Dropbox requiere que quien distribuya la app registre una aplicación en Dropbox
 Consultá [la guía de Android](docs/Android.md) para configurar la firma permanente, guardar claves de IA con Android Keystore y conectar Dropbox. La firma y la clave de aplicación de Dropbox se configuran al distribuir el APK.
 
 Para recordar claves en un navegador, consultá [la guía del navegador](docs/Browser.md).
+
+Los binarios de entregas anteriores se conservan por commit. El nombre de descarga es fijo; la revisión y los hashes constan en el manifiesto.
