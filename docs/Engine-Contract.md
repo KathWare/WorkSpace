@@ -1,3 +1,9 @@
+## Revisión 33: destino y estado de sincronización
+
+El botón Sincronizar coordina Local (archivo JSON), Dropbox o Ambos. workspaceSyncSettings conserva destination (local/dropbox/both) y automatic en config de IndexedDB; workspaceStorageMode y dropboxAuto se mantienen para compatibilidad. Estas preferencias, el estado local de sincronización y las conexiones no se exportan ni cambian el contrato SQL de IA. Ningún modo elimina la base interna del dispositivo.
+
+La revisión de Dropbox se vincula después de importar o confirmar explícitamente reemplazar la revisión descargada. La subida conserva update con revisión exacta; el conflicto bloquea el automático y se recuerda por cuenta. Las fechas de éxito se actualizan solo después de escritura confirmada. Detalles y migración en [Sync-rev33.md](Sync-rev33.md).
+
 ## Revisión 32: explicación y propuesta son estados distintos
 
 Cuando el pedido solicita cambios y el contexto es suficiente, devolvé SQL concreto en sql además del resumen o answerMarkdown. Explicar que se puede hacer un parche no constituye ese parche. Si falta información esencial, indicá exactamente cuál y dejá sql vacío. No sustituyas SQL por plan, operations ni el backup.

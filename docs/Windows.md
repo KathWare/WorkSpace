@@ -1,6 +1,8 @@
-# WorkSpace para Windows
+# Windows: instalación y compilación
 
-La entrega nativa 32 incorpora el HTML 32: corrección de respuestas sin SQL, backup local, perfiles, contrato visual/SQL y comentarios KWComment. El contenedor se actualiza a 1.4.32 y el flujo de GitHub Actions prepara EXE/MSI con el mismo HTML que la APK 32. El resultado exitoso del runner se conserva en [Testing-rev32-native.md](Testing-rev32-native.md); la candidata se publica en [Releases 32](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
+La revisión 33 prepara WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Cambia la sincronización, conserva la identidad y el perfil local y deja nombres de descarga fijos para reemplazar archivos existentes en Dropbox. [Sincronización](Sync-rev33.md) · [Pruebas 33](Testing-rev33.md).
+
+## Historial de la revisión 32
 
 ## Resultado Windows publicado
 

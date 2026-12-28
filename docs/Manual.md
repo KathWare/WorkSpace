@@ -1,3 +1,13 @@
+## Revisión 33: Sincronizar en Local, Dropbox o Ambos
+
+El botón principal **Sincronizar** guarda en el destino que elegís en **Configuración → Sincronización**: **Local (archivo JSON)**, **Dropbox** o **Local y Dropbox**. Dropbox solo no genera un archivo local; la base interna sigue en el dispositivo para trabajar. El destino y **Sincronizar automáticamente mientras la app esté abierta** se recuerdan en cada dispositivo. Las opciones de conexión, revisión y archivo local también están en Configuración.
+
+Junto al botón se anuncia el progreso y el resultado, con las fechas del último guardado local y Dropbox confirmados. Cancelar, fallar o preparar una descarga no se informa como un archivo guardado. En Ambos se comunica el resultado de cada destino. El automático local solo usa un archivo ya autorizado; no abre selectores ni pide permisos. En las apps nativas se elige el documento al pulsar Sincronizar; Dropbox puede guardarse automáticamente mientras el JSON local queda pendiente.
+
+Si aparece **Hay otra versión en Dropbox**, abrí **Configuración → Sincronización → Opciones de sincronización → Descargar y revisar backup de Dropbox**. Podés combinar o restaurar mediante el importador; la revisión se vincula al confirmar una importación exitosa. También podés marcar la casilla para conservar tu copia local y reemplazar la revisión descargada. Si Dropbox cambia mientras revisás, el reemplazo se bloquea de nuevo. No se sobrescribe una revisión desconocida. La descarga usa GET sin cuerpo; ante un error se muestra el código y la referencia disponible.
+
+Los instaladores de Windows publicados se llaman **WorkSpace.exe** y **WorkSpace.msi**, sin número de revisión en el nombre. El tag y la versión interna conservan el historial. [Detalles de sincronización](https://github.com/KathWare/WorkSpace/blob/main/docs/Sync-rev33.md).
+
 ## Revisión 32: respuestas de IA sin propuesta SQL
 
 Una explicación de la IA puede responder al pedido sin contener todavía una propuesta aplicable. WorkSpace muestra **sin propuesta SQL**, mantiene deshabilitado **Validar y ver cambios** y no habilita la aprobación. Esto no significa que esté leyendo un archivo de backup: la API y el estado interno usan JSON como formato técnico, mientras el contexto y las operaciones de IA usan SQL interno.

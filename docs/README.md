@@ -1,13 +1,13 @@
 # Documentación de Workspace
 
-HTML vigente: **1.4.0 RC 8 · revisión 32**, candidata en pruebas. Editor visual, SQL para desarrollo/IA y perfiles separados, conservando el backup local de la revisión 30.
-La 31 se entregó solo como HTML; la 32 corrige la validación de explicaciones sin SQL. Por nuevo pedido de Katherine se publicaron Android y Windows 32 con el mismo motor; cada plataforma tiene su versión, hash y evidencias. [Compilaciones nativas](Testing-rev32-native.md).
+HTML vigente: **1.4.0 RC 8 · revisión 33**, candidata en pruebas. Editor visual, SQL para desarrollo/IA y perfiles separados, conservando el backup local de la revisión 30.
+La 33 unifica Sincronizar con destinos Local/Dropbox/Ambos y corrige descarga, revisión y estado. [Uso](Sync-rev33.md) · [Compilaciones y pruebas](Testing-rev33.md).
 
 - [Manual de uso y reglas](Manual.md): interfaz, SQL y simulador.
 - [Contrato del motor](Engine-Contract.md): formato e identidades para integraciones.
 - [Guía para IA](AI-Guide.md): instrucciones y uso del asistente opcional.
-- [Android y actualización](Android.md) · [APK 32](../releases/WorkSpace.apk?raw=true).
-- [Windows y Tauri 2](Windows.md) · [Instaladores en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
+- [Android y actualización](Android.md) · [APK 33](../releases/WorkSpace.apk?raw=true).
+- [Windows y Tauri 2](Windows.md) · [Instaladores en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev33).
 - [Integración iOS](iOS.md): motor, puente nativo, compilación y pruebas pendientes.
 - [Pruebas de la revisión 29 y cobertura del pedido](Testing-rev29.md) · [Hashes de la entrega](../releases/manifest.json).
 - [Pruebas de la revisión 30: destino y fecha del backup](Testing-rev30.md).

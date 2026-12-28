@@ -1,5 +1,16 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 33
+
+28/12/2026. Candidata en pruebas. Sustituye la 32 con un único botón Sincronizar y preferencias Local (JSON), Dropbox o Ambos dentro de Configuración. No se borran datos ni se migra su identidad.
+
+- Dropbox solo no genera un archivo local; Ambos informa resultados individuales. La base interna local permanece en todos los casos. Destino y automático se recuerdan fuera del backup portable, conservando la conducta real de los modos previos.
+- Estados y fechas confirmadas vuelven a la región accesible del botón; se conserva el resultado al reabrir. Se distinguen fallo, cancelación y descarga sin confirmación de escritura.
+- Descarga Dropbox mediante GET, sin cuerpo ni Content-Type de subida. El HTTP 400 conserva su referencia de petición sin exponer tokens. La causa de un error real se comprueba en el dispositivo, no se inventa a partir de una simulación.
+- Conflicto persistente por cuenta. Revisar no habilita sobrescribir: la importación confirmada vincula automáticamente la revisión, o la persona elige explícitamente conservar su copia local. Se usa update con revisión exacta; un cambio remoto posterior bloquea de nuevo.
+- Automático local solo con archivo ya autorizado; sin selectores ni permisos nuevos. En contenedores nativos puede quedar pendiente el archivo local mientras Dropbox se guarda. Se conservan cancelación, concurrencia y fechas previas ante errores.
+- Windows publica WorkSpace.exe y WorkSpace.msi con nombre de candidata WorkSpace; el tag y las versiones internas mantienen el historial. Android 33 conserva identidad y firma. [Contrato, migración y referencias](docs/Sync-rev33.md) · [Pruebas y compilaciones](docs/Testing-rev33.md).
+
 ## 1.4.0 RC 8 · revisión 32
 
 28/12/2026. Candidata en pruebas. Corrige el error «Unexpected end of JSON input» de la 31: una respuesta conversacional sin SQL dejaba disponible Validar con el borrador vacío. No hubo una lectura de un archivo de backup en ese recorrido.

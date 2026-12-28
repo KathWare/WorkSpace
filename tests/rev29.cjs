@@ -43,7 +43,8 @@ async function open(app,text,ids=null,provider='gemini'){
     assert.equal(w.wsExperience.current(),'user');assert.equal(w.wsCloudSync.mode,'local');assert.deepEqual(app.net.calls,[]);
     assert.equal(w.document.getElementById('wsSectionHeading').tagName,'H2');
     assert.ok(w.document.getElementById('workspaceSpaceSelect').closest('section[aria-labelledby="wsSectionHeading"]'));
-    assert.equal(w.document.getElementById('saveBackup').hidden,true);
+    // KWComment La revisión 33 conserva un único botón Sincronizar también en modo local.
+    assert.equal(w.document.getElementById('saveBackup').hidden,false);
     w.document.getElementById('wsSkipRecords').click();assert.equal(w.document.activeElement.id,'workspaceEmptyTitle');
     await assert.rejects(w.wsCloudSync.sync(),/modo local/);
     assert.equal(w.document.getElementById('wsExportHeading').tagName,'H3');assert.equal(w.document.getElementById('wsImportHeading').tagName,'H3');

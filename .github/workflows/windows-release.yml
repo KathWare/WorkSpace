@@ -93,8 +93,10 @@ jobs:
           foreach ($file in $files) {
             $signature = Get-AuthenticodeSignature $file.FullName
             if ($env:EXPECT_SIGNED -eq 'true' -and $signature.Status -ne 'Valid') { throw "Firma Windows inválida: $($file.Name)" }
-            Copy-Item $file.FullName release-output
-            $records += @{name=$file.Name;sha256=(Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower();signatureStatus=$signature.Status.ToString()}
+            # KWComment Nombres públicos estables para reemplazar el mismo archivo en Dropbox sin renombrarlo.
+            $assetName = if ($file.Extension -eq '.exe') { 'WorkSpace.exe' } else { 'WorkSpace.msi' }
+            Copy-Item $file.FullName (Join-Path release-output $assetName)
+            $records += @{name=$assetName;sourceName=$file.Name;sha256=(Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower();signatureStatus=$signature.Status.ToString()}
           }
           Copy-Item WorkSpace.html,releases/WorkSpace.apk,releases/manifest.json,desktop-project/src-tauri/Cargo.lock release-output
           Copy-Item desktop-project/dist/source-manifest.json release-output/windows-source.json
@@ -120,7 +122,7 @@ jobs:
             const signed = manifest.installers.every(x=>x.signatureStatus==='Valid');
             const body = [
               'Candidata de prueba: WorkSpace '+manifest.engineVersion+'.',
-              'Windows x64: instalador EXE por usuario y MSI. Android: WorkSpace.apk. Navegador: WorkSpace.html.',
+              'Windows x64: WorkSpace.exe por usuario y WorkSpace.msi. Android: WorkSpace.apk. Navegador: WorkSpace.html. Los nombres de archivo se conservan entre revisiones.',
               'Los tres paquetes usan el mismo HTML. El instalador incorpora la aplicación; no requiere instalar Rust, Node.js ni Visual Studio.',
               signed ? 'Instaladores con firma Authenticode válida según el runner Windows.' : '**Instaladores de prueba sin firma Authenticode de confianza. Windows puede mostrar una advertencia de editor desconocido o SmartScreen.**',
               'Pendientes de uso real: NVDA/TalkBack, actualización sobre una instalación anterior, notificaciones y conexión real con Dropbox.',
@@ -133,7 +135,7 @@ jobs:
             const releases = (await github.rest.repos.listReleases({owner,repo,per_page:100})).data;
             let release = releases.find(x=>x.tag_name===tag);
             if (release && release.target_commitish!==context.sha) throw Error('La versión ya pertenece a otro commit; no se reescribirá su historial.');
-            if (!release) release = (await github.rest.repos.createRelease({owner,repo,tag_name:tag,target_commitish:context.sha,name:'WorkSpace '+manifest.engineVersion,body,draft:true,prerelease:true})).data;
+            if (!release) release = (await github.rest.repos.createRelease({owner,repo,tag_name:tag,target_commitish:context.sha,name:'WorkSpace',body,draft:true,prerelease:true})).data;
             for (const name of fs.readdirSync('release-output')) {
               const data = fs.readFileSync(path.join('release-output',name));
               const existing = release.assets.find(x=>x.name===name);

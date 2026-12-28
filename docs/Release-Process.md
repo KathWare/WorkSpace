@@ -1,3 +1,7 @@
+## Revisión 33
+
+La entrega conjunta conserva el mismo HTML en navegador/APK/Tauri y utiliza versionCode 33 y Tauri 1.4.33. En Releases, el nombre de la candidata es WorkSpace y los assets Windows son WorkSpace.exe y WorkSpace.msi; el tag de revisión conserva historial. No se renombran ni borran releases históricas. Al terminar se descargan los archivos publicados, se validan hashes y se copian los manifiestos reales del runner a releases/ mediante un commit documental con skip ci. [Pruebas](Testing-rev33.md).
+
 # Revisiones oficiales y retrocesos
 
 ## Alcance de las entregas según el pedido

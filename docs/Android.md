@@ -1,15 +1,15 @@
 # Android: compilación y conexiones
 
-La revisión vigente es **1.4.0 RC 8 · revisión 32**, con versionCode **32**. La revisión 32 corrige las respuestas de IA sin SQL y se compila para Android y Windows. La comparación verifica el HTML byte por byte y conserva la firma persistente. [Resultados nativos](Testing-rev32-native.md).
+La revisión vigente es **1.4.0 RC 8 · revisión 33**, con versionCode **33**. La revisión 33 unifica Sincronizar, permite elegir Local/Dropbox/Ambos y corrige la descarga y revisión Dropbox. La comparación verifica el HTML byte por byte y conserva la firma persistente. [Resultados nativos](Testing-rev33.md).
 La APK de prueba distribuida desde la revisión 26 usa
-`com.kathware.workspace.clean`; la revisión 32 conserva ese identificador y su
+`com.kathware.workspace.clean`; la revisión 33 conserva ese identificador y su
 certificado. Para actualizar una instalación deben coincidir ambas identidades.
 El appId histórico de Capacitor y los paquetes de desarrollo históricos no
 sustituyen la comprobación del manifiesto de la APK distribuida.
 
-- [APK de la revisión 32](../releases/WorkSpace.apk?raw=true).
+- [APK de la revisión 33](../releases/WorkSpace.apk?raw=true).
 - [Versiones y hashes de la entrega](../releases/manifest.json).
-- [Pruebas de esta revisión](Testing-rev32-native.md) · [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
+- [Pruebas de esta revisión](Testing-rev33.md) · [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev33).
 
 Instalá la APK nueva sobre la anterior. Conservá el origen WebView, IndexedDB y
 el almacén seguro para recuperar los datos y conexiones. Verificá la actualización
