@@ -10,6 +10,8 @@
 - Dropbox mantiene su estado independiente. JSONL y copias previas a importar no cambian el destino recordado ni la fecha; una descarga preparada tampoco se presenta como un guardado confirmado.
 - Manual integrado, documentación, catálogo y manifiesto actualizados; regresiones con archivos y permisos simulados. [Validación y límites](docs/Testing-rev30.md).
 - Entrega solo HTML por pedido de Katherine. APK y Windows permanecen en revisión 29 con sus bytes, hashes e identidades. La revisión 29 de Releases no se modifica; el commit omite el flujo automático de paquetes.
+- Criterio de distribución documentado el 28/12: los pedidos laborales se entregan como HTML en main y archivo descargable en la conversación; los personales incluyen Windows y Android. Se conserva un motor único y la versión real de cada paquete. Este ajuste documental no cambia el motor 30.
+- Evaluación iOS registrada en el [Roadmap](docs/Roadmap.md): prueba web con Safari/VoiceOver primero; Capacitor y distribución TestFlight requieren adaptación nativa y configuración Apple. No se genera ni se publica un paquete iOS en esta evaluación.
 
 ## 1.4.0 RC 8 · revisión 29
 

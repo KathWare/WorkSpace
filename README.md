@@ -4,6 +4,8 @@ Restaura el backup local que recuerda el archivo JSON y su ubicación, y muestra
 
 Entrega solicitada solo para navegador: [WorkSpace.html](WorkSpace.html?raw=true). Android y Windows siguen en la revisión 29; no se recompilan ni se sustituyen sus paquetes. [Validación de la revisión 30](docs/Testing-rev30.md).
 
+Criterio de futuras entregas: para el trabajo, HTML en GitHub y archivo descargable en la conversación; para uso personal, también Windows y Android. Se conserva un motor compartido. [Proceso de entrega](docs/Release-Process.md).
+
 ## Funciones incorporadas en la revisión 29
 
 Agrega modos Usuario, Completo y Desarrollador; backup JSON independiente de Dropbox; importación y exportación con encabezados separados; y contexto y propuestas de IA por SQL con KathWare ID. El historial conserva cambios y consumo, ofrece memoria opcional y exporta ejemplos aprobados para IA local.

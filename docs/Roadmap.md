@@ -11,6 +11,18 @@ La revisión 29 incorpora modos, backup local, SQL para IA, memoria y dataset de
 
 # Próximas versiones de WorkSpace
 
+## Evaluación iOS — 28/12/2026
+
+Consulta de viabilidad, sin implementar ni publicar un paquete iOS. Se propone empezar con el HTML servido por HTTPS en Safari y probarlo con VoiceOver; se puede agregar un acceso a la pantalla de inicio. La compatibilidad del guardado, la persistencia y los permisos debe comprobarse en el dispositivo; no se da por validada por funcionar en Android o Windows. No hace falta una membresía Apple para esta prueba web ni se publica un backup en el sitio.
+
+Para una app instalable se reutilizaría el mismo HTML con Capacitor. El proyecto actual incluye Capacitor 8.7.1, Android y el complemento Java WorkspaceSecureStore; no contiene plataforma ni puente iOS. Haría falta agregar la plataforma con una versión compatible, adaptar el almacenamiento seguro a Keychain, el selector de documentos, la autorización Dropbox y las notificaciones, y probar actualizaciones y persistencia de IndexedDB con identidad y origen estables. La complejidad se estima media por esas integraciones; no se promete un plazo.
+
+GitHub Actions puede compilar y firmar en un runner macOS con Xcode, sin instalar herramientas de desarrollo en la PC de uso. Para distribuir la beta mediante TestFlight se necesita la membresía Apple Developer Program (precio de referencia oficial consultado: USD 99 por año, con variaciones regionales), un registro de app, firma y acceso a App Store Connect. Cada build de TestFlight permite pruebas durante hasta 90 días; la primera beta externa requiere revisión. La persona que prueba instala TestFlight en su iPhone o iPad. Una cuenta gratuita permite pruebas personales mediante Xcode, pero no reemplaza el circuito TestFlight desde GitHub.
+
+Antes de una implementación: elegir prueba web o beta nativa y disponer de un iPhone/iPad para VoiceOver. No se contrata la membresía ni se crean certificados por esta consulta. Las fuentes oficiales revisadas son [Capacitor iOS v8](https://capacitorjs.com/docs/v8/ios), [firma en macOS de GitHub Actions](https://docs.github.com/en/actions/how-tos/deploy/deploy-to-third-party-platforms/sign-xcode-applications), [Apple Developer Program](https://developer.apple.com/programs/), [TestFlight](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview) y [webs como apps en iPhone](https://support.apple.com/guide/iphone/iphea86e5236/ios).
+
+## Integraciones previstas
+
 Decisiones del 24/12/2026. Estas integraciones están pendientes; la revisión 27 implementa backup en Dropbox con la app abierta.
 
 | Función | Complejidad estimada | Trabajo necesario |

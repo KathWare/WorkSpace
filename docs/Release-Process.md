@@ -1,8 +1,21 @@
 # Revisiones oficiales y retrocesos
 
+## Alcance de las entregas según el pedido
+
+Criterio acordado con Katherine el 28/12/2026:
+
+| Pedido | Entrega |
+| --- | --- |
+| Para el trabajo | Solo HTML: publicar en main y entregar el archivo WorkSpace.html descargable en la conversación. Un enlace raw de GitHub no sustituye el archivo, porque la descarga no le conserva o reemplaza correctamente el HTML. |
+| Personal | HTML compartido, APK Android e instaladores Windows publicados y verificados. |
+
+Una indicación explícita de alcance prevalece. Se mantiene un solo motor y no se abren ramas de producto para separar trabajo y uso personal. Si solo cambia HTML, los paquetes anteriores conservan sus bytes y sus revisiones; el manifiesto identifica la versión real de cada plataforma. La próxima entrega con paquetes vuelve a empaquetar el HTML compartido vigente. Evitar el flujo automático Windows en una entrega solo HTML, por ejemplo mediante `[skip ci]`. No ejecutar los flujos nativos hasta preparar una entrega que los incluya.
+
+La copia descargable de la conversación debe coincidir byte por byte y por SHA-256 con el HTML publicado. Mantener el nombre WorkSpace.html para que pueda sustituir el anterior; no incluir datos ni configuración privada. Los cambios solo de documentación no requieren subir la revisión del motor.
+
 ## Entrega solo HTML de la revisión 30
 
-El pedido vigente limita esta corrección al HTML; la prueba y actualización de los paquetes queda para después. Es una excepción explícita al empaquetado conjunto de abajo. `releases/manifest.json` identifica HTML 30 y conserva Android 29 con su hash de motor y APK, junto al enlace del manifiesto Windows 29. No se altera la candidata de GitHub Releases de la revisión 29 ni sus artefactos.
+El pedido vigente limita esta corrección al HTML; la prueba y actualización de los paquetes queda para después. La entrega corresponde al criterio de alcance de arriba. `releases/manifest.json` identifica HTML 30 y conserva Android 29 con su hash de motor y APK, junto al enlace del manifiesto Windows 29. No se altera la candidata de GitHub Releases de la revisión 29 ni sus artefactos.
 
 El commit de esta entrega incluye `[skip ci]` para que la publicación del HTML no dispare la compilación Windows por push. No se ejecutan manualmente los flujos nativos mientras las versiones estén separadas. Antes de una futura entrega conjunta se deben actualizar los contenedores y el manifiesto, compilar y verificar los hashes por plataforma. [Comportamiento de GitHub al omitir ejecuciones](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs).
 
@@ -15,13 +28,13 @@ Trabajar sobre main en commits incrementales. No abrir ramas por cada revisión 
 ## Antes de entregar
 
 1. Partir del main actual y conservar los cambios ajenos.
-2. Preparar una sola versión de WorkSpace.html para navegador y contenedor Android.
-3. Actualizar revisión visible, WORKSPACE_VERSION, versionCode y versionName. Mantener
+2. Preparar una sola versión de WorkSpace.html para las plataformas incluidas en el pedido y la copia descargable en la conversación.
+3. Actualizar revisión visible y WORKSPACE_VERSION cuando cambia el motor. Si se entrega Android, actualizar versionCode y versionName. Mantener
    applicationId y firma persistente para conservar la instalación y sus datos.
 4. Actualizar README, version.md, manuales afectados, catálogo, ejemplos y pruebas.
 5. Validar con fixtures ficticios y declarar por separado las comprobaciones hechas
    y las que requieren el teléfono, conexiones reales o lector de pantalla.
-6. Sustituir releases/WorkSpace.apk y releases/manifest.json con los nuevos bytes y hashes, conservando los anteriores en el historial de Git. Las configuraciones y registros personales se guardan fuera
+6. Actualizar releases/manifest.json con las versiones y hashes reales. Si se entrega Android, sustituir releases/WorkSpace.apk, conservando los anteriores en el historial de Git. Las configuraciones y registros personales se guardan fuera
    del repositorio público.
 7. Incorporar los cambios a main y verificar por lectura desde GitHub que los
    archivos publicados coinciden con los entregados. Después avisar a Katherine.
