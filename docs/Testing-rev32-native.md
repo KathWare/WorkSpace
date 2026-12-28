@@ -22,7 +22,7 @@ Compilación Gradle completa, firma persistente verificada con apksigner, identi
 
 ## Windows
 
-Contenedor Tauri 1.4.32, misma identidad, origen y upgradeCode MSI. GitHub Actions ejecuta las quince suites, compila EXE/MSI y verifica coincidencia del HTML, la versión de Android y el hash real de la APK. El resultado se documenta al finalizar la ejecución, con commit, hash y estado Authenticode real; la configuración del flujo no constituye una compilación terminada.
+Contenedor Tauri 1.4.32, misma identidad, origen y upgradeCode MSI. GitHub Actions ejecuta las quince suites, compila EXE/MSI y verifica coincidencia del HTML, la versión de Android y el hash real de la APK. El resultado verificado figura debajo, con commit, hash y estado Authenticode real.
 
 ## Entrega y límites
 
@@ -40,3 +40,16 @@ Las quince suites terminaron correctamente. El HTML empaquetado en Android y pre
 | WorkSpace.apk | 11edf7e0117006b5c56328df16e67f7bf160d631d628b2e5e70792df5fe5ad63 | 3521099 |
 
 Gradle assembleRelease: BUILD SUCCESSFUL. apksigner y aapt: firma, aplicación y revisión 32 correctas.
+
+## Resultado Windows publicado
+
+La [ejecución 52365794294](https://github.com/KathWare/WorkSpace/actions/runs/52365794294) terminó correctamente el 28/12/2026 sobre d67332c3ce7a6f4c8d3f9c1cf0423fa372b4d3b7. Pasaron las quince suites en Windows, la compilación Tauri y las verificaciones del HTML/APK. Se publicaron los diez archivos de [Releases 32](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32), incluida la guía iOS.
+
+| Instalador | SHA-256 | Authenticode |
+| --- | --- | --- |
+| WorkSpace_1.4.32_x64-setup.exe | 4668e150da3389d06d720a94f59499729da9f5a8feb86222c9638b1f9db897bf | NotSigned |
+| WorkSpace_1.4.32_x64_es-ES.msi | 9a6796f683406e5791f33412307e690a1a05a49c1326b0d3a2e509daef21410c | NotSigned |
+
+El HTML compartido coincide con el motor 32 del manifiesto. Windows no tenía certificado de firma configurado; puede mostrar editor desconocido o SmartScreen. Se conservan [manifiesto Windows](../releases/windows-manifest.json) y [origen del motor](../releases/windows-source.json) tal como salieron de la ejecución. Cargo.lock coincide byte por byte con el publicado. La compilación automatizada no sustituye las pruebas físicas de accesibilidad, actualización y conexiones.
+
+Se descargaron los diez archivos publicados y se comprobaron sus tamaños, los SHA-256 de GitHub y SHA256SUMS.txt. El HTML y la APK descargados coinciden byte por byte con los publicados en main.

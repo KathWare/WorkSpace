@@ -9,6 +9,7 @@
 - Quince suites, incluida la reproducción de explicación sin SQL con Gemini/OpenAI, parche SQL de una regla ficticia, descarte de borrador anterior y respuestas truncadas. [Evidencias](docs/Testing-rev32-native.md).
 - Android versionCode 32 con aplicación y certificado persistentes. Windows 1.4.32 con identidad, origen y upgradeCode conservados. HTML, APK y EXE/MSI se entregan por GitHub Releases con hashes y firma real documentados. La APK 31 preparada localmente se sustituye antes de publicarse; la candidata 29 anterior y el historial se conservan.
 - [Integración iOS](docs/iOS.md) documentada: motor común, puente Swift, Keychain, documentos, Dropbox, avisos, macOS y distribución. No hay proyecto iOS ni IPA generada.
+- Verificación final: [ejecución Windows 52365794294](https://github.com/KathWare/WorkSpace/actions/runs/52365794294) exitosa sobre d67332c3ce7a6f4c8d3f9c1cf0423fa372b4d3b7; quince suites en Windows, EXE/MSI publicados como NotSigned y los diez archivos de la candidata disponibles.
 - Se mantienen el backup, los perfiles y los comentarios KWComment. Se incorporan las actualizaciones de metodología de la otra conversación. No se declara actualizada la copia de Dropbox ni validado el uso físico con lectores de pantalla.
 
 ## 1.4.0 RC 8 · revisión 31 (solo HTML)

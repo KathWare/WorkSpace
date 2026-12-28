@@ -1,6 +1,6 @@
 # WorkSpace 1.4.0 RC 8 · revisión 32
 
-Entrega nativa 32 en preparación: APK Android compilada y verificada, y Windows EXE/MSI mediante GitHub Actions. Los paquetes comparten el HTML 32 sin modificarlo. [Compilaciones y evidencias](docs/Testing-rev32-native.md) · [Candidata en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32) · [Integración iOS documentada](docs/iOS.md).
+Entrega 32 publicada: APK Android, instaladores Windows EXE/MSI y HTML, con el mismo motor byte por byte. GitHub Actions terminó correctamente; los instaladores Windows de esta candidata están sin firma Authenticode. [Compilaciones y evidencias](docs/Testing-rev32-native.md) · [Candidata en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32) · [Integración iOS documentada](docs/iOS.md).
 
 La revisión 32 corrige la validación de respuestas de IA sin SQL y elimina borradores anteriores al iniciar otro envío. [Causa y pruebas del arreglo](docs/Testing-rev32-native.md).
 
@@ -32,8 +32,8 @@ Agrega modos Usuario, Completo y Desarrollador; backup JSON independiente de Dro
 - [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
 - [APK de Android 32](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
 - [Windows con Tauri 2](docs/Windows.md) · [Instaladores EXE/MSI en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
-- [Instalador EXE x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev32/WorkSpace_1.4.32_x64-setup.exe) · [Instalador MSI x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev32/WorkSpace_1.4.32_x64_es-ES.msi). El manifiesto Windows se actualiza después de verificar el runner.
-- [SQL por tablas y KathWare ID](examples/rev29-local.sql).
+- [Instalador EXE x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev32/WorkSpace_1.4.32_x64-setup.exe) · [Instalador MSI x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev32/WorkSpace_1.4.32_x64_es-ES.msi). [Manifiesto Windows verificado](releases/windows-manifest.json).
+- [SQL por tablas y KathWare ID](examples/rev29-local.sql) · [Ejemplo SQL de la revisión 32](examples/rev32-response.sql).
 - [Ejemplo: renombrar secciones seleccionadas](examples/rev28-rename-sections.json) · [SQL local](examples/rev28-local.sql).
 - [Proceso de publicación y retrocesos](docs/Release-Process.md).
 
@@ -49,7 +49,7 @@ El contenedor Tauri 2 usa el mismo HTML, WebView2 y un perfil local persistente.
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Motor y APK actuales: 1.4.0 RC 8 · revisión 32; contenedor Windows: 1.4.32.** El resultado de la compilación Windows se registra en las evidencias de entrega. Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Motor y APK actuales: 1.4.0 RC 8 · revisión 32; contenedor Windows: 1.4.32.** [Compilación Windows verificada](https://github.com/KathWare/WorkSpace/actions/runs/52365794294) y paquetes publicados en Releases. Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 

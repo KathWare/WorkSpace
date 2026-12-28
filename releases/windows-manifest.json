@@ -1,20 +1,20 @@
 {
-  "commit": "aed5007449e2b844a971c393486ac20830e41cb2",
-  "signingExpected": false,
-  "webSha256": "1adb63e5d0f188d2d37b4e356985493505537d3c67a4510c392869fe6a8cc8e3",
+  "windowsVersion": "1.4.32",
+  "commit": "d67332c3ce7a6f4c8d3f9c1cf0423fa372b4d3b7",
+  "engineVersion": "1.4.0-rc.8-rev32",
+  "webSha256": "8a4cf2dc7e919e542597be44e21f1d16bb5a0f5660cc16fbe27f33b50f33530b",
+  "revision": 32,
   "installers": [
     {
+      "sha256": "9a6796f683406e5791f33412307e690a1a05a49c1326b0d3a2e509daef21410c",
       "signatureStatus": "NotSigned",
-      "sha256": "cbf007f0bb5a7e30b7ffaa007f146b2eb7a0e5198ce5a3d74f982025f3770982",
-      "name": "WorkSpace_1.4.29_x64_es-ES.msi"
+      "name": "WorkSpace_1.4.32_x64_es-ES.msi"
     },
     {
+      "sha256": "4668e150da3389d06d720a94f59499729da9f5a8feb86222c9638b1f9db897bf",
       "signatureStatus": "NotSigned",
-      "sha256": "108096cd3c117e03efb58c72ab65c13fb9092d0273c4f0218a038842f06078e4",
-      "name": "WorkSpace_1.4.29_x64-setup.exe"
+      "name": "WorkSpace_1.4.32_x64-setup.exe"
     }
   ],
-  "windowsVersion": "1.4.29",
-  "engineVersion": "1.4.0-rc.8-rev29",
-  "revision": 29
+  "signingExpected": false
 }

@@ -1,6 +1,6 @@
-Revisión 32: se añaden los recorridos `KWComment WS:FUNCION syncProposalControls` y `KWComment WS:FUNCION prepareSqlRequest`. El primero bloquea la validación vacía; el segundo recupera un pedido sin enviarlo. La anotación y los recuentos siguientes describen la etapa original 31; la corrección funcional se valida por separado en [Testing-rev32-native.md](Testing-rev32-native.md).
-
 # Mapa del código de WorkSpace
+
+Revisión 32: se añaden los recorridos `KWComment WS:FUNCION syncProposalControls` y `KWComment WS:FUNCION prepareSqlRequest`. El primero bloquea la validación vacía; el segundo recupera un pedido sin enviarlo. La anotación y los recuentos siguientes describen la etapa original 31; la corrección funcional se valida por separado en [Testing-rev32-native.md](Testing-rev32-native.md).
 
 Revisión 31. Los comentarios están en el HTML original, sin separar ni duplicar el motor. Todos los comentarios empiezan con `KWComment`; buscá esa palabra para recorrerlos sin cambiar delimitadores. Para una parte concreta, usá `KWComment WS:INDICE`, `WS:MODULO`, `WS:FUNCION`, `WS:ESTADO`, `WS:ENLACE`, `WS:ESTILO` o `WS:INTERFAZ`. Se usan comentarios HTML, CSS y JavaScript según la sección.
 

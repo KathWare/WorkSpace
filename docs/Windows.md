@@ -1,6 +1,17 @@
 # WorkSpace para Windows
 
-La entrega nativa 32 incorpora el HTML 32: corrección de respuestas sin SQL, backup local, perfiles, contrato visual/SQL y comentarios KWComment. El contenedor se actualiza a 1.4.32 y el flujo de GitHub Actions prepara EXE/MSI con el mismo HTML que la APK 32. El resultado del runner se registra en [Testing-rev32-native.md](Testing-rev32-native.md); la candidata se publica en [Releases 32](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
+La entrega nativa 32 incorpora el HTML 32: corrección de respuestas sin SQL, backup local, perfiles, contrato visual/SQL y comentarios KWComment. El contenedor se actualiza a 1.4.32 y el flujo de GitHub Actions prepara EXE/MSI con el mismo HTML que la APK 32. El resultado exitoso del runner se conserva en [Testing-rev32-native.md](Testing-rev32-native.md); la candidata se publica en [Releases 32](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
+
+## Resultado Windows publicado
+
+La [ejecución 52365794294](https://github.com/KathWare/WorkSpace/actions/runs/52365794294) terminó correctamente el 28/12/2026 sobre d67332c3ce7a6f4c8d3f9c1cf0423fa372b4d3b7. Pasaron las quince suites en Windows, la compilación Tauri y las verificaciones del HTML/APK. Se publicaron los diez archivos de [Releases 32](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32), incluida la guía iOS.
+
+| Instalador | SHA-256 | Authenticode |
+| --- | --- | --- |
+| WorkSpace_1.4.32_x64-setup.exe | 4668e150da3389d06d720a94f59499729da9f5a8feb86222c9638b1f9db897bf | NotSigned |
+| WorkSpace_1.4.32_x64_es-ES.msi | 9a6796f683406e5791f33412307e690a1a05a49c1326b0d3a2e509daef21410c | NotSigned |
+
+El HTML compartido coincide con el motor 32 del manifiesto. Windows no tenía certificado de firma configurado; puede mostrar editor desconocido o SmartScreen. Se conservan [manifiesto Windows](../releases/windows-manifest.json) y [origen del motor](../releases/windows-source.json) tal como salieron de la ejecución. Cargo.lock coincide byte por byte con el publicado. La compilación automatizada no sustituye las pruebas físicas de accesibilidad, actualización y conexiones.
 
 ## Historial de la primera candidata
 
@@ -10,7 +21,7 @@ La entrega está en [GitHub Releases](https://github.com/KathWare/WorkSpace/rele
 
 ## Resultado de la primera compilación
 
-El [flujo 52224311568](https://github.com/KathWare/WorkSpace/actions/runs/52224311568) terminó correctamente el 28/12/2026 sobre `aed5007449e2b844a971c393486ac20830e41cb2`: doce suites de pruebas, compilación Tauri y publicación de ambos instaladores. Los paquetes se publicaron con estado Authenticode `NotSigned`; no había certificado Windows configurado. Los manifiestos de [Windows](../releases/windows-manifest.json) y [origen HTML](../releases/windows-source.json) se conservan tal como salieron de esa ejecución. Cargo.lock corresponde a las dependencias utilizadas en el paquete publicado.
+El [flujo 52224311568](https://github.com/KathWare/WorkSpace/actions/runs/52224311568) terminó correctamente el 28/12/2026 sobre `aed5007449e2b844a971c393486ac20830e41cb2`: doce suites de pruebas, compilación Tauri y publicación de ambos instaladores. Los paquetes se publicaron con estado Authenticode `NotSigned`; no había certificado Windows configurado. Los manifiestos históricos se conservan en los archivos de esa candidata; los de releases/ del repositorio apuntan a la entrega vigente. Cargo.lock corresponde a las dependencias utilizadas en el paquete publicado.
 
 - [WorkSpace_1.4.29_x64-setup.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev29/WorkSpace_1.4.29_x64-setup.exe).
 - [WorkSpace_1.4.29_x64_es-ES.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev29/WorkSpace_1.4.29_x64_es-ES.msi).

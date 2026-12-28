@@ -1,7 +1,7 @@
 # Documentación de Workspace
 
 HTML vigente: **1.4.0 RC 8 · revisión 32**, candidata en pruebas. Editor visual, SQL para desarrollo/IA y perfiles separados, conservando el backup local de la revisión 30.
-La 31 se entregó solo como HTML; la 32 corrige la validación de explicaciones sin SQL. Por nuevo pedido de Katherine se compilan Android y Windows 32 con el mismo motor; cada plataforma tiene su versión, hash y evidencias. [Compilaciones nativas](Testing-rev32-native.md).
+La 31 se entregó solo como HTML; la 32 corrige la validación de explicaciones sin SQL. Por nuevo pedido de Katherine se publicaron Android y Windows 32 con el mismo motor; cada plataforma tiene su versión, hash y evidencias. [Compilaciones nativas](Testing-rev32-native.md).
 
 - [Manual de uso y reglas](Manual.md): interfaz, SQL y simulador.
 - [Contrato del motor](Engine-Contract.md): formato e identidades para integraciones.
