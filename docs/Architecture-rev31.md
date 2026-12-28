@@ -1,3 +1,5 @@
+La revisión 32 extiende esta entrega con la corrección de respuestas sin SQL y las compilaciones Android/Windows. Este documento conserva la evidencia de la etapa HTML 31; consultar [validación vigente](Testing-rev32-native.md).
+
 # Arquitectura y perfiles: revisión 31
 
 28/12/2026. Auditoría del motor principal y corrección de los recorridos que exigían editar JSON. El objetivo acordado es que una misma base sirva para organización cotidiana y administración de KathWare, con modalidades de uso adaptables. Esta entrega es solo HTML; Android y Windows permanecen en revisión 29.

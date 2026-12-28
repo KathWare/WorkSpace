@@ -1,5 +1,16 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 32
+
+28/12/2026. Candidata en pruebas. Corrige el error «Unexpected end of JSON input» de la 31: una respuesta conversacional sin SQL dejaba disponible Validar con el borrador vacío. No hubo una lectura de un archivo de backup en ese recorrido.
+
+- Una explicación no es una propuesta aplicable. Validar queda deshabilitado sin borrador; la aprobación solo se habilita después de validar cambios reales. Un nuevo envío borra el SQL anterior. Las respuestas API/modelo vacías o incompletas tienen un diagnóstico comprensible.
+- Preparar solicitud de propuesta SQL recupera el pedido para revisarlo y autorizar otro envío; no llama al proveedor ni consume otra solicitud automáticamente. Las instrucciones exigen SQL concreto cuando se pide un cambio y hay contexto suficiente.
+- Quince suites, incluida la reproducción de explicación sin SQL con Gemini/OpenAI, parche SQL de una regla ficticia, descarte de borrador anterior y respuestas truncadas. [Evidencias](docs/Testing-rev32-native.md).
+- Android versionCode 32 con aplicación y certificado persistentes. Windows 1.4.32 con identidad, origen y upgradeCode conservados. HTML, APK y EXE/MSI se entregan por GitHub Releases con hashes y firma real documentados. La APK 31 preparada localmente se sustituye antes de publicarse; la candidata 29 anterior y el historial se conservan.
+- [Integración iOS](docs/iOS.md) documentada: motor común, puente Swift, Keychain, documentos, Dropbox, avisos, macOS y distribución. No hay proyecto iOS ni IPA generada.
+- Se mantienen el backup, los perfiles y los comentarios KWComment. Se incorporan las actualizaciones de metodología de la otra conversación. No se declara actualizada la copia de Dropbox ni validado el uso físico con lectores de pantalla.
+
 ## 1.4.0 RC 8 · revisión 31 (solo HTML)
 
 28/12/2026. Candidata en pruebas sobre `bbf5c4012bfaee608d2d71e6a04c03bdc5f3eff4`. Retoma el contrato: persona final con editor visual, desarrollo e IA con SQL interno; JSON como representación e intercambio, sin editor público de planes.

@@ -1,32 +1,33 @@
 {
-  "revision": 31,
-  "version": "1.4.0-rc.8-rev31",
+  "revision": 32,
+  "version": "1.4.0-rc.8-rev32",
   "status": "testing",
   "web": {
     "path": "WorkSpace.html",
-    "sha256": "088a15270e22d34d84f5da24f7c7bc445a7960474cd41f9a101db0e867787dad",
-    "version": "1.4.0-rc.8-rev31",
-    "revision": 31
+    "sha256": "8a4cf2dc7e919e542597be44e21f1d16bb5a0f5660cc16fbe27f33b50f33530b",
+    "version": "1.4.0-rc.8-rev32",
+    "revision": 32
   },
   "android": {
     "path": "releases/WorkSpace.apk",
     "applicationId": "com.kathware.workspace.clean",
-    "versionCode": 29,
-    "versionName": "1.4.0-rc.8-rev29",
-    "sha256": "613d04b9e9ba456207012a6f3c80f3ea27cab81f9aafe5f8f92e754e6892a5fb",
+    "versionCode": 32,
+    "versionName": "1.4.0-rc.8-rev32",
+    "sha256": "11edf7e0117006b5c56328df16e67f7bf160d631d628b2e5e70792df5fe5ad63",
     "certificateSha256": "5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a",
-    "engineVersion": "1.4.0-rc.8-rev29",
-    "webSha256": "1adb63e5d0f188d2d37b4e356985493505537d3c67a4510c392869fe6a8cc8e3"
+    "engineVersion": "1.4.0-rc.8-rev32",
+    "webSha256": "8a4cf2dc7e919e542597be44e21f1d16bb5a0f5660cc16fbe27f33b50f33530b"
   },
-  "validation": "docs/Testing-rev31.md",
+  "validation": "docs/Testing-rev32-native.md",
   "releaseProcess": "docs/Release-Process.md",
-  "previousRevision": 30,
-  "previousCommit": "bbf5c4012bfaee608d2d71e6a04c03bdc5f3eff4",
-  "nativeBuild": false,
-  "scope": "html-only",
+  "previousRevision": 31,
+  "previousCommit": "9bc38d7978decaeee5f6e69e263102f0e937a643",
+  "nativeBuild": true,
+  "scope": "all-platforms",
   "windows": {
     "manifest": "releases/windows-manifest.json",
-    "engineVersion": "1.4.0-rc.8-rev29",
-    "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29"
-  }
+    "engineVersion": "1.4.0-rc.8-rev32",
+    "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32"
+  },
+  "previousNativeRevision": 29
 }

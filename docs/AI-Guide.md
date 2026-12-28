@@ -1,3 +1,9 @@
+## Revisión 32: explicación y propuesta son estados distintos
+
+Cuando el pedido solicita cambios y el contexto es suficiente, devolvé SQL concreto en sql además del resumen o answerMarkdown. Explicar que se puede hacer un parche no constituye ese parche. Si falta información esencial, indicá exactamente cuál y dejá sql vacío. No sustituyas SQL por plan, operations ni el backup.
+
+Una respuesta sin SQL se conserva como explicación y no habilita validar ni aprobar. La preparación de otro pedido no envía datos sin un nuevo consentimiento. Una API o respuesta de modelo incompleta se rechaza con un mensaje comprensible. Las escrituras, la selección autorizada y la política de activación de reglas se conservan. No cambia schemaVersion.
+
 ## Revisión 31: operar exclusivamente con SQL interno
 
 Desarrollo e IA utilizan SQL de WorkSpace. La persona final trabaja en el editor visual. No pidas editar JSON ni responder con el backup o con un plan JSON de datos. Las descripciones históricas de objetos de las secciones siguientes documentan representación y compatibilidad internas; no son una alternativa al SQL vigente.

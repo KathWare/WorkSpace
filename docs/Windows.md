@@ -1,6 +1,8 @@
 # WorkSpace para Windows
 
-El HTML principal está en revisión 31: conserva el backup de la revisión 30 y agrega perfiles y el contrato visual/SQL. Esa entrega se limita al navegador por pedido de Katherine. Los instaladores publicados conservan el motor y los hashes de la revisión 29; todavía no incorporan el cambio.
+La entrega nativa 32 incorpora el HTML 32: corrección de respuestas sin SQL, backup local, perfiles, contrato visual/SQL y comentarios KWComment. El contenedor se actualiza a 1.4.32 y el flujo de GitHub Actions prepara EXE/MSI con el mismo HTML que la APK 32. El resultado del runner se registra en [Testing-rev32-native.md](Testing-rev32-native.md); la candidata se publica en [Releases 32](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
+
+## Historial de la primera candidata
 
 28/12/2026. Primera candidata de Windows de la revisión 29, con Tauri 2. Android conserva Capacitor. El proyecto de escritorio copia el mismo `WorkSpace.html` de la raíz; no mantiene otro motor ni necesita un servidor local.
 

@@ -1,4 +1,8 @@
-# WorkSpace 1.4.0 RC 8 · revisión 31 (HTML)
+# WorkSpace 1.4.0 RC 8 · revisión 32
+
+Entrega nativa 32 en preparación: APK Android compilada y verificada, y Windows EXE/MSI mediante GitHub Actions. Los paquetes comparten el HTML 32 sin modificarlo. [Compilaciones y evidencias](docs/Testing-rev32-native.md) · [Candidata en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32) · [Integración iOS documentada](docs/iOS.md).
+
+La revisión 32 corrige la validación de respuestas de IA sin SQL y elimina borradores anteriores al iniciar otro envío. [Causa y pruebas del arreglo](docs/Testing-rev32-native.md).
 
 Editor visual para la persona final y SQL interno para desarrollo e IA. Se separan los perfiles Básico/Enterprise de las herramientas visuales/SQL; se reemplazan entradas JSON por controles de listas y propiedades; la IA propone SQL y conserva revisión y confirmación locales. El HTML original tiene comentarios con prefijo común `KWComment` y marcadores por sección `WS:`.
 
@@ -7,13 +11,13 @@ Editor visual para la persona final y SQL interno para desarrollo e IA. Se separ
 - [Metodología de desarrollo y norma transversal KWComment](docs/Development-Methodology.md).
 - [Pruebas y límites de la revisión 31](docs/Testing-rev31.md).
 
-Los perfiles Enterprise actuales administran una base local; la colaboración entre personas, cuentas y permisos compartidos sigue pendiente. La entrega es solo HTML por pedido de Katherine. Android y Windows conservan revisión 29.
+Los perfiles Enterprise actuales administran una base local; la colaboración entre personas, cuentas y permisos compartidos sigue pendiente. La revisión 31 fue solo HTML; la 32 agrega la corrección de respuestas sin SQL y se empaqueta para Android y Windows por pedido de Katherine.
 
 ## Guardado local conservado desde la revisión 30
 
 Restaura el backup local que recuerda el archivo JSON y su ubicación, y muestra la fecha y hora del último guardado exitoso al reabrir. Permite elegir otro archivo u olvidar el destino sin borrar el backup. Recupera las preferencias anteriores en el mismo perfil del navegador.
 
-Entrega solicitada solo para navegador: [WorkSpace.html](WorkSpace.html?raw=true). Android y Windows siguen en la revisión 29; no se recompilan ni se sustituyen sus paquetes. [Validación de la revisión 30](docs/Testing-rev30.md).
+La revisión 30 recuperó el guardado local y se entregó solo como [WorkSpace.html](WorkSpace.html?raw=true). Su comportamiento se conserva en el motor 32 y en los nuevos paquetes. [Validación de la revisión 30](docs/Testing-rev30.md).
 
 Criterio de futuras entregas: para el trabajo, HTML en GitHub y archivo descargable en la conversación; para uso personal, también Windows y Android. Se conserva un motor compartido. [Proceso de entrega](docs/Release-Process.md).
 
@@ -26,9 +30,9 @@ Agrega modos Usuario, Completo y Desarrollador; backup JSON independiente de Dro
 - [Guía para IA](docs/AI-Guide.md)
 - [Pruebas y límites de la entrega](docs/Testing-rev29.md)
 - [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
-- [APK de Android 29](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
-- [Windows con Tauri 2](docs/Windows.md) · [Instaladores EXE/MSI en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29).
-- [Instalador EXE x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev29/WorkSpace_1.4.29_x64-setup.exe) · [Instalador MSI x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev29/WorkSpace_1.4.29_x64_es-ES.msi) · [Verificación Windows](releases/windows-manifest.json).
+- [APK de Android 32](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
+- [Windows con Tauri 2](docs/Windows.md) · [Instaladores EXE/MSI en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
+- [Instalador EXE x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev32/WorkSpace_1.4.32_x64-setup.exe) · [Instalador MSI x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev32/WorkSpace_1.4.32_x64_es-ES.msi). El manifiesto Windows se actualiza después de verificar el runner.
 - [SQL por tablas y KathWare ID](examples/rev29-local.sql).
 - [Ejemplo: renombrar secciones seleccionadas](examples/rev28-rename-sections.json) · [SQL local](examples/rev28-local.sql).
 - [Proceso de publicación y retrocesos](docs/Release-Process.md).
@@ -45,7 +49,7 @@ El contenedor Tauri 2 usa el mismo HTML, WebView2 y un perfil local persistente.
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**HTML actual: 1.4.0 RC 8 · revisión 31; Android y Windows: revisión 29.** Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Motor y APK actuales: 1.4.0 RC 8 · revisión 32; contenedor Windows: 1.4.32.** El resultado de la compilación Windows se registra en las evidencias de entrega. Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 
@@ -55,7 +59,7 @@ El código de registro es de solo lectura y se oculta por defecto. Las notas Mar
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 31); reemplazá el HTML anterior en la misma ubicación y abrilo con el mismo navegador y perfil.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 32); reemplazá el HTML anterior en la misma ubicación y abrilo con el mismo navegador y perfil.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).

@@ -15,6 +15,8 @@ La revisión 29 incorpora modos, backup local, SQL para IA, memoria y dataset de
 
 ## Evaluación iOS — 28/12/2026
 
+El contrato y las etapas de integración se detallan ahora en [iOS.md](iOS.md). La entrega nativa 32 compila Android y Windows; iOS permanece documentado y pendiente de implementación y pruebas.
+
 Consulta de viabilidad, sin implementar ni publicar un paquete iOS. Se propone empezar con el HTML servido por HTTPS en Safari y probarlo con VoiceOver; se puede agregar un acceso a la pantalla de inicio. La compatibilidad del guardado, la persistencia y los permisos debe comprobarse en el dispositivo; no se da por validada por funcionar en Android o Windows. No hace falta una membresía Apple para esta prueba web ni se publica un backup en el sitio.
 
 Para una app instalable se reutilizaría el mismo HTML con Capacitor. El proyecto actual incluye Capacitor 8.7.1, Android y el complemento Java WorkspaceSecureStore; no contiene plataforma ni puente iOS. Haría falta agregar la plataforma con una versión compatible, adaptar el almacenamiento seguro a Keychain, el selector de documentos, la autorización Dropbox y las notificaciones, y probar actualizaciones y persistencia de IndexedDB con identidad y origen estables. La complejidad se estima media por esas integraciones; no se promete un plazo.

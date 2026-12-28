@@ -1,6 +1,6 @@
 {
   "name": "kathware-workspace-android",
-  "version": "1.4.0-rc.8-rev29",
+  "version": "1.4.0-rc.8-rev32",
   "private": true,
   "description": "Contenedor Android de KathWare Workspace",
   "engines": {

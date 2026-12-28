@@ -1,3 +1,5 @@
+La revisión 32 extiende esta entrega con la corrección de respuestas sin SQL y las compilaciones Android/Windows. Este documento conserva la evidencia de la etapa HTML 31; consultar [validación vigente](Testing-rev32-native.md).
+
 # Validación de la revisión 31
 
 28/12/2026. Candidata solo HTML. No modifica los paquetes Android/Windows 29 ni usa cuentas reales o APIs de pago. La revisión de arquitectura está en [Architecture-rev31.md](Architecture-rev31.md).

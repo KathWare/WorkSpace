@@ -21,6 +21,8 @@ El commit de esta entrega incluye `[skip ci]` para que la publicación del HTML 
 
 ## Proceso general
 
+La entrega conjunta de la revisión 32 incorpora la corrección de respuestas sin SQL detectada durante la preparación nativa de la 31. Esa APK 31 solo se compiló localmente y no se publicó. Android pasa de versionCode 29 a 32 con la misma identidad y firma; Windows pasa a 1.4.32. El commit de preparación habilita el flujo Windows por push. Se registran resultados en [Testing-rev32-native.md](Testing-rev32-native.md), se publica la candidata en Releases y se actualizan después los manifiestos Windows desde los archivos producidos por el runner. La integración iOS queda documentada, sin generar una IPA.
+
 Cada revisión que Katherine recibe para probar debe estar en `main`, incluso si
 todavía tiene errores. El estado de candidata o prueba se documenta por separado.
 Trabajar sobre main en commits incrementales. No abrir ramas por cada revisión mientras el proyecto siga en pruebas.

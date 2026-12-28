@@ -85,6 +85,10 @@ jobs:
           if ($shared -ne $packaged) { throw 'El HTML de Windows difiere del motor principal.' }
           $android = Get-Content releases/manifest.json -Raw | ConvertFrom-Json
           if ($android.web.sha256 -ne $shared) { throw 'El HTML no coincide con la entrega Android.' }
+          # KWComment Una entrega conjunta exige una APK de esta misma revisión, no solo un hash web actualizado.
+          if (-not $android.nativeBuild -or $android.scope -eq 'html-only') { throw 'El manifiesto todavía describe una entrega solo HTML.' }
+          if ($android.android.engineVersion -ne $android.version -or $android.android.webSha256 -ne $shared) { throw 'La APK declara otro motor HTML.' }
+          if ((Get-FileHash releases/WorkSpace.apk -Algorithm SHA256).Hash.ToLower() -ne $android.android.sha256) { throw 'El hash de la APK no coincide con el manifiesto.' }
           $records = @()
           foreach ($file in $files) {
             $signature = Get-AuthenticodeSignature $file.FullName
@@ -94,6 +98,7 @@ jobs:
           }
           Copy-Item WorkSpace.html,releases/WorkSpace.apk,releases/manifest.json,desktop-project/src-tauri/Cargo.lock release-output
           Copy-Item desktop-project/dist/source-manifest.json release-output/windows-source.json
+          Copy-Item docs/iOS.md release-output/iOS.md
           $desktop = Get-Content desktop-project/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
           @{revision=$android.revision;engineVersion=$android.version;windowsVersion=$desktop.version;commit=$env:GITHUB_SHA;webSha256=$shared;signingExpected=($env:EXPECT_SIGNED -eq 'true');installers=$records} |
             ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 release-output/windows-manifest.json
@@ -121,6 +126,7 @@ jobs:
               'Pendientes de uso real: NVDA/TalkBack, actualización sobre una instalación anterior, notificaciones y conexión real con Dropbox.',
               'Las notificaciones Windows requieren la app abierta. Los datos de Windows se guardan en su perfil local, separado del navegador.',
               'Documentación y pruebas: https://github.com/KathWare/WorkSpace/blob/main/docs/Windows.md',
+              'Integración iOS documentada, pendiente de implementación y pruebas: https://github.com/KathWare/WorkSpace/blob/main/docs/iOS.md',
               'Código de la entrega: '+context.sha,
               'Hashes y estado de firma: windows-manifest.json y SHA256SUMS.txt.',
             ].join('\n\n');

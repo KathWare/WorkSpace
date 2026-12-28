@@ -1,3 +1,11 @@
+## Revisión 32: respuestas de IA sin propuesta SQL
+
+Una explicación de la IA puede responder al pedido sin contener todavía una propuesta aplicable. WorkSpace muestra **sin propuesta SQL**, mantiene deshabilitado **Validar y ver cambios** y no habilita la aprobación. Esto no significa que esté leyendo un archivo de backup: la API y el estado interno usan JSON como formato técnico, mientras el contexto y las operaciones de IA usan SQL interno.
+
+**Preparar solicitud de propuesta SQL** recupera el pedido para que puedas revisarlo, comprobar el contexto y autorizar otro envío. El botón no llama automáticamente al proveedor. Si faltan datos esenciales, la IA debe indicar cuáles; si el contexto alcanza para el cambio pedido, debe incluir SQL concreto junto con la explicación. No conviertas una explicación en cambios aprobados por su redacción.
+
+Cada nuevo envío limpia la propuesta anterior. Las respuestas incompletas se informan sin mostrar errores del analizador interno. Una propuesta SQL válida conserva la vista previa y la aprobación habituales. La lógica modificada de una regla queda desactivada para revisar y activar, como antes; renombrar sin cambiar su lógica conserva su activación. Esta revisión se entrega para navegador, Android y Windows. [Causa y pruebas](https://github.com/KathWare/WorkSpace/blob/main/docs/Testing-rev32-native.md).
+
 ## Revisión 31: editor visual, SQL y perfiles
 
 El trabajo cotidiano y la administración se realizan con el editor visual. Desarrollo e IA utilizan el SQL interno del motor. Los archivos JSON sirven para guardar o trasladar datos; no hace falta editar un backup ni una estructura JSON para configurar WorkSpace. Las descripciones históricas de planes JSON de las secciones siguientes quedan como referencia del formato interno, no como el recorrido vigente de trabajo.

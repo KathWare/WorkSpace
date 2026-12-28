@@ -1,16 +1,15 @@
 # Android: compilación y conexiones
 
-La revisión vigente es **1.4.0 RC 8 · revisión 29**, con versionCode **29**.
-El contenedor Capacitor usa el HTML correspondiente a la revisión 29. Las revisiones 30 y 31 se entregan solo para navegador por pedido de Katherine; la APK publicada no se modifica y mantiene el hash web 29 registrado en releases/manifest.json.
+La revisión vigente es **1.4.0 RC 8 · revisión 32**, con versionCode **32**. La revisión 32 corrige las respuestas de IA sin SQL y se compila para Android y Windows. La comparación verifica el HTML byte por byte y conserva la firma persistente. [Resultados nativos](Testing-rev32-native.md).
 La APK de prueba distribuida desde la revisión 26 usa
-`com.kathware.workspace.clean`; la revisión 29 conserva ese identificador y su
+`com.kathware.workspace.clean`; la revisión 32 conserva ese identificador y su
 certificado. Para actualizar una instalación deben coincidir ambas identidades.
 El appId histórico de Capacitor y los paquetes de desarrollo históricos no
 sustituyen la comprobación del manifiesto de la APK distribuida.
 
-- [APK de la revisión 29](../releases/WorkSpace.apk?raw=true).
+- [APK de la revisión 32](../releases/WorkSpace.apk?raw=true).
 - [Versiones y hashes de la entrega](../releases/manifest.json).
-- [Pruebas de esta revisión](Testing-rev29.md).
+- [Pruebas de esta revisión](Testing-rev32-native.md) · [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev32).
 
 Instalá la APK nueva sobre la anterior. Conservá el origen WebView, IndexedDB y
 el almacén seguro para recuperar los datos y conexiones. Verificá la actualización
