@@ -1,0 +1,20 @@
+{
+  "commit": "aed5007449e2b844a971c393486ac20830e41cb2",
+  "signingExpected": false,
+  "webSha256": "1adb63e5d0f188d2d37b4e356985493505537d3c67a4510c392869fe6a8cc8e3",
+  "installers": [
+    {
+      "signatureStatus": "NotSigned",
+      "sha256": "cbf007f0bb5a7e30b7ffaa007f146b2eb7a0e5198ce5a3d74f982025f3770982",
+      "name": "WorkSpace_1.4.29_x64_es-ES.msi"
+    },
+    {
+      "signatureStatus": "NotSigned",
+      "sha256": "108096cd3c117e03efb58c72ab65c13fb9092d0273c4f0218a038842f06078e4",
+      "name": "WorkSpace_1.4.29_x64-setup.exe"
+    }
+  ],
+  "windowsVersion": "1.4.29",
+  "engineVersion": "1.4.0-rc.8-rev29",
+  "revision": 29
+}

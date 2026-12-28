@@ -9,6 +9,7 @@ Agrega modos Usuario, Completo y Desarrollador; backup JSON independiente de Dro
 - [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
 - [APK de Android 29](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
 - [Windows con Tauri 2](docs/Windows.md) · [Instaladores EXE/MSI en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29).
+- [Instalador EXE x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev29/WorkSpace_1.4.29_x64-setup.exe) · [Instalador MSI x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev29/WorkSpace_1.4.29_x64_es-ES.msi) · [Verificación Windows](releases/windows-manifest.json).
 - [SQL por tablas y KathWare ID](examples/rev29-local.sql).
 - [Ejemplo: renombrar secciones seleccionadas](examples/rev28-rename-sections.json) · [SQL local](examples/rev28-local.sql).
 - [Proceso de publicación y retrocesos](docs/Release-Process.md).

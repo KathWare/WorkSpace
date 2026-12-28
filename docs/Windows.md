@@ -4,6 +4,13 @@
 
 La entrega está en [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29). El EXE instala para la persona actual; el MSI ofrece una alternativa para distribución administrada. La versión del contenedor Windows es 1.4.29; corresponde al motor 1.4.0 RC 8, revisión 29. Se publica como candidata, no como estable.
 
+## Resultado de la primera compilación
+
+El [flujo 52224311568](https://github.com/KathWare/WorkSpace/actions/runs/52224311568) terminó correctamente el 28/12/2026 sobre `aed5007449e2b844a971c393486ac20830e41cb2`: doce suites de pruebas, compilación Tauri y publicación de ambos instaladores. Los paquetes se publicaron con estado Authenticode `NotSigned`; no había certificado Windows configurado. Los manifiestos de [Windows](../releases/windows-manifest.json) y [origen HTML](../releases/windows-source.json) se conservan tal como salieron de esa ejecución. Cargo.lock corresponde a las dependencias utilizadas en el paquete publicado.
+
+- [WorkSpace_1.4.29_x64-setup.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev29/WorkSpace_1.4.29_x64-setup.exe).
+- [WorkSpace_1.4.29_x64_es-ES.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev29/WorkSpace_1.4.29_x64_es-ES.msi).
+
 ## Compilación sin herramientas en la PC de Kathy
 
 [WorkSpace Windows](../.github/workflows/windows-release.yml) usa un runner Windows de GitHub Actions y la [acción oficial de Tauri](https://github.com/tauri-apps/tauri-action). Se ejecuta al incorporar cambios del contenedor a main o manualmente desde Actions. El servidor instala Node y Rust, ejecuta las pruebas, compila EXE/MSI, verifica el HTML compartido y prepara la publicación. La PC que instala WorkSpace no necesita Rust, Visual Studio ni Node.js.

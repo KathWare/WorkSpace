@@ -2,6 +2,8 @@
 
 La revisión 29 incorpora modos, backup local, SQL para IA, memoria y dataset de ejemplos aprobados. Próximos pasos:
 
+- Windows Tauri 2 ya tiene instaladores EXE/MSI x64 publicados desde GitHub Actions. Completar la prueba física con NVDA e incorporar un certificado Authenticode de confianza. Ver [Windows.md](Windows.md).
+
 - Configurar las credenciales de OpenAI y la API de GitHub en una sesión posterior, manteniendo secretos fuera del código. Ambos proveedores de IA ya comparten el protocolo SQL de la app.
 - Elegir modelo local, formato de entrenamiento, evaluación separada y hardware antes de entrenar con el dataset. El diario no ejecuta entrenamientos por sí solo.
 - Evaluar con usuarios el modo simple: recorrido inicial guiado, ayuda por tarea y accesos favoritos. No agregar más controles al inicio sin una prueba de uso.
