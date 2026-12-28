@@ -1,7 +1,7 @@
 # Android: compilación y conexiones
 
 La revisión vigente es **1.4.0 RC 8 · revisión 29**, con versionCode **29**.
-El contenedor Capacitor usa el HTML correspondiente a la revisión 29. La revisión 30 se entrega solo para navegador por pedido de Katherine; la APK publicada no se modifica y mantiene el hash web 29 registrado en releases/manifest.json.
+El contenedor Capacitor usa el HTML correspondiente a la revisión 29. Las revisiones 30 y 31 se entregan solo para navegador por pedido de Katherine; la APK publicada no se modifica y mantiene el hash web 29 registrado en releases/manifest.json.
 La APK de prueba distribuida desde la revisión 26 usa
 `com.kathware.workspace.clean`; la revisión 29 conserva ese identificador y su
 certificado. Para actualizar una instalación deben coincidir ambas identidades.

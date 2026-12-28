@@ -1,4 +1,14 @@
-# WorkSpace 1.4.0 RC 8 · revisión 30 (HTML)
+# WorkSpace 1.4.0 RC 8 · revisión 31 (HTML)
+
+Editor visual para la persona final y SQL interno para desarrollo e IA. Se separan los perfiles Básico/Enterprise de las herramientas visuales/SQL; se reemplazan entradas JSON por controles de listas y propiedades; la IA propone SQL y conserva revisión y confirmación locales. El HTML original tiene comentarios con prefijo común `KWComment` y marcadores por sección `WS:`.
+
+- [Arquitectura, capacidades y pendientes Enterprise](docs/Architecture-rev31.md).
+- [Mapa del código comentado](docs/Source-Map.md).
+- [Pruebas y límites de la revisión 31](docs/Testing-rev31.md).
+
+Los perfiles Enterprise actuales administran una base local; la colaboración entre personas, cuentas y permisos compartidos sigue pendiente. La entrega es solo HTML por pedido de Katherine. Android y Windows conservan revisión 29.
+
+## Guardado local conservado desde la revisión 30
 
 Restaura el backup local que recuerda el archivo JSON y su ubicación, y muestra la fecha y hora del último guardado exitoso al reabrir. Permite elegir otro archivo u olvidar el destino sin borrar el backup. Recupera las preferencias anteriores en el mismo perfil del navegador.
 
@@ -34,7 +44,7 @@ El contenedor Tauri 2 usa el mismo HTML, WebView2 y un perfil local persistente.
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**HTML actual: 1.4.0 RC 8 · revisión 30; Android y Windows: revisión 29.** Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**HTML actual: 1.4.0 RC 8 · revisión 31; Android y Windows: revisión 29.** Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 
@@ -44,7 +54,7 @@ El código de registro es de solo lectura y se oculta por defecto. Las notas Mar
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 30); reemplazá el HTML anterior en la misma ubicación y abrilo con el mismo navegador y perfil.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 31); reemplazá el HTML anterior en la misma ubicación y abrilo con el mismo navegador y perfil.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).

@@ -1,6 +1,6 @@
 # Documentación de Workspace
 
-HTML vigente: **1.4.0 RC 8 · revisión 30**, candidata en pruebas. Recupera el destino y la fecha del backup local.
+HTML vigente: **1.4.0 RC 8 · revisión 31**, candidata en pruebas. Editor visual, SQL para desarrollo/IA y perfiles separados, conservando el backup local de la revisión 30.
 Por pedido de Katherine, esta entrega es solo HTML. La APK y Windows continúan en la revisión 29; cada plataforma tiene su versión y hash identificados en el manifiesto.
 
 - [Manual de uso y reglas](Manual.md): interfaz, SQL y simulador.
@@ -10,6 +10,7 @@ Por pedido de Katherine, esta entrega es solo HTML. La APK y Windows continúan 
 - [Windows y Tauri 2](Windows.md) · [Instaladores en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29).
 - [Pruebas de la revisión 29 y cobertura del pedido](Testing-rev29.md) · [Hashes de la entrega](../releases/manifest.json).
 - [Pruebas de la revisión 30: destino y fecha del backup](Testing-rev30.md).
+- [Arquitectura, perfiles y pendientes Enterprise](Architecture-rev31.md) · [Código comentado](Source-Map.md) · [Pruebas de la revisión 31](Testing-rev31.md).
 - [Proceso de publicación y retrocesos](Release-Process.md).
 - [Integraciones futuras](Roadmap.md) · [Ejemplos SQL por tipos y KathWare ID](../examples/rev29-local.sql).
 - [Pendientes](Pendientes.md): validación de la candidata.

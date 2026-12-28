@@ -1,3 +1,15 @@
+## Revisión 31: interfaces y representación interna
+
+SQL interno es el contrato de operación de desarrollo e IA; el editor visual utiliza adaptadores del mismo modelo, validación y transacción. JSON es una representación interna y formato de intercambio. Las estructuras documentadas más abajo no requieren editar archivos de backup para trabajar.
+
+Las propuestas del proveedor requieren `sql` textual; un `plan` JSON alternativo se rechaza. Una conversación puede responder con `answerMarkdown` sin escrituras. `summary/sql` es solo el envoltorio de transporte de la respuesta HTTP. El contexto de datos se representa con literales y constructores SQL, y se muestra visualmente a la persona; el estado interno de compatibilidad no es un editor visible. Se conservan el análisis de archivos JSON y los objetos declarativos internos.
+
+`config.workspaceProfile` admite `basic` y `enterprise`; `developerMode` determina las herramientas SQL. `experienceMode` conserva `user`, `complete` y `developer` para compatibilidad. La preferencia de perfil no es una autorización de seguridad. El contexto SQL incorpora `workProfile`; cambiar de perfil invalida consentimiento y validación anteriores si el asistente está abierto.
+
+El editor de campos de tipo interno `json`, listas y literales usa controles visuales tipados. Se conservan claves y valores no editados. Límite de edición por grupo: 500 entradas y 24 niveles; un grupo mayor se conserva de solo lectura, no se descarta. No cambia schemaVersion, identidad ni numeración. Estado y límites empresariales en [Architecture-rev31.md](Architecture-rev31.md).
+
+Los constructores SQL de objetos admiten nombres de propiedad de datos con espacios o Unicode, como los literales existentes; esto no cambia las claves válidas de campos, parámetros o identidades. Se rechazan propiedades peligrosas y claves repetidas antes de construir el objeto. Los comentarios del HTML, CSS y JavaScript comienzan con `KWComment`; el lector de fragmentos reconoce los delimitadores de módulo con o sin ese prefijo.
+
 ## Revisión 30: estado local del backup
 
 El HTML usa `backupFileHandle` en el almacén `config` de IndexedDB para conservar el destino local elegido. Recupera esa misma clave de las versiones anteriores. `workspaceLocalBackupState` conserva `lastSaved: {at,name,method}` y `lastDownloadAt`; la clave legada de localStorage `mis-tareas-last-backup-at` sigue leyéndose y actualizándose para compatibilidad. Son preferencias del dispositivo, fuera de `appConfig` y del JSON portable. No cambian schemaVersion, UID, KathWare ID, registros ni referencias.

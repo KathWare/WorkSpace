@@ -2,6 +2,9 @@
 
 - Leé [Contrato del motor](docs/Engine-Contract.md), [Guía para IA](docs/AI-Guide.md) y [Manual](docs/Manual.md) antes de proponer cambios.
 - El HTML es autónomo y guarda datos en IndexedDB. Las reglas son definiciones declarativas JSON con un editor SQL limitado. No agregues ejecución de código arbitrario.
+- Contrato de trabajo: desarrollo e IA operan con SQL interno; la persona final utiliza el editor visual. JSON es representación interna y formato de backup/intercambio, no un editor de configuración ni una alternativa pública al SQL. Conservá el envoltorio HTTP y la compatibilidad de archivos sin exigir editar su estructura a una persona.
+- Mantené separados el perfil Básico/Enterprise y las herramientas visuales/SQL. Los perfiles locales no son permisos de seguridad ni un servicio multiusuario. Documentá por separado las capacidades empresariales pendientes.
+- Todos los comentarios del HTML original deben comenzar con `KWComment`, incluidos HTML, CSS y JavaScript. Comentá en español los bloques y funciones con marcadores `WS:MODULO`, `WS:FUNCION`, `WS:ESTADO`, `WS:ESTILO` o `WS:INTERFAZ`, según corresponda. Actualizá el mapa de código y preservá los marcadores `@workspace-section` de auditoría.
 - Conservá la separación entre motor público y configuraciones privadas. Usá únicamente ejemplos ficticios; nunca agregues claves, URLs internas, backups o datos reales al repositorio.
 - Para una función expresable con reglas existentes, proponé una configuración exportable. Si hace falta cambiar el motor, explicá qué operación falta y prepará el cambio de código por separado.
 - Conservá UID y referencias al actualizar definiciones. Validá con el editor y con datos sintéticos. No actives reglas nuevas ni ejecutes cambios sobre registros reales sin autorización.

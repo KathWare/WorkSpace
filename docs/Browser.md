@@ -1,3 +1,7 @@
+## Revisión 31: perfiles y contrato visual/SQL
+
+El editor visual cubre los valores estructurados; las herramientas SQL se habilitan por separado del perfil Básico/Enterprise. La IA propone SQL, la persona revisa una vista visual y los backups JSON se conservan como archivos de intercambio. Ver [Manual](Manual.md), [arquitectura y límites](Architecture-rev31.md) y [código comentado](Source-Map.md).
+
 ## Revisión 30: destino y fecha del backup local
 
 **Guardar backup JSON** recuerda el archivo y su ubicación mediante `FileSystemFileHandle`, almacenado en IndexedDB. Al reabrir el mismo origen y perfil, recupera el destino; consulta el permiso de escritura al guardar y, si hace falta, pide volver a autorizarlo. La app muestra el nombre del archivo: la API no revela su ruta absoluta.

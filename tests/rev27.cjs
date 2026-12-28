@@ -30,7 +30,7 @@ async function load(indexedDB=new IDBFactory(),network={online:false,uploads:[],
       }
       if(url.includes('generateContent')){
         network.prompt=JSON.parse(options.body).contents[0].parts[0].text;
-        return new Response(JSON.stringify({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(network.answer||{answerMarkdown:'Respuesta de prueba.'})}]}}]}),{status:200});
+        return new Response(JSON.stringify({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(network.answer?.plan?{summary:network.answer.summary,sql:w.wsAiSql.format(network.answer.plan)}:network.answer||{answerMarkdown:'Respuesta de prueba.'})}]}}]}),{status:200});
       }
       throw Error('Red inesperada en fixture: '+url);
     };

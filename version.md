@@ -1,5 +1,16 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 31 (solo HTML)
+
+28/12/2026. Candidata en pruebas sobre `bbf5c4012bfaee608d2d71e6a04c03bdc5f3eff4`. Retoma el contrato: persona final con editor visual, desarrollo e IA con SQL interno; JSON como representación e intercambio, sin editor público de planes.
+
+- Perfiles Básico/Enterprise independientes de herramientas visuales/SQL, persistentes y compatibles con los modos anteriores. No se modifican registros al cambiar de perfil. No se presentan como roles de seguridad ni colaboración multiusuario.
+- Contexto visual para revisar datos compartidos; SQL técnico solo en desarrollo. La IA propone SQL, se rechaza el plan JSON y se conserva el historial de validación, aprobación y aplicación. El perfil se incluye en el contexto y un cambio invalida la revisión anterior.
+- Editor visual de listas, propiedades y valores complejos; simuladores con controles visuales. Conserva falso, cero, vacío e identidades. Las propuestas técnicas se cargan y descargan como SQL; los backups JSON continúan como archivos.
+- HTML original comentado con prefijo común `KWComment` en todos los comentarios y marcadores buscables; mapa de código y verificación de equivalencia sintáctica de la etapa de anotación. Se conservan los módulos y capas históricas.
+- Bordes claros con mayor contraste, diálogos acotados y regiones principales de tablas anchas enfocables. Auditoría de colores declarados; pendiente la revisión visual real y los lectores de pantalla.
+- [Arquitectura y capacidades pendientes](docs/Architecture-rev31.md), [pruebas](docs/Testing-rev31.md) y manuales actualizados. Entrega solo HTML solicitada; APK y Windows permanecen en 29.
+
 ## 1.4.0 RC 8 · revisión 30 (solo HTML)
 
 28/12/2026. Candidata en pruebas. Corrige la regresión del backup local en la revisión 29 publicada en `13d3a64432bde58f401d2caa16bd99e8fdcb52a7`: el botón nuevo volvía a pedir un archivo en cada guardado y no recuperaba su fecha. Conserva el historial; no retrocede el motor ni los registros.

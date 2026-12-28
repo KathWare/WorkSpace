@@ -1,5 +1,7 @@
 ## Seguimiento del 28/12/2026
 
+La revisión 31 separa el perfil Básico/Enterprise de las herramientas visuales/SQL y corrige recorridos que exigían editar JSON. El perfil Enterprise actual es local. Cuentas, roles, espacios de empresa, autorización compartida, concurrencia y auditoría de equipo siguen pendientes; consultar la [auditoría de arquitectura](Architecture-rev31.md). Se prioriza validar el lanzamiento actual antes del CMS u otra infraestructura.
+
 La revisión 29 incorpora modos, backup local, SQL para IA, memoria y dataset de ejemplos aprobados. Próximos pasos:
 
 - Windows Tauri 2 ya tiene instaladores EXE/MSI x64 publicados desde GitHub Actions. Completar la prueba física con NVDA e incorporar un certificado Authenticode de confianza. Ver [Windows.md](Windows.md).

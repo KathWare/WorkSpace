@@ -1,6 +1,6 @@
 # WorkSpace para Windows
 
-El HTML principal pasó a la revisión 30 para recuperar el destino del backup local. Esa entrega se limita al navegador por pedido de Katherine. Los instaladores publicados conservan el motor y los hashes de la revisión 29; todavía no incorporan el cambio.
+El HTML principal está en revisión 31: conserva el backup de la revisión 30 y agrega perfiles y el contrato visual/SQL. Esa entrega se limita al navegador por pedido de Katherine. Los instaladores publicados conservan el motor y los hashes de la revisión 29; todavía no incorporan el cambio.
 
 28/12/2026. Primera candidata de Windows de la revisión 29, con Tauri 2. Android conserva Capacitor. El proyecto de escritorio copia el mismo `WorkSpace.html` de la raíz; no mantiene otro motor ni necesita un servidor local.
 

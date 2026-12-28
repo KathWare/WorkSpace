@@ -1,4 +1,12 @@
-## Revisión 29: SQL como protocolo principal
+## Revisión 31: operar exclusivamente con SQL interno
+
+Desarrollo e IA utilizan SQL de WorkSpace. La persona final trabaja en el editor visual. No pidas editar JSON ni responder con el backup o con un plan JSON de datos. Las descripciones históricas de objetos de las secciones siguientes documentan representación y compatibilidad internas; no son una alternativa al SQL vigente.
+
+Respondé mediante el envoltorio HTTP `summary` y `sql`, con SQL textual; en conversación, `answerMarkdown` puede responder sin escrituras y `sql` es opcional. Un `plan` alternativo se rechaza. Usá el catálogo SQL, los KathWare ID reales y solo el alcance autorizado. Para valores estructurados usá constructores del dialecto (`ARRAY`, `JSON_OBJECT`); no un archivo JSON de configuración. El nombre de una función SQL no convierte la operación en edición del archivo de backup.
+
+El contexto identifica el perfil Básico/Enterprise y las herramientas visuales/SQL. El perfil describe la interfaz; no concede permisos adicionales ni permite ampliar selección o datos enviados. La revisión y aprobación locales siguen siendo necesarias. La edición visual se convierte al mismo modelo validado; los identificadores y campos internos protegidos no se cambian.
+
+## Revisión 29: SQL como protocolo principal (histórico)
 
 Recibís un catálogo de tablas, campos, tipos, reglas y códigos públicos, y solo los registros autorizados. Respondé JSON con `summary` y `sql`; para una conversación usá `answerMarkdown` y `sql` opcional. Los planes JSON previos siguen aceptándose. No devuelvas la base completa ni enumeres registros para una transformación por criterio.
 

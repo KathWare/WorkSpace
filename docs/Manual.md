@@ -1,3 +1,17 @@
+## Revisión 31: editor visual, SQL y perfiles
+
+El trabajo cotidiano y la administración se realizan con el editor visual. Desarrollo e IA utilizan el SQL interno del motor. Los archivos JSON sirven para guardar o trasladar datos; no hace falta editar un backup ni una estructura JSON para configurar WorkSpace. Las descripciones históricas de planes JSON de las secciones siguientes quedan como referencia del formato interno, no como el recorrido vigente de trabajo.
+
+En **Configuración → Modo de uso y guardado**, elegí **Perfil de uso → Básico** o **Enterprise**. Básico simplifica las funciones cotidianas. Enterprise habilita la administración de secciones, campos, clasificaciones, reglas y calendario. En **Herramientas de trabajo** elegí **Editor visual** o **Desarrollo: SQL interno**. Las herramientas son independientes del perfil; una administración Enterprise puede hacerse visualmente. Cambiar estas opciones conserva los registros y se recuerda al reabrir.
+
+Los valores complejos se editan mediante grupos de propiedades, listas y controles de texto, números, casillas o valores vacíos. Agregá o quitá propiedades y elementos con sus botones. Los grupos muy grandes o profundos se conservan sin cambios, con un aviso; no se truncan al guardar otros campos.
+
+En el asistente, **Datos que se compartirán** presenta una vista visual del alcance autorizado. Las herramientas de desarrollo muestran **Contexto SQL que se enviará** y **Propuesta en SQL de Workspace**. La IA debe proponer SQL; la aplicación rechaza planes JSON como sustituto. El formato técnico de respuesta HTTP no se edita manualmente. La validación, aprobación y control de cambios posteriores siguen siendo obligatorios. Cambiar de perfil invalida el contexto y la revisión anteriores.
+
+Las propuestas técnicas se cargan y descargan como `.sql`. Los backups y el importador mantienen los formatos de intercambio. El guardado local conserva el destino y la fecha recuperados en 30. No hay migración de identidades ni de registros por este cambio.
+
+Los perfiles son modalidades locales de interfaz. Las cuentas, roles y colaboración simultánea que necesita un servicio de equipos todavía no están implementados. Ver [estado de arquitectura](Architecture-rev31.md). Para recorrer todos los comentarios del HTML original, buscá `KWComment`, independientemente de si el delimitador es HTML, CSS o JavaScript. Para una parte concreta usá `KWComment WS:FUNCION` o `KWComment WS:ESTILO`; el [mapa del código](Source-Map.md) explica los recorridos principales.
+
 ## Revisión 30: backup local con destino recordado
 
 En **Configuración → Exportar Workspace → Guardar backup JSON**, elegí el JSON y la carpeta la primera vez. En un navegador compatible, los siguientes guardados actualizan ese mismo archivo; el destino se conserva en este perfil también al cerrar y reabrir el HTML. Si el navegador solicita permiso de nuevo, autorizá la escritura. No se utiliza Dropbox para este guardado.

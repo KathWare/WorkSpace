@@ -1,12 +1,12 @@
 {
-  "revision": 30,
-  "version": "1.4.0-rc.8-rev30",
+  "revision": 31,
+  "version": "1.4.0-rc.8-rev31",
   "status": "testing",
   "web": {
     "path": "WorkSpace.html",
-    "sha256": "4842aa71a95157070c343d6773c77196847d22b046301a1d38e1989f1a088915",
-    "version": "1.4.0-rc.8-rev30",
-    "revision": 30
+    "sha256": "088a15270e22d34d84f5da24f7c7bc445a7960474cd41f9a101db0e867787dad",
+    "version": "1.4.0-rc.8-rev31",
+    "revision": 31
   },
   "android": {
     "path": "releases/WorkSpace.apk",
@@ -18,10 +18,10 @@
     "engineVersion": "1.4.0-rc.8-rev29",
     "webSha256": "1adb63e5d0f188d2d37b4e356985493505537d3c67a4510c392869fe6a8cc8e3"
   },
-  "validation": "docs/Testing-rev30.md",
+  "validation": "docs/Testing-rev31.md",
   "releaseProcess": "docs/Release-Process.md",
-  "previousRevision": 29,
-  "previousCommit": "13d3a64432bde58f401d2caa16bd99e8fdcb52a7",
+  "previousRevision": 30,
+  "previousCommit": "bbf5c4012bfaee608d2d71e6a04c03bdc5f3eff4",
   "nativeBuild": false,
   "scope": "html-only",
   "windows": {

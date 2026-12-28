@@ -15,7 +15,7 @@ async function load(indexedDB=new IDBFactory()){
     w.fetch=async(url,options={})=>{
       assert.ok(url.includes('generateContent'),'Solo se permite el proveedor simulado');
       network.prompt=JSON.parse(options.body).contents[0].parts[0].text;
-      return new Response(JSON.stringify({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(network.answer)}]}}]}),{status:200});
+      return new Response(JSON.stringify({candidates:[{finishReason:'STOP',content:{parts:[{text:JSON.stringify(network.answer?.plan?{summary:network.answer.summary,sql:w.wsAiSql.format(network.answer.plan)}:network.answer)}]}}]}),{status:200});
     };
   }});
   const w=dom.window;
