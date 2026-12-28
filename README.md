@@ -4,6 +4,7 @@ Editor visual para la persona final y SQL interno para desarrollo e IA. Se separ
 
 - [Arquitectura, capacidades y pendientes Enterprise](docs/Architecture-rev31.md).
 - [Mapa del código comentado](docs/Source-Map.md).
+- [Metodología de desarrollo y norma transversal KWComment](docs/Development-Methodology.md).
 - [Pruebas y límites de la revisión 31](docs/Testing-rev31.md).
 
 Los perfiles Enterprise actuales administran una base local; la colaboración entre personas, cuentas y permisos compartidos sigue pendiente. La entrega es solo HTML por pedido de Katherine. Android y Windows conservan revisión 29.
