@@ -1,5 +1,13 @@
 # Revisiones oficiales y retrocesos
 
+## Entrega solo HTML de la revisión 30
+
+El pedido vigente limita esta corrección al HTML; la prueba y actualización de los paquetes queda para después. Es una excepción explícita al empaquetado conjunto de abajo. `releases/manifest.json` identifica HTML 30 y conserva Android 29 con su hash de motor y APK, junto al enlace del manifiesto Windows 29. No se altera la candidata de GitHub Releases de la revisión 29 ni sus artefactos.
+
+El commit de esta entrega incluye `[skip ci]` para que la publicación del HTML no dispare la compilación Windows por push. No se ejecutan manualmente los flujos nativos mientras las versiones estén separadas. Antes de una futura entrega conjunta se deben actualizar los contenedores y el manifiesto, compilar y verificar los hashes por plataforma. [Comportamiento de GitHub al omitir ejecuciones](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs).
+
+## Proceso general
+
 Cada revisión que Katherine recibe para probar debe estar en `main`, incluso si
 todavía tiene errores. El estado de candidata o prueba se documenta por separado.
 Trabajar sobre main en commits incrementales. No abrir ramas por cada revisión mientras el proyecto siga en pruebas.

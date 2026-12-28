@@ -1,5 +1,7 @@
 # WorkSpace para Windows
 
+El HTML principal pasó a la revisión 30 para recuperar el destino del backup local. Esa entrega se limita al navegador por pedido de Katherine. Los instaladores publicados conservan el motor y los hashes de la revisión 29; todavía no incorporan el cambio.
+
 28/12/2026. Primera candidata de Windows de la revisión 29, con Tauri 2. Android conserva Capacitor. El proyecto de escritorio copia el mismo `WorkSpace.html` de la raíz; no mantiene otro motor ni necesita un servidor local.
 
 La entrega está en [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29). El EXE instala para la persona actual; el MSI ofrece una alternativa para distribución administrada. La versión del contenedor Windows es 1.4.29; corresponde al motor 1.4.0 RC 8, revisión 29. Se publica como candidata, no como estable.

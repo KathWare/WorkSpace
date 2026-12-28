@@ -1,3 +1,13 @@
+## Revisión 30: destino y fecha del backup local
+
+**Guardar backup JSON** recuerda el archivo y su ubicación mediante `FileSystemFileHandle`, almacenado en IndexedDB. Al reabrir el mismo origen y perfil, recupera el destino; consulta el permiso de escritura al guardar y, si hace falta, pide volver a autorizarlo. La app muestra el nombre del archivo: la API no revela su ruta absoluta.
+
+**Opciones del backup local** permite guardar en otro archivo u olvidar el recordado sin eliminarlo. La fecha y hora del último guardado se conservan en IndexedDB y en la clave local anterior, y solo se actualizan al terminar la escritura. Se recuperan tanto el destino como la fecha de las versiones previas. No se solicita permiso de archivos durante el arranque.
+
+Sin esa API, se prepara una descarga y se informa su fecha por separado del guardado confirmado. Exportar JSONL o preparar un backup antes de una importación conserva el destino principal y la fecha de su último guardado. Ninguno de estos controles depende de Dropbox. Reemplazá el HTML en la ubicación anterior y mantené el navegador y perfil para recuperar las preferencias.
+
+Referencias oficiales: [File System Access e IndexedDB](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access) y [showSaveFilePicker](https://developer.mozilla.org/en-US/docs/Web/API/Window/showSaveFilePicker).
+
 ## Revisión 29
 
 Guardar backup JSON funciona sin Dropbox. Elegí Solo local, Dropbox manual o automático en Configuración. El modo de uso se elige por separado. Las claves y conexiones no se incluyen en el JSON. El navegador usa showSaveFilePicker cuando está disponible y prepara una descarga en los demás casos.

@@ -1,5 +1,16 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 30 (solo HTML)
+
+28/12/2026. Candidata en pruebas. Corrige la regresión del backup local en la revisión 29 publicada en `13d3a64432bde58f401d2caa16bd99e8fdcb52a7`: el botón nuevo volvía a pedir un archivo en cada guardado y no recuperaba su fecha. Conserva el historial; no retrocede el motor ni los registros.
+
+- Guardar backup JSON reutiliza el archivo y la ubicación elegidos y los recupera en IndexedDB al reabrir, incluso desde la preferencia anterior. El permiso se comprueba al guardar.
+- Muestra el archivo y la fecha/hora del último guardado local; recupera la fecha legada. Solo avanza al cerrar correctamente la escritura. Se conserva en IndexedDB y localStorage.
+- Permite guardar en otro archivo y olvidar el destino sin borrar el archivo ni la fecha. Cancelaciones, permisos denegados y errores conservan los valores anteriores.
+- Dropbox mantiene su estado independiente. JSONL y copias previas a importar no cambian el destino recordado ni la fecha; una descarga preparada tampoco se presenta como un guardado confirmado.
+- Manual integrado, documentación, catálogo y manifiesto actualizados; regresiones con archivos y permisos simulados. [Validación y límites](docs/Testing-rev30.md).
+- Entrega solo HTML por pedido de Katherine. APK y Windows permanecen en revisión 29 con sus bytes, hashes e identidades. La revisión 29 de Releases no se modifica; el commit omite el flujo automático de paquetes.
+
 ## 1.4.0 RC 8 · revisión 29
 
 28/12/2026. Candidata en pruebas. Recupera y completa la copia de trabajo iniciada el 27/12, que no había sido publicada. Amplía la revisión 28 sin eliminar su historial.

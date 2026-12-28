@@ -1,3 +1,11 @@
+## Revisión 30: estado local del backup
+
+El HTML usa `backupFileHandle` en el almacén `config` de IndexedDB para conservar el destino local elegido. Recupera esa misma clave de las versiones anteriores. `workspaceLocalBackupState` conserva `lastSaved: {at,name,method}` y `lastDownloadAt`; la clave legada de localStorage `mis-tareas-last-backup-at` sigue leyéndose y actualizándose para compatibilidad. Son preferencias del dispositivo, fuera de `appConfig` y del JSON portable. No cambian schemaVersion, UID, KathWare ID, registros ni referencias.
+
+Se reutiliza el handle y se verifica permiso al guardar, sin pedirlo durante el arranque. Elegir otro destino solo reemplaza el recordado después de `write` y `close` exitosos; cancelar o fallar conserva el anterior y su fecha. La persistencia del handle espera a que se complete la transacción IndexedDB. Si guardar el archivo funciona pero recordar una preferencia falla, se informa el resultado parcial.
+
+El guardado completo y `wsSaveText` tienen destinos independientes: exportar JSONL no modifica el backup recordado ni su fecha. La descarga sin selector y la copia previa a importar no se contabilizan como un guardado confirmado. El adaptador nativo sigue usando su selector y confirma mediante `{cancelled}`; este HTML registra la fecha cuando informa éxito, pero no agrega persistencia nativa de rutas. Esta entrega solo actualiza el navegador; APK y Windows permanecen en 29.
+
 ## Revisión 29: transporte SQL, identidad e historial
 
 El proveedor recibe un catálogo SQL sin el backup completo y responde preferentemente `{summary, sql}` o `{answerMarkdown, sql}` para conversación. `sql` se analiza con `wsAiSql.parse`, se resuelven los KathWare ID y se usa la misma validación y revisión del plan local. Se conserva compatibilidad con planes JSON y formatos de backup existentes; no cambia schemaVersion.

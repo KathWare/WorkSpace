@@ -1,10 +1,12 @@
 {
-  "revision": 29,
-  "version": "1.4.0-rc.8-rev29",
+  "revision": 30,
+  "version": "1.4.0-rc.8-rev30",
   "status": "testing",
   "web": {
     "path": "WorkSpace.html",
-    "sha256": "1adb63e5d0f188d2d37b4e356985493505537d3c67a4510c392869fe6a8cc8e3"
+    "sha256": "4842aa71a95157070c343d6773c77196847d22b046301a1d38e1989f1a088915",
+    "version": "1.4.0-rc.8-rev30",
+    "revision": 30
   },
   "android": {
     "path": "releases/WorkSpace.apk",
@@ -12,11 +14,19 @@
     "versionCode": 29,
     "versionName": "1.4.0-rc.8-rev29",
     "sha256": "613d04b9e9ba456207012a6f3c80f3ea27cab81f9aafe5f8f92e754e6892a5fb",
-    "certificateSha256": "5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a"
+    "certificateSha256": "5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a",
+    "engineVersion": "1.4.0-rc.8-rev29",
+    "webSha256": "1adb63e5d0f188d2d37b4e356985493505537d3c67a4510c392869fe6a8cc8e3"
   },
-  "validation": "docs/Testing-rev29.md",
+  "validation": "docs/Testing-rev30.md",
   "releaseProcess": "docs/Release-Process.md",
-  "previousRevision": 28,
-  "previousCommit": "000a0eedabed37d08eccfc17bb4a9b8ba84563a8",
-  "nativeBuild": true
+  "previousRevision": 29,
+  "previousCommit": "13d3a64432bde58f401d2caa16bd99e8fdcb52a7",
+  "nativeBuild": false,
+  "scope": "html-only",
+  "windows": {
+    "manifest": "releases/windows-manifest.json",
+    "engineVersion": "1.4.0-rc.8-rev29",
+    "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29"
+  }
 }

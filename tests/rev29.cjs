@@ -62,11 +62,12 @@ async function open(app,text,ids=null,provider='gemini'){
     await w.document.getElementById('wsSaveLocalBackup').onclick();
     assert.equal(app.net.files.at(-1).name,'workspace-backup.json');assert.equal(app.net.files.at(-1).mime,'application/json');const backup=JSON.parse(app.net.files.at(-1).content);
     assert.equal(backup.records.length,2);assert.ok(!app.net.files.at(-1).content.includes('fixture-refresh'));assert.deepEqual(app.net.calls,[]);
-    app.net.cancel=true;await w.document.getElementById('wsSaveLocalBackup').onclick();assert.match(w.document.getElementById('wsLocalBackupInfo').textContent,/cancelado/);app.net.cancel=false;
+    const nativeSavedAt=w.wsLocalBackup.lastSaved.at;assert.ok(nativeSavedAt);assert.match(w.document.getElementById('wsLocalBackupLastSaved').textContent,/Último guardado local:/);
+    app.net.cancel=true;await w.document.getElementById('wsSaveLocalBackup').onclick();assert.match(w.document.getElementById('wsLocalBackupInfo').textContent,/cancelado/);assert.equal(w.wsLocalBackup.lastSaved.at,nativeSavedAt);app.net.cancel=false;
     const nativeSave=w.Capacitor.Plugins.WorkspaceSecureStore.saveDocument;delete w.Capacitor.Plugins.WorkspaceSecureStore.saveDocument;
-    let webName='',webBytes=0,webClosed=false;
-    w.showSaveFilePicker=async options=>{webName=options.suggestedName;return {createWritable:async()=>({write:async blob=>{webBytes=blob.size},close:async()=>{webClosed=true}})}};
-    await w.document.getElementById('wsSaveLocalBackup').onclick();assert.equal(webName,'workspace-backup.json');assert.ok(webBytes>0&&webClosed);assert.deepEqual(app.net.calls,[]);
+    let webName='',webContent='',webClosed=false;
+    w.showSaveFilePicker=async options=>{webName=options.suggestedName;return {createWritable:async()=>({write:async content=>{webContent=content},close:async()=>{webClosed=true}})}};
+    await w.document.getElementById('wsSaveLocalBackup').onclick();assert.equal(webName,'workspace-backup.json');assert.ok(webClosed);assert.equal(JSON.parse(webContent).records.length,2);assert.deepEqual(app.net.calls,[]);
     delete w.showSaveFilePicker;w.Capacitor.Plugins.WorkspaceSecureStore.saveDocument=nativeSave;
     console.log('PASS encabezados y controles de importación; salto a registros; modos conservan datos; backup nativo independiente de Dropbox y cancelación sin falso éxito');
     const defs=plain(w.eval('definitionPackage().records'));

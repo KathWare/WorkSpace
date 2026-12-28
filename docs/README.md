@@ -1,7 +1,7 @@
 # Documentación de Workspace
 
-Versión vigente: **1.4.0 RC 8 · revisión 29**, candidata en pruebas.
-El HTML y la APK de esta revisión usan el mismo motor y se publican en main.
+HTML vigente: **1.4.0 RC 8 · revisión 30**, candidata en pruebas. Recupera el destino y la fecha del backup local.
+Por pedido de Katherine, esta entrega es solo HTML. La APK y Windows continúan en la revisión 29; cada plataforma tiene su versión y hash identificados en el manifiesto.
 
 - [Manual de uso y reglas](Manual.md): interfaz, SQL y simulador.
 - [Contrato del motor](Engine-Contract.md): formato e identidades para integraciones.
@@ -9,6 +9,7 @@ El HTML y la APK de esta revisión usan el mismo motor y se publican en main.
 - [Android y actualización](Android.md) · [APK 29](../releases/WorkSpace.apk?raw=true).
 - [Windows y Tauri 2](Windows.md) · [Instaladores en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29).
 - [Pruebas de la revisión 29 y cobertura del pedido](Testing-rev29.md) · [Hashes de la entrega](../releases/manifest.json).
+- [Pruebas de la revisión 30: destino y fecha del backup](Testing-rev30.md).
 - [Proceso de publicación y retrocesos](Release-Process.md).
 - [Integraciones futuras](Roadmap.md) · [Ejemplos SQL por tipos y KathWare ID](../examples/rev29-local.sql).
 - [Pendientes](Pendientes.md): validación de la candidata.

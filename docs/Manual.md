@@ -1,6 +1,18 @@
+## Revisión 30: backup local con destino recordado
+
+En **Configuración → Exportar Workspace → Guardar backup JSON**, elegí el JSON y la carpeta la primera vez. En un navegador compatible, los siguientes guardados actualizan ese mismo archivo; el destino se conserva en este perfil también al cerrar y reabrir el HTML. Si el navegador solicita permiso de nuevo, autorizá la escritura. No se utiliza Dropbox para este guardado.
+
+Debajo del botón se muestran el nombre del archivo recordado y la fecha y hora del último guardado local exitoso. Se recuperan el destino y la fecha de las versiones anteriores. El navegador conserva la ubicación mediante el permiso del archivo, pero no permite mostrar su ruta absoluta. Reemplazá el HTML anterior en la misma ubicación y usá el mismo navegador y perfil para conservar los datos del sitio.
+
+**Opciones del backup local → Guardar backup en otro archivo** permite elegir otro JSON y su carpeta. El destino cambia después del guardado exitoso. **Olvidar archivo de backup recordado** elimina solo la preferencia: conserva el archivo real y la fecha. Cancelar, denegar permisos o fallar al escribir mantiene el destino y la fecha anteriores. La fecha nueva se registra después de cerrar correctamente el archivo.
+
+Los navegadores sin selector compatible preparan una descarga y muestran la fecha de preparación por separado; no la presentan como un guardado confirmado. La sincronización Dropbox conserva su propio estado. Exportar ejemplos JSONL y descargar una copia previa a importar no cambian el archivo del backup local ni su fecha de guardado.
+
+Esta revisión se entrega solo como HTML. APK e instaladores Windows permanecen en la revisión 29; no incluyen este cambio todavía. [Pruebas de la revisión 30](Testing-rev30.md).
+
 ## Revisión 29: modos, backup e IA por SQL
 
-Esta sección describe la interfaz vigente y prevalece sobre los recorridos históricos de abajo.
+Esta sección conserva las funciones de la revisión 29; para el destino y la fecha del backup local prevalece la revisión 30 de arriba.
 
 En **Configuración → Modo de uso y guardado** elegí Usuario (controles cotidianos), Completo (organización y trabajo) o Desarrollador (base local y SQL). Cambiar de modo conserva todos los registros. Una instalación nueva comienza en Usuario; las instalaciones anteriores conservan el acceso completo o de desarrollo.
 

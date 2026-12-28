@@ -1,4 +1,10 @@
-# WorkSpace 1.4.0 RC 8 · revisión 29
+# WorkSpace 1.4.0 RC 8 · revisión 30 (HTML)
+
+Restaura el backup local que recuerda el archivo JSON y su ubicación, y muestra la fecha y hora del último guardado exitoso al reabrir. Permite elegir otro archivo u olvidar el destino sin borrar el backup. Recupera las preferencias anteriores en el mismo perfil del navegador.
+
+Entrega solicitada solo para navegador: [WorkSpace.html](WorkSpace.html?raw=true). Android y Windows siguen en la revisión 29; no se recompilan ni se sustituyen sus paquetes. [Validación de la revisión 30](docs/Testing-rev30.md).
+
+## Funciones incorporadas en la revisión 29
 
 Agrega modos Usuario, Completo y Desarrollador; backup JSON independiente de Dropbox; importación y exportación con encabezados separados; y contexto y propuestas de IA por SQL con KathWare ID. El historial conserva cambios y consumo, ofrece memoria opcional y exporta ejemplos aprobados para IA local.
 
@@ -26,7 +32,7 @@ El contenedor Tauri 2 usa el mismo HTML, WebView2 y un perfil local persistente.
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Versión pública actual: 1.4.0 RC 8 · revisión 29.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**HTML actual: 1.4.0 RC 8 · revisión 30; Android y Windows: revisión 29.** Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 
@@ -36,7 +42,7 @@ El código de registro es de solo lectura y se oculta por defecto. Las notas Mar
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 29); guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 30); reemplazá el HTML anterior en la misma ubicación y abrilo con el mismo navegador y perfil.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
