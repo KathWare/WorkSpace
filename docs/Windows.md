@@ -1,0 +1,35 @@
+# WorkSpace para Windows
+
+28/12/2026. Primera candidata de Windows de la revisión 29, con Tauri 2. Android conserva Capacitor. El proyecto de escritorio copia el mismo `WorkSpace.html` de la raíz; no mantiene otro motor ni necesita un servidor local.
+
+La entrega está en [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29). El EXE instala para la persona actual; el MSI ofrece una alternativa para distribución administrada. La versión del contenedor Windows es 1.4.29; corresponde al motor 1.4.0 RC 8, revisión 29. Se publica como candidata, no como estable.
+
+## Compilación sin herramientas en la PC de Kathy
+
+[WorkSpace Windows](../.github/workflows/windows-release.yml) usa un runner Windows de GitHub Actions y la [acción oficial de Tauri](https://github.com/tauri-apps/tauri-action). Se ejecuta al incorporar cambios del contenedor a main o manualmente desde Actions. El servidor instala Node y Rust, ejecuta las pruebas, compila EXE/MSI, verifica el HTML compartido y prepara la publicación. La PC que instala WorkSpace no necesita Rust, Visual Studio ni Node.js.
+
+WebView2 representa la interfaz. El instalador comprueba su disponibilidad y descarga el instalador de Microsoft si hace falta. En Windows 11 normalmente ya está instalado. Los artefactos incluyen los instaladores, APK, HTML, hashes y la resolución de dependencias Cargo utilizada. `windows-manifest.json` identifica el commit, el HTML y el estado real de firma de cada instalador. La publicación se mantiene como borrador hasta terminar las cargas.
+
+## Datos, backup y Dropbox
+
+El identificador `com.kathware.workspace.windows` y el origen `https://tauri.localhost` son permanentes para esta distribución. IndexedDB y localStorage viven en el perfil local de la app. Actualizar conserva ese perfil. Los datos del navegador, Android y Windows pertenecen a instalaciones separadas: se trasladan mediante un backup revisado o la conexión Dropbox.
+
+**Guardar backup JSON** usa el selector nativo de Windows. Cancelar no anuncia un guardado. La exportación JSONL de ejemplos usa el mismo selector. El puente solo escribe en el destino que se elige; no admite una ruta arbitraria desde el HTML. Las claves y conexiones se conservan con la bóveda de la app y permanecen fuera del backup.
+
+Dropbox se abre en el navegador predeterminado y completa la autorización por código en la app, conservando PKCE. Los tokens son de cada instalación. No se registra una URL de retorno ficticia a tauri.localhost. Local, manual y automático mantienen el mismo comportamiento y control de conflictos que Android y navegador. El backup personal no se modifica para probar esta entrega.
+
+## Avisos y accesibilidad
+
+La sección **Avisos de fechas en Windows** usa las reglas de fecha del mismo motor. La app debe estar instalada y abierta para emitir avisos; al cerrarla se detienen sus temporizadores y al abrir se recuperan las reglas. No instala un servicio, tarea programada ni inicio automático. Windows y su modo No molestar pueden retrasar u ocultar avisos.
+
+Las pruebas con jsdom verifican el puente Windows, el backup y su cancelación, el flujo externo de Dropbox, avisos y persistencia al reabrir. GitHub compila los paquetes y verifica hashes. Siguen pendientes en una PC real con NVDA: encabezados y foco, selector de archivos, importación, actualización sin perder datos, notificaciones y autorización real de Dropbox. Las simulaciones no equivalen a esa prueba.
+
+## Firma del instalador
+
+La firma Android existente no es un certificado Authenticode de Windows. La candidata se puede compilar sin certificado, y su publicación debe informar ese estado: Windows puede mostrar editor desconocido o SmartScreen. No se cambian las protecciones del sistema.
+
+Para incorporar un certificado Windows de firma de código, el flujo admite `WORKSPACE_WINDOWS_PFX_BASE64` y `WORKSPACE_WINDOWS_PFX_PASSWORD` como secretos de GitHub. El certificado se importa solo en el runner, Tauri firma binario e instaladores con SHA-256 y sello de tiempo, y la publicación exige una firma que Windows valide. Una configuración parcial o una firma inválida detiene la entrega. Los archivos privados no pertenecen al repositorio.
+
+Un certificado de confianza y su reputación reducen advertencias, pero no garantizan que SmartScreen nunca pregunte. Un certificado autofirmado no aporta confianza pública. Si el proveedor exige firma en hardware o Azure Artifact Signing, se adapta `signCommand` a ese servicio. La firma de actualizaciones de Tauri sería otro mecanismo; esta candidata no activa un actualizador automático.
+
+Fuentes oficiales: [instaladores y WebView2](https://v2.tauri.app/distribute/windows-installer/), [GitHub Actions](https://v2.tauri.app/distribute/pipelines/github/), [firma Windows](https://v2.tauri.app/distribute/sign/windows/) y [notificaciones](https://v2.tauri.app/plugin/notification/).

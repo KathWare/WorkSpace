@@ -1,0 +1,17 @@
+{
+  "name": "kathware-workspace-desktop",
+  "version": "1.4.0-rc.8-rev29",
+  "private": true,
+  "description": "Contenedor Windows de WorkSpace; el motor HTML se copia desde la raíz.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "web:prepare": "node scripts/prepare-web.mjs",
+    "tauri": "tauri",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

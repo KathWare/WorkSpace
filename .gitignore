@@ -28,3 +28,4 @@ private/
 workspace.json
 workspace-reglas.json
 *-privado.json
+desktop-project/src-tauri/tauri.windows.conf.json

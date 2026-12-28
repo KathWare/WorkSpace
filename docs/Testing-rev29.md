@@ -14,7 +14,7 @@ Candidata de prueba del 28/12/2026. Retoma la copia de trabajo iniciada el 27/12
 - Backup JSON mediante el puente Android simulado, cancelación sin falso éxito, backup completo sin secretos y sin llamar a Dropbox.
 - Guardado local por defecto, Dropbox manual, ausencia de subidas automáticas después de elegir Local y persistencia de preferencias e historial al reabrir.
 
-La suite de la revisión 27 configura ahora explícitamente Dropbox automático para probar cola, reapertura, cortes de red y conflictos. Una instalación nueva conserva el modo local por defecto. Se mantienen las regresiones de revisión 28 y las suites anteriores. Resultado del 28/12: las once suites de `npm test --prefix tests` terminan con código 0 (59 grupos de comprobaciones informados).
+La suite de la revisión 27 configura ahora explícitamente Dropbox automático para probar cola, reapertura, cortes de red y conflictos. Una instalación nueva conserva el modo local por defecto. Se mantienen las regresiones de revisión 28 y las suites anteriores. Resultado del 28/12: las doce suites de `npm test --prefix tests` terminan con código 0 (62 grupos de comprobaciones informados).
 
 La APK se compila desde el proyecto Capacitor porque esta revisión agrega `saveDocument` al complemento nativo. El selector Android usa `ACTION_CREATE_DOCUMENT`: no solicita acceso general al almacenamiento. El puente conserva el tipo JSON o JSONL, valida el tamaño en bytes UTF-8 y comunica cancelaciones y errores. Se comprueban firma persistente, applicationId, versionCode y coincidencia byte por byte del HTML empaquetado con el principal. Resultado del 28/12: compilación Gradle terminada; firma verificada con apksigner; applicationId com.kathware.workspace.clean, versionCode 29 y HTML idéntico al principal. El manifiesto de entrega contiene los hashes.
 
@@ -33,3 +33,7 @@ La APK se compila desde el proyecto Capacitor porque esta revisión agrega `save
 | Mantener nombre y enlace de Dropbox | Pendiente de iniciar sesión web: el conector no sobrescribe archivos. Se conservará /Programas/WorkSpace.apk y su enlace; no se cambia el backup personal. |
 
 No hay teléfono ni lector de pantalla físico conectado. Quedan para Kathy: instalar sobre la APK anterior, verificar TalkBack/NVDA, guardar el JSON en una ubicación elegida y probar consultas reales con sus claves. Las respuestas simuladas verifican la app; no predicen todas las respuestas de Gemini u OpenAI. El historial, la memoria contextual y un dataset no entrenan por sí solos los pesos de un modelo local.
+
+## Windows agregado a la entrega
+
+`tests/desktop.cjs` abre el mismo HTML con el puente Tauri simulado: verifica JSON/JSONL y cancelación por el selector nativo, autorización Dropbox en navegador externo, ausencia de subidas en modo local, permisos de avisos, reemplazo sin duplicados, cancelación, fechas lejanas y persistencia al reabrir. GitHub Actions compila EXE/MSI con el contenedor de desktop-project; sus resultados y la firma se registran en windows-manifest.json. La prueba de NVDA y los servicios reales en Windows sigue pendiente. Ver [Windows.md](Windows.md).

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "workspace-main",
+  "description": "Ventana local de WorkSpace y avisos del sistema.",
+  "windows": ["main"],
+  "permissions": ["core:default", "notification:default"]
+}

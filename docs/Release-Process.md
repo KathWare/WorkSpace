@@ -61,3 +61,7 @@ Se compila el contenedor porque cambia el complemento nativo de guardado de docu
 Se comprueba certificado y HTML empaquetado. La copia de Dropbox debe reemplazar
 /Programas/WorkSpace.apk conservando el archivo existente y su enlace, sin eliminarlo
 ni crear nombres alternativos. Los ejemplos de IA son ficticios.
+
+## Entrega Windows de la revisión 29
+
+El flujo windows-release.yml compila Tauri en Windows a partir del HTML principal, sin herramientas en la PC de uso. Valida la coincidencia con el hash web de la APK y registra el commit y el estado Authenticode. Publica EXE, MSI, APK, HTML, Cargo.lock y manifiestos en la candidata de GitHub Releases después de las comprobaciones. La firma Android no se reutiliza para afirmar confianza Windows. El identificador y el origen del perfil Tauri permanecen estables.

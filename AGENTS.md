@@ -15,3 +15,11 @@
 - Incluí la APK entregada y sus hashes en `releases/WorkSpace.apk` y `releases/manifest.json`, reemplazando los archivos vigentes, con enlaces desde el README. Verificá en GitHub el HTML, la APK y la documentación de main antes de anunciar la entrega. No subas configuraciones personales, backups, claves ni material de firma.
 - Si hay un error, corregilo o retrocedé mediante un commit nuevo que conserve el historial. Documentá la versión afectada, el motivo, el commit revertido o corregido, la revisión que lo sustituye y las pruebas hechas. No borres silenciosamente una versión ni reescribas el historial de main.
 - Al retroceder Android, entregá el motor recuperado con un versionCode mayor al instalado y la misma identidad y firma. Registrá esa revisión en el historial; no dependas de desinstalar la app ni de instalar una APK con un versionCode anterior.
+
+## Windows con Tauri 2
+
+- El contenedor está en desktop-project. Su preparación copia WorkSpace.html desde la raíz sin modificarlo; no dupliques el motor ni adaptes otra copia a mano.
+- Conservá com.kathware.workspace.windows y https://tauri.localhost para que las actualizaciones recuperen el mismo perfil local. Cambiar plataforma no comparte automáticamente el IndexedDB del navegador.
+- GitHub Actions compila y publica los instaladores de Windows. Verificá el resultado de la ejecución y los archivos de Releases antes de anunciar que existe un instalador. Una configuración de workflow no equivale a una entrega.
+- La APK y el HTML continúan en releases/ del repositorio. Los instaladores Windows, hashes, commit y estado Authenticode se publican en GitHub Releases. No declares una firma de confianza si falta el certificado o falla Get-AuthenticodeSignature; no publiques material de firma.
+- Las pruebas del puente Tauri usan datos ficticios. Documentá por separado lo pendiente con NVDA, actualizaciones, Dropbox y notificaciones reales. Los avisos Windows no funcionan con la app cerrada.

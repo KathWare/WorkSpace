@@ -7,6 +7,7 @@
 - Selector de sección con encabezado H2; exportación e importación con encabezados y avisos separados; selectores de archivo etiquetados y salto al encabezado de registros.
 - Modos Usuario, Completo y Desarrollador. Guardado Local, Dropbox manual o automático independiente del modo de uso y recordado por dispositivo.
 - Guardar backup JSON independiente de sincronizar. Selector de documentos nativo Android sin permisos generales de almacenamiento.
+- Windows: contenedor Tauri 2 con el mismo HTML, selector nativo de backup, autorización externa Dropbox y avisos con la app abierta; flujo Windows de GitHub Actions que genera EXE/MSI y publica la candidata con hashes y estado de firma Authenticode.
 - IA con catálogo SQL y respuesta SQL, compatible con planes JSON anteriores; KathWare ID para elementos y definiciones, incluidos campos y tipos en el catálogo resumido. Se corrigen filtros por código público y formato SQL de parches parciales.
 - Historial de contexto, propuesta, SQL aplicado, cambios por registro y tokens; memoria opcional de ejemplos pertinentes y exportación JSONL de cambios aprobados para entrenar después un modelo local.
 - Explorador SQL de base, tipos, secciones, cantidades y campos. Auditoría del propio código público y sugerencias como registros ordinarios pendientes.

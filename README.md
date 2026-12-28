@@ -8,6 +8,7 @@ Agrega modos Usuario, Completo y Desarrollador; backup JSON independiente de Dro
 - [Pruebas y límites de la entrega](docs/Testing-rev29.md)
 - [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
 - [APK de Android 29](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
+- [Windows con Tauri 2](docs/Windows.md) · [Instaladores EXE/MSI en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev29).
 - [SQL por tablas y KathWare ID](examples/rev29-local.sql).
 - [Ejemplo: renombrar secciones seleccionadas](examples/rev28-rename-sections.json) · [SQL local](examples/rev28-local.sql).
 - [Proceso de publicación y retrocesos](docs/Release-Process.md).
@@ -17,6 +18,10 @@ La distribución Android mantiene el applicationId real de la revisión 26 (`com
 ## Android
 
 La app Android incluye avisos locales para campos de fecha y usa la misma interfaz HTML. En Configuración → Avisos de fechas en Android, solicitá el permiso y elegí sección, campo y anticipación. Android puede retrasar los avisos. Dropbox usa la clave pública de la aplicación registrada; cada persona autoriza su propia cuenta.
+
+## Windows
+
+El contenedor Tauri 2 usa el mismo HTML, WebView2 y un perfil local persistente. GitHub Actions compila el instalador EXE por usuario y el MSI: la PC de uso no necesita Rust, Visual Studio ni Node.js. Backup JSON/JSONL mediante selector nativo, Dropbox en el navegador del sistema y avisos mientras la app está abierta. El manifiesto de la entrega registra el estado real de la firma Authenticode; una candidata sin certificado puede mostrar advertencias de Windows. [Compilación, datos y pruebas pendientes](docs/Windows.md).
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 

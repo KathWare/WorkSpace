@@ -1,0 +1,141 @@
+name: WorkSpace Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'WorkSpace.html'
+      - 'releases/manifest.json'
+      - 'releases/WorkSpace.apk'
+      - 'desktop-project/**'
+      - '!desktop-project/src-tauri/Cargo.lock'
+      - '.github/workflows/windows-release.yml'
+permissions:
+  contents: read
+concurrency:
+  group: workspace-windows-release
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      TZ: America/Argentina/Buenos_Aires
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            tests/package-lock.json
+            desktop-project/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop-project/src-tauri -> target
+      - name: Verificar el motor compartido
+        run: |
+          npm ci --prefix tests --ignore-scripts
+          npm test --prefix tests
+      - name: Preparar herramientas Windows
+        run: npm ci --prefix desktop-project
+      - name: Preparar firma Authenticode opcional
+        id: signing
+        shell: pwsh
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.WORKSPACE_WINDOWS_PFX_BASE64 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.WORKSPACE_WINDOWS_PFX_PASSWORD }}
+        run: |
+          if (-not $env:CERTIFICATE_BASE64) {
+            'expected=false' >> $env:GITHUB_OUTPUT
+            Write-Host 'Candidata de prueba sin firma Authenticode: no hay certificado Windows configurado.'
+            exit 0
+          }
+          if (-not $env:CERTIFICATE_PASSWORD) { throw 'Falta la contraseña del certificado Windows.' }
+          $pfx = Join-Path $env:RUNNER_TEMP 'workspace-windows.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:CERTIFICATE_BASE64))
+          $password = ConvertTo-SecureString $env:CERTIFICATE_PASSWORD -AsPlainText -Force
+          $cert = Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password
+          if (-not $cert.HasPrivateKey) { throw 'El certificado no contiene una clave de firma.' }
+          $config = @{bundle=@{windows=@{certificateThumbprint=$cert.Thumbprint;digestAlgorithm='sha256';timestampUrl='http://timestamp.digicert.com';tsp=$true}}}
+          $config | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 desktop-project/src-tauri/tauri.windows.conf.json
+          'expected=true' >> $env:GITHUB_OUTPUT
+      - name: Compilar EXE y MSI con la acción oficial de Tauri
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKSPACE_DROPBOX_APP_KEY: ${{ vars.WORKSPACE_DROPBOX_APP_KEY }}
+        with:
+          projectPath: desktop-project
+          args: --bundles nsis,msi
+      - name: Verificar los paquetes y preparar la entrega
+        shell: pwsh
+        env:
+          EXPECT_SIGNED: ${{ steps.signing.outputs.expected }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force release-output | Out-Null
+          $files = @(Get-ChildItem desktop-project/src-tauri/target/release/bundle -Recurse -File | Where-Object { $_.Extension -in '.exe','.msi' })
+          if (-not ($files.Extension -contains '.exe') -or -not ($files.Extension -contains '.msi')) { throw 'Falta el instalador EXE o MSI.' }
+          $shared = (Get-FileHash WorkSpace.html -Algorithm SHA256).Hash.ToLower()
+          $packaged = (Get-FileHash desktop-project/dist/index.html -Algorithm SHA256).Hash.ToLower()
+          if ($shared -ne $packaged) { throw 'El HTML de Windows difiere del motor principal.' }
+          $android = Get-Content releases/manifest.json -Raw | ConvertFrom-Json
+          if ($android.web.sha256 -ne $shared) { throw 'El HTML no coincide con la entrega Android.' }
+          $records = @()
+          foreach ($file in $files) {
+            $signature = Get-AuthenticodeSignature $file.FullName
+            if ($env:EXPECT_SIGNED -eq 'true' -and $signature.Status -ne 'Valid') { throw "Firma Windows inválida: $($file.Name)" }
+            Copy-Item $file.FullName release-output
+            $records += @{name=$file.Name;sha256=(Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower();signatureStatus=$signature.Status.ToString()}
+          }
+          Copy-Item WorkSpace.html,releases/WorkSpace.apk,releases/manifest.json,desktop-project/src-tauri/Cargo.lock release-output
+          Copy-Item desktop-project/dist/source-manifest.json release-output/windows-source.json
+          $desktop = Get-Content desktop-project/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
+          @{revision=$android.revision;engineVersion=$android.version;windowsVersion=$desktop.version;commit=$env:GITHUB_SHA;webSha256=$shared;signingExpected=($env:EXPECT_SIGNED -eq 'true');installers=$records} |
+            ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 release-output/windows-manifest.json
+          Get-ChildItem release-output -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } |
+            Set-Content -Encoding utf8 release-output/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorkSpace-Windows-${{ github.sha }}
+          path: release-output/*
+          if-no-files-found: error
+      - name: Publicar la candidata en GitHub Releases
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs'), path = require('path');
+            const {owner,repo} = context.repo;
+            const manifest = JSON.parse(fs.readFileSync('release-output/windows-manifest.json','utf8').replace(/^\uFEFF/,''));
+            const tag = 'v' + manifest.engineVersion;
+            const signed = manifest.installers.every(x=>x.signatureStatus==='Valid');
+            const body = [
+              'Candidata de prueba: WorkSpace '+manifest.engineVersion+'.',
+              'Windows x64: instalador EXE por usuario y MSI. Android: WorkSpace.apk. Navegador: WorkSpace.html.',
+              'Los tres paquetes usan el mismo HTML. El instalador incorpora la aplicación; no requiere instalar Rust, Node.js ni Visual Studio.',
+              signed ? 'Instaladores con firma Authenticode válida según el runner Windows.' : '**Instaladores de prueba sin firma Authenticode de confianza. Windows puede mostrar una advertencia de editor desconocido o SmartScreen.**',
+              'Pendientes de uso real: NVDA/TalkBack, actualización sobre una instalación anterior, notificaciones y conexión real con Dropbox.',
+              'Las notificaciones Windows requieren la app abierta. Los datos de Windows se guardan en su perfil local, separado del navegador.',
+              'Documentación y pruebas: https://github.com/KathWare/WorkSpace/blob/main/docs/Windows.md',
+              'Código de la entrega: '+context.sha,
+              'Hashes y estado de firma: windows-manifest.json y SHA256SUMS.txt.',
+            ].join('\n\n');
+            const releases = (await github.rest.repos.listReleases({owner,repo,per_page:100})).data;
+            let release = releases.find(x=>x.tag_name===tag);
+            if (release && release.target_commitish!==context.sha) throw Error('La versión ya pertenece a otro commit; no se reescribirá su historial.');
+            if (!release) release = (await github.rest.repos.createRelease({owner,repo,tag_name:tag,target_commitish:context.sha,name:'WorkSpace '+manifest.engineVersion,body,draft:true,prerelease:true})).data;
+            for (const name of fs.readdirSync('release-output')) {
+              const data = fs.readFileSync(path.join('release-output',name));
+              const existing = release.assets.find(x=>x.name===name);
+              if (existing) await github.rest.repos.deleteReleaseAsset({owner,repo,asset_id:existing.id});
+              await github.rest.repos.uploadReleaseAsset({owner,repo,release_id:release.id,name,data});
+            }
+            await github.rest.repos.updateRelease({owner,repo,release_id:release.id,body,draft:false,prerelease:true});
+      - name: Retirar copia temporal del certificado
+        if: always()
+        shell: pwsh
+        run: Remove-Item (Join-Path $env:RUNNER_TEMP 'workspace-windows.pfx') -ErrorAction SilentlyContinue
