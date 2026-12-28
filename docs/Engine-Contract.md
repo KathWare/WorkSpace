@@ -1,3 +1,17 @@
+## Revisión 29: transporte SQL, identidad e historial
+
+El proveedor recibe un catálogo SQL sin el backup completo y responde preferentemente `{summary, sql}` o `{answerMarkdown, sql}` para conversación. `sql` se analiza con `wsAiSql.parse`, se resuelven los KathWare ID y se usa la misma validación y revisión del plan local. Se conserva compatibilidad con planes JSON y formatos de backup existentes; no cambia schemaVersion.
+
+El catálogo resumido incluye `catalog.definitionRecords` para campos, tipos de campo y tipos de registro con su código, título, descripción y estructura. Las definiciones seleccionadas conservan esos datos. La representación SQL elimina duplicados por identidad y no agrega elementos no autorizados.
+
+Los filtros sobre `recordCode` comparan códigos públicos y no se traducen a UID. Las referencias de operaciones se resuelven por identidad. Se admite consultar `recordType` y editar título y descripción; `data.valueType`, UID y códigos siguen protegidos. Los lotes por tipo y la selección mantienen sus límites anteriores.
+
+`config.experienceMode` acepta user, complete y developer; `developerMode` se mantiene para compatibilidad. La política local/manual/auto se guarda aparte en la clave local `workspaceStorageMode`, no en el backup portable ni junto con secretos. Las instalaciones nuevas usan Local; las antiguas con una preferencia de sincronización conservan su elección.
+
+El diario `ai-learning` sigue siendo una sección de elementos ordinarios. Se agregan campos de proveedor, modelo, versión, sección, contexto SQL, SQL propuesto/aplicado, cambios por registro, tokens e intentos. Al primer uso se amplía la sección anterior conservando campos, UID, códigos y registros. Una incompatibilidad de tipos se rechaza. Solo los ejemplos revisados y aplicados se incluyen en el dataset JSONL y en la memoria opcional. Las sugerencias son elementos de `ai-improvements` con evidencia y estado pendiente.
+
+Android incorpora `WorkspaceSecureStore.saveDocument({content,name})`, con respuesta `{cancelled}`. Es un selector de documento del sistema para un guardado explícito, independiente de sincronizar. Requiere compilar el contenedor nativo nuevo; no basta reemplazar el HTML de la APK 28.
+
 # Contrato de configuración del motor
 
 ## Revisión 28: selección de definiciones y parches

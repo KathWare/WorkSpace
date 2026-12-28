@@ -53,3 +53,11 @@ registran en [Testing-rev28.md](Testing-rev28.md).
 ## Nombres fijos de entrega — 27/12/2026
 
 La revisión 28 no cambia de código ni firma. Se conserva como `releases/WorkSpace.apk` junto a `releases/manifest.json`. Los artefactos anteriores se recuperan desde el [commit previo a la reorganización](https://github.com/KathWare/WorkSpace/tree/2d520959d2603aa57085fce875c5c6642ccb0138), sin reescribir main. Las pruebas de regresión y el changelog siguen presentes.
+
+## Revisión 29
+
+Se conserva main como fuente única y los nombres releases/WorkSpace.apk y manifest.json.
+Se compila el contenedor porque cambia el complemento nativo de guardado de documentos.
+Se comprueba certificado y HTML empaquetado. La copia de Dropbox debe reemplazar
+/Programas/WorkSpace.apk conservando el archivo existente y su enlace, sin eliminarlo
+ni crear nombres alternativos. Los ejemplos de IA son ficticios.

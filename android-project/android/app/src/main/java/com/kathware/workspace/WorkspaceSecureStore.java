@@ -5,11 +5,15 @@ import android.content.SharedPreferences;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
+import android.app.Activity;
+import android.content.Intent;
+import androidx.activity.result.ActivityResult;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.ActivityCallback;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -101,5 +105,43 @@ public class WorkspaceSecureStore extends Plugin {
             android.content.Intent intent = new android.content.Intent(android.content.Intent.ACTION_VIEW, uri);
             getActivity().startActivity(intent); call.resolve();
         } catch (Exception e) { call.reject("No se pudo abrir Dropbox en el navegador."); }
+    }
+
+    // El selector del sistema concede acceso solo al documento elegido.
+    @PluginMethod
+    public void saveDocument(PluginCall call) {
+        String content = call.getString("content");
+        String name = call.getString("name", "workspace-backup.json");
+        String mime = call.getString("mime", "application/json");
+        if (content == null || content.length() > 50 * 1024 * 1024 ||
+            content.getBytes(StandardCharsets.UTF_8).length > 50 * 1024 * 1024 ||
+            !name.matches("[A-Za-z0-9._-]{1,120}") ||
+            !("application/json".equals(mime) || "application/x-ndjson".equals(mime))) {
+            call.reject("Archivo inválido o mayor a 50 MiB de texto."); return;
+        }
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType(mime);
+        intent.putExtra(Intent.EXTRA_TITLE, name);
+        try { startActivityForResult(call, intent, "documentSelected"); }
+        catch (Exception e) { call.reject("No se pudo abrir el selector de documentos."); }
+    }
+
+    @ActivityCallback
+    private void documentSelected(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        JSObject response = new JSObject();
+        if (result.getResultCode() != Activity.RESULT_OK) {
+            response.put("cancelled", true); call.resolve(response); return;
+        }
+        if (result.getData() == null || result.getData().getData() == null) {
+            call.reject("No se recibió un documento de destino."); return;
+        }
+        try (java.io.OutputStream out = getContext().getContentResolver()
+                .openOutputStream(result.getData().getData(), "wt")) {
+            if (out == null) throw new IllegalStateException();
+            out.write(call.getString("content", "").getBytes(StandardCharsets.UTF_8));
+            out.flush(); response.put("cancelled", false); call.resolve(response);
+        } catch (Exception e) { call.reject("No se pudo guardar el documento elegido."); }
     }
 }

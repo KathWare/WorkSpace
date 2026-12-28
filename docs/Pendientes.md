@@ -1,5 +1,7 @@
 # Pendientes de Workspace
 
+28/12/2026. Revisión 29, candidata en pruebas. Modos, backup local, selector Android, catálogo SQL, historial, memoria y JSONL se documentan con su cobertura en [Testing-rev29.md](Testing-rev29.md). Quedan las pruebas físicas de actualización, TalkBack/NVDA, guardado de documentos y proveedores reales. El entrenamiento de un modelo local requiere configurar el proceso señalado en [Roadmap.md](Roadmap.md). Las notas siguientes son históricas.
+
 24/12/2026. Revisión 28, candidata en pruebas. El renombrado de secciones por IA tiene regresión completa con proveedor simulado; falta validar la actualización Android, TalkBack y la respuesta del proveedor real. Ver [pruebas vigentes](Testing-rev28.md). Las notas siguientes se conservan como registro de revisiones anteriores; no describen la versión vigente.
 
 21/12/2026. La versión pública 1.4.0 RC 6 sigue siendo una candidata.

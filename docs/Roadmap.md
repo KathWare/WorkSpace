@@ -1,3 +1,12 @@
+## Seguimiento del 28/12/2026
+
+La revisión 29 incorpora modos, backup local, SQL para IA, memoria y dataset de ejemplos aprobados. Próximos pasos:
+
+- Configurar las credenciales de OpenAI y la API de GitHub en una sesión posterior, manteniendo secretos fuera del código. Ambos proveedores de IA ya comparten el protocolo SQL de la app.
+- Elegir modelo local, formato de entrenamiento, evaluación separada y hardware antes de entrenar con el dataset. El diario no ejecuta entrenamientos por sí solo.
+- Evaluar con usuarios el modo simple: recorrido inicial guiado, ayuda por tarea y accesos favoritos. No agregar más controles al inicio sin una prueba de uso.
+- Probar la actualización Android, el selector de documentos y los encabezados con lectores de pantalla reales.
+
 # Próximas versiones de WorkSpace
 
 Decisiones del 24/12/2026. Estas integraciones están pendientes; la revisión 27 implementa backup en Dropbox con la app abierta.

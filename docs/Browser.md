@@ -1,3 +1,7 @@
+## Revisión 29
+
+Guardar backup JSON funciona sin Dropbox. Elegí Solo local, Dropbox manual o automático en Configuración. El modo de uso se elige por separado. Las claves y conexiones no se incluyen en el JSON. El navegador usa showSaveFilePicker cuando está disponible y prepara una descarga en los demás casos.
+
 # Workspace en el navegador
 
 ## Recordar claves de IA

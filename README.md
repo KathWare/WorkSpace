@@ -1,13 +1,14 @@
-# WorkSpace 1.4.0 RC 8 · revisión 28
+# WorkSpace 1.4.0 RC 8 · revisión 29
 
-Corrige la validación de solicitudes de IA sobre secciones seleccionadas: renombrado masivo, parches de título sin perder campos y eliminación de sufijos al final del nombre. La selección conserva su tipo e identidad. Se mantienen la sincronización con Dropbox, la revisión resumida y el editor SQL local.
+Agrega modos Usuario, Completo y Desarrollador; backup JSON independiente de Dropbox; importación y exportación con encabezados separados; y contexto y propuestas de IA por SQL con KathWare ID. El historial conserva cambios y consumo, ofrece memoria opcional y exporta ejemplos aprobados para IA local.
 
 - [Manual vigente](docs/Manual.md)
 - [Contrato del motor](docs/Engine-Contract.md)
 - [Guía para IA](docs/AI-Guide.md)
-- [Pruebas y límites de la entrega](docs/Testing-rev28.md)
+- [Pruebas y límites de la entrega](docs/Testing-rev29.md)
 - [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
-- [APK de Android 28](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
+- [APK de Android 29](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
+- [SQL por tablas y KathWare ID](examples/rev29-local.sql).
 - [Ejemplo: renombrar secciones seleccionadas](examples/rev28-rename-sections.json) · [SQL local](examples/rev28-local.sql).
 - [Proceso de publicación y retrocesos](docs/Release-Process.md).
 
@@ -19,7 +20,7 @@ La app Android incluye avisos locales para campos de fecha y usa la misma interf
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Versión pública actual: 1.4.0 RC 8 · revisión 28.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Versión pública actual: 1.4.0 RC 8 · revisión 29.** Es una candidata de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 
@@ -29,7 +30,7 @@ El código de registro es de solo lectura y se oculta por defecto. Las notas Mar
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 28); guardá el HTML y abrilo en el navegador.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 29); guardá el HTML y abrilo en el navegador.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
@@ -40,13 +41,13 @@ La entrada **Consultar o pedir un cambio** acepta instrucciones en lenguaje natu
 
 Las solicitudes a la IA se registran como elementos de **Aprendizaje de IA** en la base local: consulta, respuesta Markdown, fecha y acción. El backup completo puede incluir información privada. El diario no entrena automáticamente al proveedor.
 
-En **Configuración → Modo de desarrollo** podés mostrar los editores SQL. Las tablas visuales siguen disponibles. Las plantillas y reglas de negocio son datos del usuario; podés importarlas y exportarlas.
+En **Configuración → Modo de uso y guardado → Desarrollador** podés mostrar los editores SQL y explorar las tablas. Las tablas visuales siguen disponibles. Las plantillas y reglas de negocio son datos del usuario; podés importarlas y exportarlas.
 
 ## Empezar
 
 1. Descargá el repositorio y abrí [WorkSpace.html](WorkSpace.html) con Chrome o Edge, o serví la carpeta con un servidor estático local.
 2. En un perfil nuevo, Workspace empieza sin plantillas ni reglas. Creá tus propias plantillas o importá un JSON de definiciones. Opcionalmente, importá [workspace-demo.json](examples/workspace-demo.json) para probar una colección ficticia, una regla manual y tres registros de ejemplo. Los ejemplos no se instalan automáticamente.
-3. Elegí el tipo de registro y la plantilla; probá búsqueda, filtros, notas y acciones por lote.
+3. Elegí una sección; probá búsqueda, filtros y notas. Los modos Completo y Desarrollador permiten administrar tipos y estructuras.
 4. Seleccioná filas y abrí Acciones en lote para mover o duplicar registros entre plantillas. Las reglas copiadas quedan desactivadas hasta su revisión.
 5. Exportá una copia desde la aplicación para conservar tus cambios.
 
@@ -75,7 +76,7 @@ Las suites usan jsdom y fake-indexeddb con datos sintéticos. Cubren persistenci
 
 ## Borradores
 
-Abrí **Borradores** junto a Guardar backup completo. El foco va al mensaje y se recupera el último borrador modificado. Usá Shift + Tab para ponerle título. Para escribir otro mensaje, elegí **Nuevo borrador**.
+Abrí **Borradores** junto a Guardar backup JSON. El foco va al mensaje y se recupera el último borrador modificado. Usá Shift + Tab para ponerle título. Para escribir otro mensaje, elegí **Nuevo borrador**.
 
 - Se guarda cada cambio en el almacenamiento local del navegador. No se envía texto a terceros. **Copiar texto** conserva el mensaje en el editor.
 - **Guardar versión** protege el contenido actual para el siguiente cambio. Se conservan hasta 20 versiones anteriores por borrador. También se crean puntos de recuperación al cambiar de campo, cortar, pegar, reemplazar y durante la escritura prolongada.
@@ -101,13 +102,13 @@ En **Configuración → Importar y exportar Workspace**:
 - **Reglas y estructura** incluye el esquema de tus plantillas y sus reglas, sin elementos.
 - **Importar archivo JSON de Workspace** analiza un archivo de reglas y sus dependencias antes de agregarlas o actualizarlas por UID. Si faltan plantillas o campos de destino, importá primero la estructura. La importación no ejecuta las reglas y no reemplaza los elementos.
 
-Usá **Guardar backup completo** para un traslado de toda tu instalación. No incluyas esos backups ni JSON de reglas con parámetros privados en un repositorio público. CSV y Markdown se destinan al intercambio de elementos; las reglas requieren JSON.
+Usá **Guardar backup JSON** para un traslado de toda tu instalación. No incluyas esos backups ni JSON de reglas con parámetros privados en un repositorio público. CSV y Markdown se destinan al intercambio de elementos; las reglas requieren JSON.
 
 
 
 ## Tu workspace.json
 
-En el menú principal elegí **Importar workspace.json**. Seleccioná tu archivo y revisá la importación. **Agregar o actualizar reglas y estructura** conserva los elementos existentes. El archivo se guarda en el navegador después de confirmar; al editarlo fuera de Workspace, volvé a importarlo para aplicar los cambios.
+Abrí **Configuración → Importar y exportar Workspace → Importar archivos**. Seleccioná tu archivo y revisá la importación. **Agregar o actualizar reglas y estructura** conserva los elementos existentes. El archivo se guarda en el navegador después de confirmar; al editarlo fuera de Workspace, volvé a importarlo para aplicar los cambios.
 
 Para guardar tu configuración, abrí **Configuración → Importar y exportar Workspace → Guardar mi workspace.json (reglas y estructura)**. Este archivo incluye plantillas, campos, clasificaciones y reglas, sin elementos ni sesiones. Revisá su contenido antes de compartirlo: las reglas pueden contener valores privados. El HTML es el mismo para todas las instalaciones y no descarga configuraciones privadas.
 

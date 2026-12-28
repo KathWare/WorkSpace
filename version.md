@@ -1,5 +1,18 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 29
+
+28/12/2026. Candidata en pruebas. Recupera y completa la copia de trabajo iniciada el 27/12, que no había sido publicada. Amplía la revisión 28 sin eliminar su historial.
+
+- Selector de sección con encabezado H2; exportación e importación con encabezados y avisos separados; selectores de archivo etiquetados y salto al encabezado de registros.
+- Modos Usuario, Completo y Desarrollador. Guardado Local, Dropbox manual o automático independiente del modo de uso y recordado por dispositivo.
+- Guardar backup JSON independiente de sincronizar. Selector de documentos nativo Android sin permisos generales de almacenamiento.
+- IA con catálogo SQL y respuesta SQL, compatible con planes JSON anteriores; KathWare ID para elementos y definiciones, incluidos campos y tipos en el catálogo resumido. Se corrigen filtros por código público y formato SQL de parches parciales.
+- Historial de contexto, propuesta, SQL aplicado, cambios por registro y tokens; memoria opcional de ejemplos pertinentes y exportación JSONL de cambios aprobados para entrenar después un modelo local.
+- Explorador SQL de base, tipos, secciones, cantidades y campos. Auditoría del propio código público y sugerencias como registros ordinarios pendientes.
+- Pruebas de Gemini/OpenAI y Dropbox simulados, conservación de datos e historial, cancelación de guardado y reapertura. Ver [validación](docs/Testing-rev29.md).
+- Android versionCode 29, misma identidad, firma y origen. La nueva función nativa requiere compilación Gradle completa.
+
 ## 1.4.0 RC 8 · revisión 28
 
 24/12/2026. Candidata en pruebas. Corrige la revisión 27 publicada en `9c809337722be953b37e3ce269113f0eddbde599` (motor `0951f978238a3e2b5d560797380bac6ae4c3e021`), sin borrar su historial.

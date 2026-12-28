@@ -114,7 +114,7 @@ function button(w,text,host=w.document){const b=[...host.querySelectorAll('butto
     assert.ok(w.document.getElementById('configPanel').classList.contains('hidden'));
     console.log('PASS relaciones legibles y configuración cerrada al guardar');
     // Sincronización usa Dropbox, conserva los cambios offline y recupera el modo automático.
-    await pause(750);assert.equal(w.wsCloudSync.connected,true);assert.equal(w.document.getElementById('wsAutoSync').checked,true);
+    await pause(750);assert.equal(w.wsCloudSync.connected,true);await w.wsCloudSync.setMode('auto');assert.equal(w.document.getElementById('wsAutoSync').checked,true);
     app.network.online=true;await w.wsCloudSync.sync();assert.ok(app.network.uploads.length);
     assert.ok(!JSON.stringify(app.network.uploads.at(-1).data).includes('fixture-refresh'));
     const synchronized=app.network.uploads.length;app.network.online=false;

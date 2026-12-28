@@ -1,5 +1,11 @@
 # Dependencias y resultados locales
 node_modules/
+desktop-project/dist/
+desktop-project/src-tauri/target/
+desktop-project/src-tauri/gen/
+desktop-project/src-tauri/bridge.generated.js
+android-project/www/
+android-project/android/.kotlin/
 tests/artifacts/
 coverage/
 .DS_Store

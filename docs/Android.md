@@ -1,16 +1,16 @@
 # Android: compilación y conexiones
 
-La revisión vigente es **1.4.0 RC 8 · revisión 28**, con versionCode **28**.
+La revisión vigente es **1.4.0 RC 8 · revisión 29**, con versionCode **29**.
 El contenedor Capacitor usa el mismo WorkSpace.html que la versión para navegador.
 La APK de prueba distribuida desde la revisión 26 usa
-`com.kathware.workspace.clean`; la revisión 28 conserva ese identificador y su
+`com.kathware.workspace.clean`; la revisión 29 conserva ese identificador y su
 certificado. Para actualizar una instalación deben coincidir ambas identidades.
 El appId histórico de Capacitor y los paquetes de desarrollo históricos no
 sustituyen la comprobación del manifiesto de la APK distribuida.
 
-- [APK de la revisión 28](../releases/WorkSpace.apk?raw=true).
+- [APK de la revisión 29](../releases/WorkSpace.apk?raw=true).
 - [Versiones y hashes de la entrega](../releases/manifest.json).
-- [Pruebas de esta revisión](Testing-rev28.md).
+- [Pruebas de esta revisión](Testing-rev29.md).
 
 Instalá la APK nueva sobre la anterior. Conservá el origen WebView, IndexedDB y
 el almacén seguro para recuperar los datos y conexiones. Verificá la actualización
@@ -53,10 +53,9 @@ del almacén y WORKSPACE_SIGNING_PASSWORD con su contraseña. Luego ejecutá
 gradlew assembleRelease desde android/. La salida está en
 android/app/build/outputs/apk/release/app-release.apk.
 
-La entrega 28 actualiza únicamente el motor web y la versión del manifiesto sobre
-el contenedor nativo verificado de la revisión 27. Se empaquetó con
-`scripts/repackage-android.py`, que verifica el certificado y la igualdad del HTML.
-Los cambios nativos posteriores requieren la compilación Gradle habitual.
+La entrega 29 se compila con Gradle porque agrega el selector nativo de documentos.
+El método saveDocument usa ACTION_CREATE_DOCUMENT para guardar un JSON en la ubicación elegida,
+sin permisos de almacenamiento generales. Se verifica certificado, identidad e igualdad del HTML.
 
 ## Dropbox
 
@@ -72,3 +71,7 @@ El botón principal **Sincronizar** guarda el backup completo en Dropbox. El con
 automático queda fuera de la configuración y recupera su estado al abrir la app.
 Los envíos se realizan mientras la app esté abierta. Las claves y tokens quedan
 fuera de las exportaciones.
+
+## Guardado de la revisión 29
+
+Guardar backup JSON y Sincronizar son acciones independientes. Local no sube a Dropbox; manual envía al pulsar Sincronizar; automático envía con la app abierta. La elección pertenece al dispositivo. El selector de documentos permite cancelar sin anunciar éxito. Instalá la revisión 29 sobre la anterior para conservar datos.
