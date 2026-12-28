@@ -16,7 +16,7 @@ La nueva suite rev33.cjs utiliza IndexedDB, HTTP y selector nativo simulados. Co
 
 Se conservan las pruebas de permisos, cancelación, error de escritura/cierre, destino recordado y fechas de la 30. El retorno del coordinador distingue un fallo del estado previo de los archivos, y el arranque no deja promesas rechazadas sin manejar si se cierra la ventana mientras recupera preferencias.
 
-La batería completa contiene dieciséis suites. Los resultados y hashes de los paquetes se incorporan después de verificar cada compilación. No se emplean tokens ni datos privados en las pruebas.
+La batería completa contiene dieciséis suites. Los resultados y hashes verificados figuran a continuación. No se emplean tokens ni datos privados en las pruebas.
 
 ## Identidad y paquetes
 
@@ -40,3 +40,16 @@ Las dieciséis suites terminaron correctamente. Gradle assembleRelease finalizó
 | WorkSpace.apk | eb42bb857482c019b925c13c122df5644fd546081582f237a19574091408863f | 3525411 |
 
 Certificado Android SHA-256: 5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a. Las pruebas físicas quedan pendientes.
+
+## Entrega Windows verificada
+
+La [ejecución 52386455357](https://github.com/KathWare/WorkSpace/actions/runs/52386455357) terminó correctamente el 28/12/2026 sobre 35ab936655e783474f4e7e72fecf6a92b1e27cf1. Pasaron las dieciséis suites en Windows, la compilación Tauri y las verificaciones del motor/APK. La candidata [WorkSpace](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev33) publicó diez archivos con nombres Windows fijos.
+
+| Instalador | SHA-256 | Firma |
+| --- | --- | --- |
+| WorkSpace.exe | 308280a55a4f9cf1dac7c86aabd64f95ac68200c2d69c7264d337ed9e06b2c18 | NotSigned |
+| WorkSpace.msi | 29dfe85074d04a9be6845804fb4d9931202e91a1d53abc0a1509f6119d403cb3 | NotSigned |
+
+Los diez archivos fueron descargados y comprobados por tamaño, digest de GitHub y SHA256SUMS.txt. El HTML y la APK descargados coinciden byte por byte con main. Cargo.lock coincide con el utilizado en la compilación. Los manifiestos Windows y de origen se conservan tal como los produjo el runner. No había certificado Authenticode configurado; Windows puede mostrar editor desconocido o SmartScreen.
+
+El aviso de continuidad se agregó al registro compartido existente de Ariadna, conservando su identidad y contenido previo. No se editó ni generó otro JSON privado de tareas.

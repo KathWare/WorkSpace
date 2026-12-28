@@ -9,6 +9,8 @@
 - Descarga Dropbox mediante GET, sin cuerpo ni Content-Type de subida. El HTTP 400 conserva su referencia de petición sin exponer tokens. La causa de un error real se comprueba en el dispositivo, no se inventa a partir de una simulación.
 - Conflicto persistente por cuenta. Revisar no habilita sobrescribir: la importación confirmada vincula automáticamente la revisión, o la persona elige explícitamente conservar su copia local. Se usa update con revisión exacta; un cambio remoto posterior bloquea de nuevo.
 - Automático local solo con archivo ya autorizado; sin selectores ni permisos nuevos. En contenedores nativos puede quedar pendiente el archivo local mientras Dropbox se guarda. Se conservan cancelación, concurrencia y fechas previas ante errores.
+- Se entregó el aviso de continuidad a Ariadna mediante su registro compartido existente, preservando contenido, identidad y ubicación. No se modificó el Workspace privado.
+- Verificación de entrega: [ejecución Windows 52386455357](https://github.com/KathWare/WorkSpace/actions/runs/52386455357) exitosa sobre 35ab936655e783474f4e7e72fecf6a92b1e27cf1, con dieciséis suites y diez archivos publicados.
 - Windows publica WorkSpace.exe y WorkSpace.msi con nombre de candidata WorkSpace; el tag y las versiones internas mantienen el historial. Android 33 conserva identidad y firma. [Contrato, migración y referencias](docs/Sync-rev33.md) · [Pruebas y compilaciones](docs/Testing-rev33.md).
 
 ## 1.4.0 RC 8 · revisión 32

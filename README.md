@@ -1,8 +1,8 @@
 # WorkSpace 1.4.0 RC 8 · revisión 33
 
-Revisión 33 en preparación: un solo botón Sincronizar con destinos Local (archivo JSON), Dropbox y Ambos; preferencias y automatización en Configuración, estados accesibles y fechas persistentes. Corrige la revisión de conflictos y la descarga Dropbox mediante GET. [Uso y migración](docs/Sync-rev33.md) · [Pruebas y paquetes](docs/Testing-rev33.md) · [Releases 33](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev33).
+Revisión 33 publicada: un solo botón Sincronizar con destinos Local (archivo JSON), Dropbox y Ambos; preferencias y automatización en Configuración, estados accesibles y fechas persistentes. Corrige la revisión de conflictos y la descarga Dropbox mediante GET. [Uso y migración](docs/Sync-rev33.md) · [Pruebas y paquetes](docs/Testing-rev33.md) · [Releases 33](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev33).
 
-Los instaladores Windows de esta entrega se llaman WorkSpace.exe y WorkSpace.msi. La candidata conserva el tag y la versión interna de cada revisión.
+Los instaladores Windows de esta entrega se llaman WorkSpace.exe y WorkSpace.msi, verificados y publicados como candidata sin firma Authenticode. La candidata conserva el tag y la versión interna de cada revisión.
 
 Editor visual para la persona final y SQL interno para desarrollo e IA. Se separan los perfiles Básico/Enterprise de las herramientas visuales/SQL; se reemplazan entradas JSON por controles de listas y propiedades; la IA propone SQL y conserva revisión y confirmación locales. El HTML original tiene comentarios con prefijo común `KWComment` y marcadores por sección `WS:`.
 
@@ -49,7 +49,7 @@ El contenedor Tauri 2 usa el mismo HTML, WebView2 y un perfil local persistente.
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Motor y APK de esta entrega: 1.4.0 RC 8 · revisión 33; contenedor Windows: 1.4.33.** El resultado Windows se registra en las pruebas de la revisión 33 al terminar el flujo. Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Motor y APK de esta entrega: 1.4.0 RC 8 · revisión 33; contenedor Windows: 1.4.33.** [Ejecución Windows verificada](https://github.com/KathWare/WorkSpace/actions/runs/52386455357), dieciséis suites y paquetes publicados. Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 
