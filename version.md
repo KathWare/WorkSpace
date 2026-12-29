@@ -9,6 +9,8 @@
 - Un permiso ausente no se reintenta por una vía que necesita el mismo permiso. Si fallan los dos transportes, se conservan sus dos resultados. Datos, copia remota y fecha del último guardado confirmado permanecen protegidos.
 - Nueva regresión rev35.cjs, con dieciocho suites en total. Identidades y certificado nativos conservados; motor compartido y nombres Windows fijos. [Diagnóstico y permisos](docs/Dropbox-rev35.md) · [Pruebas y entrega](docs/Testing-rev35.md).
 
+Verificación de la entrega 35: [ejecución Windows 52433387284](https://github.com/KathWare/WorkSpace/actions/runs/52433387284) exitosa sobre d04d36f778918d950f69124a203f3d5c12f1ca2e, dieciocho suites también en Windows y diez archivos de la candidata descargados con tamaños/hashes correctos. EXE/MSI NotSigned. Se agregó el aviso al registro compartido existente de Ariadna conservando identidad y contenido, sin declarar resuelta la conexión real.
+
 ## 1.4.0 RC 8 · revisión 34
 
 28/12/2026. Candidata conjunta que corrige la revisión 33 sin reescribir main ni migrar los registros.

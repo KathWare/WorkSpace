@@ -1,6 +1,17 @@
 # Windows: instalación y compilación
 
-La revisión 35 prepara WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Corrige el diagnóstico y la solicitud de permisos Dropbox, manteniendo identidad, origen y nombres de descarga. [Permisos](Dropbox-rev35.md) · [Pruebas y compilación 35](Testing-rev35.md).
+La revisión 35 publica WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Corrige el diagnóstico y la solicitud de permisos Dropbox, manteniendo identidad, origen y nombres de descarga. [Permisos](Dropbox-rev35.md) · [Pruebas y compilación 35](Testing-rev35.md).
+
+## Entrega Windows 35 verificada
+
+La [ejecución 52433387284](https://github.com/KathWare/WorkSpace/actions/runs/52433387284) terminó correctamente sobre d04d36f778918d950f69124a203f3d5c12f1ca2e. Pasaron las dieciocho suites en Windows, Tauri y las verificaciones del motor/APK. La candidata [WorkSpace](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev35) publica diez archivos.
+
+| Instalador | SHA-256 | Authenticode |
+| --- | --- | --- |
+| WorkSpace.exe | 150461c49cab3de06e00f5d2770f2eede9d066f1a31634453e0e2a4d3559725c | NotSigned |
+| WorkSpace.msi | 0be8cb5a9441602acfaae4c3c371ef8316f7e8516b63d50eb94e9d601ea9905e | NotSigned |
+
+Los diez archivos se descargaron y comprobaron por tamaño, digest de GitHub y SHA256SUMS.txt. HTML, APK, manifiesto general y guía iOS coinciden byte por byte con main. Cargo.lock coincide con el utilizado por el runner. Los manifiestos Windows y de origen se conservan en releases/ con los bytes originales del runner. No había certificado Authenticode configurado: los instaladores están NotSigned y Windows puede mostrar editor desconocido o SmartScreen.
 
 ## Entrega Windows 34 verificada
 

@@ -1,6 +1,6 @@
 # Android: compilación y conexiones
 
-La revisión vigente es **1.4.0 RC 8 · revisión 35**, con versionCode **35**. La revisión 35 unifica Sincronizar, permite elegir Local/Dropbox/Ambos y corrige la descarga y revisión Dropbox. La comparación verifica el HTML byte por byte y conserva la firma persistente. [Resultados nativos](Testing-rev35.md).
+La revisión vigente es **1.4.0 RC 8 · revisión 35**, con versionCode **35**. La revisión 35 reconoce permisos ausentes en errores de texto/JSON y solicita lectura y escritura explícitamente. La comparación verifica el HTML byte por byte y conserva la firma persistente. [Resultados nativos](Testing-rev35.md).
 La APK de prueba distribuida desde la revisión 26 usa
 `com.kathware.workspace.clean`; la revisión 35 conserva ese identificador y su
 certificado. Para actualizar una instalación deben coincidir ambas identidades.

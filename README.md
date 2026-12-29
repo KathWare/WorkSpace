@@ -49,7 +49,7 @@ El contenedor Tauri 2 usa el mismo HTML, WebView2 y un perfil local persistente.
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Motor y APK de esta entrega: 1.4.0 RC 8 · revisión 35; contenedor Windows: 1.4.35.** La batería contiene dieciocho suites. [Resultados locales, compilación Windows y límites](docs/Testing-rev35.md). Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Motor y APK de esta entrega: 1.4.0 RC 8 · revisión 35; contenedor Windows: 1.4.35.** [Ejecución Windows verificada](https://github.com/KathWare/WorkSpace/actions/runs/52433387284): dieciocho suites, compilación y diez archivos publicados/descargados con hashes correctos. [Resultados y límites](docs/Testing-rev35.md). Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 
