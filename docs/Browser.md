@@ -1,6 +1,6 @@
 # WorkSpace en el navegador
 
-Descargá el HTML desde [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.html) y abrilo con Chrome o Edge. También puede servirse desde un origen HTTPS. Conservá el mismo nombre, ruta u origen y perfil al actualizar para recuperar la base y las preferencias.
+La estable multiplataforma sigue en GitHub Releases. El [HTML de prueba actual](../WorkSpace.html) se entrega también como archivo en la conversación para reemplazar la copia local. Descargá el HTML estable desde [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.html) y abrilo con Chrome o Edge. También puede servirse desde un origen HTTPS. Conservá el mismo nombre, ruta u origen y perfil al actualizar para recuperar la base y las preferencias.
 
 Las opciones están en Configuración, agrupadas por General, Sincronización, Accesibilidad y apariencia, Notificaciones, APIs de IA, Editor SQL, Modo desarrollador y Backup JSON e intercambio. Los enlaces llevan el foco a sus encabezados. [Manual completo](Manual.md).
 
@@ -17,3 +17,7 @@ Con File System Access disponible se recuerda el archivo elegido en IndexedDB y 
 Si el navegador no dispone de esa API se prepara una descarga y se informa su fecha separada de la de una escritura confirmada. JSONL y las copias previas a importar no cambian el destino de backup principal.
 
 Los avisos del navegador y la sincronización automática requieren mantener la página abierta. Las sesiones, registros, borradores locales y adjuntos tienen el alcance que describe el manual. Borrar los datos del sitio puede eliminar el almacenamiento local.
+
+## Contexto de IA
+
+Se pueden compartir todos los elementos de una sección con sus reglas, un conjunto elegido o toda la base, sin un tope de cien registros ni recortes silenciosos de valores. La app muestra el tamaño y bloquea envíos demasiado grandes. [Opciones y ejemplo Jira](Manual.md#elegir-qué-compartir-con-la-ia). APK y Windows permanecen en la última estable durante esta entrega solo HTML.

@@ -1,5 +1,7 @@
 # KathWare WorkSpace
 
+El [HTML de prueba actual](WorkSpace.html) permite compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. Se entrega también descargable en la conversación. Las descargas nativas de Releases conservan la estable publicada. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
+
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
 
 La primera versión estable es **1.5.0**. El HTML, Android y Windows comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.

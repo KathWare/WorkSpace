@@ -1,5 +1,17 @@
 # Historial de Workspace
 
+## 1.5.1-work.1 · HTML de prueba, build 37
+
+29/12/2026. Corrige el contexto de IA de 1.5.0 sobre abd738f9351452a9e7f34ac1e01fee8d8def2394. La entrega anterior solo documentó casos y no cambió el motor; esta candidata sí modifica el código. Modo trabajo: únicamente HTML en main y descargable en la conversación; no compila ni reemplaza APK, EXE, MSI ni la release estable 1.5.0.
+
+- Se elimina el tope fijo de cien registros. Sección completa incluye todos sus elementos y archivados, su estructura, reglas aplicables y dependencias. Se agrega el alcance explícito de toda la base.
+- Explorador con búsqueda visible por campo/texto, selección de todos los resultados entre páginas y cantidades verificables. La selección inicial de una sección ya no queda vacía por superar cien registros.
+- La estructura compacta conserva valores completos y la lógica de reglas. Se retiran el corte de textos a 1.500 caracteres y la omisión de reglas por longitud. El tamaño preventivo de contexto se informa y bloquea el envío, sin recortar ni enviar otro conjunto.
+- La estructura de apoyo se filtra por las secciones elegidas. Se muestran reglas y dependencias. Una dependencia estructural no incorpora elementos de otra sección. Se conserva la selección explícita de definiciones y la protección de identidades.
+- Cambiar el contexto invalida consentimiento y validación. Los fallos guardan etapa y motivo acotado, sin clave ni cuerpo crudo del proveedor.
+- Pruebas sintéticas de 137 elementos con archivados, texto largo, cambio de sufijo, aislamiento de otra sección, contexto global, tamaño excesivo y respuesta incompleta. [Evidencias y límites](docs/Testing-work37.md).
+
+
 ## 29/12/2026 · revisión documental y modo trabajo
 
 Se registra «modo trabajo» como entrega solo HTML en main y descargable en la conversación, sin compilar ni reemplazar APK, EXE o MSI y sin cambiar automáticamente las preferencias de la app. Se revisaron solicitudes de IA prestadas temporalmente: el repo conserva únicamente [tres casos generalizados](docs/AI-Review-2026-12-29.md), sin el backup ni los registros laborales. Esta revisión no modifica el motor ni incrementa su versión: el HTML vigente continúa en 1.5.0, build 36. Las correcciones de los casos identificados quedan pendientes de implementación y prueba; una anotación histórica de aplicación no se trata como prueba de éxito.

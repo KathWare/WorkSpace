@@ -1,3 +1,13 @@
+## Contexto de IA por alcance (HTML de prueba)
+
+El contexto permite elegir una sección completa con todos sus elementos y reglas, registros elegidos de varias secciones, toda la base, solo estructura/reglas o conversación sin registros ni definiciones adicionales. Las opciones explicitan el alcance antes de autorizar el envío. Elegir una sección incluye sus archivados, estructura, reglas globales aplicables y dependencias; no agrega elementos de otras secciones. Las dependencias pueden necesitar estructura de otra sección, identificada en la vista previa.
+
+No existe un máximo fijo de cien registros compartidos. Se mantienen los valores completos aun con estructura compacta: no se cortan textos a 1.500 caracteres ni se omite lógica de reglas por longitud. El límite preventivo actual de la app es 1.000.000 de caracteres del contexto serializado; si se supera se bloquea el envío y se informa sin recortar registros. La estimación de tokens es aproximada y el proveedor puede imponer un límite menor. Los límites de operaciones de escritura y de importación son independientes del tamaño compartido.
+
+La búsqueda del explorador utiliza controles visibles de campo y texto. Seleccionar todos los resultados abarca todas sus páginas. La búsqueda no elimina selecciones anteriores; Quitar selección permite empezar otro conjunto. Cambiar el alcance invalida consentimiento y validación previos. Compartir contexto no aplica cambios: el SQL se valida, se revisa y se aprueba localmente. Las identidades siguen protegidas. Las reglas compartidas como apoyo no se convierten automáticamente en registros seleccionados para un lote SELECTED.
+
+Los fallos posteriores al envío guardan etapa y motivo acotado en el historial, sin la clave ni el cuerpo completo de la respuesta del proveedor. Un fallo no es un ejemplo aplicado. Esto mejora el diagnóstico; no demuestra por sí solo la resolución de una respuesta real aún no reproducida.
+
 ## Contrato vigente de la primera estable
 
 Motor 1.5.0. Se conserva schemaVersion del backup, identidades, KathWare ID y dialecto SQL. La reorganización de Configuración mueve controles conservando sus eventos. Las claves se recuerdan con los almacenes del dispositivo sin contraseña adicional; los blobs de bóvedas anteriores no se borran automáticamente. Ninguna credencial se agrega al backup ni al contexto de IA. La identificación pública Dropbox permanece incluida.

@@ -1,8 +1,6 @@
 # Mapa del código de WorkSpace
 
-Motor 1.5.0. Todos los comentarios del HTML propio comienzan con KWComment: 40 HTML, 143 CSS y 1.340 JavaScript, 1.523 en total. Se conservan marcadores WS:MODULO, WS:FUNCION, WS:ESTADO, WS:ESTILO y WS:INTERFAZ. Los enlaces llevan a las líneas del código vigente.
-
-Buscá KWComment para recorrer cualquier tipo de comentario sin cambiar de delimitador. Para una función concreta buscá KWComment WS:FUNCION y su nombre. Los marcadores @workspace-section identifican los bloques de auditoría pública.
+Motor 1.5.1-work.1, build 37. Comentarios verificados: 40 HTML, 143 CSS y 1.344 JavaScript, 1.527 en total; todos con KWComment. Buscá KWComment WS:FUNCION para navegar funciones o KWComment WS:MODULO para bloques. Índice regenerado desde comentarios sintácticos; 1010 funciones/manejadores y 17 módulos de auditoría. Los callbacks breves se describen en la función contenedora. Las implementaciones históricas se conservan y las asignaciones posteriores determinan el comportamiento vigente.
 
 ## Módulos
 
@@ -13,26 +11,24 @@ Buscá KWComment para recorrer cualquier tipo de comentario sin cambiar de delim
 | rule-sql | SQL de reglas | [L6521](../WorkSpace.html#L6521) |
 | audit | Lectura del código público | [L8814](../WorkSpace.html#L8814) |
 | plan | Planificación y validación | [L8999](../WorkSpace.html#L8999) |
-| sql | SQL de Workspace | [L9613](../WorkSpace.html#L9613) |
-| import | Importación | [L9925](../WorkSpace.html#L9925) |
-| assistant | Asistente de IA | [L10260](../WorkSpace.html#L10260) |
-| sync-merge | Base común y combinación de sincronización | [L11716](../WorkSpace.html#L11716) |
-| integrations | Integraciones | [L11768](../WorkSpace.html#L11768) |
-| learning | Aprendizaje | [L12186](../WorkSpace.html#L12186) |
-| commands | Consultas locales | [L12323](../WorkSpace.html#L12323) |
-| natural | Consultas y navegación por código | [L12500](../WorkSpace.html#L12500) |
-| requests | Solicitudes de IA y borradores | [L12584](../WorkSpace.html#L12584) |
-| database | Edición local y conciliación de identidades | [L12751](../WorkSpace.html#L12751) |
-| experience | Modos de uso y contexto SQL | [L12953](../WorkSpace.html#L12953) |
-| settings | Configuración organizada | [L13293](../WorkSpace.html#L13293) |
+| sql | SQL de Workspace | [L9621](../WorkSpace.html#L9621) |
+| import | Importación | [L9933](../WorkSpace.html#L9933) |
+| assistant | Asistente de IA | [L10268](../WorkSpace.html#L10268) |
+| sync-merge | Base común y combinación de sincronización | [L11721](../WorkSpace.html#L11721) |
+| integrations | Integraciones | [L11773](../WorkSpace.html#L11773) |
+| learning | Aprendizaje | [L12191](../WorkSpace.html#L12191) |
+| commands | Consultas locales | [L12330](../WorkSpace.html#L12330) |
+| natural | Consultas y navegación por código | [L12507](../WorkSpace.html#L12507) |
+| requests | Solicitudes de IA y borradores | [L12591](../WorkSpace.html#L12591) |
+| database | Edición local y conciliación de identidades | [L12758](../WorkSpace.html#L12758) |
+| experience | Modos de uso y contexto SQL | [L12960](../WorkSpace.html#L12960) |
+| settings | Configuración organizada | [L13301](../WorkSpace.html#L13301) |
 
-La configuración organizada está en wsSettings. attachDeviceKeys recupera o elimina claves del dispositivo sin contraseña adicional. Las conexiones se guardan mediante wsConfigurationWriters. wsSyncMerge compara la base común y wsSynchronization coordina los destinos y estados. Las preferencias y credenciales conservan sus almacenes e identidades anteriores.
-
-## Índice de funciones comentadas
+## Funciones y manejadores
 
 ### Núcleo
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
 | workspaceTemplateOf | Resuelve la sección de un elemento conservando compatibilidad con datos anteriores. Entradas: element. | [L582](../WorkSpace.html#L582) |
 | workspaceEngineDefaults | Resuelve una parte acotada de la operación de su módulo (workspaceEngineDefaults). | [L584](../WorkSpace.html#L584) |
@@ -334,7 +330,7 @@ La configuración organizada está en wsSettings. attachDeviceKeys recupera o el
 
 ### Motor de reglas
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
 | num | Resuelve una parte acotada de la operación de su módulo (num). Entradas: v. | [L3021](../WorkSpace.html#L3021) |
 | day | Resuelve una parte acotada de la operación de su módulo (day). Entradas: v. | [L3026](../WorkSpace.html#L3026) |
@@ -371,7 +367,7 @@ La configuración organizada está en wsSettings. attachDeviceKeys recupera o el
 
 ### Persistencia local
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
 | wsTransaction | Valida y confirma escrituras de elementos y definiciones en una transacción local. Entradas: changes, config, sessions, . | [L3996](../WorkSpace.html#L3996) |
 | rowsReq.onsuccess | Resuelve una parte acotada de la operación de su módulo (rowsReq.onsuccess). | [L4004](../WorkSpace.html#L4004) |
@@ -520,7 +516,7 @@ La configuración organizada está en wsSettings. attachDeviceKeys recupera o el
 
 ### SQL de reglas
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
 | wsSqlParse | Interpreta el dialecto SQL de reglas y produce una definición validable. Entradas: source, base, fields, sandbox. | [L6522](../WorkSpace.html#L6522) |
 | peek | Resuelve una parte acotada de la operación de su módulo (peek). Entradas: v. | [L6525](../WorkSpace.html#L6525) |
@@ -673,7 +669,7 @@ La configuración organizada está en wsSettings. attachDeviceKeys recupera o el
 
 ### Lectura del código público
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
 | chunks | Divide código o archivos en fragmentos para análisis acotado. Entradas: html. | [L8834](../WorkSpace.html#L8834) |
 | flush | Resuelve una parte acotada de la operación de su módulo (flush). | [L8854](../WorkSpace.html#L8854) |
@@ -704,428 +700,428 @@ La configuración organizada está en wsSettings. attachDeviceKeys recupera o el
 
 ### Planificación y validación
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
 | emptyDefinitions | Resuelve una parte acotada de la operación de su módulo (emptyDefinitions). | [L9002](../WorkSpace.html#L9002) |
 | allowedSettings | Resuelve una parte acotada de la operación de su módulo (allowedSettings). | [L9003](../WorkSpace.html#L9003) |
 | catalog | Construye el catálogo autorizado de tipos, secciones, campos y registros. | [L9008](../WorkSpace.html#L9008) |
 | searchFields | Resuelve una parte acotada de la operación de su módulo (searchFields). Entradas: obj, prefix, out. | [L9018](../WorkSpace.html#L9018) |
 | context | Construye el contexto de trabajo que utilizará el planificador. Entradas: kind, ids, definitionIds. | [L9044](../WorkSpace.html#L9044) |
-| compactContext | Reduce el contexto conservando identidades, tipos y estructura autorizada. Entradas: ctx. | [L9063](../WorkSpace.html#L9063) |
-| describeSchema | Describe campos y formatos de las secciones sin enviar sus elementos. | [L9096](../WorkSpace.html#L9096) |
-| normalize-2 | Comprueba y normaliza la estructura de una propuesta interna. Entradas: value. | [L9116](../WorkSpace.html#L9116) |
-| repairProposal | Adapta formas compatibles de propuesta sin ampliar la selección autorizada. Entradas: input, context. | [L9122](../WorkSpace.html#L9122) |
-| compileSql | Interpreta las reglas SQL incluidas en una propuesta. Entradas: plan. | [L9148](../WorkSpace.html#L9148) |
-| settings | Resuelve una parte acotada de la operación de su módulo (settings). Entradas: next, patch. | [L9176](../WorkSpace.html#L9176) |
-| checkElement | Comprueba condiciones y datos antes de continuar (checkElement). Entradas: r, pkg, rows. | [L9201](../WorkSpace.html#L9201) |
-| prepare | Prepara y valida la operación de este módulo antes de permitir su confirmación. Entradas: plan, next, definitionChanges, permittedContext, maxOperations. | [L9222](../WorkSpace.html#L9222) |
-| evaluateExpression | Resuelve una parte acotada de la operación de su módulo (evaluateExpression). Entradas: expr, record. | [L9279](../WorkSpace.html#L9279) |
-| recordError | Prepara o persiste el cambio correspondiente con las validaciones del módulo (recordError). Entradas: e, source, where. | [L9283](../WorkSpace.html#L9283) |
-| evaluate-4 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: expr, depth. | [L9304](../WorkSpace.html#L9304) |
-| find-2 | Busca una coincidencia en el conjunto local del módulo. Entradas: id. | [L9348](../WorkSpace.html#L9348) |
-| resolve | Resuelve una parte acotada de la operación de su módulo (resolve). Entradas: id. | [L9349](../WorkSpace.html#L9349) |
-| template | Resuelve una parte acotada de la operación de su módulo (template). Entradas: id. | [L9350](../WorkSpace.html#L9350) |
-| setValues | Resuelve una parte acotada de la operación de su módulo (setValues). Entradas: r, values. | [L9351](../WorkSpace.html#L9351) |
-| automatic | Resuelve una parte acotada de la operación de su módulo (automatic). Entradas: r, old, trigger. | [L9359](../WorkSpace.html#L9359) |
-| references | Resuelve una parte acotada de la operación de su módulo (references). Entradas: value. | [L9486](../WorkSpace.html#L9486) |
-| allowedSettingsFrom | Resuelve una parte acotada de la operación de su módulo (allowedSettingsFrom). Entradas: config. | [L9535](../WorkSpace.html#L9535) |
-| unchanged | Resuelve una parte acotada de la operación de su módulo (unchanged). Entradas: snapshot. | [L9539](../WorkSpace.html#L9539) |
-| query | Consulta registros o definiciones con los criterios del motor. Entradas: queries, permitted, simulationRows. | [L9542](../WorkSpace.html#L9542) |
-| evaluate-5 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: expr, record. | [L9549](../WorkSpace.html#L9549) |
-| attachDeviceKeys | Recupera y elimina claves recordadas sin una contraseña adicional; Guardar configuración conserva las nuevas. | [L9586](../WorkSpace.html#L9586) |
-| loadDeviceKey | Evita que una lectura tardía reemplace otra clave que se está editando. | [L9590](../WorkSpace.html#L9590) |
-| forgetDeviceKey | Elimina solo la clave del proveedor elegido y actualiza su estado sin contraseña adicional. | [L9597](../WorkSpace.html#L9597) |
-| resetDeviceKeyLoad | Invalida lecturas en curso cuando cambia la sesión o el proveedor. | [L9603](../WorkSpace.html#L9603) |
-| node | Resuelve una parte acotada de la operación de su módulo (node). Entradas: tag, text. | [L9606](../WorkSpace.html#L9606) |
+| compactContext | Reduce el contexto conservando identidades, tipos y estructura autorizada. Entradas: ctx. | [L9062](../WorkSpace.html#L9062) |
+| describeSchema | Describe campos y formatos de las secciones sin enviar sus elementos. | [L9086](../WorkSpace.html#L9086) |
+| normalize-2 | Comprueba y normaliza la estructura de una propuesta interna. Entradas: value. | [L9106](../WorkSpace.html#L9106) |
+| repairProposal | Adapta formas compatibles de propuesta sin ampliar la selección autorizada. Entradas: input, context. | [L9112](../WorkSpace.html#L9112) |
+| compileSql | Interpreta las reglas SQL incluidas en una propuesta. Entradas: plan. | [L9138](../WorkSpace.html#L9138) |
+| settings | Resuelve una parte acotada de la operación de su módulo (settings). Entradas: next, patch. | [L9166](../WorkSpace.html#L9166) |
+| checkElement | Comprueba condiciones y datos antes de continuar (checkElement). Entradas: r, pkg, rows. | [L9191](../WorkSpace.html#L9191) |
+| prepare | Prepara y valida la operación de este módulo antes de permitir su confirmación. Entradas: plan, next, definitionChanges, permittedContext, maxOperations. | [L9212](../WorkSpace.html#L9212) |
+| evaluateExpression | Resuelve una parte acotada de la operación de su módulo (evaluateExpression). Entradas: expr, record. | [L9269](../WorkSpace.html#L9269) |
+| recordError | Prepara o persiste el cambio correspondiente con las validaciones del módulo (recordError). Entradas: e, source, where. | [L9273](../WorkSpace.html#L9273) |
+| evaluate-4 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: expr, depth. | [L9294](../WorkSpace.html#L9294) |
+| find-2 | Busca una coincidencia en el conjunto local del módulo. Entradas: id. | [L9338](../WorkSpace.html#L9338) |
+| resolve | Resuelve una parte acotada de la operación de su módulo (resolve). Entradas: id. | [L9339](../WorkSpace.html#L9339) |
+| template | Resuelve una parte acotada de la operación de su módulo (template). Entradas: id. | [L9340](../WorkSpace.html#L9340) |
+| setValues | Resuelve una parte acotada de la operación de su módulo (setValues). Entradas: r, values. | [L9341](../WorkSpace.html#L9341) |
+| automatic | Resuelve una parte acotada de la operación de su módulo (automatic). Entradas: r, old, trigger. | [L9349](../WorkSpace.html#L9349) |
+| references | Resuelve una parte acotada de la operación de su módulo (references). Entradas: value. | [L9476](../WorkSpace.html#L9476) |
+| allowedSettingsFrom | Resuelve una parte acotada de la operación de su módulo (allowedSettingsFrom). Entradas: config. | [L9525](../WorkSpace.html#L9525) |
+| unchanged | Resuelve una parte acotada de la operación de su módulo (unchanged). Entradas: snapshot. | [L9529](../WorkSpace.html#L9529) |
+| query | Consulta registros o definiciones con los criterios del motor. Entradas: queries, permitted, simulationRows. | [L9532](../WorkSpace.html#L9532) |
+| evaluate-5 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: expr, record. | [L9539](../WorkSpace.html#L9539) |
+| attachDeviceKeys | Recupera y elimina claves recordadas sin una contraseña adicional; Guardar configuración conserva las nuevas. | [L9576](../WorkSpace.html#L9576) |
+| loadDeviceKey | Evita que una lectura tardía reemplace otra clave que se está editando. | [L9580](../WorkSpace.html#L9580) |
+| forgetDeviceKey | Elimina solo la clave del proveedor elegido y actualiza su estado sin contraseña adicional. | [L9587](../WorkSpace.html#L9587) |
+| resetDeviceKeyLoad | Invalida lecturas en curso cuando cambia la sesión o el proveedor. | [L9593](../WorkSpace.html#L9593) |
+| node | Resuelve una parte acotada de la operación de su módulo (node). Entradas: tag, text. | [L9596](../WorkSpace.html#L9596) |
+| scopedDefinitions | Reúne estructura, reglas globales y dependencias de las secciones autorizadas sin incorporar elementos ajenos. | [L9597](../WorkSpace.html#L9597) |
+| addDefinition | Incluye una definición y conserva sus dependencias sin duplicados ni ciclos. | [L9602](../WorkSpace.html#L9602) |
+| visit | Recorre referencias declarativas a otras definiciones, nunca consulta elementos de esas secciones. | [L9604](../WorkSpace.html#L9604) |
 
 ### SQL de Workspace
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| fields | Resuelve una parte acotada de la operación de su módulo (fields). Entradas: plan, extraFields. | [L9620](../WorkSpace.html#L9620) |
-| dataExpr | Resuelve una parte acotada de la operación de su módulo (dataExpr). Entradas: value. | [L9629](../WorkSpace.html#L9629) |
-| formatExpr | Genera una representación estable y legible del dato (formatExpr). Entradas: value, fs. | [L9638](../WorkSpace.html#L9638) |
-| pairs | Resuelve una parte acotada de la operación de su módulo (pairs). Entradas: values, fs, mode. | [L9644](../WorkSpace.html#L9644) |
-| hasLegacy | Resuelve una parte acotada de la operación de su módulo (hasLegacy). Entradas: x. | [L9649](../WorkSpace.html#L9649) |
-| format | Genera la representación SQL de la propuesta o expresión interna. Entradas: input. | [L9653](../WorkSpace.html#L9653) |
-| insert | Resuelve una parte acotada de la operación de su módulo (insert). Entradas: table, value. | [L9656](../WorkSpace.html#L9656) |
-| parse | Interpreta texto del dialecto o formato de entrada de este módulo. Entradas: source, extraFields. | [L9740](../WorkSpace.html#L9740) |
-| pos | Resuelve una parte acotada de la operación de su módulo (pos). Entradas: t. | [L9745](../WorkSpace.html#L9745) |
-| is | Resuelve una parte acotada de la operación de su módulo (is). Entradas: v, at. | [L9747](../WorkSpace.html#L9747) |
-| fail-4 | Resuelve una parte acotada de la operación de su módulo (fail). Entradas: m. | [L9748](../WorkSpace.html#L9748) |
-| take-2 | Resuelve una parte acotada de la operación de su módulo (take). | [L9749](../WorkSpace.html#L9749) |
-| need-2 | Resuelve una parte acotada de la operación de su módulo (need). Entradas: v. | [L9750](../WorkSpace.html#L9750) |
-| maybe-2 | Resuelve una parte acotada de la operación de su módulo (maybe). Entradas: v. | [L9751](../WorkSpace.html#L9751) |
-| text | Genera una representación estable y legible del dato (text). | [L9752](../WorkSpace.html#L9752) |
-| name-3 | Genera una representación estable y legible del dato (name). | [L9753](../WorkSpace.html#L9753) |
-| expr-2 | Resuelve una parte acotada de la operación de su módulo (expr). Entradas: s, fs. | [L9754](../WorkSpace.html#L9754) |
-| group | Resuelve una parte acotada de la operación de su módulo (group). | [L9756](../WorkSpace.html#L9756) |
-| data | Resuelve una parte acotada de la operación de su módulo (data). Entradas: s, fs. | [L9768](../WorkSpace.html#L9768) |
-| add-2 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: key, value. | [L9769](../WorkSpace.html#L9769) |
-| readPairs | Resuelve valores o coincidencias para la operación actual (readPairs). Entradas: fs, mode. | [L9770](../WorkSpace.html#L9770) |
-| takeValue | Resuelve una parte acotada de la operación de su módulo (takeValue). Entradas: s. | [L9788](../WorkSpace.html#L9788) |
-| display | Representa un valor para lectura sin ejecutar su contenido. Entradas: value. | [L9914](../WorkSpace.html#L9914) |
+| fields | Resuelve una parte acotada de la operación de su módulo (fields). Entradas: plan, extraFields. | [L9628](../WorkSpace.html#L9628) |
+| dataExpr | Resuelve una parte acotada de la operación de su módulo (dataExpr). Entradas: value. | [L9637](../WorkSpace.html#L9637) |
+| formatExpr | Genera una representación estable y legible del dato (formatExpr). Entradas: value, fs. | [L9646](../WorkSpace.html#L9646) |
+| pairs | Resuelve una parte acotada de la operación de su módulo (pairs). Entradas: values, fs, mode. | [L9652](../WorkSpace.html#L9652) |
+| hasLegacy | Resuelve una parte acotada de la operación de su módulo (hasLegacy). Entradas: x. | [L9657](../WorkSpace.html#L9657) |
+| format | Genera la representación SQL de la propuesta o expresión interna. Entradas: input. | [L9661](../WorkSpace.html#L9661) |
+| insert | Resuelve una parte acotada de la operación de su módulo (insert). Entradas: table, value. | [L9664](../WorkSpace.html#L9664) |
+| parse | Interpreta texto del dialecto o formato de entrada de este módulo. Entradas: source, extraFields. | [L9748](../WorkSpace.html#L9748) |
+| pos | Resuelve una parte acotada de la operación de su módulo (pos). Entradas: t. | [L9753](../WorkSpace.html#L9753) |
+| is | Resuelve una parte acotada de la operación de su módulo (is). Entradas: v, at. | [L9755](../WorkSpace.html#L9755) |
+| fail-4 | Resuelve una parte acotada de la operación de su módulo (fail). Entradas: m. | [L9756](../WorkSpace.html#L9756) |
+| take-2 | Resuelve una parte acotada de la operación de su módulo (take). | [L9757](../WorkSpace.html#L9757) |
+| need-2 | Resuelve una parte acotada de la operación de su módulo (need). Entradas: v. | [L9758](../WorkSpace.html#L9758) |
+| maybe-2 | Resuelve una parte acotada de la operación de su módulo (maybe). Entradas: v. | [L9759](../WorkSpace.html#L9759) |
+| text | Genera una representación estable y legible del dato (text). | [L9760](../WorkSpace.html#L9760) |
+| name-3 | Genera una representación estable y legible del dato (name). | [L9761](../WorkSpace.html#L9761) |
+| expr-2 | Resuelve una parte acotada de la operación de su módulo (expr). Entradas: s, fs. | [L9762](../WorkSpace.html#L9762) |
+| group | Resuelve una parte acotada de la operación de su módulo (group). | [L9764](../WorkSpace.html#L9764) |
+| data | Resuelve una parte acotada de la operación de su módulo (data). Entradas: s, fs. | [L9776](../WorkSpace.html#L9776) |
+| add-2 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: key, value. | [L9777](../WorkSpace.html#L9777) |
+| readPairs | Resuelve valores o coincidencias para la operación actual (readPairs). Entradas: fs, mode. | [L9778](../WorkSpace.html#L9778) |
+| takeValue | Resuelve una parte acotada de la operación de su módulo (takeValue). Entradas: s. | [L9796](../WorkSpace.html#L9796) |
+| display | Representa un valor para lectura sin ejecutar su contenido. Entradas: value. | [L9922](../WorkSpace.html#L9922) |
 
 ### Importación
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| chunks-2 | Divide código o archivos en fragmentos para análisis acotado. Entradas: file, progress. | [L9929](../WorkSpace.html#L9929) |
-| jsonTokens | Lee tokens JSON por partes con límites de tamaño. Entradas: file, progress. | [L9938](../WorkSpace.html#L9938) |
-| walkJSON | Recorre un archivo JSON local sin convertirlo en una interfaz de edición. Entradas: file, emit, progress. | [L9958](../WorkSpace.html#L9958) |
-| take-3 | Resuelve una parte acotada de la operación de su módulo (take). | [L9961](../WorkSpace.html#L9961) |
-| need-3 | Resuelve una parte acotada de la operación de su módulo (need). Entradas: t. | [L9964](../WorkSpace.html#L9964) |
-| value-3 | Resuelve una parte acotada de la operación de su módulo (value). Entradas: path, capture. | [L9965](../WorkSpace.html#L9965) |
-| lines | Resuelve una parte acotada de la operación de su módulo (lines). Entradas: file, progress. | [L10000](../WorkSpace.html#L10000) |
-| walkCSV | Recorre registros CSV conservando comillas y saltos válidos. Entradas: file, emit, progress. | [L10010](../WorkSpace.html#L10010) |
-| finish | Resuelve una parte acotada de la operación de su módulo (finish). | [L10013](../WorkSpace.html#L10013) |
-| walkMD | Extrae registros del formato Markdown admitido. Entradas: file, emit, progress. | [L10039](../WorkSpace.html#L10039) |
-| walk-3 | Resuelve una parte acotada de la operación de su módulo (walk). Entradas: file, emit, progress. | [L10053](../WorkSpace.html#L10053) |
-| sampleValue | Resuelve una parte acotada de la operación de su módulo (sampleValue). Entradas: v, depth. | [L10061](../WorkSpace.html#L10061) |
-| scan | Analiza el archivo local y registra las colecciones que se pueden importar. Entradas: file, progress. | [L10069](../WorkSpace.html#L10069) |
-| rows | Recorre las filas de la colección elegida del archivo local. Entradas: state, datasetId, visit, progress. | [L10096](../WorkSpace.html#L10096) |
-| emit | Resuelve una parte acotada de la operación de su módulo (emit). Entradas: id, path, index, row. | [L10099](../WorkSpace.html#L10099) |
-| coerce | Interpreta o adapta datos conservando los límites del motor (coerce). Entradas: value, field, row. | [L10106](../WorkSpace.html#L10106) |
-| preview-2 | Construye una vista previa sin escribir registros. Entradas: planImports, state, progress, plan. | [L10125](../WorkSpace.html#L10125) |
-| evaluate-6 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: e. | [L10142](../WorkSpace.html#L10142) |
-| expand | Convierte el mapeo revisado en operaciones locales de importación. Entradas: plan, preview, context. | [L10168](../WorkSpace.html#L10168) |
-| normalize-3 | Comprueba y normaliza la estructura de una propuesta interna. Entradas: value. | [L10189](../WorkSpace.html#L10189) |
-| describe | Resuelve una parte acotada de la operación de su módulo (describe). Entradas: state. | [L10226](../WorkSpace.html#L10226) |
-| sample | Resuelve una parte acotada de la operación de su módulo (sample). Entradas: state, id. | [L10233](../WorkSpace.html#L10233) |
-| wsOpenIssue | Prepara un formulario de reporte para que la persona lo revise en GitHub. Entradas: initialTitle, initialBody. | [L10244](../WorkSpace.html#L10244) |
-| field | Resuelve una parte acotada de la operación de su módulo (field). Entradas: name, tag. | [L10249](../WorkSpace.html#L10249) |
-| update-2 | Actualiza el registro elegido conservando identidad e historial. | [L10254](../WorkSpace.html#L10254) |
-| close.onclick | Resuelve una parte acotada de la operación de su módulo (close.onclick). | [L10255](../WorkSpace.html#L10255) |
-| d.onclose | Resuelve una parte acotada de la operación de su módulo (d.onclose). | [L10256](../WorkSpace.html#L10256) |
+| chunks-2 | Divide código o archivos en fragmentos para análisis acotado. Entradas: file, progress. | [L9937](../WorkSpace.html#L9937) |
+| jsonTokens | Lee tokens JSON por partes con límites de tamaño. Entradas: file, progress. | [L9946](../WorkSpace.html#L9946) |
+| walkJSON | Recorre un archivo JSON local sin convertirlo en una interfaz de edición. Entradas: file, emit, progress. | [L9966](../WorkSpace.html#L9966) |
+| take-3 | Resuelve una parte acotada de la operación de su módulo (take). | [L9969](../WorkSpace.html#L9969) |
+| need-3 | Resuelve una parte acotada de la operación de su módulo (need). Entradas: t. | [L9972](../WorkSpace.html#L9972) |
+| value-3 | Resuelve una parte acotada de la operación de su módulo (value). Entradas: path, capture. | [L9973](../WorkSpace.html#L9973) |
+| lines | Resuelve una parte acotada de la operación de su módulo (lines). Entradas: file, progress. | [L10008](../WorkSpace.html#L10008) |
+| walkCSV | Recorre registros CSV conservando comillas y saltos válidos. Entradas: file, emit, progress. | [L10018](../WorkSpace.html#L10018) |
+| finish | Resuelve una parte acotada de la operación de su módulo (finish). | [L10021](../WorkSpace.html#L10021) |
+| walkMD | Extrae registros del formato Markdown admitido. Entradas: file, emit, progress. | [L10047](../WorkSpace.html#L10047) |
+| walk-3 | Resuelve una parte acotada de la operación de su módulo (walk). Entradas: file, emit, progress. | [L10061](../WorkSpace.html#L10061) |
+| sampleValue | Resuelve una parte acotada de la operación de su módulo (sampleValue). Entradas: v, depth. | [L10069](../WorkSpace.html#L10069) |
+| scan | Analiza el archivo local y registra las colecciones que se pueden importar. Entradas: file, progress. | [L10077](../WorkSpace.html#L10077) |
+| rows | Recorre las filas de la colección elegida del archivo local. Entradas: state, datasetId, visit, progress. | [L10104](../WorkSpace.html#L10104) |
+| emit | Resuelve una parte acotada de la operación de su módulo (emit). Entradas: id, path, index, row. | [L10107](../WorkSpace.html#L10107) |
+| coerce | Interpreta o adapta datos conservando los límites del motor (coerce). Entradas: value, field, row. | [L10114](../WorkSpace.html#L10114) |
+| preview-2 | Construye una vista previa sin escribir registros. Entradas: planImports, state, progress, plan. | [L10133](../WorkSpace.html#L10133) |
+| evaluate-6 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: e. | [L10150](../WorkSpace.html#L10150) |
+| expand | Convierte el mapeo revisado en operaciones locales de importación. Entradas: plan, preview, context. | [L10176](../WorkSpace.html#L10176) |
+| normalize-3 | Comprueba y normaliza la estructura de una propuesta interna. Entradas: value. | [L10197](../WorkSpace.html#L10197) |
+| describe | Resuelve una parte acotada de la operación de su módulo (describe). Entradas: state. | [L10234](../WorkSpace.html#L10234) |
+| sample | Resuelve una parte acotada de la operación de su módulo (sample). Entradas: state, id. | [L10241](../WorkSpace.html#L10241) |
+| wsOpenIssue | Prepara un formulario de reporte para que la persona lo revise en GitHub. Entradas: initialTitle, initialBody. | [L10252](../WorkSpace.html#L10252) |
+| field | Resuelve una parte acotada de la operación de su módulo (field). Entradas: name, tag. | [L10257](../WorkSpace.html#L10257) |
+| update-2 | Actualiza el registro elegido conservando identidad e historial. | [L10262](../WorkSpace.html#L10262) |
+| close.onclick | Resuelve una parte acotada de la operación de su módulo (close.onclick). | [L10263](../WorkSpace.html#L10263) |
+| d.onclose | Resuelve una parte acotada de la operación de su módulo (d.onclose). | [L10264](../WorkSpace.html#L10264) |
 
 ### Asistente de IA
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| node-2 | Resuelve una parte acotada de la operación de su módulo (node). Entradas: tag, text. | [L10263](../WorkSpace.html#L10263) |
-| button | Resuelve una parte acotada de la operación de su módulo (button). Entradas: host, label, fn. | [L10268](../WorkSpace.html#L10268) |
-| label | Genera una representación estable y legible del dato (label). Entradas: host, text, input. | [L10272](../WorkSpace.html#L10272) |
-| select | Resuelve una parte acotada de la operación de su módulo (select). Entradas: items. | [L10275](../WorkSpace.html#L10275) |
-| input | Resuelve una parte acotada de la operación de su módulo (input). Entradas: type. | [L10282](../WorkSpace.html#L10282) |
-| area | Resuelve una parte acotada de la operación de su módulo (area). Entradas: rows. | [L10283](../WorkSpace.html#L10283) |
-| openConnectionSettings | Abre Configuración sin descartar la solicitud ni su propuesta pendiente. | [L10302](../WorkSpace.html#L10302) |
-| showKeyState | Construye o actualiza los controles y la representación visible (showKeyState). | [L10315](../WorkSpace.html#L10315) |
-| remember | Resuelve una parte acotada de la operación de su módulo (remember). Entradas: id, secret. | [L10318](../WorkSpace.html#L10318) |
-| selectAudit | Selecciona el fragmento público de código que se compartirá para una auditoría. | [L10339](../WorkSpace.html#L10339) |
-| loadAudit | Recupera el código del repositorio público y conserva su revisión de origen. | [L10347](../WorkSpace.html#L10347) |
-| auditEnabled.onchange | Resuelve una parte acotada de la operación de su módulo (auditEnabled.onchange). | [L10360](../WorkSpace.html#L10360) |
-| showAuditReport | Presenta hallazgos y permite documentarlos después de revisarlos. Entradas: report. | [L10365](../WorkSpace.html#L10365) |
-| refreshSqlContext | Sincroniza el catálogo SQL para IA con su vista previa visual. | [L10428](../WorkSpace.html#L10428) |
-| memoryEnabled.onchange | Resuelve una parte acotada de la operación de su módulo (memoryEnabled.onchange). | [L10442](../WorkSpace.html#L10442) |
-| importContext | Resuelve una parte acotada de la operación de su módulo (importContext). Entradas: base. | [L10454](../WorkSpace.html#L10454) |
-| syncImportContext | Sincroniza el estado y los controles de la operación actual (syncImportContext). | [L10466](../WorkSpace.html#L10466) |
-| drawSourceSchema | Construye o actualiza los controles y la representación visible (drawSourceSchema). | [L10471](../WorkSpace.html#L10471) |
-| progressText | Resuelve una parte acotada de la operación de su módulo (progressText). Entradas: seq, phase. | [L10480](../WorkSpace.html#L10480) |
-| loadSource | Analiza localmente un archivo antes de ofrecer datos a la IA. Entradas: file. | [L10489](../WorkSpace.html#L10489) |
-| sourceFile.onchange | Resuelve una parte acotada de la operación de su módulo (sourceFile.onchange). | [L10507](../WorkSpace.html#L10507) |
-| datasetSelect.onchange | Resuelve una parte acotada de la operación de su módulo (datasetSelect.onchange). | [L10508](../WorkSpace.html#L10508) |
-| allowSettings.onchange | Resuelve una parte acotada de la operación de su módulo (allowSettings.onchange). | [L10512](../WorkSpace.html#L10512) |
-| registerRecordAliases | Resuelve nombres de referencia sin exponer ni editar identidades protegidas. | [L10532](../WorkSpace.html#L10532) |
-| register | Conecta una acción con su editor o recorrido de navegación (register). Entradas: r, prefix. | [L10534](../WorkSpace.html#L10534) |
-| replaceSqlReferences | Sustituye referencias exactas dentro de literales SQL. Entradas: sql, replacements. | [L10548](../WorkSpace.html#L10548) |
-| refreshPlanSql | Genera SQL desde el estado interno de la propuesta para su edición técnica. | [L10557](../WorkSpace.html#L10557) |
-| commitPlanSql | Interpreta los cambios del editor SQL y actualiza la propuesta pendiente. | [L10566](../WorkSpace.html#L10566) |
-| planSql.oninput | Resuelve una parte acotada de la operación de su módulo (planSql.oninput). | [L10572](../WorkSpace.html#L10572) |
-| planFile.onchange | Resuelve una parte acotada de la operación de su módulo (planFile.onchange). | [L10577](../WorkSpace.html#L10577) |
-| drawImportRows | Presenta filas de importación con selección y paginación. | [L10604](../WorkSpace.html#L10604) |
-| updateCount | Sincroniza el estado y los controles de la operación actual (updateCount). | [L10612](../WorkSpace.html#L10612) |
-| cb.onchange-5 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L10620](../WorkSpace.html#L10620) |
-| prepareImport | Construye la revisión de filas antes de aplicar una importación propuesta. Entradas: plan. | [L10632](../WorkSpace.html#L10632) |
-| prepareSqlRequest | Recupera el pedido para una nueva propuesta sin enviar ni ampliar su alcance. | [L10649](../WorkSpace.html#L10649) |
-| runQueries | Ejecuta consultas locales de solo lectura sobre el alcance autorizado. | [L10655](../WorkSpace.html#L10655) |
-| syncAuditMode | Ajusta los controles visibles y el contexto cuando se audita código público. | [L10667](../WorkSpace.html#L10667) |
-| allowSettingsPlaceholder | Resuelve una parte acotada de la operación de su módulo (allowSettingsPlaceholder). | [L10676](../WorkSpace.html#L10676) |
-| journalWrite | Resuelve una parte acotada de la operación de su módulo (journalWrite). Entradas: id, patch. | [L10684](../WorkSpace.html#L10684) |
-| hideInternalIds | Resuelve una parte acotada de la operación de su módulo (hideInternalIds). Entradas: s. | [L10687](../WorkSpace.html#L10687) |
-| say-2 | Resuelve una parte acotada de la operación de su módulo (say). Entradas: s. | [L10688](../WorkSpace.html#L10688) |
-| showDiagnostic | Construye o actualiza los controles y la representación visible (showDiagnostic). | [L10689](../WorkSpace.html#L10689) |
-| describeFailure | Resuelve una parte acotada de la operación de su módulo (describeFailure). Entradas: response, stage, model, apiKey. | [L10694](../WorkSpace.html#L10694) |
-| invalidate | Resuelve una parte acotada de la operación de su módulo (invalidate). | [L10713](../WorkSpace.html#L10713) |
-| syncProposalControls | Impide validar un borrador vacío y conserva bloqueada la aprobación hasta la vista previa. | [L10719](../WorkSpace.html#L10719) |
-| invalidateConsent | Resuelve una parte acotada de la operación de su módulo (invalidateConsent). | [L10721](../WorkSpace.html#L10721) |
-| defaults | Resuelve una parte acotada de la operación de su módulo (defaults). | [L10722](../WorkSpace.html#L10722) |
-| provider.onchange | Resuelve una parte acotada de la operación de su módulo (provider.onchange). | [L10734](../WorkSpace.html#L10734) |
-| request.onsuccess-3 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L10737](../WorkSpace.html#L10737) |
-| modelChoice.onchange | Resuelve una parte acotada de la operación de su módulo (modelChoice.onchange). | [L10744](../WorkSpace.html#L10744) |
-| updateContext | Reconstruye el contexto autorizado de la IA y descarta consentimientos anteriores. | [L10772](../WorkSpace.html#L10772) |
-| normalizeSearch | Interpreta o adapta datos conservando los límites del motor (normalizeSearch). Entradas: s. | [L10825](../WorkSpace.html#L10825) |
-| renderPicker | Presenta la lista paginada de registros disponibles para compartir. | [L10826](../WorkSpace.html#L10826) |
-| cb.onchange-6 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L10854](../WorkSpace.html#L10854) |
-| updatePickerStatus | Cuenta elementos y definiciones seleccionados sin ampliar su alcance. Entradas: count, pages. | [L10865](../WorkSpace.html#L10865) |
-| pickerSearch.oninput | Resuelve una parte acotada de la operación de su módulo (pickerSearch.oninput). | [L10875](../WorkSpace.html#L10875) |
-| fieldSelect.onchange | Resuelve una parte acotada de la operación de su módulo (fieldSelect.onchange). | [L10877](../WorkSpace.html#L10877) |
-| allDefs.onchange | Resuelve una parte acotada de la operación de su módulo (allDefs.onchange). | [L10878](../WorkSpace.html#L10878) |
-| pickerTemplateSelect.onchange | Resuelve una parte acotada de la operación de su módulo (pickerTemplateSelect.onchange). | [L10884](../WorkSpace.html#L10884) |
-| contextChoice.onchange | Resuelve una parte acotada de la operación de su módulo (contextChoice.onchange). | [L10891](../WorkSpace.html#L10891) |
-| drawSqlEditors | Sincroniza las propuestas SQL con sus controles visuales de revisión. | [L10923](../WorkSpace.html#L10923) |
-| sync-2 | Sincroniza el estado y los controles de la operación actual (sync). | [L10937](../WorkSpace.html#L10937) |
-| sync-3 | Sincroniza el estado y los controles de la operación actual (sync). | [L10956](../WorkSpace.html#L10956) |
-| sql.oninput | Resuelve una parte acotada de la operación de su módulo (sql.oninput). | [L10966](../WorkSpace.html#L10966) |
-| retryDelay | Espera entre reintentos de una solicitud y respeta su cancelación. Entradas: attempt, signal. | [L10980](../WorkSpace.html#L10980) |
-| cancel | Resuelve una parte acotada de la operación de su módulo (cancel). | [L10984](../WorkSpace.html#L10984) |
-| availableModels | Consulta modelos disponibles solo después de un envío autorizado. Entradas: gemini, apiKey, signal. | [L10990](../WorkSpace.html#L10990) |
-| generate | Envía una solicitud autorizada al proveedor y valida la respuesta SQL recibida. | [L11033](../WorkSpace.html#L11033) |
-| prepareDefinitions | Combina parches de definiciones con los datos existentes y valida el resultado. Entradas: pkg. | [L11239](../WorkSpace.html#L11239) |
-| prepare-2 | Prepara y valida la operación de este módulo antes de permitir su confirmación. | [L11300](../WorkSpace.html#L11300) |
-| previewNames | Construye el mapa de nombres visibles usado para explicar los cambios. Entradas: changes, config. | [L11318](../WorkSpace.html#L11318) |
-| add-3 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: id, label. | [L11321](../WorkSpace.html#L11321) |
-| valueText | Presenta valores de la revisión con nombres visibles y sin metadatos internos. Entradas: v, names. | [L11332](../WorkSpace.html#L11332) |
-| displayReference | Resuelve una parte acotada de la operación de su módulo (displayReference). Entradas: v, names. | [L11341](../WorkSpace.html#L11341) |
-| renderChanges | Presenta el resumen o detalle de una propuesta antes de su aprobación. Entradas: changes, nextConfig, detailed. | [L11345](../WorkSpace.html#L11345) |
-| show-3 | Construye o actualiza los controles y la representación visible (show). Entradas: v. | [L11351](../WorkSpace.html#L11351) |
-| draw-6 | Actualiza la presentación del módulo desde sus datos locales. | [L11393](../WorkSpace.html#L11393) |
-| approval.onchange | Resuelve una parte acotada de la operación de su módulo (approval.onchange). | [L11476](../WorkSpace.html#L11476) |
-| close | Resuelve una parte acotada de la operación de su módulo (close). | [L11479](../WorkSpace.html#L11479) |
-| saveAiConfiguration | Guarda preferencias y claves pendientes en su almacén seguro sin enviarlas al proveedor. | [L11506](../WorkSpace.html#L11506) |
-| fileStore | Resuelve una parte acotada de la operación de su módulo (fileStore). Entradas: mode, operation. | [L11530](../WorkSpace.html#L11530) |
-| request.onupgradeneeded | Resuelve una parte acotada de la operación de su módulo (request.onupgradeneeded). | [L11534](../WorkSpace.html#L11534) |
-| request.onsuccess-4 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L11535](../WorkSpace.html#L11535) |
-| request.onerror-2 | Resuelve una parte acotada de la operación de su módulo (request.onerror). | [L11536](../WorkSpace.html#L11536) |
-| request.onblocked | Resuelve una parte acotada de la operación de su módulo (request.onblocked). | [L11537](../WorkSpace.html#L11537) |
-| request.onsuccess-5 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L11543](../WorkSpace.html#L11543) |
-| tx.oncomplete-5 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L11544](../WorkSpace.html#L11544) |
-| tx.onabort-7 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L11545](../WorkSpace.html#L11545) |
-| refreshDraftFiles | Recupera adjuntos locales del borrador y actualiza su lista. | [L11548](../WorkSpace.html#L11548) |
-| draftFile.onchange | Resuelve una parte acotada de la operación de su módulo (draftFile.onchange). | [L11569](../WorkSpace.html#L11569) |
-| refreshAiAttachments | Ofrece los adjuntos locales al importador del asistente. | [L11586](../WorkSpace.html#L11586) |
-| attachedChoice.onchange | Resuelve una parte acotada de la operación de su módulo (attachedChoice.onchange). | [L11594](../WorkSpace.html#L11594) |
-| openComposer | Abre el compositor conservando el borrador correspondiente. Entradas: from, importMode, scope, command. | [L11598](../WorkSpace.html#L11598) |
-| globalThis.wsOpenAiSettings | Conecta una acción con su editor o recorrido de navegación (wsOpenAiSettings). | [L11612](../WorkSpace.html#L11612) |
-| chatKey | Resuelve una parte acotada de la operación de su módulo (chatKey). | [L11618](../WorkSpace.html#L11618) |
-| rememberChat | Conserva el intercambio autorizado de la conversación actual. Entradas: question, answer. | [L11619](../WorkSpace.html#L11619) |
-| globalThis.wsOpenChat | Conecta una acción con su editor o recorrido de navegación (wsOpenChat). Entradas: text, id, from. | [L11624](../WorkSpace.html#L11624) |
-| setRequestMode | Configura los controles del asistente para el tipo de consulta elegido. Entradas: mode. | [L11636](../WorkSpace.html#L11636) |
-| requestMode.onchange | Resuelve una parte acotada de la operación de su módulo (requestMode.onchange). | [L11642](../WorkSpace.html#L11642) |
-| commandForm.onsubmit | Resuelve una parte acotada de la operación de su módulo (commandForm.onsubmit). Entradas: e. | [L11645](../WorkSpace.html#L11645) |
-| mainAi.onclick | Resuelve una parte acotada de la operación de su módulo (mainAi.onclick). | [L11686](../WorkSpace.html#L11686) |
-| document.getElementById-wsSaveCommand-.onclick | Resuelve una parte acotada de la operación de su módulo (document.getElementById("wsSaveCommand").onclick). | [L11688](../WorkSpace.html#L11688) |
-| draftAi.onclick | Resuelve una parte acotada de la operación de su módulo (draftAi.onclick). | [L11692](../WorkSpace.html#L11692) |
-| shortcut.onclick | Resuelve una parte acotada de la operación de su módulo (shortcut.onclick). | [L11706](../WorkSpace.html#L11706) |
+| node-2 | Resuelve una parte acotada de la operación de su módulo (node). Entradas: tag, text. | [L10271](../WorkSpace.html#L10271) |
+| button | Resuelve una parte acotada de la operación de su módulo (button). Entradas: host, label, fn. | [L10276](../WorkSpace.html#L10276) |
+| label | Genera una representación estable y legible del dato (label). Entradas: host, text, input. | [L10280](../WorkSpace.html#L10280) |
+| select | Resuelve una parte acotada de la operación de su módulo (select). Entradas: items. | [L10283](../WorkSpace.html#L10283) |
+| input | Resuelve una parte acotada de la operación de su módulo (input). Entradas: type. | [L10290](../WorkSpace.html#L10290) |
+| area | Resuelve una parte acotada de la operación de su módulo (area). Entradas: rows. | [L10291](../WorkSpace.html#L10291) |
+| openConnectionSettings | Abre Configuración sin descartar la solicitud ni su propuesta pendiente. | [L10310](../WorkSpace.html#L10310) |
+| showKeyState | Construye o actualiza los controles y la representación visible (showKeyState). | [L10323](../WorkSpace.html#L10323) |
+| remember | Resuelve una parte acotada de la operación de su módulo (remember). Entradas: id, secret. | [L10326](../WorkSpace.html#L10326) |
+| selectAudit | Selecciona el fragmento público de código que se compartirá para una auditoría. | [L10347](../WorkSpace.html#L10347) |
+| loadAudit | Recupera el código del repositorio público y conserva su revisión de origen. | [L10355](../WorkSpace.html#L10355) |
+| auditEnabled.onchange | Resuelve una parte acotada de la operación de su módulo (auditEnabled.onchange). | [L10368](../WorkSpace.html#L10368) |
+| showAuditReport | Presenta hallazgos y permite documentarlos después de revisarlos. Entradas: report. | [L10373](../WorkSpace.html#L10373) |
+| refreshSqlContext | Sincroniza el catálogo SQL para IA con su vista previa visual. | [L10436](../WorkSpace.html#L10436) |
+| memoryEnabled.onchange | Resuelve una parte acotada de la operación de su módulo (memoryEnabled.onchange). | [L10451](../WorkSpace.html#L10451) |
+| importContext | Resuelve una parte acotada de la operación de su módulo (importContext). Entradas: base. | [L10463](../WorkSpace.html#L10463) |
+| syncImportContext | Sincroniza el estado y los controles de la operación actual (syncImportContext). | [L10475](../WorkSpace.html#L10475) |
+| drawSourceSchema | Construye o actualiza los controles y la representación visible (drawSourceSchema). | [L10480](../WorkSpace.html#L10480) |
+| progressText | Resuelve una parte acotada de la operación de su módulo (progressText). Entradas: seq, phase. | [L10489](../WorkSpace.html#L10489) |
+| loadSource | Analiza localmente un archivo antes de ofrecer datos a la IA. Entradas: file. | [L10498](../WorkSpace.html#L10498) |
+| sourceFile.onchange | Resuelve una parte acotada de la operación de su módulo (sourceFile.onchange). | [L10516](../WorkSpace.html#L10516) |
+| datasetSelect.onchange | Resuelve una parte acotada de la operación de su módulo (datasetSelect.onchange). | [L10517](../WorkSpace.html#L10517) |
+| allowSettings.onchange | Resuelve una parte acotada de la operación de su módulo (allowSettings.onchange). | [L10521](../WorkSpace.html#L10521) |
+| registerRecordAliases | Resuelve nombres de referencia sin exponer ni editar identidades protegidas. | [L10541](../WorkSpace.html#L10541) |
+| register | Conecta una acción con su editor o recorrido de navegación (register). Entradas: r, prefix. | [L10543](../WorkSpace.html#L10543) |
+| replaceSqlReferences | Sustituye referencias exactas dentro de literales SQL. Entradas: sql, replacements. | [L10557](../WorkSpace.html#L10557) |
+| refreshPlanSql | Genera SQL desde el estado interno de la propuesta para su edición técnica. | [L10566](../WorkSpace.html#L10566) |
+| commitPlanSql | Interpreta los cambios del editor SQL y actualiza la propuesta pendiente. | [L10575](../WorkSpace.html#L10575) |
+| planSql.oninput | Resuelve una parte acotada de la operación de su módulo (planSql.oninput). | [L10581](../WorkSpace.html#L10581) |
+| planFile.onchange | Resuelve una parte acotada de la operación de su módulo (planFile.onchange). | [L10586](../WorkSpace.html#L10586) |
+| drawImportRows | Presenta filas de importación con selección y paginación. | [L10613](../WorkSpace.html#L10613) |
+| updateCount | Sincroniza el estado y los controles de la operación actual (updateCount). | [L10621](../WorkSpace.html#L10621) |
+| cb.onchange-5 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L10629](../WorkSpace.html#L10629) |
+| prepareImport | Construye la revisión de filas antes de aplicar una importación propuesta. Entradas: plan. | [L10641](../WorkSpace.html#L10641) |
+| prepareSqlRequest | Recupera el pedido para una nueva propuesta sin enviar ni ampliar su alcance. | [L10658](../WorkSpace.html#L10658) |
+| runQueries | Ejecuta consultas locales de solo lectura sobre el alcance autorizado. | [L10664](../WorkSpace.html#L10664) |
+| syncAuditMode | Ajusta los controles visibles y el contexto cuando se audita código público. | [L10676](../WorkSpace.html#L10676) |
+| allowSettingsPlaceholder | Resuelve una parte acotada de la operación de su módulo (allowSettingsPlaceholder). | [L10685](../WorkSpace.html#L10685) |
+| journalWrite | Resuelve una parte acotada de la operación de su módulo (journalWrite). Entradas: id, patch. | [L10693](../WorkSpace.html#L10693) |
+| hideInternalIds | Resuelve una parte acotada de la operación de su módulo (hideInternalIds). Entradas: s. | [L10696](../WorkSpace.html#L10696) |
+| say-2 | Resuelve una parte acotada de la operación de su módulo (say). Entradas: s. | [L10697](../WorkSpace.html#L10697) |
+| showDiagnostic | Construye o actualiza los controles y la representación visible (showDiagnostic). | [L10698](../WorkSpace.html#L10698) |
+| describeFailure | Resuelve una parte acotada de la operación de su módulo (describeFailure). Entradas: response, stage, model, apiKey. | [L10703](../WorkSpace.html#L10703) |
+| invalidate | Resuelve una parte acotada de la operación de su módulo (invalidate). | [L10722](../WorkSpace.html#L10722) |
+| syncProposalControls | Impide validar un borrador vacío y conserva bloqueada la aprobación hasta la vista previa. | [L10728](../WorkSpace.html#L10728) |
+| invalidateConsent | Resuelve una parte acotada de la operación de su módulo (invalidateConsent). | [L10730](../WorkSpace.html#L10730) |
+| defaults | Resuelve una parte acotada de la operación de su módulo (defaults). | [L10731](../WorkSpace.html#L10731) |
+| provider.onchange | Resuelve una parte acotada de la operación de su módulo (provider.onchange). | [L10743](../WorkSpace.html#L10743) |
+| request.onsuccess-3 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L10746](../WorkSpace.html#L10746) |
+| modelChoice.onchange | Resuelve una parte acotada de la operación de su módulo (modelChoice.onchange). | [L10753](../WorkSpace.html#L10753) |
+| updateContext | Reconstruye el contexto autorizado de la IA y descarta consentimientos anteriores. | [L10782](../WorkSpace.html#L10782) |
+| normalizeSearch | Interpreta o adapta datos conservando los límites del motor (normalizeSearch). Entradas: s. | [L10826](../WorkSpace.html#L10826) |
+| pickerMatches | Filtra por el tipo, la sección, el campo y el texto visibles, sin ampliar la selección. | [L10827](../WorkSpace.html#L10827) |
+| renderPicker | Presenta la lista paginada de registros disponibles para compartir. | [L10833](../WorkSpace.html#L10833) |
+| cb.onchange-6 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L10858](../WorkSpace.html#L10858) |
+| updatePickerStatus | Cuenta elementos y definiciones seleccionados sin ampliar su alcance. Entradas: count, pages. | [L10867](../WorkSpace.html#L10867) |
+| pickerSearch.oninput | Resuelve una parte acotada de la operación de su módulo (pickerSearch.oninput). | [L10877](../WorkSpace.html#L10877) |
+| fieldSelect.onchange | Resuelve una parte acotada de la operación de su módulo (fieldSelect.onchange). | [L10880](../WorkSpace.html#L10880) |
+| allDefs.onchange | Resuelve una parte acotada de la operación de su módulo (allDefs.onchange). | [L10881](../WorkSpace.html#L10881) |
+| pickerTemplateSelect.onchange | Resuelve una parte acotada de la operación de su módulo (pickerTemplateSelect.onchange). | [L10887](../WorkSpace.html#L10887) |
+| contextChoice.onchange | Resuelve una parte acotada de la operación de su módulo (contextChoice.onchange). | [L10893](../WorkSpace.html#L10893) |
+| drawSqlEditors | Sincroniza las propuestas SQL con sus controles visuales de revisión. | [L10924](../WorkSpace.html#L10924) |
+| sync-2 | Sincroniza el estado y los controles de la operación actual (sync). | [L10938](../WorkSpace.html#L10938) |
+| sync-3 | Sincroniza el estado y los controles de la operación actual (sync). | [L10957](../WorkSpace.html#L10957) |
+| sql.oninput | Resuelve una parte acotada de la operación de su módulo (sql.oninput). | [L10967](../WorkSpace.html#L10967) |
+| retryDelay | Espera entre reintentos de una solicitud y respeta su cancelación. Entradas: attempt, signal. | [L10981](../WorkSpace.html#L10981) |
+| cancel | Resuelve una parte acotada de la operación de su módulo (cancel). | [L10985](../WorkSpace.html#L10985) |
+| availableModels | Consulta modelos disponibles solo después de un envío autorizado. Entradas: gemini, apiKey, signal. | [L10991](../WorkSpace.html#L10991) |
+| generate | Envía una solicitud autorizada al proveedor y valida la respuesta SQL recibida. | [L11034](../WorkSpace.html#L11034) |
+| prepareDefinitions | Combina parches de definiciones con los datos existentes y valida el resultado. Entradas: pkg. | [L11244](../WorkSpace.html#L11244) |
+| prepare-2 | Prepara y valida la operación de este módulo antes de permitir su confirmación. | [L11305](../WorkSpace.html#L11305) |
+| previewNames | Construye el mapa de nombres visibles usado para explicar los cambios. Entradas: changes, config. | [L11323](../WorkSpace.html#L11323) |
+| add-3 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: id, label. | [L11326](../WorkSpace.html#L11326) |
+| valueText | Presenta valores de la revisión con nombres visibles y sin metadatos internos. Entradas: v, names. | [L11337](../WorkSpace.html#L11337) |
+| displayReference | Resuelve una parte acotada de la operación de su módulo (displayReference). Entradas: v, names. | [L11346](../WorkSpace.html#L11346) |
+| renderChanges | Presenta el resumen o detalle de una propuesta antes de su aprobación. Entradas: changes, nextConfig, detailed. | [L11350](../WorkSpace.html#L11350) |
+| show-3 | Construye o actualiza los controles y la representación visible (show). Entradas: v. | [L11356](../WorkSpace.html#L11356) |
+| draw-6 | Actualiza la presentación del módulo desde sus datos locales. | [L11398](../WorkSpace.html#L11398) |
+| approval.onchange | Resuelve una parte acotada de la operación de su módulo (approval.onchange). | [L11481](../WorkSpace.html#L11481) |
+| close | Resuelve una parte acotada de la operación de su módulo (close). | [L11484](../WorkSpace.html#L11484) |
+| saveAiConfiguration | Guarda preferencias y claves pendientes en su almacén seguro sin enviarlas al proveedor. | [L11511](../WorkSpace.html#L11511) |
+| fileStore | Resuelve una parte acotada de la operación de su módulo (fileStore). Entradas: mode, operation. | [L11535](../WorkSpace.html#L11535) |
+| request.onupgradeneeded | Resuelve una parte acotada de la operación de su módulo (request.onupgradeneeded). | [L11539](../WorkSpace.html#L11539) |
+| request.onsuccess-4 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L11540](../WorkSpace.html#L11540) |
+| request.onerror-2 | Resuelve una parte acotada de la operación de su módulo (request.onerror). | [L11541](../WorkSpace.html#L11541) |
+| request.onblocked | Resuelve una parte acotada de la operación de su módulo (request.onblocked). | [L11542](../WorkSpace.html#L11542) |
+| request.onsuccess-5 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L11548](../WorkSpace.html#L11548) |
+| tx.oncomplete-5 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L11549](../WorkSpace.html#L11549) |
+| tx.onabort-7 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L11550](../WorkSpace.html#L11550) |
+| refreshDraftFiles | Recupera adjuntos locales del borrador y actualiza su lista. | [L11553](../WorkSpace.html#L11553) |
+| draftFile.onchange | Resuelve una parte acotada de la operación de su módulo (draftFile.onchange). | [L11574](../WorkSpace.html#L11574) |
+| refreshAiAttachments | Ofrece los adjuntos locales al importador del asistente. | [L11591](../WorkSpace.html#L11591) |
+| attachedChoice.onchange | Resuelve una parte acotada de la operación de su módulo (attachedChoice.onchange). | [L11599](../WorkSpace.html#L11599) |
+| openComposer | Abre el compositor conservando el borrador correspondiente. Entradas: from, importMode, scope, command. | [L11603](../WorkSpace.html#L11603) |
+| globalThis.wsOpenAiSettings | Conecta una acción con su editor o recorrido de navegación (wsOpenAiSettings). | [L11617](../WorkSpace.html#L11617) |
+| chatKey | Resuelve una parte acotada de la operación de su módulo (chatKey). | [L11623](../WorkSpace.html#L11623) |
+| rememberChat | Conserva el intercambio autorizado de la conversación actual. Entradas: question, answer. | [L11624](../WorkSpace.html#L11624) |
+| globalThis.wsOpenChat | Conecta una acción con su editor o recorrido de navegación (wsOpenChat). Entradas: text, id, from. | [L11629](../WorkSpace.html#L11629) |
+| setRequestMode | Configura los controles del asistente para el tipo de consulta elegido. Entradas: mode. | [L11641](../WorkSpace.html#L11641) |
+| requestMode.onchange | Resuelve una parte acotada de la operación de su módulo (requestMode.onchange). | [L11647](../WorkSpace.html#L11647) |
+| commandForm.onsubmit | Resuelve una parte acotada de la operación de su módulo (commandForm.onsubmit). Entradas: e. | [L11650](../WorkSpace.html#L11650) |
+| mainAi.onclick | Resuelve una parte acotada de la operación de su módulo (mainAi.onclick). | [L11691](../WorkSpace.html#L11691) |
+| document.getElementById-wsSaveCommand-.onclick | Resuelve una parte acotada de la operación de su módulo (document.getElementById("wsSaveCommand").onclick). | [L11693](../WorkSpace.html#L11693) |
+| draftAi.onclick | Resuelve una parte acotada de la operación de su módulo (draftAi.onclick). | [L11697](../WorkSpace.html#L11697) |
+| shortcut.onclick | Resuelve una parte acotada de la operación de su módulo (shortcut.onclick). | [L11711](../WorkSpace.html#L11711) |
 
 ### Base común y combinación de sincronización
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| stableSyncValue | Compara valores por contenido sin depender del orden de las propiedades. | [L11719](../WorkSpace.html#L11719) |
-| syncModel | Separa datos replicados, metadatos de exportación y preferencias propias del dispositivo. | [L11721](../WorkSpace.html#L11721) |
-| mergeSyncSnapshots | Detecta edición contra eliminación y cambios contradictorios sin elegir un ganador por fecha. | [L11728](../WorkSpace.html#L11728) |
-| mergeSyncValue | Combina propiedades distintas; conserva el conflicto cuando ambas copias editaron el mismo valor. | [L11734](../WorkSpace.html#L11734) |
-| mergeSyncCollection | Mantiene identidades y reconoce eliminaciones a partir de la copia común. | [L11742](../WorkSpace.html#L11742) |
-| equalSyncSnapshots | Ignora fecha/manual de exportación y orden de filas al identificar la misma copia. | [L11758](../WorkSpace.html#L11758) |
-| compactSyncBaseline | Guarda la base común del dispositivo sin duplicar manuales ni metadatos efímeros. | [L11760](../WorkSpace.html#L11760) |
+| stableSyncValue | Compara valores por contenido sin depender del orden de las propiedades. | [L11724](../WorkSpace.html#L11724) |
+| syncModel | Separa datos replicados, metadatos de exportación y preferencias propias del dispositivo. | [L11726](../WorkSpace.html#L11726) |
+| mergeSyncSnapshots | Detecta edición contra eliminación y cambios contradictorios sin elegir un ganador por fecha. | [L11733](../WorkSpace.html#L11733) |
+| mergeSyncValue | Combina propiedades distintas; conserva el conflicto cuando ambas copias editaron el mismo valor. | [L11739](../WorkSpace.html#L11739) |
+| mergeSyncCollection | Mantiene identidades y reconoce eliminaciones a partir de la copia común. | [L11747](../WorkSpace.html#L11747) |
+| equalSyncSnapshots | Ignora fecha/manual de exportación y orden de filas al identificar la misma copia. | [L11763](../WorkSpace.html#L11763) |
+| compactSyncBaseline | Guarda la base común del dispositivo sin duplicar manuales ni metadatos efímeros. | [L11765](../WorkSpace.html#L11765) |
 
 ### Integraciones
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| el-3 | Resuelve una parte acotada de la operación de su módulo (el). Entradas: tag, text. | [L11771](../WorkSpace.html#L11771) |
-| button-2 | Resuelve una parte acotada de la operación de su módulo (button). Entradas: host, text, fn. | [L11772](../WorkSpace.html#L11772) |
-| b.onclick-9 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L11772](../WorkSpace.html#L11772) |
-| label-2 | Genera una representación estable y legible del dato (label). Entradas: host, text, input. | [L11773](../WorkSpace.html#L11773) |
-| input-2 | Resuelve una parte acotada de la operación de su módulo (input). Entradas: type. | [L11774](../WorkSpace.html#L11774) |
-| read-2 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: k. | [L11775](../WorkSpace.html#L11775) |
-| r.onsuccess-21 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L11775](../WorkSpace.html#L11775) |
-| r.onerror-21 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L11775](../WorkSpace.html#L11775) |
-| write-2 | Resuelve una parte acotada de la operación de su módulo (write). Entradas: k, v. | [L11776](../WorkSpace.html#L11776) |
-| tx.onerror-9 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L11776](../WorkSpace.html#L11776) |
-| tx.onabort-8 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L11776](../WorkSpace.html#L11776) |
-| native | Resuelve una parte acotada de la operación de su módulo (native). | [L11777](../WorkSpace.html#L11777) |
-| fillTemplates | Actualiza las opciones de secciones disponibles. | [L11785](../WorkSpace.html#L11785) |
-| fillFields | Actualiza las opciones de campos de la sección elegida. | [L11792](../WorkSpace.html#L11792) |
-| showRules | Presenta reglas de avisos con sus campos y fechas. | [L11795](../WorkSpace.html#L11795) |
-| permission | Resuelve una parte acotada de la operación de su módulo (permission). | [L11801](../WorkSpace.html#L11801) |
-| scheduleNow | Resuelve una parte acotada de la operación de su módulo (scheduleNow). | [L11806](../WorkSpace.html#L11806) |
-| schedule | Programa avisos nativos después de revisar sus permisos. | [L11830](../WorkSpace.html#L11830) |
-| scheduleUpload | Programa el próximo intento de sincronización con la aplicación abierta. | [L11864](../WorkSpace.html#L11864) |
-| setStatus | Comunica el resultado Dropbox al estado accesible común sin exportar secretos. | [L11866](../WorkSpace.html#L11866) |
-| markDirty | Conserva cambios pendientes hasta que Dropbox confirme el guardado. | [L11868](../WorkSpace.html#L11868) |
-| connected | Actualiza el estado local después de autorizar una conexión. | [L11871](../WorkSpace.html#L11871) |
-| rememberDropbox | Guarda la conexión autorizada fuera de las exportaciones. | [L11877](../WorkSpace.html#L11877) |
-| loadBrowserDropbox | Recupera la conexión guardada en este perfil de navegador. | [L11898](../WorkSpace.html#L11898) |
-| b64 | Resuelve una parte acotada de la operación de su módulo (b64). Entradas: a. | [L11912](../WorkSpace.html#L11912) |
-| url64 | Resuelve una parte acotada de la operación de su módulo (url64). Entradas: a. | [L11913](../WorkSpace.html#L11913) |
-| tokenRequest | Solicita tokens al proveedor usando el flujo configurado. Entradas: params. | [L11914](../WorkSpace.html#L11914) |
-| access | Obtiene o renueva el token de acceso autorizado de Dropbox. | [L11921](../WorkSpace.html#L11921) |
-| api | Ejecuta una llamada a Dropbox usando la conexión de esta instalación. Entradas: route, body, content. | [L11930](../WorkSpace.html#L11930) |
-| dropboxFailure | Clasifica el error de Dropbox sin mostrar el cuerpo ni los tokens de la petición. | [L11931](../WorkSpace.html#L11931) |
-| saveDropboxConfiguration | Integra preferencias, clave pública y conexión con Guardar configuración. | [L11956](../WorkSpace.html#L11956) |
-| revKey | Resuelve una parte acotada de la operación de su módulo (revKey). | [L11965](../WorkSpace.html#L11965) |
-| send | Escribe el backup autorizado en Dropbox respetando la revisión conocida. | [L11966](../WorkSpace.html#L11966) |
-| queuedSend | Coordina la cola de sincronización sin duplicar escrituras. | [L12011](../WorkSpace.html#L12011) |
-| pendingDropboxAuth | Conserva temporalmente PKCE fuera del backup para completar el permiso aunque la app se recargue. | [L12013](../WorkSpace.html#L12013) |
-| clearDropboxAuth | Elimina únicamente el intento temporal de conexión al completarlo o desconectar. | [L12021](../WorkSpace.html#L12021) |
-| authorizedDropboxSession | Valida la nueva autorización antes de sustituir una conexión ya recordada. | [L12041](../WorkSpace.html#L12041) |
-| completeConnection | Completa el código OAuth al guardar la configuración y conserva la conexión autorizada. | [L12047](../WorkSpace.html#L12047) |
-| finishRedirect | Completa la autorización de Dropbox y valida el retorno esperado. | [L12060](../WorkSpace.html#L12060) |
-| downloadDropbox | Usa la descarga normal y un enlace temporal oficial si el cliente rechaza ese transporte. | [L12078](../WorkSpace.html#L12078) |
-| reviewDropbox | Descarga con GET y vincula la revisión solamente tras importar o elegir reemplazarla. | [L12091](../WorkSpace.html#L12091) |
-| wsTransaction-2 | Valida y confirma escrituras de elementos y definiciones en una transacción local. Entradas: opciones. | [L12117](../WorkSpace.html#L12117) |
-| synchronize | Ejecuta una sincronización explícita con control de conflictos. | [L12148](../WorkSpace.html#L12148) |
-| setStorageMode | Persiste si el dispositivo usa solo local, Dropbox manual o automático. Entradas: mode. | [L12155](../WorkSpace.html#L12155) |
-| setSyncSettings | Persiste el destino y la automatización independientemente del perfil y de los datos portables. | [L12160](../WorkSpace.html#L12160) |
-| evento-saveBackup-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-saveBackup-onclick). | [L12171](../WorkSpace.html#L12171) |
-| retry | Revisa cambios con la app abierta sin ignorar conflictos ni solicitar permisos automáticamente. | [L12172](../WorkSpace.html#L12172) |
+| el-3 | Resuelve una parte acotada de la operación de su módulo (el). Entradas: tag, text. | [L11776](../WorkSpace.html#L11776) |
+| button-2 | Resuelve una parte acotada de la operación de su módulo (button). Entradas: host, text, fn. | [L11777](../WorkSpace.html#L11777) |
+| b.onclick-9 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L11777](../WorkSpace.html#L11777) |
+| label-2 | Genera una representación estable y legible del dato (label). Entradas: host, text, input. | [L11778](../WorkSpace.html#L11778) |
+| input-2 | Resuelve una parte acotada de la operación de su módulo (input). Entradas: type. | [L11779](../WorkSpace.html#L11779) |
+| read-2 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: k. | [L11780](../WorkSpace.html#L11780) |
+| r.onsuccess-21 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L11780](../WorkSpace.html#L11780) |
+| r.onerror-21 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L11780](../WorkSpace.html#L11780) |
+| write-2 | Resuelve una parte acotada de la operación de su módulo (write). Entradas: k, v. | [L11781](../WorkSpace.html#L11781) |
+| tx.onerror-9 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L11781](../WorkSpace.html#L11781) |
+| tx.onabort-8 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L11781](../WorkSpace.html#L11781) |
+| native | Resuelve una parte acotada de la operación de su módulo (native). | [L11782](../WorkSpace.html#L11782) |
+| fillTemplates | Actualiza las opciones de secciones disponibles. | [L11790](../WorkSpace.html#L11790) |
+| fillFields | Actualiza las opciones de campos de la sección elegida. | [L11797](../WorkSpace.html#L11797) |
+| showRules | Presenta reglas de avisos con sus campos y fechas. | [L11800](../WorkSpace.html#L11800) |
+| permission | Resuelve una parte acotada de la operación de su módulo (permission). | [L11806](../WorkSpace.html#L11806) |
+| scheduleNow | Resuelve una parte acotada de la operación de su módulo (scheduleNow). | [L11811](../WorkSpace.html#L11811) |
+| schedule | Programa avisos nativos después de revisar sus permisos. | [L11835](../WorkSpace.html#L11835) |
+| scheduleUpload | Programa el próximo intento de sincronización con la aplicación abierta. | [L11869](../WorkSpace.html#L11869) |
+| setStatus | Comunica el resultado Dropbox al estado accesible común sin exportar secretos. | [L11871](../WorkSpace.html#L11871) |
+| markDirty | Conserva cambios pendientes hasta que Dropbox confirme el guardado. | [L11873](../WorkSpace.html#L11873) |
+| connected | Actualiza el estado local después de autorizar una conexión. | [L11876](../WorkSpace.html#L11876) |
+| rememberDropbox | Guarda la conexión autorizada fuera de las exportaciones. | [L11882](../WorkSpace.html#L11882) |
+| loadBrowserDropbox | Recupera la conexión guardada en este perfil de navegador. | [L11903](../WorkSpace.html#L11903) |
+| b64 | Resuelve una parte acotada de la operación de su módulo (b64). Entradas: a. | [L11917](../WorkSpace.html#L11917) |
+| url64 | Resuelve una parte acotada de la operación de su módulo (url64). Entradas: a. | [L11918](../WorkSpace.html#L11918) |
+| tokenRequest | Solicita tokens al proveedor usando el flujo configurado. Entradas: params. | [L11919](../WorkSpace.html#L11919) |
+| access | Obtiene o renueva el token de acceso autorizado de Dropbox. | [L11926](../WorkSpace.html#L11926) |
+| api | Ejecuta una llamada a Dropbox usando la conexión de esta instalación. Entradas: route, body, content. | [L11935](../WorkSpace.html#L11935) |
+| dropboxFailure | Clasifica el error de Dropbox sin mostrar el cuerpo ni los tokens de la petición. | [L11936](../WorkSpace.html#L11936) |
+| saveDropboxConfiguration | Integra preferencias, clave pública y conexión con Guardar configuración. | [L11961](../WorkSpace.html#L11961) |
+| revKey | Resuelve una parte acotada de la operación de su módulo (revKey). | [L11970](../WorkSpace.html#L11970) |
+| send | Escribe el backup autorizado en Dropbox respetando la revisión conocida. | [L11971](../WorkSpace.html#L11971) |
+| queuedSend | Coordina la cola de sincronización sin duplicar escrituras. | [L12016](../WorkSpace.html#L12016) |
+| pendingDropboxAuth | Conserva temporalmente PKCE fuera del backup para completar el permiso aunque la app se recargue. | [L12018](../WorkSpace.html#L12018) |
+| clearDropboxAuth | Elimina únicamente el intento temporal de conexión al completarlo o desconectar. | [L12026](../WorkSpace.html#L12026) |
+| authorizedDropboxSession | Valida la nueva autorización antes de sustituir una conexión ya recordada. | [L12046](../WorkSpace.html#L12046) |
+| completeConnection | Completa el código OAuth al guardar la configuración y conserva la conexión autorizada. | [L12052](../WorkSpace.html#L12052) |
+| finishRedirect | Completa la autorización de Dropbox y valida el retorno esperado. | [L12065](../WorkSpace.html#L12065) |
+| downloadDropbox | Usa la descarga normal y un enlace temporal oficial si el cliente rechaza ese transporte. | [L12083](../WorkSpace.html#L12083) |
+| reviewDropbox | Descarga con GET y vincula la revisión solamente tras importar o elegir reemplazarla. | [L12096](../WorkSpace.html#L12096) |
+| wsTransaction-2 | Valida y confirma escrituras de elementos y definiciones en una transacción local. Entradas: opciones. | [L12122](../WorkSpace.html#L12122) |
+| synchronize | Ejecuta una sincronización explícita con control de conflictos. | [L12153](../WorkSpace.html#L12153) |
+| setStorageMode | Persiste si el dispositivo usa solo local, Dropbox manual o automático. Entradas: mode. | [L12160](../WorkSpace.html#L12160) |
+| setSyncSettings | Persiste el destino y la automatización independientemente del perfil y de los datos portables. | [L12165](../WorkSpace.html#L12165) |
+| evento-saveBackup-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-saveBackup-onclick). | [L12176](../WorkSpace.html#L12176) |
+| retry | Revisa cambios con la app abierta sin ignorar conflictos ni solicitar permisos automáticamente. | [L12177](../WorkSpace.html#L12177) |
 
 ### Aprendizaje
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| serial | Genera una representación estable y legible del dato (serial). Entradas: fn. | [L12209](../WorkSpace.html#L12209) |
-| create | Crea el registro de este módulo con identidad nueva. Entradas: question, conversationScope. | [L12215](../WorkSpace.html#L12215) |
-| update-3 | Actualiza el registro elegido conservando identidad e historial. Entradas: id, patch. | [L12245](../WorkSpace.html#L12245) |
-| markdownResults | Resuelve una parte acotada de la operación de su módulo (markdownResults). Entradas: results. | [L12254](../WorkSpace.html#L12254) |
-| cell | Resuelve una parte acotada de la operación de su módulo (cell). Entradas: v. | [L12256](../WorkSpace.html#L12256) |
-| responseMarkdown | Prepara una respuesta legible para el historial de la solicitud. Entradas: summary, plan, results. | [L12266](../WorkSpace.html#L12266) |
-| examples | Selecciona ejemplos aprobados y pertinentes del historial local. Entradas: question, scope. | [L12279](../WorkSpace.html#L12279) |
-| words | Resuelve una parte acotada de la operación de su módulo (words). Entradas: s. | [L12281](../WorkSpace.html#L12281) |
-| dataset | Exporta ejemplos realmente aplicados para un entrenamiento posterior. | [L12288](../WorkSpace.html#L12288) |
-| suggestions | Convierte hallazgos revisados en registros pendientes de mejoras. Entradas: report. | [L12293](../WorkSpace.html#L12293) |
-| changes | Obtiene los valores anteriores y posteriores que documentan una aplicación. Entradas: items. | [L12307](../WorkSpace.html#L12307) |
-| values | Resuelve una parte acotada de la operación de su módulo (values). Entradas: r. | [L12314](../WorkSpace.html#L12314) |
+| serial | Genera una representación estable y legible del dato (serial). Entradas: fn. | [L12216](../WorkSpace.html#L12216) |
+| create | Crea el registro de este módulo con identidad nueva. Entradas: question, conversationScope. | [L12222](../WorkSpace.html#L12222) |
+| update-3 | Actualiza el registro elegido conservando identidad e historial. Entradas: id, patch. | [L12252](../WorkSpace.html#L12252) |
+| markdownResults | Resuelve una parte acotada de la operación de su módulo (markdownResults). Entradas: results. | [L12261](../WorkSpace.html#L12261) |
+| cell | Resuelve una parte acotada de la operación de su módulo (cell). Entradas: v. | [L12263](../WorkSpace.html#L12263) |
+| responseMarkdown | Prepara una respuesta legible para el historial de la solicitud. Entradas: summary, plan, results. | [L12273](../WorkSpace.html#L12273) |
+| examples | Selecciona ejemplos aprobados y pertinentes del historial local. Entradas: question, scope. | [L12286](../WorkSpace.html#L12286) |
+| words | Resuelve una parte acotada de la operación de su módulo (words). Entradas: s. | [L12288](../WorkSpace.html#L12288) |
+| dataset | Exporta ejemplos realmente aplicados para un entrenamiento posterior. | [L12295](../WorkSpace.html#L12295) |
+| suggestions | Convierte hallazgos revisados en registros pendientes de mejoras. Entradas: report. | [L12300](../WorkSpace.html#L12300) |
+| changes | Obtiene los valores anteriores y posteriores que documentan una aplicación. Entradas: items. | [L12314](../WorkSpace.html#L12314) |
+| values | Resuelve una parte acotada de la operación de su módulo (values). Entradas: r. | [L12321](../WorkSpace.html#L12321) |
 
 ### Consultas locales
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| norm | Resuelve una parte acotada de la operación de su módulo (norm). Entradas: v. | [L12326](../WorkSpace.html#L12326) |
-| stem | Resuelve una parte acotada de la operación de su módulo (stem). Entradas: w. | [L12327](../WorkSpace.html#L12327) |
-| words-2 | Resuelve una parte acotada de la operación de su módulo (words). Entradas: v. | [L12328](../WorkSpace.html#L12328) |
-| terms | Resuelve una parte acotada de la operación de su módulo (terms). Entradas: v. | [L12329](../WorkSpace.html#L12329) |
-| overlaps | Resuelve una parte acotada de la operación de su módulo (overlaps). Entradas: a, b. | [L12330](../WorkSpace.html#L12330) |
-| matchTemplate | Resuelve valores o coincidencias para la operación actual (matchTemplate). Entradas: text. | [L12331](../WorkSpace.html#L12331) |
-| read-3 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: text. | [L12342](../WorkSpace.html#L12342) |
-| draw-7 | Actualiza la presentación del módulo desde sus datos locales. Entradas: host, result. | [L12384](../WorkSpace.html#L12384) |
-| wsImportedElementPlan | Reconcilia identidades entrantes sin confundir copias ni códigos colisionados. Entradas: incoming, existing. | [L12401](../WorkSpace.html#L12401) |
-| content | Resuelve una parte acotada de la operación de su módulo (content). Entradas: x. | [L12428](../WorkSpace.html#L12428) |
-| wsMergeImportedElements | Combina elementos importados conservando la identidad y referencias locales. Entradas: incoming, existing. | [L12437](../WorkSpace.html#L12437) |
-| ai.onclick | Resuelve una parte acotada de la operación de su módulo (ai.onclick). | [L12481](../WorkSpace.html#L12481) |
-| b.onclick-10 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L12485](../WorkSpace.html#L12485) |
+| norm | Resuelve una parte acotada de la operación de su módulo (norm). Entradas: v. | [L12333](../WorkSpace.html#L12333) |
+| stem | Resuelve una parte acotada de la operación de su módulo (stem). Entradas: w. | [L12334](../WorkSpace.html#L12334) |
+| words-2 | Resuelve una parte acotada de la operación de su módulo (words). Entradas: v. | [L12335](../WorkSpace.html#L12335) |
+| terms | Resuelve una parte acotada de la operación de su módulo (terms). Entradas: v. | [L12336](../WorkSpace.html#L12336) |
+| overlaps | Resuelve una parte acotada de la operación de su módulo (overlaps). Entradas: a, b. | [L12337](../WorkSpace.html#L12337) |
+| matchTemplate | Resuelve valores o coincidencias para la operación actual (matchTemplate). Entradas: text. | [L12338](../WorkSpace.html#L12338) |
+| read-3 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: text. | [L12349](../WorkSpace.html#L12349) |
+| draw-7 | Actualiza la presentación del módulo desde sus datos locales. Entradas: host, result. | [L12391](../WorkSpace.html#L12391) |
+| wsImportedElementPlan | Reconcilia identidades entrantes sin confundir copias ni códigos colisionados. Entradas: incoming, existing. | [L12408](../WorkSpace.html#L12408) |
+| content | Resuelve una parte acotada de la operación de su módulo (content). Entradas: x. | [L12435](../WorkSpace.html#L12435) |
+| wsMergeImportedElements | Combina elementos importados conservando la identidad y referencias locales. Entradas: incoming, existing. | [L12444](../WorkSpace.html#L12444) |
+| ai.onclick | Resuelve una parte acotada de la operación de su módulo (ai.onclick). | [L12488](../WorkSpace.html#L12488) |
+| b.onclick-10 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L12492](../WorkSpace.html#L12492) |
 
 ### Consultas y navegación por código
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| norm-2 | Resuelve una parte acotada de la operación de su módulo (norm). Entradas: v. | [L12503](../WorkSpace.html#L12503) |
-| all | Resuelve una parte acotada de la operación de su módulo (all). | [L12506](../WorkSpace.html#L12506) |
-| find-3 | Busca una coincidencia en el conjunto local del módulo. Entradas: code. | [L12508](../WorkSpace.html#L12508) |
-| searchTerm | Resuelve una parte acotada de la operación de su módulo (searchTerm). Entradas: text. | [L12511](../WorkSpace.html#L12511) |
-| freeSearch | Resuelve una parte acotada de la operación de su módulo (freeSearch). Entradas: text. | [L12515](../WorkSpace.html#L12515) |
-| read-4 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: text. | [L12521](../WorkSpace.html#L12521) |
-| open | Conecta una acción con su editor o recorrido de navegación (open). Entradas: code. | [L12541](../WorkSpace.html#L12541) |
-| navigate | Conecta una acción con su editor o recorrido de navegación (navigate). Entradas: code, mode. | [L12543](../WorkSpace.html#L12543) |
-| changeRequest | Resuelve una parte acotada de la operación de su módulo (changeRequest). Entradas: text. | [L12567](../WorkSpace.html#L12567) |
-| actionRequest | Resuelve una parte acotada de la operación de su módulo (actionRequest). Entradas: text. | [L12572](../WorkSpace.html#L12572) |
+| norm-2 | Resuelve una parte acotada de la operación de su módulo (norm). Entradas: v. | [L12510](../WorkSpace.html#L12510) |
+| all | Resuelve una parte acotada de la operación de su módulo (all). | [L12513](../WorkSpace.html#L12513) |
+| find-3 | Busca una coincidencia en el conjunto local del módulo. Entradas: code. | [L12515](../WorkSpace.html#L12515) |
+| searchTerm | Resuelve una parte acotada de la operación de su módulo (searchTerm). Entradas: text. | [L12518](../WorkSpace.html#L12518) |
+| freeSearch | Resuelve una parte acotada de la operación de su módulo (freeSearch). Entradas: text. | [L12522](../WorkSpace.html#L12522) |
+| read-4 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: text. | [L12528](../WorkSpace.html#L12528) |
+| open | Conecta una acción con su editor o recorrido de navegación (open). Entradas: code. | [L12548](../WorkSpace.html#L12548) |
+| navigate | Conecta una acción con su editor o recorrido de navegación (navigate). Entradas: code, mode. | [L12550](../WorkSpace.html#L12550) |
+| changeRequest | Resuelve una parte acotada de la operación de su módulo (changeRequest). Entradas: text. | [L12574](../WorkSpace.html#L12574) |
+| actionRequest | Resuelve una parte acotada de la operación de su módulo (actionRequest). Entradas: text. | [L12579](../WorkSpace.html#L12579) |
 
 ### Solicitudes de IA y borradores
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| serial-2 | Genera una representación estable y legible del dato (serial). Entradas: fn. | [L12596](../WorkSpace.html#L12596) |
-| ensure | Comprueba condiciones y datos antes de continuar (ensure). | [L12598](../WorkSpace.html#L12598) |
-| create-2 | Crea el registro de este módulo con identidad nueva. Entradas: text, request. | [L12609](../WorkSpace.html#L12609) |
-| update-4 | Actualiza el registro elegido conservando identidad e historial. Entradas: ids, status, response. | [L12625](../WorkSpace.html#L12625) |
-| response | Conserva una respuesta vinculada a su solicitud de origen. Entradas: id, markdown. | [L12642](../WorkSpace.html#L12642) |
-| message | Resuelve una parte acotada de la operación de su módulo (message). Entradas: text. | [L12644](../WorkSpace.html#L12644) |
-| save-2 | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. Entradas: request. | [L12646](../WorkSpace.html#L12646) |
-| openSection | Conecta una acción con su editor o recorrido de navegación (openSection). | [L12652](../WorkSpace.html#L12652) |
-| selected | Resuelve valores o coincidencias para la operación actual (selected). | [L12659](../WorkSpace.html#L12659) |
-| searchSection | Resuelve una parte acotada de la operación de su módulo (searchSection). Entradas: text. | [L12661](../WorkSpace.html#L12661) |
-| open-2 | Conecta una acción con su editor o recorrido de navegación (open). Entradas: code. | [L12672](../WorkSpace.html#L12672) |
-| install | Conecta una acción con su editor o recorrido de navegación (install). | [L12674](../WorkSpace.html#L12674) |
-| evento-wsSaveCommand-onclick | Resuelve una parte acotada de la operación de su módulo (evento-wsSaveCommand-onclick). | [L12679](../WorkSpace.html#L12679) |
-| send.onclick | Resuelve una parte acotada de la operación de su módulo (send.onclick). | [L12681](../WorkSpace.html#L12681) |
-| saveRequest.onclick | Prepara o persiste el cambio correspondiente con las validaciones del módulo (saveRequest.onclick). | [L12683](../WorkSpace.html#L12683) |
-| form.onsubmit | Resuelve una parte acotada de la operación de su módulo (form.onsubmit). Entradas: e. | [L12685](../WorkSpace.html#L12685) |
-| view.onchange | Resuelve una parte acotada de la operación de su módulo (view.onchange). | [L12701](../WorkSpace.html#L12701) |
-| b.onclick-11 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L12704](../WorkSpace.html#L12704) |
-| sendOne.onclick | Resuelve una parte acotada de la operación de su módulo (sendOne.onclick). | [L12707](../WorkSpace.html#L12707) |
-| wsMatchesBaseView-2 | Aplica los filtros principales de la sección a un elemento. Entradas: r. | [L12714](../WorkSpace.html#L12714) |
-| shortcut.onclick-2 | Resuelve una parte acotada de la operación de su módulo (shortcut.onclick). | [L12719](../WorkSpace.html#L12719) |
-| recover.onclick | Resuelve una parte acotada de la operación de su módulo (recover.onclick). | [L12723](../WorkSpace.html#L12723) |
-| refresh | Sincroniza los controles con el estado vigente del módulo. | [L12729](../WorkSpace.html#L12729) |
+| serial-2 | Genera una representación estable y legible del dato (serial). Entradas: fn. | [L12603](../WorkSpace.html#L12603) |
+| ensure | Comprueba condiciones y datos antes de continuar (ensure). | [L12605](../WorkSpace.html#L12605) |
+| create-2 | Crea el registro de este módulo con identidad nueva. Entradas: text, request. | [L12616](../WorkSpace.html#L12616) |
+| update-4 | Actualiza el registro elegido conservando identidad e historial. Entradas: ids, status, response. | [L12632](../WorkSpace.html#L12632) |
+| response | Conserva una respuesta vinculada a su solicitud de origen. Entradas: id, markdown. | [L12649](../WorkSpace.html#L12649) |
+| message | Resuelve una parte acotada de la operación de su módulo (message). Entradas: text. | [L12651](../WorkSpace.html#L12651) |
+| save-2 | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. Entradas: request. | [L12653](../WorkSpace.html#L12653) |
+| openSection | Conecta una acción con su editor o recorrido de navegación (openSection). | [L12659](../WorkSpace.html#L12659) |
+| selected | Resuelve valores o coincidencias para la operación actual (selected). | [L12666](../WorkSpace.html#L12666) |
+| searchSection | Resuelve una parte acotada de la operación de su módulo (searchSection). Entradas: text. | [L12668](../WorkSpace.html#L12668) |
+| open-2 | Conecta una acción con su editor o recorrido de navegación (open). Entradas: code. | [L12679](../WorkSpace.html#L12679) |
+| install | Conecta una acción con su editor o recorrido de navegación (install). | [L12681](../WorkSpace.html#L12681) |
+| evento-wsSaveCommand-onclick | Resuelve una parte acotada de la operación de su módulo (evento-wsSaveCommand-onclick). | [L12686](../WorkSpace.html#L12686) |
+| send.onclick | Resuelve una parte acotada de la operación de su módulo (send.onclick). | [L12688](../WorkSpace.html#L12688) |
+| saveRequest.onclick | Prepara o persiste el cambio correspondiente con las validaciones del módulo (saveRequest.onclick). | [L12690](../WorkSpace.html#L12690) |
+| form.onsubmit | Resuelve una parte acotada de la operación de su módulo (form.onsubmit). Entradas: e. | [L12692](../WorkSpace.html#L12692) |
+| view.onchange | Resuelve una parte acotada de la operación de su módulo (view.onchange). | [L12708](../WorkSpace.html#L12708) |
+| b.onclick-11 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L12711](../WorkSpace.html#L12711) |
+| sendOne.onclick | Resuelve una parte acotada de la operación de su módulo (sendOne.onclick). | [L12714](../WorkSpace.html#L12714) |
+| wsMatchesBaseView-2 | Aplica los filtros principales de la sección a un elemento. Entradas: r. | [L12721](../WorkSpace.html#L12721) |
+| shortcut.onclick-2 | Resuelve una parte acotada de la operación de su módulo (shortcut.onclick). | [L12726](../WorkSpace.html#L12726) |
+| recover.onclick | Resuelve una parte acotada de la operación de su módulo (recover.onclick). | [L12730](../WorkSpace.html#L12730) |
+| refresh | Sincroniza los controles con el estado vigente del módulo. | [L12736](../WorkSpace.html#L12736) |
 
 ### Edición local y conciliación de identidades
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| wsDefinitionView | Expone metadatos de una definición como campos de consulta y edición. Entradas: record. | [L12752](../WorkSpace.html#L12752) |
-| wsReconcileImportData | Reconcilia alias de origen durante una importación validada. Entradas: input. | [L12758](../WorkSpace.html#L12758) |
-| remap-2 | Interpreta o adapta datos conservando los límites del motor (remap). Entradas: value. | [L12778](../WorkSpace.html#L12778) |
-| wsResolveDefinition | Resuelve la identidad inequívoca de una definición existente. Entradas: reference, pkg. | [L12801](../WorkSpace.html#L12801) |
-| wsExpandDefinitionBatches | Aplica criterios de lote a definiciones respetando la selección autorizada. Entradas: input, context. | [L12807](../WorkSpace.html#L12807) |
-| evaluate-7 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: value, record. | [L12815](../WorkSpace.html#L12815) |
-| edit-2 | Conecta una acción con su editor o recorrido de navegación (edit). Entradas: source, op. | [L12819](../WorkSpace.html#L12819) |
-| wsChangeSummary | Resume las cantidades, tipos y acciones de los cambios preparados. Entradas: host, changes, config. | [L12861](../WorkSpace.html#L12861) |
-| prepare-3 | Prepara y valida la operación de este módulo antes de permitir su confirmación. Entradas: sql. | [L12883](../WorkSpace.html#L12883) |
-| apply | Sincroniza el estado y los controles de la operación actual (apply). Entradas: result. | [L12892](../WorkSpace.html#L12892) |
-| evento-closeConfig-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-closeConfig-onclick). | [L12900](../WorkSpace.html#L12900) |
-| approval.onchange-2 | Resuelve una parte acotada de la operación de su módulo (approval.onchange). | [L12924](../WorkSpace.html#L12924) |
-| sql.oninput-2 | Resuelve una parte acotada de la operación de su módulo (sql.oninput). | [L12925](../WorkSpace.html#L12925) |
-| visibility | Resuelve una parte acotada de la operación de su módulo (visibility). | [L12943](../WorkSpace.html#L12943) |
-| open.onclick | Conecta una acción con su editor o recorrido de navegación (open.onclick). | [L12945](../WorkSpace.html#L12945) |
+| wsDefinitionView | Expone metadatos de una definición como campos de consulta y edición. Entradas: record. | [L12759](../WorkSpace.html#L12759) |
+| wsReconcileImportData | Reconcilia alias de origen durante una importación validada. Entradas: input. | [L12765](../WorkSpace.html#L12765) |
+| remap-2 | Interpreta o adapta datos conservando los límites del motor (remap). Entradas: value. | [L12785](../WorkSpace.html#L12785) |
+| wsResolveDefinition | Resuelve la identidad inequívoca de una definición existente. Entradas: reference, pkg. | [L12808](../WorkSpace.html#L12808) |
+| wsExpandDefinitionBatches | Aplica criterios de lote a definiciones respetando la selección autorizada. Entradas: input, context. | [L12814](../WorkSpace.html#L12814) |
+| evaluate-7 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: value, record. | [L12822](../WorkSpace.html#L12822) |
+| edit-2 | Conecta una acción con su editor o recorrido de navegación (edit). Entradas: source, op. | [L12826](../WorkSpace.html#L12826) |
+| wsChangeSummary | Resume las cantidades, tipos y acciones de los cambios preparados. Entradas: host, changes, config. | [L12868](../WorkSpace.html#L12868) |
+| prepare-3 | Prepara y valida la operación de este módulo antes de permitir su confirmación. Entradas: sql. | [L12890](../WorkSpace.html#L12890) |
+| apply | Sincroniza el estado y los controles de la operación actual (apply). Entradas: result. | [L12899](../WorkSpace.html#L12899) |
+| evento-closeConfig-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-closeConfig-onclick). | [L12907](../WorkSpace.html#L12907) |
+| approval.onchange-2 | Resuelve una parte acotada de la operación de su módulo (approval.onchange). | [L12931](../WorkSpace.html#L12931) |
+| sql.oninput-2 | Resuelve una parte acotada de la operación de su módulo (sql.oninput). | [L12932](../WorkSpace.html#L12932) |
+| visibility | Resuelve una parte acotada de la operación de su módulo (visibility). | [L12950](../WorkSpace.html#L12950) |
+| open.onclick | Conecta una acción con su editor o recorrido de navegación (open.onclick). | [L12952](../WorkSpace.html#L12952) |
 
 ### Modos de uso y contexto SQL
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| q | Resuelve una parte acotada de la operación de su módulo (q). Entradas: v. | [L12956](../WorkSpace.html#L12956) |
-| n | Resuelve una parte acotada de la operación de su módulo (n). Entradas: v. | [L12957](../WorkSpace.html#L12957) |
-| data-2 | Resuelve una parte acotada de la operación de su módulo (data). Entradas: v. | [L12958](../WorkSpace.html#L12958) |
-| render-3 | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. Entradas: ctx. | [L12977](../WorkSpace.html#L12977) |
-| prompt | Compone instrucciones y contexto SQL para una solicitud autorizada de IA. Entradas: ctx, objective, chat. | [L13011](../WorkSpace.html#L13011) |
-| globalThis.wsSaveText | Prepara o persiste el cambio correspondiente con las validaciones del módulo (wsSaveText). Entradas: content, name, mime. | [L13017](../WorkSpace.html#L13017) |
-| localStatus | Anuncia también desde el botón principal los resultados y errores del archivo local. | [L13029](../WorkSpace.html#L13029) |
-| native-2 | Resuelve una parte acotada de la operación de su módulo (native). | [L13033](../WorkSpace.html#L13033) |
-| canRemember | Resuelve una parte acotada de la operación de su módulo (canRemember). | [L13034](../WorkSpace.html#L13034) |
-| pref | Resuelve una parte acotada de la operación de su módulo (pref). Entradas: key. | [L13035](../WorkSpace.html#L13035) |
-| r.onsuccess-22 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L13035](../WorkSpace.html#L13035) |
-| r.onerror-22 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L13035](../WorkSpace.html#L13035) |
-| put | Resuelve una parte acotada de la operación de su módulo (put). Entradas: key, value. | [L13036](../WorkSpace.html#L13036) |
-| tx.oncomplete-6 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L13039](../WorkSpace.html#L13039) |
-| tx.onerror-10 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L13039](../WorkSpace.html#L13039) |
-| render-4 | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. | [L13041](../WorkSpace.html#L13041) |
-| recordSaved | Registra fecha y destino solo después de una escritura confirmada. Entradas: name, method. | [L13064](../WorkSpace.html#L13064) |
-| save-3 | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. | [L13072](../WorkSpace.html#L13072) |
-| forget | Olvida el destino recordado sin borrar el archivo ni la fecha de guardado. | [L13117](../WorkSpace.html#L13117) |
-| bind | Asocia los controles de backup con su estado y las opciones de destino. Entradas: button, status. | [L13124](../WorkSpace.html#L13124) |
-| button.onclick | Resuelve una parte acotada de la operación de su módulo (button.onclick). | [L13132](../WorkSpace.html#L13132) |
-| lastSaved | Resuelve una parte acotada de la operación de su módulo (lastSaved). | [L13136](../WorkSpace.html#L13136) |
-| fileName | Resuelve una parte acotada de la operación de su módulo (fileName). | [L13136](../WorkSpace.html#L13136) |
-| syncPreference | Lee o escribe estado de este dispositivo fuera del backup portable. | [L13143](../WorkSpace.html#L13143) |
-| persistSyncState | Serializa las preferencias para no reemplazar un resultado nuevo con uno anterior. | [L13145](../WorkSpace.html#L13145) |
-| renderSyncStatus | Mantiene el estado y las fechas disponibles también fuera de Configuración. | [L13147](../WorkSpace.html#L13147) |
-| reportSyncStatus | Registra el último resultado y actualiza la región viva sin mover el foco. | [L13155](../WorkSpace.html#L13155) |
-| markLocalPending | Conserva la marca de cambios hasta un guardado local confirmado. | [L13157](../WorkSpace.html#L13157) |
-| synchronizationSnapshot | Compara datos reales sin incluir fechas de exportación ni secretos de conexión. | [L13159](../WorkSpace.html#L13159) |
-| synchronizeDestinations | Guarda cada destino elegido y comunica éxito parcial, cancelación o conflicto por separado. | [L13162](../WorkSpace.html#L13162) |
-| scheduleSynchronization | Programa solo destinos disponibles y no abre selectores ni reintenta conflictos en bucle. | [L13185](../WorkSpace.html#L13185) |
-| checkSynchronization | Detecta cambios de sesiones o configuración que no pasaron por una edición de elementos. | [L13192](../WorkSpace.html#L13192) |
-| globalThis.wsDatabaseBrowser | Resuelve una parte acotada de la operación de su módulo (wsDatabaseBrowser). Entradas: host, sql. | [L13202](../WorkSpace.html#L13202) |
-| add-4 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: name, count, fields, query. | [L13209](../WorkSpace.html#L13209) |
-| loadConfig-3 | Recupera preferencias y aplica los valores compatibles con esta instalación. | [L13219](../WorkSpace.html#L13219) |
-| current | Resuelve el modo actual conservando compatibilidad con preferencias previas. | [L13241](../WorkSpace.html#L13241) |
-| profile | Resuelve el perfil Básico o Enterprise y su compatibilidad con modos anteriores. | [L13243](../WorkSpace.html#L13243) |
-| refresh-2 | Sincroniza los controles con el estado vigente del módulo. | [L13245](../WorkSpace.html#L13245) |
-| setExperience | Persiste perfil y herramientas de interfaz por separado sin cambiar los registros. Entradas: nextProfile, developer. | [L13258](../WorkSpace.html#L13258) |
-| mode.onchange | Resuelve una parte acotada de la operación de su módulo (mode.onchange). | [L13264](../WorkSpace.html#L13264) |
-| usageProfile.onchange | Resuelve una parte acotada de la operación de su módulo (usageProfile.onchange). | [L13265](../WorkSpace.html#L13265) |
-| interfaceMode.onchange | Resuelve una parte acotada de la operación de su módulo (interfaceMode.onchange). | [L13266](../WorkSpace.html#L13266) |
-| storage.onchange | Resuelve una parte acotada de la operación de su módulo (storage.onchange). | [L13267](../WorkSpace.html#L13267) |
-| skip.onclick | Resuelve una parte acotada de la operación de su módulo (skip.onclick). Entradas: e. | [L13270](../WorkSpace.html#L13270) |
+| q | Resuelve una parte acotada de la operación de su módulo (q). Entradas: v. | [L12963](../WorkSpace.html#L12963) |
+| n | Resuelve una parte acotada de la operación de su módulo (n). Entradas: v. | [L12964](../WorkSpace.html#L12964) |
+| data-2 | Resuelve una parte acotada de la operación de su módulo (data). Entradas: v. | [L12965](../WorkSpace.html#L12965) |
+| render-3 | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. Entradas: ctx. | [L12984](../WorkSpace.html#L12984) |
+| prompt | Compone instrucciones y contexto SQL para una solicitud autorizada de IA. Entradas: ctx, objective, chat. | [L13019](../WorkSpace.html#L13019) |
+| globalThis.wsSaveText | Prepara o persiste el cambio correspondiente con las validaciones del módulo (wsSaveText). Entradas: content, name, mime. | [L13025](../WorkSpace.html#L13025) |
+| localStatus | Anuncia también desde el botón principal los resultados y errores del archivo local. | [L13037](../WorkSpace.html#L13037) |
+| native-2 | Resuelve una parte acotada de la operación de su módulo (native). | [L13041](../WorkSpace.html#L13041) |
+| canRemember | Resuelve una parte acotada de la operación de su módulo (canRemember). | [L13042](../WorkSpace.html#L13042) |
+| pref | Resuelve una parte acotada de la operación de su módulo (pref). Entradas: key. | [L13043](../WorkSpace.html#L13043) |
+| r.onsuccess-22 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L13043](../WorkSpace.html#L13043) |
+| r.onerror-22 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L13043](../WorkSpace.html#L13043) |
+| put | Resuelve una parte acotada de la operación de su módulo (put). Entradas: key, value. | [L13044](../WorkSpace.html#L13044) |
+| tx.oncomplete-6 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L13047](../WorkSpace.html#L13047) |
+| tx.onerror-10 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L13047](../WorkSpace.html#L13047) |
+| render-4 | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. | [L13049](../WorkSpace.html#L13049) |
+| recordSaved | Registra fecha y destino solo después de una escritura confirmada. Entradas: name, method. | [L13072](../WorkSpace.html#L13072) |
+| save-3 | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. | [L13080](../WorkSpace.html#L13080) |
+| forget | Olvida el destino recordado sin borrar el archivo ni la fecha de guardado. | [L13125](../WorkSpace.html#L13125) |
+| bind | Asocia los controles de backup con su estado y las opciones de destino. Entradas: button, status. | [L13132](../WorkSpace.html#L13132) |
+| button.onclick | Resuelve una parte acotada de la operación de su módulo (button.onclick). | [L13140](../WorkSpace.html#L13140) |
+| lastSaved | Resuelve una parte acotada de la operación de su módulo (lastSaved). | [L13144](../WorkSpace.html#L13144) |
+| fileName | Resuelve una parte acotada de la operación de su módulo (fileName). | [L13144](../WorkSpace.html#L13144) |
+| syncPreference | Lee o escribe estado de este dispositivo fuera del backup portable. | [L13151](../WorkSpace.html#L13151) |
+| persistSyncState | Serializa las preferencias para no reemplazar un resultado nuevo con uno anterior. | [L13153](../WorkSpace.html#L13153) |
+| renderSyncStatus | Mantiene el estado y las fechas disponibles también fuera de Configuración. | [L13155](../WorkSpace.html#L13155) |
+| reportSyncStatus | Registra el último resultado y actualiza la región viva sin mover el foco. | [L13163](../WorkSpace.html#L13163) |
+| markLocalPending | Conserva la marca de cambios hasta un guardado local confirmado. | [L13165](../WorkSpace.html#L13165) |
+| synchronizationSnapshot | Compara datos reales sin incluir fechas de exportación ni secretos de conexión. | [L13167](../WorkSpace.html#L13167) |
+| synchronizeDestinations | Guarda cada destino elegido y comunica éxito parcial, cancelación o conflicto por separado. | [L13170](../WorkSpace.html#L13170) |
+| scheduleSynchronization | Programa solo destinos disponibles y no abre selectores ni reintenta conflictos en bucle. | [L13193](../WorkSpace.html#L13193) |
+| checkSynchronization | Detecta cambios de sesiones o configuración que no pasaron por una edición de elementos. | [L13200](../WorkSpace.html#L13200) |
+| globalThis.wsDatabaseBrowser | Resuelve una parte acotada de la operación de su módulo (wsDatabaseBrowser). Entradas: host, sql. | [L13210](../WorkSpace.html#L13210) |
+| add-4 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: name, count, fields, query. | [L13217](../WorkSpace.html#L13217) |
+| loadConfig-3 | Recupera preferencias y aplica los valores compatibles con esta instalación. | [L13227](../WorkSpace.html#L13227) |
+| current | Resuelve el modo actual conservando compatibilidad con preferencias previas. | [L13249](../WorkSpace.html#L13249) |
+| profile | Resuelve el perfil Básico o Enterprise y su compatibilidad con modos anteriores. | [L13251](../WorkSpace.html#L13251) |
+| refresh-2 | Sincroniza los controles con el estado vigente del módulo. | [L13253](../WorkSpace.html#L13253) |
+| setExperience | Persiste perfil y herramientas de interfaz por separado sin cambiar los registros. Entradas: nextProfile, developer. | [L13266](../WorkSpace.html#L13266) |
+| mode.onchange | Resuelve una parte acotada de la operación de su módulo (mode.onchange). | [L13272](../WorkSpace.html#L13272) |
+| usageProfile.onchange | Resuelve una parte acotada de la operación de su módulo (usageProfile.onchange). | [L13273](../WorkSpace.html#L13273) |
+| interfaceMode.onchange | Resuelve una parte acotada de la operación de su módulo (interfaceMode.onchange). | [L13274](../WorkSpace.html#L13274) |
+| storage.onchange | Resuelve una parte acotada de la operación de su módulo (storage.onchange). | [L13275](../WorkSpace.html#L13275) |
+| skip.onclick | Resuelve una parte acotada de la operación de su módulo (skip.onclick). Entradas: e. | [L13278](../WorkSpace.html#L13278) |
 
 ### Configuración organizada
 
-| Función o manejador | Propósito | Código |
+| Marcador | Propósito | Código |
 | --- | --- | --- |
-| settingsGroup | Crea una región con un encabezado al que se puede saltar con teclado o lector de pantalla. | [L13296](../WorkSpace.html#L13296) |
-| settingsSubsection | Ajusta la jerarquía de los encabezados al conservar un bloque dentro de su apartado. | [L13302](../WorkSpace.html#L13302) |
-| refreshSettingsTools | Mantiene visibles las opciones avanzadas solo cuando el modo de desarrollo está habilitado. | [L13335](../WorkSpace.html#L13335) |
-
-## Verificación
-
-Índice generado sobre el HTML con SHA-256 9802668e0517e5755a3ff9a40b0bfe06c1c9920ea758177eb9052f063aaf35c4. Los comentarios JavaScript se recorrieron con el analizador sintáctico, sin interpretar las cadenas del manual como comentarios. El chequeo de prefijos y sintaxis fue satisfactorio. Los índices anteriores permanecen en el historial Git.
+| settingsGroup | Crea una región con un encabezado al que se puede saltar con teclado o lector de pantalla. | [L13304](../WorkSpace.html#L13304) |
+| settingsSubsection | Ajusta la jerarquía de los encabezados al conservar un bloque dentro de su apartado. | [L13310](../WorkSpace.html#L13310) |
+| refreshSettingsTools | Mantiene visibles las opciones avanzadas solo cuando el modo de desarrollo está habilitado. | [L13343](../WorkSpace.html#L13343) |

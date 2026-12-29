@@ -136,6 +136,23 @@ Automático consulta los modelos disponibles para tu clave; también podés sele
 
 La IA usa el SQL interno, el catálogo y los KathWare ID para proponer operaciones. No modifica el código del motor ni decide qué registros privados compartir. Guardar una solicitud o un borrador no llama por sí solo al proveedor.
 
+### Elegir qué compartir con la IA
+
+| Opción | Datos compartidos | Uso habitual |
+| --- | --- | --- |
+| Una sección completa | Todos sus elementos, incluidos archivados; estructura y reglas aplicables con sus dependencias. | Corregir Jira eligiendo su sección en el selector. |
+| Elegir registros | Elementos o definiciones seleccionados de una o varias secciones; estructura y reglas de apoyo. | Corregir un conjunto concreto o quitar « (Copia)» de nombres seleccionados. |
+| Toda la base | Todos los elementos, estructura y reglas. | Una revisión general autorizada expresamente. |
+| Solo estructura y reglas | Catálogo de todas las secciones, sin sus elementos. | Definir una transformación por criterios que se evaluará sobre los registros locales. |
+| Definiciones completas | Estructura completa sin elementos; preferencias generales solo si se autorizan. | Revisar o preparar definiciones. |
+| Sin registros ni definiciones de la base | Pedido y conversación actual, más la muestra del archivo adjunto si se eligió. | Consultar sin agregar registros de la base al envío. |
+
+Para corregir Jira, elegí Una sección completa y después la sección Jira. Revisá las cantidades y Ver reglas y dependencias compartidas antes de autorizar. El selector de sección funciona aunque hayas abierto la solicitud desde otra colección. Para un conjunto de varias secciones, usá Elegir registros, filtrá por tipo/campo/texto y pulsá Seleccionar todos los resultados; incluye todas las páginas. Podés sumar otra selección o usar Quitar selección para empezar de nuevo.
+
+No hay un tope de cien registros. Se conservan textos completos y lógica de reglas. La vista previa muestra caracteres y tokens estimados. Si supera el límite preventivo de 1.000.000 de caracteres, el envío se bloquea sin recortar: elegí un conjunto menor o pedí una transformación SQL por criterios sobre el conjunto local. El proveedor puede admitir menos tokens. Compartir y modificar son pasos distintos: se mantienen la validación, revisión y aprobación de cada propuesta. Los lotes de escritura conservan sus límites propios.
+
+Al compartir reglas de apoyo no se amplía una selección explícita de definiciones. Para modificarlas individualmente compartí la sección completa o elegí también las reglas que querés cambiar. El historial registra la etapa y el motivo si el proveedor o el SQL fallan, sin publicar credenciales.
+
 ### Historial y ejemplos
 
 Las consultas y decisiones se guardan como registros de Aprendizaje de IA. Los ejemplos realmente revisados y aplicados pueden servir como memoria opcional y exportarse en JSONL para un trabajo posterior con IA local. Exportarlos no entrena automáticamente al proveedor. Las sugerencias del código público son propuestas pendientes, no cambios al programa ya ejecutados.
