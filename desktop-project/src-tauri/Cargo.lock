@@ -1742,7 +1742,7 @@ dependencies = [
 
 [[package]]
 name = "kathware-workspace"
-version = "1.4.34"
+version = "1.4.35"
 dependencies = [
  "serde",
  "tauri",

@@ -1,3 +1,7 @@
+## Revisión 35
+
+`dropboxFailure` reconoce texto plano y JSON con causas y permisos conocidos, sin mostrar el cuerpo recibido. `authorizedDropboxSession` valida una autorización antes de sustituir la anterior. `downloadDropbox` distingue el segundo fallo de transporte y evita repetir un permiso ausente por otra vía. Hay 1.532 comentarios en el HTML (40 HTML, 143 CSS, 1.349 JavaScript), todos con KWComment. [Permisos](Dropbox-rev35.md) · [Pruebas](Testing-rev35.md).
+
 ## Revisión 34
 
 `KWComment WS:MODULO wsSyncMerge` compara una base común y combina cambios compatibles; `pendingDropboxAuth` conserva el intento PKCE temporal; `downloadDropbox` recupera una descarga mediante un enlace temporal oficial. `wsConfigurationWriters` integra las conexiones con Guardar configuración y `wsTransaction` comprueba la base esperada antes de aplicar cambios remotos. Hay 1.530 comentarios verificados (40 HTML, 143 CSS, 1.347 JavaScript), todos con KWComment. [Uso](Dropbox-rev34.md) · [Pruebas](Testing-rev34.md). Los recuentos anteriores corresponden a sus revisiones históricas.

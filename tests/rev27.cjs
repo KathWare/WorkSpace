@@ -124,7 +124,7 @@ function button(w,text,host=w.document){const b=[...host.querySelectorAll('butto
     for(let i=0;i<100&&network.uploads.length===synchronized;i++)await pause(50);
     assert.ok(network.uploads.length>synchronized);assert.ok(network.uploads.at(-1).data.records.some(r=>r.id==='offline'));
     network.conflict=true;await w.eval("wsTransaction([{id:'conflict',uid:'conflict',type:'element',templateId:'tasks',title:'Conservar en conflicto'}])");
-    await assert.rejects(w.wsCloudSync.sync(),/otra versión/);assert.equal(w.wsCloudSync.pending,true);
+    await assert.rejects(w.wsCloudSync.sync(),/revisión de Dropbox/);assert.equal(w.wsCloudSync.pending,true);
     assert.ok((await w.eval('getAll()')).some(r=>r.id==='conflict'));
     assert.deepEqual(app.errors,[]);
     console.log('PASS Dropbox: sin Blob ni permisos de archivos, backup sin secretos, auto al reabrir, cola offline y conflicto sin pérdida');

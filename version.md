@@ -1,5 +1,14 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 35
+
+28/12/2026. Corrige la revisión 34 sobre 1bfdbb8f78d34b4fa652bbbec2369b551a461682 sin reescribir main. Se confirmó que el error reportado aparecía en Android; el cuerpo de esa petición real no se obtuvo.
+
+- Dropbox puede devolver falta de scope como texto con HTTP 400. El diagnóstico anterior descartaba ese texto y atribuía cualquier 400 al formato. Se reconocen causas conocidas en texto/JSON y un 400 desconocido no recibe una causa inventada.
+- OAuth solicita explícitamente files.content.read y files.content.write. Una autorización incompleta no sustituye la conexión anterior; los permisos nuevos habilitados en la consola requieren autorizar otra vez por dispositivo.
+- Un permiso ausente no se reintenta por una vía que necesita el mismo permiso. Si fallan los dos transportes, se conservan sus dos resultados. Datos, copia remota y fecha del último guardado confirmado permanecen protegidos.
+- Nueva regresión rev35.cjs, con dieciocho suites en total. Identidades y certificado nativos conservados; motor compartido y nombres Windows fijos. [Diagnóstico y permisos](docs/Dropbox-rev35.md) · [Pruebas y entrega](docs/Testing-rev35.md).
+
 ## 1.4.0 RC 8 · revisión 34
 
 28/12/2026. Candidata conjunta que corrige la revisión 33 sin reescribir main ni migrar los registros.

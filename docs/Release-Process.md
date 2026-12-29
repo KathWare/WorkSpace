@@ -1,3 +1,9 @@
+## Revisión 35
+
+Candidata conjunta: motor 1.4.0-rc.8-rev35, Android versionCode 35 y Tauri 1.4.35. Corrige el diagnóstico de la 34 mediante un commit nuevo, conservando su historial y paquetes. Mantiene la misma firma Android y las identidades nativas, y los nombres WorkSpace.exe/WorkSpace.msi. La batería contiene dieciocho suites y el push de preparación habilita el runner Windows. [Pruebas y archivos](Testing-rev35.md).
+
+La corrección no declara cambiados los permisos de la aplicación Dropbox ni validada la conexión real. Katherine administra esos permisos y vuelve a autorizar la cuenta desde sus dispositivos. La publicación y sus hashes se comprueban antes de anunciar los paquetes.
+
 ## Revisión 34
 
 Entrega conjunta: motor 1.4.0-rc.8-rev34, Android versionCode 34 y Tauri 1.4.34. Mismas identidades, firma Android, origen y upgradeCode Windows. Se mantiene un HTML idéntico en todas las plataformas. El push de preparación ejecuta las diecisiete suites y genera los instaladores en GitHub Actions. Los assets se llaman WorkSpace.exe y WorkSpace.msi; el release se llama WorkSpace, con tag de revisión y estado de candidata. Después se descargan los diez archivos, se verifican tamaños/hashes y se documenta el estado Authenticode real. [Pruebas y evidencias](Testing-rev34.md).

@@ -1,6 +1,6 @@
 # Windows: instalación y compilación
 
-La revisión 34 publica WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Reúne las conexiones en Configuración, recuerda Dropbox y combina cambios compatibles. Conserva identidad, perfil y nombres de descarga. [Uso](Dropbox-rev34.md) · [Pruebas y compilación 34](Testing-rev34.md).
+La revisión 35 prepara WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Corrige el diagnóstico y la solicitud de permisos Dropbox, manteniendo identidad, origen y nombres de descarga. [Permisos](Dropbox-rev35.md) · [Pruebas y compilación 35](Testing-rev35.md).
 
 ## Entrega Windows 34 verificada
 

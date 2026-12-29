@@ -1,3 +1,7 @@
+## Revisión 35: permisos y errores de texto
+
+La conexión solicita files.content.read y files.content.write. Los errores de permiso también se reconocen cuando Dropbox devuelve texto plano con HTTP 400. Un nuevo permiso habilitado en la consola requiere una autorización nueva por dispositivo. Un intento fallido conserva la sesión anterior, los datos y la fecha. [Detalles](Dropbox-rev35.md).
+
 ## Revisión 34: configuración y conexión recordada
 
 Claves de IA, proveedor/modelo y Dropbox se configuran desde Configuración y se conservan con Guardar configuración. El HTML incluye la identificación pública Dropbox. Se autoriza la cuenta mediante código PKCE sin asignar una URL de retorno a la ubicación donde se abrió el HTML. El enlace queda visible dentro de Configurar Dropbox, fuera de las opciones de revisión. Se recuerda el permiso renovable en el perfil y un error de red no lo elimina. [Uso y límites](Dropbox-rev34.md).

@@ -1,19 +1,21 @@
 # Android: compilación y conexiones
 
-La revisión vigente es **1.4.0 RC 8 · revisión 34**, con versionCode **34**. La revisión 34 unifica Sincronizar, permite elegir Local/Dropbox/Ambos y corrige la descarga y revisión Dropbox. La comparación verifica el HTML byte por byte y conserva la firma persistente. [Resultados nativos](Testing-rev34.md).
+La revisión vigente es **1.4.0 RC 8 · revisión 35**, con versionCode **35**. La revisión 35 unifica Sincronizar, permite elegir Local/Dropbox/Ambos y corrige la descarga y revisión Dropbox. La comparación verifica el HTML byte por byte y conserva la firma persistente. [Resultados nativos](Testing-rev35.md).
 La APK de prueba distribuida desde la revisión 26 usa
-`com.kathware.workspace.clean`; la revisión 34 conserva ese identificador y su
+`com.kathware.workspace.clean`; la revisión 35 conserva ese identificador y su
 certificado. Para actualizar una instalación deben coincidir ambas identidades.
 El appId histórico de Capacitor y los paquetes de desarrollo históricos no
 sustituyen la comprobación del manifiesto de la APK distribuida.
 
-- [APK de la revisión 34](../releases/WorkSpace.apk?raw=true).
+- [APK de la revisión 35](../releases/WorkSpace.apk?raw=true).
 - [Versiones y hashes de la entrega](../releases/manifest.json).
-- [Pruebas de esta revisión](Testing-rev34.md) · [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev34).
+- [Pruebas de esta revisión](Testing-rev35.md) · [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev35).
 
 Instalá la APK nueva sobre la anterior. Conservá el origen WebView, IndexedDB y
 el almacén seguro para recuperar los datos y conexiones. Verificá la actualización
 en el dispositivo; las comprobaciones del paquete no reemplazan la prueba con Ferda en el dispositivo de Katherine ni otras pruebas con TalkBack.
+
+Para una autorización antigua sin lectura, habilitá los permisos en la app registrada y volvé a conectar la cuenta una vez por dispositivo. [Permisos y diagnóstico](Dropbox-rev35.md).
 
 ## GitHub Actions
 

@@ -1,3 +1,11 @@
+## Revisión 35: permisos y mensajes de Dropbox
+
+Un HTTP 400 de Dropbox no significa necesariamente un error de formato. También puede indicar que la autorización no permite leer o escribir el backup. WorkSpace reconoce esos errores tanto en texto como en JSON y muestra el permiso y la referencia sin exponer el cuerpo de la respuesta ni credenciales.
+
+La conexión solicita explícitamente files.content.read y files.content.write. Si quien administra la app habilita permisos nuevos en Dropbox App Console → Permissions → Submit, cada dispositivo debe volver a autorizar la cuenta una vez desde Configuración → Configurar Dropbox → Conectar cuenta de Dropbox y pulsar Guardar configuración. No hace falta crear otra app ni cambiar su identificación pública. Una autorización nueva con permisos incompletos no reemplaza la conexión anterior.
+
+Si una descarga falla por falta de permiso, no se repite por otra vía que exige el mismo permiso. Si falla el transporte y también la descarga alternativa, se distinguen los dos errores. La copia local y la fecha del último guardado confirmado se conservan. La referencia identifica una petición para soporte, pero por sí sola no permite deducir su causa. [Diagnóstico y alcance](https://github.com/KathWare/WorkSpace/blob/main/docs/Dropbox-rev35.md).
+
 ## Revisión 34: una sola configuración y conexión Dropbox recordada
 
 Las conexiones están en **Configuración**. Elegí proveedor/modelo de IA, ingresá tu clave si querés usar IA y pulsá **Guardar configuración**. Esa misma acción conserva las preferencias de sincronización y la conexión Dropbox. Las claves y tokens se guardan en el almacén seguro del dispositivo, fuera del backup portable y del contexto enviado a la IA.
