@@ -1,3 +1,9 @@
+## Revisión 34: conexiones y sincronización por base común
+
+Desarrollo e IA siguen usando SQL interno; no se envían bases de sincronización ni credenciales al proveedor. Guardar configuración conserva preferencias y claves mediante almacenes propios del dispositivo. La identificación pública OAuth de Dropbox está incluida en la distribución y no es una credencial de acceso.
+
+La base común de Dropbox se conserva por cuenta e identificación de app. Los cambios compatibles se combinan sin reglas automáticas; conflictos reales, identidades incompatibles e historial eliminado requieren revisión. La recepción usa una comprobación optimista dentro de wsTransaction para no reemplazar ediciones concurrentes. No cambia schemaVersion del backup ni se reescribe la identidad de los registros. [Contrato detallado y límites](Dropbox-rev34.md).
+
 ## Revisión 33: destino y estado de sincronización
 
 El botón Sincronizar coordina Local (archivo JSON), Dropbox o Ambos. workspaceSyncSettings conserva destination (local/dropbox/both) y automatic en config de IndexedDB; workspaceStorageMode y dropboxAuto se mantienen para compatibilidad. Estas preferencias, el estado local de sincronización y las conexiones no se exportan ni cambian el contrato SQL de IA. Ningún modo elimina la base interna del dispositivo.

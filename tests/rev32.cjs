@@ -19,7 +19,7 @@ async function load(){
  return {w,net,errors,close(){w.eval('db.close()');w.close()}};
 }
 const button=(w,text)=>{const b=[...w.document.querySelectorAll('#wsAiDialog button')].find(b=>b.textContent===text);assert.ok(b,text);return b};
-const control=(w,text,tag)=>{const l=[...w.document.querySelectorAll('#wsAiDialog label')].find(l=>l.textContent.startsWith(text));assert.ok(l,text);return l.querySelector(tag)};
+const control=(w,text,tag)=>{const l=[...w.document.querySelectorAll('#wsAiDialog label, #wsConnectionsSettings label')].find(l=>l.textContent.startsWith(text));assert.ok(l,text);return l.querySelector(tag)};
 // KWComment WS:FUNCION open — Autoriza una solicitud de prueba con el catálogo de definiciones, sin archivos adjuntos.
 async function open(app,provider='gemini'){
  const w=app.w;await w.wsOpenChat('Actualizá la regla del enlace de incidencias',null,w.document.getElementById('wsCommandText'));

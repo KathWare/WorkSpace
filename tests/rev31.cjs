@@ -16,7 +16,7 @@ async function load(indexedDB=new IDBFactory()){
  return {w,net,errors,indexedDB,close(){w.eval('db.close()');w.close()}};
 }
 const button=(w,text,host=w.document)=>{const b=[...host.querySelectorAll('button')].find(x=>x.textContent===text);assert.ok(b,text);return b};
-const control=(w,text,selector)=>{const l=[...w.document.querySelectorAll('#wsAiDialog label')].find(x=>x.textContent.startsWith(text));assert.ok(l,text);return l.querySelector(selector)};
+const control=(w,text,selector)=>{const l=[...w.document.querySelectorAll('#wsAiDialog label, #wsConnectionsSettings label')].find(x=>x.textContent.startsWith(text));assert.ok(l,text);return l.querySelector(selector)};
 async function openSelection(app){const w=app.w;await w.eval("(async()=>{wsKind=kindSelect.value='element';selectedTaskIds.clear();selectedTaskIds.add('visual-one');await render()})()");button(w,'Pedir una acción con IA sobre la selección').click();await until(()=>w.document.getElementById('wsAiSqlContext').value.includes('Registro visual'));
  const model=control(w,'Modelo','select');model.value='custom';model.dispatchEvent(new w.Event('change'));control(w,'Identificador personalizado','input').value='fixture-model';control(w,'Clave de API propia','input').value='fixture-secret';w.document.getElementById('wsCommandText').value='Actualizá la descripción del registro seleccionado';control(w,'Revisé el objetivo','input').checked=true;
 }

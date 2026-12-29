@@ -1,3 +1,9 @@
+## Revisión 34
+
+Entrega conjunta: motor 1.4.0-rc.8-rev34, Android versionCode 34 y Tauri 1.4.34. Mismas identidades, firma Android, origen y upgradeCode Windows. Se mantiene un HTML idéntico en todas las plataformas. El push de preparación ejecuta las diecisiete suites y genera los instaladores en GitHub Actions. Los assets se llaman WorkSpace.exe y WorkSpace.msi; el release se llama WorkSpace, con tag de revisión y estado de candidata. Después se descargan los diez archivos, se verifican tamaños/hashes y se documenta el estado Authenticode real. [Pruebas y evidencias](Testing-rev34.md).
+
+La nueva revisión corrige a la 33 mediante un commit adicional y conserva su historial. No sustituye ni modifica sus paquetes publicados. La conexión real y los estados con NVDA/Ferda deben verificarse aparte de los servicios simulados. El aviso a Ariadna se añade a su registro compartido existente, sin publicar el contenido privado en este repositorio.
+
 ## Revisión 33
 
 La entrega conjunta conserva el mismo HTML en navegador/APK/Tauri y utiliza versionCode 33 y Tauri 1.4.33. En Releases, el nombre de la candidata es WorkSpace y los assets Windows son WorkSpace.exe y WorkSpace.msi; el tag de revisión conserva historial. No se renombran ni borran releases históricas. Al terminar se descargan los archivos publicados, se validan hashes y se copian los manifiestos reales del runner a releases/ mediante un commit documental con skip ci. [Pruebas](Testing-rev33.md).

@@ -1,3 +1,13 @@
+## Revisión 34: una sola configuración y conexión Dropbox recordada
+
+Las conexiones están en **Configuración**. Elegí proveedor/modelo de IA, ingresá tu clave si querés usar IA y pulsá **Guardar configuración**. Esa misma acción conserva las preferencias de sincronización y la conexión Dropbox. Las claves y tokens se guardan en el almacén seguro del dispositivo, fuera del backup portable y del contexto enviado a la IA.
+
+Para Dropbox, la identificación pública de WorkSpace ya viene incluida también en el HTML. No necesitás crear una aplicación ni ingresar su App key. Pulsá **Conectar cuenta de Dropbox**, autorizá WorkSpace y, si se muestra un código, pegalo en Configuración y pulsá **Guardar configuración**. En HTML local y HTTPS se usa un código PKCE, con el enlace visible en Configurar Dropbox; no se supone que la ubicación del HTML sea una dirección de retorno registrada en Dropbox. El permiso se recuerda; un fallo temporal de red no lo elimina. Solo una autorización revocada o inválida requiere volver a conectar.
+
+La sincronización recuerda la última copia común. Los cambios compatibles de registros o campos distintos se combinan sin pedir confirmación en cada guardado, y el estado informa que se integraron cambios remotos. Las ediciones contradictorias del mismo campo, edición contra eliminación o identidades incompatibles requieren revisión. El primer vínculo de copias distintas sin una base común puede necesitar una decisión inicial. Se conserva la protección de revisión y no se pierden ediciones hechas mientras se sube un backup.
+
+Si la descarga habitual es rechazada con HTTP 400, se intenta una descarga temporal oficial de Dropbox. El mensaje distingue errores de conexión, autorización y permisos. La conexión real debe comprobarse en el dispositivo; los tests simulados no sustituyen esa prueba. [Uso, comparación con otras apps y limitaciones](https://github.com/KathWare/WorkSpace/blob/main/docs/Dropbox-rev34.md).
+
 ## Revisión 33: Sincronizar en Local, Dropbox o Ambos
 
 El botón principal **Sincronizar** guarda en el destino que elegís en **Configuración → Sincronización**: **Local (archivo JSON)**, **Dropbox** o **Local y Dropbox**. Dropbox solo no genera un archivo local; la base interna sigue en el dispositivo para trabajar. El destino y **Sincronizar automáticamente mientras la app esté abierta** se recuerdan en cada dispositivo. Las opciones de conexión, revisión y archivo local también están en Configuración.

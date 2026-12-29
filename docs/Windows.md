@@ -1,8 +1,8 @@
 # Windows: instalación y compilación
 
-La revisión 33 publica WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Cambia la sincronización, conserva la identidad y el perfil local y deja nombres de descarga fijos para reemplazar archivos existentes en Dropbox. [Sincronización](Sync-rev33.md) · [Pruebas 33](Testing-rev33.md).
+La revisión 34 prepara WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Reúne las conexiones en Configuración, recuerda Dropbox y combina cambios compatibles. Conserva identidad, perfil y nombres de descarga. [Uso](Dropbox-rev34.md) · [Pruebas y compilación 34](Testing-rev34.md).
 
-## Entrega Windows verificada
+## Historial de la revisión 33
 
 La [ejecución 52386455357](https://github.com/KathWare/WorkSpace/actions/runs/52386455357) terminó correctamente el 28/12/2026 sobre 35ab936655e783474f4e7e72fecf6a92b1e27cf1. Pasaron las dieciséis suites en Windows, la compilación Tauri y las verificaciones del motor/APK. La candidata [WorkSpace](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev33) publicó diez archivos con nombres Windows fijos.
 

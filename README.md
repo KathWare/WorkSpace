@@ -1,8 +1,8 @@
-# WorkSpace 1.4.0 RC 8 · revisión 33
+# WorkSpace 1.4.0 RC 8 · revisión 34
 
-Revisión 33 publicada: un solo botón Sincronizar con destinos Local (archivo JSON), Dropbox y Ambos; preferencias y automatización en Configuración, estados accesibles y fechas persistentes. Corrige la revisión de conflictos y la descarga Dropbox mediante GET. [Uso y migración](docs/Sync-rev33.md) · [Pruebas y paquetes](docs/Testing-rev33.md) · [Releases 33](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev33).
+Revisión 34: conexiones de IA y Dropbox dentro de Configuración y una sola acción Guardar configuración. La identificación pública Dropbox viene incluida en el HTML; la conexión se recuerda y los cambios compatibles se sincronizan sin revisión repetida. [Uso y límites](docs/Dropbox-rev34.md) · [Pruebas y paquetes](docs/Testing-rev34.md) · [Releases 34](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev34).
 
-Los instaladores Windows de esta entrega se llaman WorkSpace.exe y WorkSpace.msi, verificados y publicados como candidata sin firma Authenticode. La candidata conserva el tag y la versión interna de cada revisión.
+Los instaladores Windows de esta entrega se llaman WorkSpace.exe y WorkSpace.msi; el resultado de compilación y el estado real de firma se registran en la documentación de pruebas. La candidata conserva el tag y la versión interna de cada revisión.
 
 Editor visual para la persona final y SQL interno para desarrollo e IA. Se separan los perfiles Básico/Enterprise de las herramientas visuales/SQL; se reemplazan entradas JSON por controles de listas y propiedades; la IA propone SQL y conserva revisión y confirmación locales. El HTML original tiene comentarios con prefijo común `KWComment` y marcadores por sección `WS:`.
 
@@ -17,7 +17,7 @@ Los perfiles Enterprise actuales administran una base local; la colaboración en
 
 Restaura el backup local que recuerda el archivo JSON y su ubicación, y muestra la fecha y hora del último guardado exitoso al reabrir. Permite elegir otro archivo u olvidar el destino sin borrar el backup. Recupera las preferencias anteriores en el mismo perfil del navegador.
 
-La revisión 30 recuperó el guardado local y se entregó solo como [WorkSpace.html](WorkSpace.html?raw=true). Su comportamiento se conserva en el motor 33 y en los nuevos paquetes. [Validación de la revisión 30](docs/Testing-rev30.md).
+La revisión 30 recuperó el guardado local y se entregó solo como [WorkSpace.html](WorkSpace.html?raw=true). Su comportamiento se conserva en el motor 34 y en los nuevos paquetes. [Validación de la revisión 30](docs/Testing-rev30.md).
 
 Criterio de futuras entregas: para el trabajo, HTML en GitHub y archivo descargable en la conversación; para uso personal, también Windows y Android. Se conserva un motor compartido. [Proceso de entrega](docs/Release-Process.md).
 
@@ -30,9 +30,9 @@ Agrega modos Usuario, Completo y Desarrollador; backup JSON independiente de Dro
 - [Guía para IA](docs/AI-Guide.md)
 - [Pruebas y límites de la entrega](docs/Testing-rev29.md)
 - [Integraciones futuras: Drive, OneDrive y PDF](docs/Roadmap.md)
-- [APK de Android 33](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
-- [Windows con Tauri 2](docs/Windows.md) · [Instaladores EXE/MSI en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev33).
-- [Instalador EXE x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev33/WorkSpace.exe) · [Instalador MSI x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev33/WorkSpace.msi). [Manifiesto Windows verificado](releases/windows-manifest.json).
+- [APK de Android 34](releases/WorkSpace.apk?raw=true) · [Hashes de la entrega](releases/manifest.json).
+- [Windows con Tauri 2](docs/Windows.md) · [Instaladores EXE/MSI en Releases](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev34).
+- [Instalador EXE x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev34/WorkSpace.exe) · [Instalador MSI x64](https://github.com/KathWare/WorkSpace/releases/download/v1.4.0-rc.8-rev34/WorkSpace.msi). [Manifiesto Windows verificado](releases/windows-manifest.json).
 - [SQL por tablas y KathWare ID](examples/rev29-local.sql) · [Ejemplo SQL de la revisión 32](examples/rev32-response.sql).
 - [Ejemplo: renombrar secciones seleccionadas](examples/rev28-rename-sections.json) · [SQL local](examples/rev28-local.sql).
 - [Proceso de publicación y retrocesos](docs/Release-Process.md).
@@ -49,17 +49,17 @@ El contenedor Tauri 2 usa el mismo HTML, WebView2 y un perfil local persistente.
 
 Aplicación local para organizar registros mediante plantillas, campos, clasificaciones y reglas. Funciona como un HTML con JavaScript integrado, guarda los datos en IndexedDB y permite importar y exportar JSON.
 
-**Motor y APK de esta entrega: 1.4.0 RC 8 · revisión 33; contenedor Windows: 1.4.33.** [Ejecución Windows verificada](https://github.com/KathWare/WorkSpace/actions/runs/52386455357), dieciséis suites y paquetes publicados. Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
+**Motor y APK de esta entrega: 1.4.0 RC 8 · revisión 34; contenedor Windows: 1.4.34.** La compilación Windows de esta revisión se verifica y documenta en [Testing-rev34.md](docs/Testing-rev34.md). La batería contiene diecisiete suites. Son candidatas de publicación. La validación con NVDA y la revisión de uso real siguen pendientes.
 
 ## Revisión 25: secciones y consultas
 
 El selector superior elige la sección (plantilla en el motor). Al elegirla se muestran sus elementos. El campo común permite buscar, guardar un borrador en la sección, enviar una consulta a la IA o guardarla como solicitud pendiente. Las solicitudes conservan su historial y pueden archivarse o volver a pendientes. La IA es opcional.
 
-El código de registro es de solo lectura y se oculta por defecto. Las notas Markdown de cada elemento se editan individualmente. El proyecto Android usa el mismo HTML; la firma y la clave pública de Dropbox se configuran fuera del código. Consultá [Android](docs/Android.md).
+El código de registro es de solo lectura y se oculta por defecto. Las notas Markdown de cada elemento se editan individualmente. El proyecto Android usa el mismo HTML; la firma privada se configura fuera del código y la identificación pública de Dropbox viene incluida en la distribución. Consultá [Android](docs/Android.md).
 
 ## Acceso rápido
 
-- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 33); reemplazá el HTML anterior en la misma ubicación y abrilo con el mismo navegador y perfil.
+- [WorkSpace.html](WorkSpace.html?raw=true): aplicación autónoma 1.4.0 RC 8 (revisión 34); reemplazá el HTML anterior en la misma ubicación y abrilo con el mismo navegador y perfil.
 - [workspace-demo.json](examples/workspace-demo.json?raw=true): ejemplo ficticio para importar.
 - [Esquema del motor](engine-schema.json): tipos de registros y tipos de campo, sin plantillas ni reglas.
 - [Manual](docs/Manual.md) · [Pruebas y pendientes](docs/README.md) · [Historial](version.md).
@@ -160,7 +160,7 @@ La revisión 21 permite validar propuestas en tablas por plantilla y actualizar 
 
 La importación combina registros por identidad y muestra las acciones antes de guardar. Los calendarios son opcionales. Las plantillas y reglas se administran desde Configuración; las definiciones de negocio se importan por separado.
 
-Dropbox requiere que quien distribuya la app registre una aplicación en Dropbox. La clave pública se configura al distribuir Workspace; cada persona autoriza su propia cuenta. En HTTPS registrá también la URL exacta de retorno. La versión Android utiliza el flujo de código de autorización mientras no se configure un retorno nativo.
+Dropbox requiere que quien distribuya la app registre una aplicación en Dropbox. La clave pública se configura al distribuir Workspace; cada persona autoriza su propia cuenta. La distribución oficial utiliza código de autorización con PKCE, sin asumir una URL de retorno para cada ubicación del HTML. La persona autoriza su cuenta una vez por dispositivo y guarda la configuración.
 
 ## Android y conexiones
 

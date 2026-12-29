@@ -26,7 +26,7 @@ async function load(indexedDB=new IDBFactory(),net={calls:[],files:[],cancel:fal
   return {w,net,errors,indexedDB,close(){w.eval('db.close()');w.close()}};
 }
 const button=(w,text,host=w.document)=>{const b=[...host.querySelectorAll('button')].find(b=>b.textContent===text);assert.ok(b,text);return b};
-const control=(w,text,selector)=>{const l=[...w.document.querySelectorAll('#wsAiDialog label')].find(n=>n.textContent.startsWith(text));assert.ok(l,text);return l.querySelector(selector)};
+const control=(w,text,selector)=>{const l=[...w.document.querySelectorAll('#wsAiDialog label, #wsConnectionsSettings label')].find(n=>n.textContent.startsWith(text));assert.ok(l,text);return l.querySelector(selector)};
 async function open(app,text,ids=null,provider='gemini'){
   const w=app.w;
   if(ids){w.ids=ids;await w.eval("(async()=>{wsKind=kindSelect.value='element';selectedTaskIds.clear();window.ids.forEach(id=>selectedTaskIds.add(id));await render();})()");button(w,'Pedir una acción con IA sobre la selección').click();w.document.getElementById('wsCommandText').value=text;}

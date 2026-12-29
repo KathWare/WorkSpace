@@ -1,5 +1,17 @@
 # Historial de Workspace
 
+## 1.4.0 RC 8 · revisión 34
+
+28/12/2026. Candidata conjunta que corrige la revisión 33 sin reescribir main ni migrar los registros.
+
+- Conexiones y claves de IA, proveedor/modelo y Dropbox dentro de Configuración; Guardar configuración conserva todos los apartados mediante sus almacenes respectivos. El asistente vuelve a la solicitud después de guardar y conserva su borrador.
+- Identificación pública Dropbox incluida en el HTML, igual a la aplicación ya distribuida. No se pide al usuario crear una aplicación ni copiar su App key. PKCE temporal recuperable, enlace visible y sin una redirect_uri inventada para el HTML; se conserva la autorización ante errores temporales.
+- Descarga normal más alternativa oficial de enlace temporal ante HTTP 400 o transporte sin metadatos. Diagnósticos de permiso, autorización, cliente y referencia sin mostrar tokens.
+- Base común por cuenta/app; combinación automática de cambios compatibles. Conflictos reales, borrado contra edición, identidad y relaciones inválidas requieren revisión. Comprobación atómica de ediciones concurrentes, sin ejecutar reglas en la recepción.
+- Se conservan archivo y fecha del backup local, perfiles por dispositivo, historial de IA, identidades nativas y certificado Android. Los instaladores se mantienen como WorkSpace.exe y WorkSpace.msi.
+- Nueva suite de regresión y batería de diecisiete suites. [Uso y referencias de otras apps](docs/Dropbox-rev34.md) · [Pruebas y entrega](docs/Testing-rev34.md). La conexión real reportada por Katherine no se declara validada por simulaciones.
+
+
 ## 1.4.0 RC 8 · revisión 33
 
 28/12/2026. Candidata en pruebas. Sustituye la 32 con un único botón Sincronizar y preferencias Local (JSON), Dropbox o Ambos dentro de Configuración. No se borran datos ni se migra su identidad.

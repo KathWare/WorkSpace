@@ -29,7 +29,8 @@ import javax.crypto.spec.GCMParameterSpec;
 @CapacitorPlugin(name = "WorkspaceSecureStore")
 public class WorkspaceSecureStore extends Plugin {
     private static final String ALIAS = "kathware.workspace.v1";
-    private static final Set<String> ALLOWED = new HashSet<>(Arrays.asList("gemini", "openai", "dropbox"));
+    // KWComment El intento OAuth temporal usa un slot propio y no reemplaza la conexión ya autorizada.
+    private static final Set<String> ALLOWED = new HashSet<>(Arrays.asList("gemini", "openai", "dropbox", "dropbox-oauth"));
     private SharedPreferences prefs() {
         return getContext().getSharedPreferences("workspace_secure_v1", Context.MODE_PRIVATE);
     }

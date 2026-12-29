@@ -23,7 +23,7 @@ async function load(indexedDB=new IDBFactory()){
   assert.ok(w.workspaceReady,errors.join(';'));
   return {w,network,errors,indexedDB,close(){w.eval('db.close()');w.close()}};
 }
-function control(w,text,selector){const l=[...w.document.querySelectorAll('#wsAiDialog label')].find(n=>n.textContent.startsWith(text));assert.ok(l,text);return l.querySelector(selector)}
+function control(w,text,selector){const l=[...w.document.querySelectorAll('#wsAiDialog label, #wsConnectionsSettings label')].find(n=>n.textContent.startsWith(text));assert.ok(l,text);return l.querySelector(selector)}
 function button(w,text,host=w.document){const b=[...host.querySelectorAll('button')].find(n=>n.textContent===text);assert.ok(b,text);return b}
 async function openSelection(app,ids){
   const w=app.w;w.fixtureIds=ids;

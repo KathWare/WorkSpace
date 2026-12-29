@@ -40,7 +40,7 @@ async function load(indexedDB=new IDBFactory(),network={online:false,uploads:[],
   assert.ok(w.workspaceReady,errors.join(';'));
   return {w,dom,errors,network,indexedDB,get confirmations(){return confirmations},close(){w.eval('db.close()');w.close()}};
 }
-function labelControl(w,text,selector){const label=[...w.document.querySelectorAll('#wsAiDialog label')].find(l=>l.textContent.startsWith(text));assert.ok(label,text);return label.querySelector(selector)}
+function labelControl(w,text,selector){const label=[...w.document.querySelectorAll('#wsAiDialog label, #wsConnectionsSettings label')].find(l=>l.textContent.startsWith(text));assert.ok(label,text);return label.querySelector(selector)}
 function button(w,text,host=w.document){const b=[...host.querySelectorAll('button')].find(b=>b.textContent===text);assert.ok(b,text);return b}
 (async()=>{
   let app=await load(),w=app.w;

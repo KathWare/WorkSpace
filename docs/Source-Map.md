@@ -1,3 +1,7 @@
+## Revisión 34
+
+`KWComment WS:MODULO wsSyncMerge` compara una base común y combina cambios compatibles; `pendingDropboxAuth` conserva el intento PKCE temporal; `downloadDropbox` recupera una descarga mediante un enlace temporal oficial. `wsConfigurationWriters` integra las conexiones con Guardar configuración y `wsTransaction` comprueba la base esperada antes de aplicar cambios remotos. Hay 1.530 comentarios verificados (40 HTML, 143 CSS, 1.347 JavaScript), todos con KWComment. [Uso](Dropbox-rev34.md) · [Pruebas](Testing-rev34.md). Los recuentos anteriores corresponden a sus revisiones históricas.
+
 # Mapa del código de WorkSpace
 
 Revisión 33: se incorpora `KWComment WS:MODULO wsSynchronization`, coordinador del botón, estados y destinos; `reviewDropbox` gestiona la revisión; `setSyncSettings` conserva preferencias; `localStatus` comunica el guardado local. Hay 1.512 comentarios verificados con KWComment. [Uso y estado](Sync-rev33.md). Los recuentos de las etapas de anotación anteriores se conservan como evidencia histórica.

@@ -1,3 +1,7 @@
+## Revisión 34: configuración y conexión recordada
+
+Claves de IA, proveedor/modelo y Dropbox se configuran desde Configuración y se conservan con Guardar configuración. El HTML incluye la identificación pública Dropbox. Se autoriza la cuenta mediante código PKCE sin asignar una URL de retorno a la ubicación donde se abrió el HTML. El enlace queda visible dentro de Configurar Dropbox, fuera de las opciones de revisión. Se recuerda el permiso renovable en el perfil y un error de red no lo elimina. [Uso y límites](Dropbox-rev34.md).
+
 ## Revisión 31: perfiles y contrato visual/SQL
 
 El editor visual cubre los valores estructurados; las herramientas SQL se habilitan por separado del perfil Básico/Enterprise. La IA propone SQL, la persona revisa una vista visual y los backups JSON se conservan como archivos de intercambio. Ver [Manual](Manual.md), [arquitectura y límites](Architecture-rev31.md) y [código comentado](Source-Map.md).
@@ -20,7 +24,7 @@ Guardar backup JSON funciona sin Dropbox. Elegí Solo local, Dropbox manual o au
 
 ## Recordar claves de IA
 
-En el asistente, abrí **Proveedor y clave de IA**, ingresá tu clave y desplegá **Recordar clave en este navegador**. Elegí **Guardar clave en este navegador**. Al abrir el asistente se recupera para ese proveedor. Podés eliminarla desde el mismo menú.
+En **Configuración → Conexiones y claves de IA**, elegí proveedor, ingresá tu clave y pulsá **Guardar configuración**. Se recupera para ese proveedor en el mismo perfil. Las opciones de eliminación y recuperación anterior están en el apartado avanzado.
 
 Workspace cifra la clave con AES-GCM y guarda una clave de cifrado no exportable en IndexedDB. El perfil del navegador conserva ambos. Código que se ejecute en el mismo sitio puede usar la clave; este modo tiene menos protección que Android Keystore. La bóveda con contraseña sigue disponible. Si el navegador no permite Web Crypto o IndexedDB, no se guarda en texto plano.
 
@@ -30,6 +34,6 @@ La información pertenece al origen y al perfil del navegador. Al cambiar de nav
 
 La persona que distribuye Workspace registra una app de Dropbox con acceso a su carpeta de aplicación y permisos de lectura y escritura de contenido. El App key es público; el App secret no se usa. En modo desarrollo se puede guardar el App key localmente desde Configuración → Conexiones y APIs → Sincronización con Dropbox → Configuración para desarrolladores.
 
-Para distribuir un sitio HTTPS, definí `globalThis.WS_DROPBOX_APP_KEY` antes de iniciar el motor y registrá en Dropbox la URL exacta de retorno del sitio. Al elegir **Conectar cuenta de Dropbox**, la persona inicia sesión y autoriza. Puede optar por recordar la conexión en el navegador. Un HTML local usa el enlace de autorización y requiere pegar el código que muestra Dropbox.
+La distribución oficial ya incluye su identificación pública. Al elegir **Conectar cuenta de Dropbox**, abrí el enlace visible, iniciá sesión en Dropbox, autorizá WorkSpace y pegá el código recibido. Pulsá **Guardar configuración** para completarlo y recordar la conexión. El flujo es el mismo en HTTPS y HTML local; no se inventa una dirección de retorno registrada para una ubicación cualquiera. Un retorno pendiente creado por una versión anterior sigue pudiendo completarse.
 
 Los datos de conexión se guardan fuera de las exportaciones. Desconectar elimina la copia local; también podés revocar el acceso desde Dropbox.
