@@ -1,7 +1,7 @@
 {
   "format": "kathware-workspace",
   "schemaVersion": 2,
-  "workspaceVersion": "1.5.0",
+  "workspaceVersion": "1.5.1-work.3",
   "definitions": {
     "format": "kathware-definitions",
     "schemaVersion": 1,
@@ -287,5 +287,19 @@
       "startOf",
       "endOf"
     ]
+  },
+  "sqlDialect": {
+    "name": "WorkSpace SQL",
+    "version": 1,
+    "types": [
+      "element",
+      "template",
+      "field",
+      "classification",
+      "rule",
+      "fieldType",
+      "recordType"
+    ],
+    "documentation": "docs/SQL-Engine.md"
   }
 }

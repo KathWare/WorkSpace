@@ -1,5 +1,16 @@
 # Historial de Workspace
 
+## 1.5.1-work.3 · motor SQL y corrección urgente, build 39
+
+29/12/2026. Corrige la candidata 1.5.1-work.2 (59c865a746ec6a02a5fb479385b09a523ad1415c) conservando el historial. Se adelanta esta entrega HTML para atender la prioridad de Katherine; el pedido de PDF/Markdown, paquetes propios y compilaciones se retoma después. Los paquetes nativos publicados continúan en 1.5.0, build 36.
+
+- Corrige el acceso a `element` fuera de su función al guardar un campo: usa el registro editado, conserva clave/tipo/código y preselecciona la sección activa. Agrega control de edición concurrente de definiciones en el formulario.
+- Modos Básico y Desarrollador, con lectura compatible de preferencias anteriores; Enterprise se posterga.
+- INSERT INTO TYPE para los siete tipos, INSERT INTO TEMPLATE … SET para crear elementos, UPDATE/ARCHIVE/RESTORE/DELETE RECORD y ALTER RULE para lógica SQL legible de reglas de una sección. Las identidades existentes y las dependencias se conservan; los tipos integrados no se eliminan.
+- SQL por registro con propiedades editables y campos ocultos completos; explorador prepara la creación sin escribir. Catálogo y contrato de IA actualizados al mismo dialecto. Formas anteriores y backup JSON compatibles.
+- Comparación y escritura atómicas para propuestas de SQL/IA; se rechazan planes obsoletos y ediciones intercaladas. Lotes coherentes con el máximo de 10.000 operaciones; se retira el remanente fijo de 500. Consultas por TYPE element coherentes con la colección existente.
+- Regresiones sintéticas de formulario, creación/consulta de siete tipos, expresiones, ALTER RULE, protección de IDs, tipos, dependencias, edición intercalada, lote de 601 y reapertura. [Validación](docs/Testing-work39.md) · [Contrato](docs/SQL-Engine.md).
+
 ## 1.5.1-work.2 · HTML de prueba, build 38
 
 29/12/2026. Corrige la exposición desigual de SQL y los mensajes de reglas de la candidata anterior, sobre c14f01bf39218139e33418dec23bd9661ca6b6d4. Entrega solo HTML; conserva los paquetes nativos de la estable 1.5.0.

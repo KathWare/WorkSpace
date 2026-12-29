@@ -1,8 +1,8 @@
 # SQL para todos los registros
 
-Con Desarrollo: SQL interno activado, Ver y editar SQL aparece en cada fila de elementos, secciones, campos, clasificaciones, reglas, tipos de campo y tipos de registro. El editor SQL de la base tiene el mismo selector por tipo y búsqueda de registros. La base y los códigos son los existentes: no se crea otro almacenamiento ni un archivo JSON de trabajo.
+Con el modo Desarrollador activado, Ver y editar SQL aparece en cada fila de elementos, secciones, campos, clasificaciones, reglas, tipos de campo y tipos de registro. El editor SQL de la base tiene el mismo selector por tipo y búsqueda de registros. La base y los códigos son los existentes: no se crea otro almacenamiento ni un archivo JSON de trabajo.
 
-Los elementos generan UPDATE ELEMENT con sus campos editables. Las definiciones generan la cláusula preexistente INSERT INTO DEFINITIONS con JSON_OBJECT/ARRAY como constructores SQL tipados; un código conocido actualiza su definición. La representación interna y el backup siguen siendo compatibles. La identidad y las claves estructurales no se convierten en campos libremente editables.
+Todos los tipos generan UPDATE RECORD con sus propiedades editables y el código existente. Las expresiones se evalúan sobre el registro original. INSERT INTO TYPE crea registros y ALTER RULE permite cambiar la lógica SQL de una regla existente de una sección. Las formas anteriores continúan compatibles; el motor sigue usando la misma base e identidades. [Referencia del motor](SQL-Engine.md).
 
 Abrir o validar no escribe. Revisá la vista previa y aprobá antes de Aplicar cambios. Las escrituras de elementos siguen sujetas a reglas automáticas, incluso cuando el UPDATE repita valores actuales. Las definiciones conservan estructura y referencias cuando no se modifican. Los límites y restricciones de cada tipo siguen vigentes; compartir el modelo de registros no elimina las dependencias de una sección o una clasificación.
 

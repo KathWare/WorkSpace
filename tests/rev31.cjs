@@ -28,11 +28,11 @@ async function openSelection(app){const w=app.w;await w.eval("(async()=>{wsKind=
   await w.eval("(async()=>{const next=wsClone(appConfig);next.engine.definitions.records.find(r=>r.type==='template'&&r.data.templateId==='tasks').data.fields.push({key:'metadata',label:'Datos adicionales',type:'json'});syncDefinitionAdapters(next);await wsTransaction([{id:'visual-one',uid:'visual-one',type:'element',templateId:'tasks',title:'Registro visual',description:'Inicial',metadata:{activo:false,cantidad:0,lista:['uno',true,null]}},{id:'protected',uid:'protected',type:'element',templateId:'tasks',title:'Registro privado no seleccionado',description:'Conservar'}],next);appConfig=next;syncConfigGlobals();refreshAdminOptions();$('workspaceSpaceSelect').value='tasks';applyWorkspaceSpace(false);await render()})()");
   const original=plain(await w.eval('getAll()')),initialMetadata=original.find(r=>r.id==='visual-one').metadata;
   for(const [profile,developer] of [['enterprise',false],['basic',true],['enterprise',true],['basic',false]]){
-   await w.wsExperience.setExperience(profile,developer);assert.equal(w.wsExperience.profile(),profile);assert.equal(w.eval('appConfig.developerMode'),developer);assert.deepEqual(plain(await w.eval('getAll()')),original);
+   await w.wsExperience.setExperience(profile,developer);assert.equal(w.wsExperience.profile(),developer?"developer":"basic");assert.equal(w.eval('appConfig.developerMode'),developer);assert.deepEqual(plain(await w.eval('getAll()')),original);
    assert.equal(w.document.getElementById('wsOpenDatabase').closest('li').hidden,!developer);
   }
   assert.equal(w.document.getElementById('wsUsageProfile').value,'basic');assert.equal(w.document.getElementById('wsInterfaceMode').value,'visual');
-  console.log('PASS perfiles Básico/Enterprise independientes de herramientas visuales/SQL, sin reescritura de registros');
+  console.log('PASS modos Básico/Desarrollador y migración de preferencias anteriores, sin reescritura de registros');
 
   const host=w.document.createElement('div');w.document.body.append(host);w.wsStructuredEditor(host,{texto:'Original',numero:0,activo:false,lista:[1,null,{detalle:'Sí'}]},()=>{},'Datos');
   assert.equal(host.querySelectorAll('textarea').length,0);assert.deepEqual(plain(host.wsGetValue()),{texto:'Original',numero:0,activo:false,lista:[1,null,{detalle:'Sí'}]});
@@ -64,16 +64,16 @@ async function openSelection(app){const w=app.w;await w.eval("(async()=>{wsKind=
   await openSelection(app);app.net.answer={summary:'Cambiar la descripción seleccionada',sql:`UPDATE ELEMENT '${code}' SET ("description" = 'Editado por IA SQL');`};await button(w,'Enviar solicitud a la IA').onclick();
   assert.ok(app.net.prompt.includes('Trabajá exclusivamente con el SQL interno'));assert.ok(!app.net.prompt.includes('"definitions":'));assert.ok(!app.net.prompt.includes('fixture-secret'));assert.ok(!app.net.prompt.includes('Registro privado no seleccionado'));
   const approval=control(w,'Revisé los cambios','input');assert.equal(approval.disabled,false);assert.ok(app.net.prompt.includes("Perfil de uso: 'basic'"));
-  await w.wsExperience.setExperience('enterprise',false);await until(()=>w.document.getElementById('wsAiSqlContext').value.includes("Perfil de uso: 'enterprise'"));
+  await w.wsExperience.setExperience('developer');await until(()=>w.document.getElementById('wsAiSqlContext').value.includes("Perfil de uso: 'developer'"));
   assert.equal(approval.disabled,true);assert.equal(control(w,'Revisé el objetivo','input').checked,false);control(w,'Revisé el objetivo','input').checked=true;
   w.document.getElementById('wsCommandText').value='Actualizá la descripción del registro seleccionado';
-  await button(w,'Enviar solicitud a la IA').onclick();assert.ok(app.net.prompt.includes("Perfil de uso: 'enterprise'"));assert.equal(approval.disabled,false);
+  await button(w,'Enviar solicitud a la IA').onclick();assert.ok(app.net.prompt.includes("Perfil de uso: 'developer'"));assert.equal(approval.disabled,false);
   approval.checked=true;approval.dispatchEvent(new w.Event('change'));await button(w,'Aplicar cambios revisados').onclick();
   item=plain(await w.eval("getAll().then(rs=>rs.find(r=>r.id==='visual-one'))"));assert.equal(item.description,'Editado por IA SQL');assert.equal(item.recordCode,code);assert.deepEqual(item.metadata,initialMetadata);
   assert.equal((await w.eval("getAll().then(rs=>rs.find(r=>r.id==='protected'))")).description,'Conservar');
   assert.ok((await w.eval('getAll()')).some(r=>r.templateId==='ai-learning'&&r.appliedSql?.includes(code)));
   button(w,'Cerrar asistente').click();await w.wsExperience.setExperience('enterprise',true);const db=app.indexedDB;app.close();app=await load(db);w=app.w;
-  assert.equal(w.wsExperience.profile(),'enterprise');assert.equal(w.wsExperience.current(),'developer');assert.equal((await w.eval("getAll().then(rs=>rs.find(r=>r.id==='visual-one'))")).description,'Editado por IA SQL');assert.deepEqual(app.errors,[]);
+  assert.equal(w.wsExperience.profile(),'developer');assert.equal(w.wsExperience.current(),'developer');assert.equal((await w.eval("getAll().then(rs=>rs.find(r=>r.id==='visual-one'))")).description,'Editado por IA SQL');assert.deepEqual(app.errors,[]);
   console.log('PASS IA con SQL obligatorio, contexto visual/SQL por perfil, rechazo del plan JSON, revisión/aplicación e historial; persistencia al reabrir');
   const providerFetch=w.fetch;const sha='a'.repeat(40);w.fetch=async url=>{if(url.endsWith('/git/ref/heads/main'))return new Response(JSON.stringify({object:{sha}}));assert.ok(url.includes('/'+sha+'/WorkSpace.html'));return new Response(html);};
   const audit=await w.wsAudit.load();w.fetch=providerFetch;assert.equal(audit.sha,sha);

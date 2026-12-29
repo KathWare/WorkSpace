@@ -6,7 +6,7 @@ WorkSpace organiza información en una base local. La persona trabaja con formul
 
 Descargá el archivo para tu plataforma desde [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/latest): HTML para navegador, APK para Android y EXE o MSI para Windows. En el navegador conservá la ubicación del HTML, el origen y el perfil al reemplazarlo. En Android y Windows instalá sobre la versión anterior, manteniendo el perfil de la aplicación. Cada instalación conserva su propia base: cambiar de plataforma no traslada automáticamente los datos.
 
-Una instalación nueva comienza sin tus secciones ni reglas personales. Podés importar el [ejemplo ficticio](../examples/workspace-demo.json?raw=true) para probar, o crear tu estructura desde Configuración → General con el perfil Enterprise. Las actualizaciones conservan las definiciones y registros ya guardados.
+Una instalación nueva comienza sin tus secciones ni reglas personales. Podés importar el [ejemplo ficticio](../examples/workspace-demo.json?raw=true) para probar, o crear tu estructura desde Configuración → General con el modo Desarrollador. Las actualizaciones conservan las definiciones y registros ya guardados.
 
 Para una prueba inicial: importá el ejemplo, elegí su sección, editá un registro, probá la búsqueda y guardá un backup. Antes de restaurar una base o aplicar cambios en lote, conservá una copia de tus datos.
 
@@ -29,11 +29,11 @@ Configuración tiene enlaces para saltar a sus apartados:
 
 Guardar configuración conserva preferencias y conexiones. El perfil y la apariencia se aplican al cambiarlos. Crear o editar una regla, calendario o registro usa su acción específica; no se pierde el trabajo al cambiar el orden de estos apartados.
 
-### Básico, Enterprise y desarrollo
+### Básico y Desarrollador
 
-Básico simplifica el uso cotidiano. Enterprise habilita la administración de la estructura y el calendario. Son perfiles de la misma base local, no cuentas distintas ni permisos de un servicio multiusuario. Podés preparar tus secciones en Enterprise y después trabajar en Básico.
+Básico simplifica el uso cotidiano. Desarrollador habilita la administración de estructura, calendario, reglas y SQL. Son modos de la misma base local. Podés preparar tus secciones en Desarrollador y después trabajar en Básico. Enterprise queda para más adelante.
 
-Las herramientas visuales o SQL se eligen por separado en Modo desarrollador. Activar SQL no crea otra base ni cambia las identidades de tus registros. Mostrar KathWare ID en las tablas permite reconocer códigos de solo lectura; no son títulos editables.
+El modo se elige en Configuración → General → Modo de uso. Desarrollador agrega SQL al editor visual sin crear otra base ni cambiar las identidades. Mostrar KathWare ID en las tablas permite reconocer códigos de solo lectura; no son títulos editables.
 
 ## Secciones, campos y registros
 
@@ -175,7 +175,7 @@ La lectura efectiva depende también del lector de pantalla y los permisos del s
 
 ## Editor SQL
 
-Elegí Desarrollo: SQL interno en Modo desarrollador. Desde Editor SQL abrí la base local: se muestran los tipos y secciones disponibles. Las consultas solo leen; las escrituras preparan un resumen y exigen confirmación.
+Elegí Desarrollador en Configuración → General → Modo de uso. Desde Editor SQL abrí la base local: se muestran los tipos y secciones disponibles. Las consultas solo leen; las escrituras preparan un resumen y exigen confirmación.
 
 ```sql
 SELECT * FROM WORKSPACE LIMIT 100;
@@ -194,19 +194,23 @@ El manual integrado incluye un simulador con datos ficticios para experimentar s
 
 ### SQL de un registro guardado
 
-Activá Desarrollo: SQL interno en Configuración → Modo desarrollador. Cada fila ofrece Ver y editar SQL para todos los tipos de registro. También podés abrir Configuración → Editor SQL y desplegar Tipos, secciones y registros para SQL: elegí un tipo, buscá por título o código y cargá el registro. No es necesario que sea una regla ni enviar una consulta a IA.
+Elegí Desarrollador en Configuración → General → Modo de uso. Cada fila ofrece Ver y editar SQL para todos los tipos de registro. También podés abrir Configuración → Editor SQL y desplegar Tipos, secciones y registros para SQL: elegí un tipo, buscá por título o código y cargá el registro. No es necesario que sea una regla ni enviar una consulta a IA.
 
-El código preparado edita los valores del registro guardado; los cambios que todavía tengas en un formulario visual no se incorporan automáticamente. Los elementos usan UPDATE ELEMENT. Las definiciones usan los constructores SQL de INSERT INTO DEFINITIONS; con el código existente preparan una actualización conservando el registro. No hay que abrir ni editar el archivo JSON de backup. Los campos de identidad siguen protegidos.
+El código preparado edita los valores del registro guardado; los cambios que todavía tengas en un formulario visual no se incorporan automáticamente. Todos los tipos usan UPDATE RECORD con su KathWare ID y valores SQL. INSERT INTO TYPE crea registros nuevos; sus identidades se generan localmente. Las formas anteriores siguen siendo compatibles. No hay que abrir ni editar el archivo JSON de backup. Los campos de identidad siguen protegidos.
 
-Elegí Consultar o validar SQL, revisá el resumen, marcá la autorización y pulsá Aplicar cambios. Abrir, editar o validar no escribe en la base. Un UPDATE de un elemento sigue sujeto a sus reglas automáticas; la vista previa permite revisar sus efectos. Las consultas de ejemplo usan LIMIT 100, que podés modificar: eso no limita el selector de registros ni el contexto compartido con IA.
+Elegí Consultar o validar SQL, revisá el resumen, marcá la autorización y pulsá Aplicar cambios. Abrir, editar o validar no escribe en la base. Un UPDATE de un elemento sigue sujeto a sus reglas automáticas; la vista previa permite revisar sus efectos. Las consultas de ejemplo usan LIMIT 100, con máximo 500 filas de resultados y total informado; eso no limita el selector de registros ni el contexto compartido con IA. Los lotes permiten hasta 10.000 operaciones. La comprobación final del estado y la escritura son atómicas.
 
 ### Guardar, habilitar y ejecutar una regla
 
 Son acciones diferentes. Guardar la definición establece su lógica; habilitar permite sus eventos futuros; la ejecución manual prepara cambios sobre los elementos existentes. La IA no ejecuta una regla por el solo hecho de proponerla o guardarla.
 
-Una lógica nueva o modificada mediante propuesta IA/SQL queda desactivada para revisarla. El resumen y el resultado de guardado muestran esa condición. Desde Ver y editar SQL de una regla se puede preparar su habilitación o desactivación. Si tiene una única sección, también ofrece Preparar ejecución manual sobre su sección. Cada botón carga una propuesta SQL: todavía hay que validar, revisar y aprobar. Si la regla exige datos de entrada, completalos en la propuesta antes de validar. Para alcances múltiples, elegí explícitamente una sección mediante las acciones de ejecución manual existentes.
+Una lógica nueva o modificada mediante propuesta IA/SQL queda desactivada para revisarla. El resumen y el resultado de guardado muestran esa condición. Desde Ver y editar SQL de una regla se puede preparar su habilitación o desactivación. Editar lógica SQL de la regla carga ALTER RULE con ON EVENTS, FOR TEMPLATES, WHEN y DO BEGIN, conservando su identidad. Si tiene una única sección, también ofrece Preparar ejecución manual sobre su sección. Cada botón carga una propuesta SQL: todavía hay que validar, revisar y aprobar. Si la regla exige datos de entrada, completalos en la propuesta antes de validar. Para alcances múltiples, elegí explícitamente una sección mediante las acciones de ejecución manual existentes.
 
 Los nombres visibles en el SQL de reglas se aceptan si son únicos. Una acción SET de URL no renombra el título: necesita su propia acción. Para ver el efecto sin guardar datos, el editor visual ofrece Simular regla con un registro ficticio. [Ejemplo y semántica del editor](SQL-Records.md).
+
+## Crear y actualizar con el motor SQL
+
+El explorador ofrece Preparar SQL para un registro nuevo. Completa la instrucción INSERT, validá el resultado y aprobá antes de guardar. Para un registro existente usá UPDATE RECORD con su código; SET admite expresiones sobre sus valores originales. Los tipos comparten sintaxis, pero conservan sus campos y dependencias. [Referencia completa del motor SQL](SQL-Engine.md).
 
 ## Ayuda y próximos pasos
 
@@ -214,4 +218,4 @@ Si falla una sincronización, conservá las dos copias y leé el resultado y la 
 
 Para un informe público, indicá versión, plataforma, pasos y mensaje sin publicar claves ni backups personales. [Problemas de GitHub](https://github.com/KathWare/WorkSpace/issues).
 
-OneDrive y Google Drive son próximos destinos, todavía no disponibles. iOS tiene una guía de integración pendiente de implementación nativa. El perfil Enterprise seguirá ampliándose; las cuentas compartidas y permisos empresariales no son funciones de esta entrega. [Plan de trabajo](Roadmap.md) · [Historial de versiones](../version.md).
+OneDrive y Google Drive son próximos destinos, todavía no disponibles. iOS tiene una guía de integración pendiente de implementación nativa. Enterprise queda para una implementación futura; las cuentas compartidas y permisos empresariales no son funciones de esta entrega. [Plan de trabajo](Roadmap.md) · [Historial de versiones](../version.md).

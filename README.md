@@ -1,6 +1,6 @@
 # KathWare WorkSpace
 
-Con las herramientas de desarrollo activas, cada tipo de registro permite Ver y editar SQL. La misma revisión y aprobación protege los cambios. Guardar, habilitar y ejecutar una regla son acciones diferenciadas y visibles. [Guía del SQL de registros](docs/SQL-Records.md).
+El modo Desarrollador permite crear, consultar y editar los siete tipos con WorkSpace SQL. El editor visual y la IA usan los mismos registros, validadores y transacciones. No necesitás editar el backup JSON. [Motor SQL y ejemplos](docs/SQL-Engine.md).
 
 El [HTML de prueba actual](WorkSpace.html) permite compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. Se entrega también descargable en la conversación. Las descargas nativas de Releases conservan la estable publicada. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
 
@@ -20,25 +20,25 @@ La primera versión estable es **1.5.0**. El HTML, Android y Windows comparten e
 
 ## Probar la aplicación por primera vez
 
-1. Abrí WorkSpace y entrá en **Configuración → General**. El perfil Básico simplifica el uso cotidiano; Enterprise permite administrar secciones, campos y reglas. Ambos usan la misma base local.
+1. Abrí WorkSpace y entrá en **Configuración → General**. Básico simplifica el uso cotidiano; Desarrollador permite administrar secciones, campos, reglas y SQL. Ambos usan la misma base local.
 2. Para una prueba sin datos personales, importá [workspace-demo.json](examples/workspace-demo.json?raw=true) desde **Configuración → Backup JSON e intercambio → Importar y exportar Workspace**. Revisá la vista previa y confirmá la importación. El ejemplo no se instala solo.
 3. Elegí una sección en el selector principal. Creá o editá un registro desde su formulario visual. Probá la búsqueda, filtros, selección y acciones en lote.
 4. Guardá una copia con **Sincronizar**, eligiendo antes el destino en Configuración. Comprobá el resultado y la fecha que muestra la app.
 5. Opcionalmente, configurá una clave de IA y probá una consulta con datos ficticios. Revisá el contexto antes de autorizar cualquier envío.
 
-Para crear tu propia estructura, elegí Enterprise y entrá en **Configuración → General → Secciones, campos y reglas**. Creá una sección y sus campos; después podés volver a Básico. Todo se configura con controles visuales: no necesitás editar un archivo JSON.
+Para crear tu propia estructura, elegí Desarrollador y entrá en **Configuración → General → Secciones, campos y reglas**. Creá una sección y sus campos; después podés volver a Básico. Todo se configura con controles visuales: no necesitás editar un archivo JSON.
 
 ## Configuración, ordenada por apartados
 
 | Apartado | Qué contiene |
 | --- | --- |
-| General | Perfil Básico/Enterprise, vista inicial, administración de secciones, campos, clasificaciones, reglas y calendario de ciclos. |
+| General | Modo Básico/Desarrollador, vista inicial, administración de secciones, campos, clasificaciones, reglas y calendario de ciclos. |
 | Sincronización | Destino Local, Dropbox o ambos; automático mientras la app esté abierta; conexión y revisión de Dropbox. |
 | Accesibilidad y apariencia | Contraste, tamaño del texto, tema claro/oscuro y vista compacta. |
 | Notificaciones y avisos | Permisos, avisos del navegador, sonidos y avisos nativos por campos de fecha. |
 | APIs de IA | Gemini u OpenAI, modelo, clave personal, administración de claves e historial para IA local. |
 | Editor SQL | Acceso al editor de la base local, tablas disponibles, consultas y escrituras revisadas. |
-| Modo desarrollador | Herramientas visuales/SQL, visibilidad de KathWare ID e identificación pública Dropbox para distribuciones propias. |
+| Modo desarrollador | Descripción del modo, visibilidad de KathWare ID e identificación pública Dropbox para distribuciones propias. |
 | Backup JSON e intercambio | Copia local, archivo recordado, fecha, importación y exportación JSON, CSV o Markdown. |
 
 Usá los enlaces de navegación o los encabezados para llegar al apartado. **Guardar configuración** conserva preferencias y conexiones; los ajustes visuales y de perfil se aplican al cambiarlos. Las claves se recuerdan en este dispositivo sin una contraseña adicional y quedan fuera de los backups y del contexto enviado a la IA.
@@ -47,7 +47,7 @@ Usá los enlaces de navegación o los encabezados para llegar al apartado. **Gua
 
 Cada sección tiene sus campos. Podés buscar, filtrar, ordenar, editar notas Markdown, relacionar registros y trabajar con una selección para mover, duplicar, archivar, restaurar o eliminar elementos. Las identidades y los KathWare ID permiten conservar referencias e historial.
 
-Las reglas son configuraciones reutilizables: revisalas, simulalas y activalas según tu necesidad. Un cambio propuesto por IA se valida y se compara antes de aplicarlo. El perfil Enterprise organiza una base local; todavía no ofrece cuentas compartidas, permisos de empresa ni colaboración simultánea como servicio.
+Las reglas son configuraciones reutilizables: revisalas, simulalas y activalas según tu necesidad. Un cambio propuesto por IA se valida y se compara antes de aplicarlo. Enterprise queda para más adelante; esta entrega ofrece los modos Básico y Desarrollador sobre la misma base local.
 
 El campo principal permite buscar, preparar una consulta de IA o guardar una solicitud. El cronómetro ofrece Flow Time y Pomodoro, con sesiones vinculadas a los registros. Consultá el [manual completo](docs/Manual.md) para los recorridos y límites de cada herramienta.
 
@@ -91,13 +91,13 @@ Revisá disponibilidad, cuotas y facturación del proveedor. La API de OpenAI ti
 
 ## SQL y desarrollo
 
-Activá **Configuración → Modo desarrollador → Herramientas de trabajo → Desarrollo: SQL interno** y abrí **Editor SQL**. Por ejemplo:
+Elegí **Configuración → General → Modo de uso → Desarrollador** y abrí **Editor SQL**. Por ejemplo:
 
 ```sql
 SELECT * FROM WORKSPACE LIMIT 100;
 ```
 
-Las escrituras muestran un resumen y requieren confirmación; el motor no ejecuta SQL de servidor ni JavaScript arbitrario. La IA opera sobre este mismo dialecto y los códigos de registro, no editando tu archivo de backup.
+Podés preparar un registro nuevo desde el explorador SQL, usar `INSERT INTO TYPE`, `UPDATE RECORD` para cualquier tipo y `ALTER RULE` para la lógica de una regla existente de una sección. Los códigos existentes se conservan. Las escrituras muestran un resumen y requieren confirmación; el motor no ejecuta SQL de servidor ni JavaScript arbitrario. La IA opera sobre este mismo dialecto y los códigos de registro, no editando tu archivo de backup.
 
 [Guía para IA](docs/AI-Guide.md) · [Contrato del motor](docs/Engine-Contract.md) · [Ejemplos SQL](examples/workspace-local.sql) · [Mapa del código y KWComment](docs/Source-Map.md).
 

@@ -54,7 +54,7 @@ async function open(app,text,ids=null,provider='gemini'){
     await require('./fixture.cjs')(w);
     await w.eval("(async()=>{$('workspaceSpaceSelect').value='tasks';applyWorkspaceSpace(false);await wsTransaction([{id:'one',uid:'one',type:'element',templateId:'tasks',title:'Uno',description:'Anterior'},{id:'two',uid:'two',type:'element',templateId:'tasks',title:'Dos',description:'Conservar'}]);await render()})()");
     const before=plain(await w.eval('getAll()'));
-    for(const mode of ['complete','developer','user','developer']){const s=w.document.getElementById('wsExperienceMode');s.value=mode;await s.onchange();assert.equal(w.wsExperience.current(),mode);}
+    for(const mode of ['complete','developer','user','developer']){const s=w.document.getElementById('wsExperienceMode');s.value=mode;await s.onchange();assert.equal(w.wsExperience.current(),mode==="complete"?"developer":mode);}
     assert.deepEqual(plain(await w.eval('getAll()')),before);
     await w.document.getElementById('wsOpenDatabase').onclick();
     assert.ok(w.document.querySelector('#wsDatabaseDialog table').textContent.includes('Tipos de registro'));

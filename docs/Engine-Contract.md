@@ -1,3 +1,11 @@
+## Contrato SQL vigente
+
+WorkSpace SQL permite INSERT INTO TYPE para los siete tipos, UPDATE/ARCHIVE/RESTORE/DELETE RECORD por identidad y ALTER RULE para la lógica de una regla existente de una sección. Los campos editables, expresiones, límites y ejemplos están en [Motor SQL](SQL-Engine.md). El editor visual y la IA usan los mismos adaptadores, validadores y almacenamiento. JSON conserva su función de backup e intercambio.
+
+El SQL generado por registro utiliza UPDATE RECORD, incluidos los campos ocultos de elementos; los constructores anteriores se conservan por compatibilidad. INSERT usa valores constantes y asigna identidades nuevas localmente; UPDATE RECORD evalúa expresiones sobre el registro original. Las referencias y claves internas conservan sus protecciones. Preparar o validar no escribe. Comparar el estado y guardar ocurre en una transacción IndexedDB, también en la aplicación de propuestas de IA.
+
+Los modos actuales son Básico y Desarrollador. Las preferencias anteriores se migran sin modificar registros ni conexiones. Enterprise se posterga. Las secciones históricas siguientes conservan decisiones anteriores; este contrato y el manual vigente prevalecen.
+
 ## SQL de cada tipo y ciclo de una regla (HTML de prueba)
 
 Todos los tipos comparten acceso por registro a Ver y editar SQL cuando están activadas las herramientas de desarrollo: elementos, secciones, campos, clasificaciones, reglas, tipos de campo y tipos de registro. El editor SQL de la base también permite elegir tipo, buscar por título/código y cargar el registro guardado sin el límite de las consultas de ejemplo. No se duplica la base ni se cambia la identidad. El SQL generado es una propuesta de actualización, no una consulta que se ejecute al abrirla. Preparar o validar no escribe; aplicar requiere revisar y aprobar.
