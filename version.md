@@ -1,5 +1,16 @@
 # Historial de Workspace
 
+## 1.5.1-work.2 · HTML de prueba, build 38
+
+29/12/2026. Corrige la exposición desigual de SQL y los mensajes de reglas de la candidata anterior, sobre c14f01bf39218139e33418dec23bd9661ca6b6d4. Entrega solo HTML; conserva los paquetes nativos de la estable 1.5.0.
+
+- Ver y editar SQL desde las filas de los siete tipos de registro, usando un único editor, el código existente y la misma validación/transacción. Selector por tipo, búsqueda por título/código y carga SQL de los registros guardados.
+- Preparar habilitación/desactivación y ejecución manual de una regla de una sección son acciones separadas, todavía pendientes de validar/aprobar. El estado se refresca al guardar y el foco vuelve al origen disponible.
+- Mensajes de vista previa y guardado aclaran qué reglas quedan desactivadas y que guardar la definición no modifica registros existentes. Se conserva la revisión explícita de reglas propuestas por IA.
+- Se comprobó que la sintaxis de nombres visibles y el parámetro de la regla de URL ya funcionaban: el mismo patrón con datos ficticios cubre número, cero y vacío. Una acción de URL no cambia el título sin otra asignación.
+- Nueva regresión de SQL para los siete tipos, preparación sin escrituras, aprobación, identidades protegidas, ejecución manual y habilitación sin ejecución retroactiva. [Pruebas](docs/Testing-work38.md) · [Guía](docs/SQL-Records.md).
+
+
 ## 1.5.1-work.1 · HTML de prueba, build 37
 
 29/12/2026. Corrige el contexto de IA de 1.5.0 sobre abd738f9351452a9e7f34ac1e01fee8d8def2394. La entrega anterior solo documentó casos y no cambió el motor; esta candidata sí modifica el código. Modo trabajo: únicamente HTML en main y descargable en la conversación; no compila ni reemplaza APK, EXE, MSI ni la release estable 1.5.0.

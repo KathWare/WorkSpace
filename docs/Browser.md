@@ -21,3 +21,7 @@ Los avisos del navegador y la sincronización automática requieren mantener la 
 ## Contexto de IA
 
 Se pueden compartir todos los elementos de una sección con sus reglas, un conjunto elegido o toda la base, sin un tope de cien registros ni recortes silenciosos de valores. La app muestra el tamaño y bloquea envíos demasiado grandes. [Opciones y ejemplo Jira](Manual.md#elegir-qué-compartir-con-la-ia). APK y Windows permanecen en la última estable durante esta entrega solo HTML.
+
+## SQL uniforme
+
+Las herramientas de desarrollo ofrecen Ver y editar SQL desde cada fila de cualquier tipo y un selector de registros dentro del editor SQL de la base. La activación de reglas y su ejecución manual se preparan por separado, con validación y aprobación. [Guía y ejemplo](SQL-Records.md).

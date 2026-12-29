@@ -1,3 +1,13 @@
+## SQL de cada tipo y ciclo de una regla (HTML de prueba)
+
+Todos los tipos comparten acceso por registro a Ver y editar SQL cuando están activadas las herramientas de desarrollo: elementos, secciones, campos, clasificaciones, reglas, tipos de campo y tipos de registro. El editor SQL de la base también permite elegir tipo, buscar por título/código y cargar el registro guardado sin el límite de las consultas de ejemplo. No se duplica la base ni se cambia la identidad. El SQL generado es una propuesta de actualización, no una consulta que se ejecute al abrirla. Preparar o validar no escribe; aplicar requiere revisar y aprobar.
+
+Para elementos se genera UPDATE ELEMENT con sus campos editables y las reglas de actualización siguen aplicándose al validar la escritura. Para definiciones se conserva la cláusula del dialecto INSERT INTO DEFINITIONS con constructores SQL tipados; un código existente prepara un parche, no un duplicado. Los campos del sistema y las claves internas mantienen sus protecciones. Compartir el modelo de registro no convierte todos los tipos en destinos válidos de cualquier operación.
+
+La edición de lógica propuesta por IA/SQL conserva la política de revisión: las reglas nuevas o modificadas quedan desactivadas. La vista previa y el resultado lo informan. Desde el SQL de una regla se puede preparar su habilitación/desactivación como operación separada; para una regla de una sola sección se puede preparar la ejecución manual sobre esa sección. Ambas acciones cargan SQL pendiente de validación/aprobación, no aplican cambios al pulsarlas. Habilitar no ejecuta la regla sobre datos existentes; ejecutarla manualmente no habilita sus eventos automáticos. Las entradas requeridas se validan y no se inventan.
+
+El analizador de reglas ya acepta títulos de sección y etiquetas de campo si son inequívocos; el SQL generado utiliza claves internas. ON EVENTS/FOR TEMPLATES definen cuándo y dónde se ejecuta una regla habilitada. SET de una URL no cambia el título si no hay otra acción que lo asigne. La regla de URL con parámetro se prueba con nombres visibles, número, cero y vacío, usando un dominio ficticio.
+
 ## Contexto de IA por alcance (HTML de prueba)
 
 El contexto permite elegir una sección completa con todos sus elementos y reglas, registros elegidos de varias secciones, toda la base, solo estructura/reglas o conversación sin registros ni definiciones adicionales. Las opciones explicitan el alcance antes de autorizar el envío. Elegir una sección incluye sus archivados, estructura, reglas globales aplicables y dependencias; no agrega elementos de otras secciones. Las dependencias pueden necesitar estructura de otra sección, identificada en la vista previa.

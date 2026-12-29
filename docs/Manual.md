@@ -192,6 +192,22 @@ Los textos usan comillas simples, los campos comillas dobles y las instrucciones
 
 El manual integrado incluye un simulador con datos ficticios para experimentar sin modificar tus registros. También podés consultar los [ejemplos SQL](../examples/workspace-local.sql), el [contrato del motor](Engine-Contract.md) y la [guía para IA](AI-Guide.md). El código propio lleva comentarios KWComment para recorrer sus módulos, funciones y estilos.
 
+### SQL de un registro guardado
+
+Activá Desarrollo: SQL interno en Configuración → Modo desarrollador. Cada fila ofrece Ver y editar SQL para todos los tipos de registro. También podés abrir Configuración → Editor SQL y desplegar Tipos, secciones y registros para SQL: elegí un tipo, buscá por título o código y cargá el registro. No es necesario que sea una regla ni enviar una consulta a IA.
+
+El código preparado edita los valores del registro guardado; los cambios que todavía tengas en un formulario visual no se incorporan automáticamente. Los elementos usan UPDATE ELEMENT. Las definiciones usan los constructores SQL de INSERT INTO DEFINITIONS; con el código existente preparan una actualización conservando el registro. No hay que abrir ni editar el archivo JSON de backup. Los campos de identidad siguen protegidos.
+
+Elegí Consultar o validar SQL, revisá el resumen, marcá la autorización y pulsá Aplicar cambios. Abrir, editar o validar no escribe en la base. Un UPDATE de un elemento sigue sujeto a sus reglas automáticas; la vista previa permite revisar sus efectos. Las consultas de ejemplo usan LIMIT 100, que podés modificar: eso no limita el selector de registros ni el contexto compartido con IA.
+
+### Guardar, habilitar y ejecutar una regla
+
+Son acciones diferentes. Guardar la definición establece su lógica; habilitar permite sus eventos futuros; la ejecución manual prepara cambios sobre los elementos existentes. La IA no ejecuta una regla por el solo hecho de proponerla o guardarla.
+
+Una lógica nueva o modificada mediante propuesta IA/SQL queda desactivada para revisarla. El resumen y el resultado de guardado muestran esa condición. Desde Ver y editar SQL de una regla se puede preparar su habilitación o desactivación. Si tiene una única sección, también ofrece Preparar ejecución manual sobre su sección. Cada botón carga una propuesta SQL: todavía hay que validar, revisar y aprobar. Si la regla exige datos de entrada, completalos en la propuesta antes de validar. Para alcances múltiples, elegí explícitamente una sección mediante las acciones de ejecución manual existentes.
+
+Los nombres visibles en el SQL de reglas se aceptan si son únicos. Una acción SET de URL no renombra el título: necesita su propia acción. Para ver el efecto sin guardar datos, el editor visual ofrece Simular regla con un registro ficticio. [Ejemplo y semántica del editor](SQL-Records.md).
+
 ## Ayuda y próximos pasos
 
 Si falla una sincronización, conservá las dos copias y leé el resultado y la referencia disponibles. HTTP 400 no significa siempre formato incorrecto: puede indicar un permiso ausente. Una fecha anterior es la última confirmación de ese destino, no una prueba de que se haya borrado la base local.

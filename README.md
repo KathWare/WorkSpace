@@ -1,5 +1,7 @@
 # KathWare WorkSpace
 
+Con las herramientas de desarrollo activas, cada tipo de registro permite Ver y editar SQL. La misma revisión y aprobación protege los cambios. Guardar, habilitar y ejecutar una regla son acciones diferenciadas y visibles. [Guía del SQL de registros](docs/SQL-Records.md).
+
 El [HTML de prueba actual](WorkSpace.html) permite compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. Se entrega también descargable en la conversación. Las descargas nativas de Releases conservan la estable publicada. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
 
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
