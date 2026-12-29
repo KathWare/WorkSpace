@@ -27,12 +27,21 @@ Las diecisiete suites de npm test terminaron con código 0. Gradle assembleRelea
 
 Android conserva com.kathware.workspace.clean y el certificado SHA-256 5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a. versionCode 34 y versionName 1.4.0-rc.8-rev34. La APK se instala sobre la anterior sin cambiar la identidad ni desinstalar.
 
-## Windows
+## Entrega Windows verificada
 
-Tauri 1.4.34 conserva com.kathware.workspace.windows, https://tauri.localhost y upgradeCode C2434529-94D6-4BD5-A728-D923F3387794. El workflow verifica las diecisiete suites, el motor y los hashes del APK antes de publicar WorkSpace.exe y WorkSpace.msi en la candidata WorkSpace. Los resultados reales del runner y los manifiestos se agregan después de verificar la publicación; esta preparación no constituye por sí sola una compilación Windows terminada.
+Tauri 1.4.34 conserva com.kathware.workspace.windows, https://tauri.localhost y upgradeCode C2434529-94D6-4BD5-A728-D923F3387794.
+
+La [ejecución 52424536990](https://github.com/KathWare/WorkSpace/actions/runs/52424536990) terminó correctamente sobre 7bfced0b0f01426805f4b1ca9784648e734da1fb. Pasaron las diecisiete suites en Windows, la compilación Tauri y las verificaciones HTML/APK. La candidata [WorkSpace](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev34) publica diez archivos.
+
+| Instalador | SHA-256 | Authenticode |
+| --- | --- | --- |
+| WorkSpace.exe | 16f35efd72d9d547736fe98e913652de27c76e7903daa9dea0a246f1b478198c | NotSigned |
+| WorkSpace.msi | f99825bfdb0d23a3cf09f089fd006baf14a9743347ff4396a40ed7694a7f5b4b | NotSigned |
+
+Los diez archivos se descargaron y comprobaron por tamaño, digest de GitHub y SHA256SUMS.txt. El HTML, la APK, el manifiesto general y la guía iOS coinciden byte por byte con main. Cargo.lock coincide con el usado en la compilación. Los manifiestos Windows y de origen se copian a releases/ conservando los bytes del runner. No había certificado Windows configurado: los instaladores están NotSigned y Windows puede mostrar editor desconocido o SmartScreen.
 
 ## Límites
 
 No se afirma haber reproducido ni resuelto el rechazo en la cuenta real de Katherine. Falta el mensaje exacto y el entorno donde ocurre. Los servicios simulados comprueban el comportamiento del código; quedan pendientes conexión y permisos reales, actualización física, lectura de estados con NVDA/Ferda y uso de varios dispositivos. Los conflictos incompatibles y el primer vínculo de copias distintas sin base común pueden requerir revisión. Windows avisa mientras la app esté abierta y el estado de firma debe leerse en el manifiesto real de la entrega.
 
-iOS sigue documentado en iOS.md, sin proyecto nativo, IPA ni prueba VoiceOver. El registro compartido de Ariadna se actualiza aparte después de completar la publicación; su contenido privado no se incorpora al repositorio.
+iOS sigue documentado en iOS.md, sin proyecto nativo, IPA ni prueba VoiceOver. El aviso se agregó al registro compartido existente de Ariadna después de verificar la publicación, conservando su identidad y todo su contenido previo. El tamaño y SHA-256 de la actualización se comprobaron en Drive. No se editó ni se generó otro JSON privado de tareas; su contenido no se incorpora al repositorio.

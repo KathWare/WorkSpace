@@ -12,6 +12,8 @@
 - Nueva suite de regresión y batería de diecisiete suites. [Uso y referencias de otras apps](docs/Dropbox-rev34.md) · [Pruebas y entrega](docs/Testing-rev34.md). La conexión real reportada por Katherine no se declara validada por simulaciones.
 
 
+Verificación de la entrega 34: [ejecución Windows 52424536990](https://github.com/KathWare/WorkSpace/actions/runs/52424536990) exitosa sobre 7bfced0b0f01426805f4b1ca9784648e734da1fb; diecisiete suites en Windows y diez archivos publicados y descargados con hashes correctos. EXE/MSI NotSigned. El aviso de continuidad quedó en el registro compartido existente de Ariadna, preservando su contenido e identidad.
+
 ## 1.4.0 RC 8 · revisión 33
 
 28/12/2026. Candidata en pruebas. Sustituye la 32 con un único botón Sincronizar y preferencias Local (JSON), Dropbox o Ambos dentro de Configuración. No se borran datos ni se migra su identidad.

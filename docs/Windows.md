@@ -1,6 +1,17 @@
 # Windows: instalación y compilación
 
-La revisión 34 prepara WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Reúne las conexiones en Configuración, recuerda Dropbox y combina cambios compatibles. Conserva identidad, perfil y nombres de descarga. [Uso](Dropbox-rev34.md) · [Pruebas y compilación 34](Testing-rev34.md).
+La revisión 34 publica WorkSpace.exe y WorkSpace.msi con el mismo HTML que Android y navegador. Reúne las conexiones en Configuración, recuerda Dropbox y combina cambios compatibles. Conserva identidad, perfil y nombres de descarga. [Uso](Dropbox-rev34.md) · [Pruebas y compilación 34](Testing-rev34.md).
+
+## Entrega Windows 34 verificada
+
+La [ejecución 52424536990](https://github.com/KathWare/WorkSpace/actions/runs/52424536990) terminó correctamente sobre 7bfced0b0f01426805f4b1ca9784648e734da1fb. Pasaron las diecisiete suites en Windows, la compilación Tauri y las verificaciones HTML/APK. La candidata [WorkSpace](https://github.com/KathWare/WorkSpace/releases/tag/v1.4.0-rc.8-rev34) publica diez archivos.
+
+| Instalador | SHA-256 | Authenticode |
+| --- | --- | --- |
+| WorkSpace.exe | 16f35efd72d9d547736fe98e913652de27c76e7903daa9dea0a246f1b478198c | NotSigned |
+| WorkSpace.msi | f99825bfdb0d23a3cf09f089fd006baf14a9743347ff4396a40ed7694a7f5b4b | NotSigned |
+
+Los diez archivos se descargaron y comprobaron por tamaño, digest de GitHub y SHA256SUMS.txt. El HTML, la APK, el manifiesto general y la guía iOS coinciden byte por byte con main. Cargo.lock coincide con el usado en la compilación. Los manifiestos Windows y de origen se copian a releases/ conservando los bytes del runner. No había certificado Windows configurado: los instaladores están NotSigned y Windows puede mostrar editor desconocido o SmartScreen.
 
 ## Historial de la revisión 33
 
