@@ -23,3 +23,7 @@ La firma Windows usa los secretos opcionales WORKSPACE_WINDOWS_PFX_BASE64 y WORK
 Los manifiestos [Windows](../releases/windows-manifest.json) y [origen](../releases/windows-source.json), el commit, Cargo.lock y SHA256SUMS forman parte de la evidencia. La entrega exige un HTML idéntico al del APK. [Pruebas de la estable](Testing-1.5.0.md).
 
 La compilación automatizada no sustituye las pruebas físicas de actualización, NVDA, notificaciones y conexiones. El historial de entregas se conserva en [version.md](../version.md).
+
+## Evidencia de la entrega vigente
+
+La [ejecución 52442490104](https://github.com/KathWare/WorkSpace/actions/runs/52442490104) terminó correctamente y publicó [v1.5.0](https://github.com/KathWare/WorkSpace/releases/tag/v1.5.0) como estable y latest, con los cuatro formatos. Se descargaron y verificaron los diez archivos de la release; EXE y MSI informan NotSigned. Las sumas, tamaños, commit y diecinueve suites satisfactorias en el runner están en [Pruebas de la estable](Testing-1.5.0.md). Las entregas posteriores solo HTML para el trabajo conservan estos instaladores hasta una nueva compilación expresamente solicitada.

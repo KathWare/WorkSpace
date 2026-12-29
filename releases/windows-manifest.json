@@ -1,22 +1,23 @@
 {
-  "engineVersion": "1.4.0-rc.8-rev35",
-  "signingExpected": false,
-  "commit": "d04d36f778918d950f69124a203f3d5c12f1ca2e",
+  "status": "stable",
   "installers": [
     {
-      "sourceName": "WorkSpace_1.4.35_x64_es-ES.msi",
-      "signatureStatus": "NotSigned",
       "name": "WorkSpace.msi",
-      "sha256": "0be8cb5a9441602acfaae4c3c371ef8316f7e8516b63d50eb94e9d601ea9905e"
+      "signatureStatus": "NotSigned",
+      "sourceName": "WorkSpace_1.5.0_x64_es-ES.msi",
+      "sha256": "8f6e67f07135920efc968512b0704b1b3b6bbc6cc50056d15b9dc0c4a5242333"
     },
     {
-      "sourceName": "WorkSpace_1.4.35_x64-setup.exe",
-      "signatureStatus": "NotSigned",
       "name": "WorkSpace.exe",
-      "sha256": "150461c49cab3de06e00f5d2770f2eede9d066f1a31634453e0e2a4d3559725c"
+      "signatureStatus": "NotSigned",
+      "sourceName": "WorkSpace_1.5.0_x64-setup.exe",
+      "sha256": "0324b63e154216a1317736559485877d153f0d01de25dd2b0edc4d9c1280938a"
     }
   ],
-  "webSha256": "b972a22beaaf3368f7b31be7f16aeb7b436ed91fb590aa6d9f6c1e70bdae55e4",
-  "windowsVersion": "1.4.35",
-  "revision": 35
+  "commit": "572ac69c6a73a95253094f592d6a5f0a9ed2f3bf",
+  "engineVersion": "1.5.0",
+  "webSha256": "9802668e0517e5755a3ff9a40b0bfe06c1c9920ea758177eb9052f063aaf35c4",
+  "windowsVersion": "1.5.0",
+  "revision": 36,
+  "signingExpected": false
 }

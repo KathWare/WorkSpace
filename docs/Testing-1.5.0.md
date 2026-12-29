@@ -29,7 +29,16 @@ Android: com.kathware.workspace.clean, versionName 1.5.0, versionCode 36 y certi
 
 ## Publicación Windows
 
-El workflow ejecuta la batería, prepara Tauri, verifica el motor y APK y publica los nombres fijos WorkSpace.exe, WorkSpace.msi, WorkSpace.apk y WorkSpace.html. El canal stable determina prerelease false y latest. La evidencia del runner, hashes y manifiestos se registra después de la publicación; esta preparación por sí sola no equivale a una compilación Windows terminada.
+La [ejecución Windows 52442490104](https://github.com/KathWare/WorkSpace/actions/runs/52442490104), job 162228714942, terminó correctamente sobre el commit 572ac69c6a73a95253094f592d6a5f0a9ed2f3bf. Las diecinueve suites también pasaron en Windows y Tauri generó EXE/MSI. La [release v1.5.0](https://github.com/KathWare/WorkSpace/releases/tag/v1.5.0) tiene nombre WorkSpace, draft false y prerelease false; releases/latest devuelve esta misma versión.
+
+Se descargaron sus diez archivos y se contrastaron tamaños, SHA-256 y sumas publicadas: HTML, APK, EXE, MSI, manifest.json, windows-manifest.json, windows-source.json, SHA256SUMS.txt, Cargo.lock e iOS.md. HTML/APK coinciden con los archivos del código publicado; el HTML preparado para ambos contenedores es idéntico. Cargo.lock coincide con el usado por el runner. Los manifiestos Windows incorporados al repo son los producidos por esa ejecución.
+
+| Instalador | SHA-256 | Bytes | Authenticode |
+| --- | --- | --- | --- |
+| WorkSpace.exe | 0324b63e154216a1317736559485877d153f0d01de25dd2b0edc4d9c1280938a | 2459488 | NotSigned |
+| WorkSpace.msi | 8f6e67f07135920efc968512b0704b1b3b6bbc6cc50056d15b9dc0c4a5242333 | 3624960 | NotSigned |
+
+signingExpected es false: no hay certificado Authenticode configurado. No se afirma una firma de editor de confianza. Los nombres de descarga siguen siendo WorkSpace.exe y WorkSpace.msi.
 
 ## Compatibilidad de claves y datos
 
@@ -43,4 +52,4 @@ Katherine confirmó el funcionamiento de Dropbox en Android antes de solicitar e
 
 Windows puede distribuirse sin certificado Authenticode, y su estado real debe consultarse en el manifiesto de la entrega. Los avisos Windows y el automático requieren la app abierta. Borradores independientes, adjuntos y credenciales no forman parte del backup de registros. OneDrive, Google Drive y el contenedor iOS siguen pendientes.
 
-Katherine descargará los archivos desde GitHub y los reemplazará en Dropbox. La documentación de continuidad y el borrador del post quedan en el registro compartido existente de Drive, con los enlaces aportados por Ariadna. No se publica el post ni se reemplazan archivos en Dropbox durante esta tarea.
+Katherine descargará los archivos desde GitHub y los reemplazará en Dropbox. La documentación de continuidad y el borrador del post se agregaron al registro compartido existente de Drive, con los enlaces aportados por Ariadna. La lectura posterior confirmó el contenido anterior preservado incluso tras nuevas anotaciones de Ariadna. No se publica el post ni se reemplazan archivos en Dropbox durante esta tarea.

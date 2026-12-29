@@ -45,3 +45,9 @@ El objetivo es extender el alcance de la desarrolladora sin abandonar sus lengua
 Antes de solicitar aprobación final: revisar el código, comentarios y documentación; ejecutar las pruebas adecuadas con datos ficticios; documentar resultados y diferencias de plataforma; entregar fuentes versionadas y señalar qué requiere pruebas humanas. Una entrega no es estable ni se publica sin el criterio y la aprobación de Katherine según el proceso de cada proyecto.
 
 **Idea central:** delegar la implementación no debe convertirse en delegar el conocimiento. Automatizar el trabajo manual no es automatizar la capacidad de decidir.
+
+## Modalidad de entrega para el trabajo
+
+La indicación «modo trabajo» activa la entrega de un único WorkSpace.html, publicado en main de GitHub y como archivo descargable en la conversación. Un enlace raw solo no satisface la entrega. Los cambios se documentan y se evita disparar compilaciones nativas mediante el commit correspondiente con [skip ci]. APK, EXE y MSI conservan su última entrega publicada hasta un pedido que los incluya expresamente. No se cambia automáticamente el perfil Básico/Enterprise, la configuración de sincronización ni las conexiones de la persona.
+
+Un backup autorizado únicamente para revisión se trata como fuente temporal: extraer los pedidos y resultados necesarios, registrar hallazgos y casos sintéticos, verificar ese registro y eliminar después el archivo según lo solicitado. No restaurar ni modificar sus registros reales ni publicar su contenido. Revisar ejemplos para entrenamiento no equivale a entrenar un modelo ni a aprobar respuestas históricas fallidas. Los ejemplos positivos requieren evidencia del SQL revisado y aplicado. [Revisión de solicitudes](AI-Review-2026-12-29.md).

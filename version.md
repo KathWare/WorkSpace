@@ -1,5 +1,9 @@
 # Historial de Workspace
 
+## 29/12/2026 · revisión documental y modo trabajo
+
+Se registra «modo trabajo» como entrega solo HTML en main y descargable en la conversación, sin compilar ni reemplazar APK, EXE o MSI y sin cambiar automáticamente las preferencias de la app. Se revisaron solicitudes de IA prestadas temporalmente: el repo conserva únicamente [tres casos generalizados](docs/AI-Review-2026-12-29.md), sin el backup ni los registros laborales. Esta revisión no modifica el motor ni incrementa su versión: el HTML vigente continúa en 1.5.0, build 36. Las correcciones de los casos identificados quedan pendientes de implementación y prueba; una anotación histórica de aplicación no se trata como prueba de éxito.
+
 ## 1.5.0 · primera estable
 
 29/12/2026. Katherine confirmó que Dropbox funcionó en Android y pidió la primera estable, después de la candidata 1.4.0-rc.8-rev35. Se usa 1.5.0 para que Windows actualice desde 1.4.35 sin retroceder su versión. Build interno y versionCode Android 36; misma identidad, certificado, origen y upgradeCode. Se conserva main y las releases históricas.
@@ -12,6 +16,8 @@
 - Nueva suite de regresión stable.cjs; diecinueve suites locales satisfactorias y APK verificada. Mapa actualizado con 17 módulos y 1.006 funciones/manejadores; 1.523 comentarios KWComment en el HTML.
 - El workflow publica según status del manifiesto: stable usa prerelease false y latest. HTML, APK, EXE y MSI conservan nombres de descarga fijos. [Pruebas y evidencias](docs/Testing-1.5.0.md).
 - La entrega se publica en GitHub. Katherine reemplazará manualmente los cuatro archivos de Dropbox antes de difundir el post. El borrador y la continuidad se documentan en el registro compartido existente de Drive; no se publica el post durante este trabajo.
+
+Verificación de la estable: [ejecución Windows 52442490104](https://github.com/KathWare/WorkSpace/actions/runs/52442490104) exitosa sobre 572ac69c6a73a95253094f592d6a5f0a9ed2f3bf; diecinueve suites también en Windows y diez archivos descargados y contrastados con sus hashes. Release v1.5.0 publicada como estable y latest, EXE/MSI NotSigned. Manifiestos reales del runner incorporados y documentación/borrador confirmados en el registro compartido de Drive.
 
 ## 1.4.0 RC 8 · revisión 35
 
