@@ -1,4 +1,4 @@
-// Se inyecta en la ventana local de Tauri; no altera WorkSpace.html.
+// KWComment Se inyecta en la ventana local de Tauri; no altera WorkSpace.html.
 (() => {
   if (window.top !== window) return;
   const publicKey = "__WORKSPACE_DROPBOX_APP_KEY__";
@@ -52,7 +52,8 @@
   };
   window.wsDesktop = Object.freeze({
     platform: 'windows', notifications,
-    saveDocument: ({content, name, mime}) => invoke('ws_save_document', {content, name, mime}),
+    // KWComment El selector nativo escribe texto UTF-8 o bytes PDF codificados en base64.
+    saveDocument: ({content, name, mime, encoding}) => invoke('ws_save_document', {content, name, mime, encoding:encoding||'utf8'}),
     openExternal,
   });
   document.addEventListener('click', event => {

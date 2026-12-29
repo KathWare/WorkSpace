@@ -1,3 +1,11 @@
+# Entrega conjunta Android y Windows
+
+La candidata 1.6.0-beta.1, build 40, usa Windows 1.6.40 y APK versionCode 40, conservando identidades y certificado persistente. El workflow windows-release.yml verifica disponibilidad de la firma, compila Android con Gradle, valida el APK y su HTML mediante scripts/manifest-android.py y entrega esos archivos al trabajo Windows. Tauri genera EXE/MSI con el mismo HTML. Solo tras comprobar los cuatro formatos se publica la release WorkSpace, con nombres de archivo fijos y status testing como prerelease.
+
+El manifiesto del origen conserva los datos reales de paquetes anteriores durante la compilación; el artefacto Android aporta los hashes nuevos y Windows los verifica antes de publicar. Después se descargan los artefactos, se comprueban sumas y se incorporan APK/manifiestos/pruebas reales a main mediante un commit sin otra compilación. El estado Authenticode se informa según el runner. No se sube material de firma.
+
+El instalador no equivale a una prueba física de lector de pantalla o notificaciones. El contrato de SQL y los formatos tienen pruebas automatizadas independientes; la candidata no se declara estable por pasar esas pruebas.
+
 # Proceso de publicación
 
 ## Estable 1.5.0

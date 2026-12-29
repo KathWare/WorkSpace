@@ -31,6 +31,9 @@ async function load(indexedDB=new IDBFactory()){
     assert.ok(JSON.parse(save.args.content).records.some(r=>r.id==='desktop-one'));assert.deepEqual(app.net.requests,[]);
     app.net.cancel=true;await w.document.getElementById('wsSaveLocalBackup').onclick();assert.match(w.document.getElementById('wsLocalBackupInfo').textContent,/cancelado/);
     await w.wsSaveText('{"example":true}\n','workspace-aprendizaje.jsonl','application/x-ndjson');assert.equal(app.net.invocations.at(-1).args.mime,'application/x-ndjson');
+    // KWComment El puente transmite bytes PDF en base64 y conserva la cancelación del selector Windows.
+    app.net.cancel=false;const pdfBytes=Uint8Array.from([37,80,68,70,45,49,46,55]);await w.wsDocuments.saveBytes(pdfBytes,'sintetico.pdf');
+    const pdfSave=app.net.invocations.at(-1);assert.equal(pdfSave.args.encoding,'base64');assert.equal(pdfSave.args.mime,'application/pdf');assert.deepEqual(Buffer.from(pdfSave.args.content,'base64'),Buffer.from(pdfBytes));
     const connect=[...w.document.querySelectorAll('#wsDropboxSettings button')].find(b=>b.textContent==='Conectar cuenta de Dropbox');await connect.onclick();
     const oauth=app.net.invocations.find(c=>c.name==='ws_open_external');assert.ok(oauth);assert.ok(oauth.args.url.startsWith('https://www.dropbox.com/oauth2/authorize?'));assert.equal(w.location.origin,'https://tauri.localhost');
     await assert.rejects(w.wsDesktop.openExternal({url:'file:///C:/private.txt'}),/HTTP/);

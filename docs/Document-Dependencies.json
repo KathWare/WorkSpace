@@ -1,0 +1,27 @@
+{
+  "pdfjs": "6.5.438",
+  "jspdf": "4.2.1",
+  "font": "DejaVu Sans",
+  "embedded": [
+    {
+      "id": "wsPdfJsBundle",
+      "bytes": 474284,
+      "sha256": "3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440"
+    },
+    {
+      "id": "wsPdfWorkerBundle",
+      "bytes": 1271915,
+      "sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa"
+    },
+    {
+      "id": "wsJsPdfBundle",
+      "bytes": 420165,
+      "sha256": "e6551fcdc32f09d6853b2c5126d18d01d9447e0da618a41a11ebeee0f6c20d54"
+    },
+    {
+      "id": "wsPdfFont",
+      "bytes": 759720,
+      "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+    }
+  ]
+}

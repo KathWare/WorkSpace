@@ -1,10 +1,10 @@
 # Integración de WorkSpace con iOS
 
-29/12/2026. Documento de integración vigente para el motor estable 1.5.0. La entrega compilada de esta versión corresponde a Android y Windows. iOS está documentado como siguiente plataforma; no existe todavía un proyecto iOS, una IPA ni una prueba de VoiceOver de WorkSpace. No se contrata una membresía de Apple por esta tarea.
+29/12/2026. Documento de integración actualizado para el motor 1.6.0-beta.1. La entrega compilada de esta versión corresponde a Android y Windows. iOS está documentado como siguiente plataforma; no existe todavía un proyecto iOS, una IPA ni una prueba de VoiceOver de WorkSpace. No se contrata una membresía de Apple por esta tarea.
 
 ## Motor compartido y alcance
 
-Se conserva WorkSpace.html como motor único: persona final con editor visual, desarrollo e IA con SQL interno y JSON como persistencia/intercambio. Los perfiles Básico/Enterprise, las definiciones, los KathWare ID, las reglas y la validación no necesitan otra implementación para iOS. El contenedor debe copiar el HTML sin modificar sus bytes, igual que Android y Windows. El código propio del puente y sus comentarios usarán KWComment.
+Se conserva WorkSpace.html como motor único: persona final con editor visual, desarrollo e IA con SQL interno y IndexedDB como base activa y JSON/paquetes propios como intercambio. Los modos Básico/Desarrollador, las definiciones, los KathWare ID, las reglas y la validación no necesitan otra implementación para iOS. El contenedor debe copiar el HTML sin modificar sus bytes, igual que Android y Windows. El código propio del puente y sus comentarios usarán KWComment.
 
 La integración prevista utiliza Capacitor, que ya usa Android, y WKWebView en iOS. El proyecto actual fija Capacitor core/android 8.7.1 y Local Notifications 8.3.2; al crear la plataforma se debe fijar una versión compatible de @capacitor/ios, conservar el lockfile y verificar sus requisitos. La documentación de Capacitor v8 consultada indica iOS 15 o posterior y Xcode 26 o posterior. La versión mínima final se confirmará al configurar el proyecto y sus plugins; no se afirma compatibilidad física con todas esas versiones.
 
@@ -31,9 +31,9 @@ El HTML ya utiliza estas operaciones de WorkspaceSecureStore; la implementación
 | load | slot; respuesta con value cuando existe. | Recupera el valor del slot autorizado o informa ausencia/error. |
 | remove | slot; confirmación. | Elimina solo el dato de ese slot. |
 | openExternal | url; confirmación o error. | Abre el flujo externo admitido de autorización, respetando las restricciones de destino del puente. |
-| saveDocument | content, name, mime; respuesta cancelled. | Admite JSON/JSONL y límites de tamaño equivalentes; nunca informa éxito por solo abrir el selector. La fecha avanza después de la confirmación de escritura. |
+| saveDocument | content, name, mime; respuesta cancelled. | Admite JSON/JSONL, Markdown, PDF y paquetes propios. Debe aceptar encoding utf8 o base64 y escribir los bytes decodificados, con límites equivalentes; nunca informa éxito por solo abrir el selector. La fecha avanza después de la confirmación de escritura. |
 
-Los slots deben validarse como en las plataformas existentes. El backup no exporta claves, tokens, material de firma ni autorizaciones locales de archivos. No se cambia la identidad de registros al mover un backup entre plataformas.
+Los slots deben validarse como en las plataformas existentes, incluido backup para la clave de recuperación opcional. PDF.js, jsPDF y la fuente se incluyen en el mismo HTML; hay que probar módulos/worker Blob y Web Crypto/CompressionStream en WKWebView y Safari. La clave de apertura de un paquete ajeno no debe reemplazar la clave del backup activo. Los colores o gráficos del PDF no se convierten en registros por extraer su texto. El backup no exporta claves, tokens, material de firma ni autorizaciones locales de archivos. No se cambia la identidad de registros al mover un backup entre plataformas.
 
 ## Etapas de integración
 

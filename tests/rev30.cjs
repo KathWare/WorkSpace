@@ -23,7 +23,7 @@ class FileHandle {
   }
 }
 globalThis.structuredClone=function(value,...args){
-  if(value?.key==='backupFileHandle'&&value.value instanceof FileHandle)return {...clone({...value,value:null},...args),value:new FileHandle(value.value.id)};
+  if(['backupFileHandle','workspacePackageFileHandle'].includes(value?.key)&&value.value instanceof FileHandle)return {...clone({...value,value:null},...args),value:new FileHandle(value.value.id)};
   return clone(value,...args);
 };
 async function load({indexedDB=new IDBFactory(),storage={},picker=true}={}){
@@ -102,6 +102,14 @@ const put=async(app,key,value)=>{app.w.fixturePref={key,value};await app.w.eval(
     assert.equal(app.w.wsLocalBackup.fileName,first.name);assert.equal(saved(app).at,oldDate);assert.match(button(app,'wsLocalBackupLastSaved').textContent,/23\/12\/2026/);
     await save(app);assert.equal(app.net.picks.length,0);assert.equal(saved(app).name,first.name);
     console.log('PASS backup local: recupera archivo recordado y fecha de las versiones anteriores');
+
+    // KWComment Cada formato recuerda su propio archivo; alternar y reabrir no sobrescribe el JSON ni pierde fecha o ubicación.
+    const originalJson=files.get(first.id).content,packageHandle=new FileHandle('path-package',{name:'Mi base.kwbackup'});
+    await app.w.wsPackages.configure({format:'workspace',encrypted:false,rememberKey:false});assert.equal(app.w.wsLocalBackup.fileName,null);app.net.next=packageHandle;
+    assert.equal(await save(app),true);assert.match(files.get(packageHandle.id).content,/^KWSPACE\/1\|backup\|/);assert.equal(files.get(first.id).content,originalJson);
+    const packageDate=saved(app);indexedDB=app.indexedDB;app.close();app=await load({indexedDB});assert.equal(app.w.wsLocalBackup.fileName,packageHandle.name);assert.deepEqual(saved(app),packageDate);assert.equal(app.net.picks.length,0);
+    await save(app);assert.equal(app.net.picks.length,0);await app.w.wsPackages.configure({format:'json',encrypted:false,rememberKey:false});assert.equal(app.w.wsLocalBackup.fileName,first.name);assert.equal(files.get(first.id).content,originalJson);
+    console.log('PASS backup local: .kwbackup y JSON conservan archivos y ubicaciones separados; destino y fecha persisten al reabrir');
 
     app.close();app=await load({picker:false});assert.equal(await save(app),true);assert.equal(app.net.downloads.length,1);assert.equal(app.w.wsLocalBackup.lastSaved,null);
     assert.equal(app.w.localStorage.getItem('mis-tareas-last-backup-at'),null);assert.ok((await pref(app,'workspaceLocalBackupState')).lastDownloadAt);

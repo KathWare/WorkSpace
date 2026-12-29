@@ -1,5 +1,17 @@
 # Historial de Workspace
 
+## 1.6.0-beta.1 · documentos y paquetes, build 40
+
+29/12/2026. Retoma el pedido autorizado de PDF/Markdown, formato portable, evaluación de MyTherapy y compilaciones después de la corrección urgente 1.5.1-work.3 (4e149d19266c8a495c807f52b4e344a11b14fc76). Los modos Básico/Desarrollador y el SQL común se conservan; Enterprise sigue postergado. La candidata usa Android versionCode 40 y Windows 1.6.40, con las mismas identidades y firma persistente.
+
+- Lectura local de la capa textual de PDF a otro borrador Markdown, conservando el anterior; exportación de texto, títulos, listas y tablas a PDF con fuente Unicode incluida. Límites de páginas/tamaño, mensajes de contraseña/OCR e información explícita sobre gráficos e iconos. Bibliotecas fijadas incluidas en el HTML, licencias y verificación reproducible.
+- Paquetes .kwbackup/.kwrules versionados, gzip y cifrado opcional con Web Crypto y clave de recuperación aleatoria. La identificación pública no es una clave secreta. Claves/prefs fuera del backup; clave de apertura separada de la del backup activo; generar una clave no la aplica hasta guardar.
+- JSON anterior compatible. Destinos locales recordados por formato, fechas confirmadas y cancelación conservados. Dropbox mantiene archivos/revisiones separados, combinación y conflictos; cambiar formato no borra la copia anterior.
+- Android/Windows guardan bytes PDF exactos y paquetes con selectores nativos. El flujo conjunto valida certificado APK y HTML antes de compilar/publicar los dos instaladores de nombre fijo. iOS documentado con nuevos contratos; no hay IPA ni prueba VoiceOver.
+- La revisión de diez informes MyTherapy y una inspección visual de nueve páginas identifican grilla de eventos, series, cuestionarios, inventario, actividad y brechas del planificador/informes. Modelo SQL de seis secciones y nueve registros ficticios, sin datos personales en el repo; no se declara implementada una modalidad clínica.
+- Refuerza SQL: los constructores constantes admiten propiedades de datos llamadas field; la instantánea persistida de transacción se distingue de preferencias de interfaz sin guardar y se rechazan cambios estructurales de otra ventana. La auditoría excluye dependencias incluidas conservando líneas.
+- Veinticuatro suites locales satisfactorias, incluida conversión PDF real, guardado binario, portabilidad de clave, Dropbox por formato, reapertura y evaluación SQL del modelo ficticio. [Pruebas](docs/Testing-1.6.0-beta.1.md).
+
 ## 1.5.1-work.3 · motor SQL y corrección urgente, build 39
 
 29/12/2026. Corrige la candidata 1.5.1-work.2 (59c865a746ec6a02a5fb479385b09a523ad1415c) conservando el historial. Se adelanta esta entrega HTML para atender la prioridad de Katherine; el pedido de PDF/Markdown, paquetes propios y compilaciones se retoma después. Los paquetes nativos publicados continúan en 1.5.0, build 36.

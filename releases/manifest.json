@@ -1,12 +1,12 @@
 {
-  "revision": 39,
-  "version": "1.5.1-work.3",
+  "revision": 40,
+  "version": "1.6.0-beta.1",
   "status": "testing",
   "web": {
     "path": "WorkSpace.html",
-    "sha256": "3d5ef7c09435de709581b611f73ef5e2645dabf42df6e5f51f1c2b2ccb397567",
-    "version": "1.5.1-work.3",
-    "revision": 39
+    "sha256": "58753a7b5de8a188f5edb0b9e10a75504586bf9750fb4160010b8bcb8d35f671",
+    "version": "1.6.0-beta.1",
+    "revision": 40
   },
   "android": {
     "path": "releases/WorkSpace.apk",
@@ -18,16 +18,17 @@
     "engineVersion": "1.5.0",
     "webSha256": "9802668e0517e5755a3ff9a40b0bfe06c1c9920ea758177eb9052f063aaf35c4"
   },
-  "validation": "docs/Testing-work39.md",
+  "validation": "docs/Testing-1.6.0-beta.1.md",
   "releaseProcess": "docs/Release-Process.md",
-  "previousRevision": 38,
-  "previousCommit": "59c865a746ec6a02a5fb479385b09a523ad1415c",
-  "nativeBuild": false,
-  "scope": "web-only",
+  "previousRevision": 39,
+  "previousCommit": "4e149d19266c8a495c807f52b4e344a11b14fc76",
+  "nativeBuild": true,
+  "scope": "all-platforms",
   "windows": {
     "manifest": "releases/windows-manifest.json",
     "engineVersion": "1.5.0",
     "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.5.0"
   },
-  "previousNativeRevision": 36
+  "previousNativeRevision": 36,
+  "buildStatus": "awaiting-native-verification"
 }

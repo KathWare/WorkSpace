@@ -1,5 +1,9 @@
 # Próximas implementaciones de WorkSpace
 
+## Prioridades actuales
+
+Los modos disponibles son Básico y Desarrollador. Enterprise se posterga. PDF/Markdown y paquetes propios se incorporan con límites explícitos; la próxima batería funcional parte del [análisis de MyTherapy](MyTherapy-Engine-Review.md): recurrencias, ocurrencias únicas, movimientos y reversos, acciones de avisos, cuestionarios e informes accesibles. OneDrive y Google Drive siguen pendientes como proveedores.
+
 ## Después de la primera estable
 
 29/12/2026. Katherine confirmó la sincronización Dropbox Android y pidió la primera estable 1.5.0. La prioridad siguiente es ampliar los proveedores sin duplicar el motor ni exigir que cada persona registre una aplicación.

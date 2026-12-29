@@ -1,22 +1,49 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "WorkSpace",
-  "version": "1.5.0",
+  "version": "1.6.40",
   "identifier": "com.kathware.workspace.windows",
-  "build": { "beforeBuildCommand": "node scripts/prepare-web.mjs", "frontendDist": "../dist" },
-  "app": { "withGlobalTauri": true, "windows": [], "security": { "csp": null } },
+  "build": {
+    "beforeBuildCommand": "node scripts/prepare-web.mjs",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
   "bundle": {
     "active": true,
-    "targets": ["nsis", "msi"],
+    "targets": [
+      "nsis",
+      "msi"
+    ],
     "publisher": "KathWare",
     "shortDescription": "Tu espacio de trabajo configurable",
     "copyright": "Katherine Vargas",
-    "icon": ["icons/icon.ico"],
+    "icon": [
+      "icons/icon.ico"
+    ],
     "windows": {
       "allowDowngrades": false,
-      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
-      "nsis": { "installMode": "currentUser", "languages": ["Spanish", "English"], "displayLanguageSelector": true },
-      "wix": { "upgradeCode": "C2434529-94D6-4BD5-A728-D923F3387794", "language": "es-ES" }
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Spanish",
+          "English"
+        ],
+        "displayLanguageSelector": true
+      },
+      "wix": {
+        "upgradeCode": "C2434529-94D6-4BD5-A728-D923F3387794",
+        "language": "es-ES"
+      }
     }
   }
 }

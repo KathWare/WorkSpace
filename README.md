@@ -2,21 +2,21 @@
 
 El modo Desarrollador permite crear, consultar y editar los siete tipos con WorkSpace SQL. El editor visual y la IA usan los mismos registros, validadores y transacciones. No necesitás editar el backup JSON. [Motor SQL y ejemplos](docs/SQL-Engine.md).
 
-El [HTML de prueba actual](WorkSpace.html) permite compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. Se entrega también descargable en la conversación. Las descargas nativas de Releases conservan la estable publicada. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
+El [motor actual](WorkSpace.html) reúne los modos Básico/Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. La [candidata conjunta](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.1) se publica después de verificar Android y Windows en GitHub Actions. Se puede compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
 
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
 
-La primera versión estable es **1.5.0**. El HTML, Android y Windows comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
+La candidata actual es **1.6.0-beta.1**; la [estable anterior](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
 
 ## Descargar e instalar
 
 | Plataforma | Descarga | Cómo empezar |
 | --- | --- | --- |
-| Navegador | [WorkSpace.html](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.html) | Guardá el HTML y abrilo con Chrome o Edge. Para actualizar, reemplazalo en la misma ubicación y usá el mismo navegador y perfil. |
-| Android | [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.apk) | Instalá la APK sobre la anterior para conservar sus datos. El sistema puede pedir permiso para instalar el archivo descargado. |
-| Windows x64 | [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.msi) | Ejecutá uno de los instaladores. No necesitás herramientas de desarrollo. Conservá la instalación y su perfil para actualizar. |
+| Navegador | [WorkSpace.html](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.html) | Guardá el HTML y abrilo con Chrome o Edge. Para actualizar, reemplazalo en la misma ubicación y usá el mismo navegador y perfil. |
+| Android | [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.apk) | Instalá la APK sobre la anterior para conservar sus datos. El sistema puede pedir permiso para instalar el archivo descargado. |
+| Windows x64 | [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.msi) | Ejecutá uno de los instaladores. No necesitás herramientas de desarrollo. Conservá la instalación y su perfil para actualizar. |
 
-[Última entrega y archivos](https://github.com/KathWare/WorkSpace/releases/latest). Los instaladores Windows actuales no tienen firma Authenticode: el sistema puede mostrar editor desconocido o SmartScreen. Los datos de la app instalada y los de cada navegador pertenecen a perfiles distintos; usá Sincronizar o un backup para trasladarlos.
+[Última estable y archivos](https://github.com/KathWare/WorkSpace/releases/latest). Los instaladores Windows actuales no tienen firma Authenticode: el sistema puede mostrar editor desconocido o SmartScreen. Los datos de la app instalada y los de cada navegador pertenecen a perfiles distintos; usá Sincronizar o un backup para trasladarlos.
 
 ## Probar la aplicación por primera vez
 
@@ -66,6 +66,14 @@ Con Dropbox se recuerda la última copia común y se combinan cambios compatible
 El backup local está en **Backup JSON e intercambio**. Chrome/Edge pueden recordar el archivo elegido en el mismo origen y perfil; el navegador puede pedir renovar el permiso. Android y Windows usan un selector de documentos al guardar manualmente. En otros navegadores se prepara una descarga. La app distingue una descarga preparada de una escritura confirmada.
 
 El backup completo incluye registros, estructura, configuración portable y sesiones. Las claves, conexiones, archivos adjuntos y el editor independiente de Borradores son locales y no forman parte de ese archivo. Los borradores guardados como registros en una sección sí se incluyen.
+
+## PDF, Markdown y backups portables
+
+En **Borradores → PDF y Markdown** podés leer un PDF local y crear un borrador Markdown sin perder el anterior, o exportar el Markdown a un PDF con texto seleccionable. Las bibliotecas y la fuente están incluidas en el HTML; no se envía el documento a una IA. La lectura necesita una capa textual: gráficos, iconos y escaneos requieren tratamiento adicional. [Uso y límites](docs/PDF-Markdown.md).
+
+En **Configuración → Backup JSON e intercambio → Formato de backups y paquetes de reglas**, elegí JSON compatible o WorkSpace. El formato propio usa `.kwbackup` y `.kwrules`, con compresión y cifrado opcional mediante clave de recuperación. La identificación pública de la app no es una clave secreta. El formato y la clave recordada se guardan por dispositivo; los secretos no viajan en el backup. Se conservan el archivo JSON anterior, los destinos locales recordados y las fechas confirmadas. [Paquetes y recuperación](docs/Portable-Packages.md).
+
+El [modelo de evaluación de MyTherapy](docs/MyTherapy-Engine-Review.md) identifica funciones actuales y pendientes. Incluye un ejemplo SQL ficticio; no instala una modalidad clínica ni importa informes personales automáticamente.
 
 ## Conectar Dropbox
 

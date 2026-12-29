@@ -1,8 +1,8 @@
 # WorkSpace en Windows
 
-Descargá [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.msi). El EXE instala para la persona actual y el MSI ofrece otra forma de distribución. No necesitás instalar Rust, Visual Studio ni Node.js para usar la app.
+Descargá [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.msi). El EXE instala para la persona actual y el MSI ofrece otra forma de distribución. No necesitás instalar Rust, Visual Studio ni Node.js para usar la app.
 
-El contenedor Tauri 2 utiliza WebView2 y el mismo WorkSpace.html que Android y navegador. La versión pública y del contenedor es 1.5.0. Mantiene com.kathware.workspace.windows, el origen https://tauri.localhost y el upgradeCode C2434529-94D6-4BD5-A728-D923F3387794. No cambiar estos valores al actualizar: identifican la instalación y su perfil de datos.
+El contenedor Tauri 2 utiliza WebView2 y el mismo WorkSpace.html que Android y navegador. El motor es 1.6.0-beta.1 y el contenedor es 1.6.40, manteniendo la secuencia por build de las candidatas. Mantiene com.kathware.workspace.windows, el origen https://tauri.localhost y el upgradeCode C2434529-94D6-4BD5-A728-D923F3387794. No cambiar estos valores al actualizar: identifican la instalación y su perfil de datos.
 
 Los instaladores actuales no tienen certificado Authenticode de confianza y Windows puede mostrar editor desconocido o SmartScreen. Se publica el estado real de firma en el manifiesto de cada entrega. [Última release](https://github.com/KathWare/WorkSpace/releases/latest).
 
@@ -11,6 +11,8 @@ Los instaladores actuales no tienen certificado Authenticode de confianza y Wind
 Configuración tiene ocho apartados con encabezados y navegación. Las claves y la cuenta Dropbox se recuerdan en el perfil local sin contraseña adicional de bóveda. El backup usa el selector de documentos de Windows. La autorización Dropbox se abre en el navegador del sistema y se completa con el código y Guardar configuración.
 
 Los avisos Windows requieren mantener WorkSpace abierta. La base de la app y la del navegador están separadas; usá sincronización o backup para trasladar datos. [Manual](Manual.md) · [APIs](API-Setup.md).
+
+El puente guarda PDF mediante bytes base64 decodificados y paquetes propios como contenido UTF-8, conservando cancelación y límites. No cambia la ubicación recordada del backup cuando se exporta otro documento. [Documentos](PDF-Markdown.md) · [Paquetes](Portable-Packages.md).
 
 ## Compilar y publicar
 
@@ -24,6 +26,6 @@ Los manifiestos [Windows](../releases/windows-manifest.json) y [origen](../relea
 
 La compilación automatizada no sustituye las pruebas físicas de actualización, NVDA, notificaciones y conexiones. El historial de entregas se conserva en [version.md](../version.md).
 
-## Evidencia de la entrega vigente
+## Evidencia de las compilaciones
 
-La [ejecución 52442490104](https://github.com/KathWare/WorkSpace/actions/runs/52442490104) terminó correctamente y publicó [v1.5.0](https://github.com/KathWare/WorkSpace/releases/tag/v1.5.0) como estable y latest, con los cuatro formatos. Se descargaron y verificaron los diez archivos de la release; EXE y MSI informan NotSigned. Las sumas, tamaños, commit y diecinueve suites satisfactorias en el runner están en [Pruebas de la estable](Testing-1.5.0.md). Las entregas posteriores solo HTML para el trabajo conservan estos instaladores hasta una nueva compilación expresamente solicitada.
+La candidata requiere que finalice el flujo conjunto de GitHub Actions y se verifiquen los cuatro archivos, el certificado Android, el HTML idéntico y los manifiestos. La ejecución se registra en [Pruebas de la candidata](Testing-1.6.0-beta.1.md) una vez concluida. Los manifiestos nativos del repositorio conservan los resultados anteriores hasta incorporar los artefactos nuevos, sin inventar hashes de compilación.

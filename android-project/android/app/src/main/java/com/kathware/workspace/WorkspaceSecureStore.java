@@ -30,7 +30,7 @@ import javax.crypto.spec.GCMParameterSpec;
 public class WorkspaceSecureStore extends Plugin {
     private static final String ALIAS = "kathware.workspace.v1";
     // KWComment El intento OAuth temporal usa un slot propio y no reemplaza la conexión ya autorizada.
-    private static final Set<String> ALLOWED = new HashSet<>(Arrays.asList("gemini", "openai", "dropbox", "dropbox-oauth"));
+    private static final Set<String> ALLOWED = new HashSet<>(Arrays.asList("gemini", "openai", "dropbox", "dropbox-oauth", "backup"));
     private SharedPreferences prefs() {
         return getContext().getSharedPreferences("workspace_secure_v1", Context.MODE_PRIVATE);
     }
@@ -117,7 +117,7 @@ public class WorkspaceSecureStore extends Plugin {
         if (content == null || content.length() > 50 * 1024 * 1024 ||
             content.getBytes(StandardCharsets.UTF_8).length > 50 * 1024 * 1024 ||
             !name.matches("[A-Za-z0-9._-]{1,120}") ||
-            !("application/json".equals(mime) || "application/x-ndjson".equals(mime))) {
+            !("application/json".equals(mime) || "application/x-ndjson".equals(mime) || "application/pdf".equals(mime) || "application/octet-stream".equals(mime) || "text/markdown".equals(mime) || "text/plain".equals(mime))) {
             call.reject("Archivo inválido o mayor a 50 MiB de texto."); return;
         }
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
@@ -141,7 +141,14 @@ public class WorkspaceSecureStore extends Plugin {
         try (java.io.OutputStream out = getContext().getContentResolver()
                 .openOutputStream(result.getData().getData(), "wt")) {
             if (out == null) throw new IllegalStateException();
-            out.write(call.getString("content", "").getBytes(StandardCharsets.UTF_8));
+            // KWComment Los PDF usan bytes originales; el texto y los paquetes armados conservan UTF-8.
+            String encoding = call.getString("encoding", "utf8");
+            byte[] bytes;
+            if ("base64".equals(encoding)) bytes = Base64.decode(call.getString("content", ""), Base64.NO_WRAP);
+            else if ("utf8".equals(encoding)) bytes = call.getString("content", "").getBytes(StandardCharsets.UTF_8);
+            else throw new IllegalArgumentException("Codificación no admitida");
+            if (bytes.length > 50 * 1024 * 1024) throw new IllegalArgumentException("Archivo excesivo");
+            out.write(bytes);
             out.flush(); response.put("cancelled", false); call.resolve(response);
         } catch (Exception e) { call.reject("No se pudo guardar el documento elegido."); }
     }

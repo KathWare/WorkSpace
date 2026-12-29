@@ -1,7 +1,7 @@
 {
   "format": "kathware-workspace",
   "schemaVersion": 2,
-  "workspaceVersion": "1.5.1-work.3",
+  "workspaceVersion": "1.6.0-beta.1",
   "definitions": {
     "format": "kathware-definitions",
     "schemaVersion": 1,

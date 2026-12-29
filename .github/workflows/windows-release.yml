@@ -53,7 +53,7 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Verificar motor con datos ficticios
         run: |
-          npm ci --prefix tests
+          npm ci --prefix tests --ignore-scripts
           npm test --prefix tests
       - name: Preparar HTML y configuración
         working-directory: android-project
@@ -177,6 +177,8 @@ jobs:
             Copy-Item $file.FullName (Join-Path release-output $assetName)
             $records += @{name=$assetName;sourceName=$file.Name;sha256=(Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower();signatureStatus=$signature.Status.ToString()}
           }
+          $android.buildStatus = 'verified'
+          $android | ConvertTo-Json -Depth 40 | Set-Content -Encoding utf8 releases/manifest.json
           Copy-Item WorkSpace.html,releases/WorkSpace.apk,releases/manifest.json,desktop-project/src-tauri/Cargo.lock release-output
           Copy-Item desktop-project/dist/source-manifest.json release-output/windows-source.json
           Copy-Item docs/iOS.md release-output/iOS.md

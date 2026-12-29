@@ -41,7 +41,7 @@ async function apply(w,sql){
   await apply(w,`INSERT INTO TYPE 'template' SET ("title" = 'Colección SQL', "templateId" = 'sql-demo');
 INSERT INTO TYPE 'field' SET ("title" = 'Cantidad', "key" = 'quantity', "valueType" = 'number', "templateIds" = ARRAY['sql-demo']);
 INSERT INTO TYPE 'classification' SET ("title" = 'Estados de ejemplo', "templateId" = 'sql-demo', "field" = 'description', "values" = ARRAY['Pendiente','Hecho']);
-INSERT INTO TYPE 'rule' SET ("title" = 'Regla SQL', "templates" = ARRAY['sql-demo'], "triggers" = ARRAY['create','update','manual']);
+INSERT INTO TYPE 'rule' SET ("title" = 'Regla SQL', "templates" = ARRAY['sql-demo'], "triggers" = ARRAY['create','update','manual'], "actions" = ARRAY[JSON_OBJECT('type','setField','field','quantity','value',7)]);
 INSERT INTO TYPE 'fieldType' SET ("title" = 'Texto de ejemplo', "valueType" = 'text');
 INSERT INTO TYPE 'recordType' SET ("title" = 'Etiqueta de elemento', "valueType" = 'element');
 INSERT INTO TYPE 'element' IN TEMPLATE 'sql-demo' SET ("title" = 'Elemento SQL', "quantity" = 2, "description" = 'Pendiente');`);

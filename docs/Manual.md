@@ -173,6 +173,14 @@ Los avisos del navegador requieren permiso y que la página siga abierta. En And
 
 La lectura efectiva depende también del lector de pantalla y los permisos del sistema. Katherine utiliza NVDA y Ferda; las pruebas automatizadas de controles y estados no reemplazan todas las comprobaciones físicas de accesibilidad.
 
+## PDF y Markdown
+
+En Borradores → PDF y Markdown, Leer PDF a Markdown extrae la capa textual de un archivo local de hasta 25 MiB y crea otro borrador conservando el anterior. Exportar Markdown a PDF genera texto seleccionable, títulos, listas y tablas paginadas. No se llama a la IA ni se descargan bibliotecas externas. Los escaneos necesitan OCR y los gráficos o iconos no se convierten en registros. [Guía y límites](PDF-Markdown.md).
+
+## Paquetes de backup y reglas
+
+En Backup JSON e intercambio → Formato de backups y paquetes de reglas, elegí JSON compatible o WorkSpace y guardá configuración. Se aplica al archivo local y Dropbox. Cada formato recuerda por separado su archivo local, y cambiar de formato conserva el archivo remoto anterior. WorkSpace usa .kwbackup y .kwrules, con cifrado opcional. La clave de recuperación se conserva aparte: permite abrir en otro dispositivo y no se sustituye por la identificación pública de la app. Abrir un paquete prepara una revisión; todavía no importa datos. [Formato, clave y recuperación](Portable-Packages.md).
+
 ## Editor SQL
 
 Elegí Desarrollador en Configuración → General → Modo de uso. Desde Editor SQL abrí la base local: se muestran los tipos y secciones disponibles. Las consultas solo leen; las escrituras preparan un resumen y exigen confirmación.
@@ -198,7 +206,7 @@ Elegí Desarrollador en Configuración → General → Modo de uso. Cada fila of
 
 El código preparado edita los valores del registro guardado; los cambios que todavía tengas en un formulario visual no se incorporan automáticamente. Todos los tipos usan UPDATE RECORD con su KathWare ID y valores SQL. INSERT INTO TYPE crea registros nuevos; sus identidades se generan localmente. Las formas anteriores siguen siendo compatibles. No hay que abrir ni editar el archivo JSON de backup. Los campos de identidad siguen protegidos.
 
-Elegí Consultar o validar SQL, revisá el resumen, marcá la autorización y pulsá Aplicar cambios. Abrir, editar o validar no escribe en la base. Un UPDATE de un elemento sigue sujeto a sus reglas automáticas; la vista previa permite revisar sus efectos. Las consultas de ejemplo usan LIMIT 100, con máximo 500 filas de resultados y total informado; eso no limita el selector de registros ni el contexto compartido con IA. Los lotes permiten hasta 10.000 operaciones. La comprobación final del estado y la escritura son atómicas.
+Elegí Consultar o validar SQL, revisá el resumen, marcá la autorización y pulsá Aplicar cambios. Abrir, editar o validar no escribe en la base. Un UPDATE de un elemento sigue sujeto a sus reglas automáticas; la vista previa permite revisar sus efectos. Las consultas de ejemplo usan LIMIT 100, con máximo 500 filas de resultados y total informado; eso no limita el selector de registros ni el contexto compartido con IA. Los lotes permiten hasta 10.000 operaciones. La comprobación final del estado persistido y la escritura son atómicas; las preferencias de interfaz todavía no guardadas se distinguen de la instantánea de datos validada.
 
 ### Guardar, habilitar y ejecutar una regla
 

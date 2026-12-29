@@ -20,7 +20,7 @@ const field=(w,text,tag)=>{const l=[...w.document.querySelectorAll('#wsConnectio
  let app=await load(),w=app.w;
  try{
   w.document.getElementById('openConfig').click();await until(()=>field(w,'Clave de API propia','input').value==='fixture-existing-key');
-  assert.equal(w.eval('WORKSPACE_VERSION'),'1.5.1-work.3');assert.equal(w.eval('WORKSPACE_BUILD'),39);assert.ok(!/RC|rev\d/.test(w.document.title));
+  assert.equal(w.eval('WORKSPACE_VERSION'),'1.6.0-beta.1');assert.equal(w.eval('WORKSPACE_BUILD'),40);assert.ok(!/RC|rev\d/.test(w.document.title));
   const groups=[...w.document.querySelectorAll('#configPanel>[data-settings-group]')];assert.deepEqual(groups.map(s=>s.querySelector('h3').textContent),['General','Sincronización','Accesibilidad y apariencia','Notificaciones y avisos','APIs de IA','Editor SQL','Modo desarrollador','Backup JSON e intercambio']);
   assert.equal(w.document.querySelectorAll('#saveConfig').length,1);assert.equal(w.document.querySelectorAll('#configPanel>nav a').length,8);assert.equal(w.document.getElementById('configPanel').lastElementChild.querySelector('#saveConfig').id,'saveConfig');
   for(const label of w.document.querySelectorAll('#configPanel label'))assert.ok(!/contraseña|bóveda/i.test(label.textContent),label.textContent);
