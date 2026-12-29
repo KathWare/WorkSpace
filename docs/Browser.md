@@ -1,43 +1,19 @@
-## Revisión 35: permisos y errores de texto
+# WorkSpace en el navegador
 
-La conexión solicita files.content.read y files.content.write. Los errores de permiso también se reconocen cuando Dropbox devuelve texto plano con HTTP 400. Un nuevo permiso habilitado en la consola requiere una autorización nueva por dispositivo. Un intento fallido conserva la sesión anterior, los datos y la fecha. [Detalles](Dropbox-rev35.md).
+Descargá el HTML desde [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/latest/download/WorkSpace.html) y abrilo con Chrome o Edge. También puede servirse desde un origen HTTPS. Conservá el mismo nombre, ruta u origen y perfil al actualizar para recuperar la base y las preferencias.
 
-## Revisión 34: configuración y conexión recordada
+Las opciones están en Configuración, agrupadas por General, Sincronización, Accesibilidad y apariencia, Notificaciones, APIs de IA, Editor SQL, Modo desarrollador y Backup JSON e intercambio. Los enlaces llevan el foco a sus encabezados. [Manual completo](Manual.md).
 
-Claves de IA, proveedor/modelo y Dropbox se configuran desde Configuración y se conservan con Guardar configuración. El HTML incluye la identificación pública Dropbox. Se autoriza la cuenta mediante código PKCE sin asignar una URL de retorno a la ubicación donde se abrió el HTML. El enlace queda visible dentro de Configurar Dropbox, fuera de las opciones de revisión. Se recuerda el permiso renovable en el perfil y un error de red no lo elimina. [Uso y límites](Dropbox-rev34.md).
+## Claves y conexiones
 
-## Revisión 31: perfiles y contrato visual/SQL
+Guardar configuración conserva las claves de IA y la autorización Dropbox en el perfil del navegador sin una contraseña adicional. Se mantiene el cifrado local automático con una clave no exportable en IndexedDB; no se agregan secretos al backup. Otro navegador, perfil, origen o sesión privada no comparte ese almacén. Si el entorno no ofrece el almacenamiento seguro necesario, se informa el fallo y no se guarda la clave como texto plano.
 
-El editor visual cubre los valores estructurados; las herramientas SQL se habilitan por separado del perfil Básico/Enterprise. La IA propone SQL, la persona revisa una vista visual y los backups JSON se conservan como archivos de intercambio. Ver [Manual](Manual.md), [arquitectura y límites](Architecture-rev31.md) y [código comentado](Source-Map.md).
+Dropbox incluye su identificación pública en el HTML. El código de autorización con PKCE permite conectar sin registrar una URL de retorno para cada ubicación del archivo. El enlace de autorización permanece visible en Configurar Dropbox. [APIs y permisos](API-Setup.md).
 
-## Revisión 30: destino y fecha del backup local
+## Backup y avisos
 
-**Guardar backup JSON** recuerda el archivo y su ubicación mediante `FileSystemFileHandle`, almacenado en IndexedDB. Al reabrir el mismo origen y perfil, recupera el destino; consulta el permiso de escritura al guardar y, si hace falta, pide volver a autorizarlo. La app muestra el nombre del archivo: la API no revela su ruta absoluta.
+Con File System Access disponible se recuerda el archivo elegido en IndexedDB y se comprueba el permiso al guardar. La API muestra el nombre, no la ruta absoluta del equipo. Cambiar el destino solo lo reemplaza después de una escritura correcta; olvidarlo no borra el archivo ni su fecha.
 
-**Opciones del backup local** permite guardar en otro archivo u olvidar el recordado sin eliminarlo. La fecha y hora del último guardado se conservan en IndexedDB y en la clave local anterior, y solo se actualizan al terminar la escritura. Se recuperan tanto el destino como la fecha de las versiones previas. No se solicita permiso de archivos durante el arranque.
+Si el navegador no dispone de esa API se prepara una descarga y se informa su fecha separada de la de una escritura confirmada. JSONL y las copias previas a importar no cambian el destino de backup principal.
 
-Sin esa API, se prepara una descarga y se informa su fecha por separado del guardado confirmado. Exportar JSONL o preparar un backup antes de una importación conserva el destino principal y la fecha de su último guardado. Ninguno de estos controles depende de Dropbox. Reemplazá el HTML en la ubicación anterior y mantené el navegador y perfil para recuperar las preferencias.
-
-Referencias oficiales: [File System Access e IndexedDB](https://developer.chrome.com/docs/capabilities/web-apis/file-system-access) y [showSaveFilePicker](https://developer.mozilla.org/en-US/docs/Web/API/Window/showSaveFilePicker).
-
-## Revisión 29
-
-Guardar backup JSON funciona sin Dropbox. Elegí Solo local, Dropbox manual o automático en Configuración. El modo de uso se elige por separado. Las claves y conexiones no se incluyen en el JSON. El navegador usa showSaveFilePicker cuando está disponible y prepara una descarga en los demás casos.
-
-# Workspace en el navegador
-
-## Recordar claves de IA
-
-En **Configuración → Conexiones y claves de IA**, elegí proveedor, ingresá tu clave y pulsá **Guardar configuración**. Se recupera para ese proveedor en el mismo perfil. Las opciones de eliminación y recuperación anterior están en el apartado avanzado.
-
-Workspace cifra la clave con AES-GCM y guarda una clave de cifrado no exportable en IndexedDB. El perfil del navegador conserva ambos. Código que se ejecute en el mismo sitio puede usar la clave; este modo tiene menos protección que Android Keystore. La bóveda con contraseña sigue disponible. Si el navegador no permite Web Crypto o IndexedDB, no se guarda en texto plano.
-
-La información pertenece al origen y al perfil del navegador. Al cambiar de navegador, borrar datos del sitio o abrir un HTML local desde otra ubicación, puede ser necesario guardarla de nuevo. Las claves no se incluyen en los backups de Workspace.
-
-## Dropbox
-
-La persona que distribuye Workspace registra una app de Dropbox con acceso a su carpeta de aplicación y permisos de lectura y escritura de contenido. El App key es público; el App secret no se usa. En modo desarrollo se puede guardar el App key localmente desde Configuración → Conexiones y APIs → Sincronización con Dropbox → Configuración para desarrolladores.
-
-La distribución oficial ya incluye su identificación pública. Al elegir **Conectar cuenta de Dropbox**, abrí el enlace visible, iniciá sesión en Dropbox, autorizá WorkSpace y pegá el código recibido. Pulsá **Guardar configuración** para completarlo y recordar la conexión. El flujo es el mismo en HTTPS y HTML local; no se inventa una dirección de retorno registrada para una ubicación cualquiera. Un retorno pendiente creado por una versión anterior sigue pudiendo completarse.
-
-Los datos de conexión se guardan fuera de las exportaciones. Desconectar elimina la copia local; también podés revocar el acceso desde Dropbox.
+Los avisos del navegador y la sincronización automática requieren mantener la página abierta. Las sesiones, registros, borradores locales y adjuntos tienen el alcance que describe el manual. Borrar los datos del sitio puede eliminar el almacenamiento local.

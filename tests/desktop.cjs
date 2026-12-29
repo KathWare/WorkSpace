@@ -23,7 +23,7 @@ async function load(indexedDB=new IDBFactory()){
   let app=await load(),w=app.w;
   try{
     assert.ok(!w.Capacitor);assert.equal(w.wsDesktop.platform,'windows');assert.equal(w.wsCloudSync.mode,'local');
-    assert.ok([...w.document.querySelectorAll('h3')].some(h=>h.textContent==='Avisos de fechas en Windows'));
+    assert.ok([...w.document.querySelectorAll('h3,h4')].some(h=>h.textContent==='Avisos de fechas en Windows'));
     await require('./fixture.cjs')(w);
     await w.eval("wsTransaction([{id:'desktop-one',uid:'desktop-one',type:'element',templateId:'tasks',title:'Registro de prueba Windows'}])");
     await w.document.getElementById('wsSaveLocalBackup').onclick();

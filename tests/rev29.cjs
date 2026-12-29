@@ -47,7 +47,7 @@ async function open(app,text,ids=null,provider='gemini'){
     assert.equal(w.document.getElementById('saveBackup').hidden,false);
     w.document.getElementById('wsSkipRecords').click();assert.equal(w.document.activeElement.id,'workspaceEmptyTitle');
     await assert.rejects(w.wsCloudSync.sync(),/modo local/);
-    assert.equal(w.document.getElementById('wsExportHeading').tagName,'H3');assert.equal(w.document.getElementById('wsImportHeading').tagName,'H3');
+    assert.equal(w.document.getElementById('wsExportHeading').tagName,'H4');assert.equal(w.document.getElementById('wsImportHeading').tagName,'H4');
     assert.ok(w.document.getElementById('workspaceImport').getAttribute('aria-label'));
     assert.ok(!w.document.getElementById('workspaceImport').closest('label').hidden);
     assert.ok(w.document.getElementById('universalImportFile').getAttribute('aria-label'));

@@ -1,3 +1,9 @@
+## Contrato vigente de la primera estable
+
+Motor 1.5.0. Se conserva schemaVersion del backup, identidades, KathWare ID y dialecto SQL. La reorganización de Configuración mueve controles conservando sus eventos. Las claves se recuerdan con los almacenes del dispositivo sin contraseña adicional; los blobs de bóvedas anteriores no se borran automáticamente. Ninguna credencial se agrega al backup ni al contexto de IA. La identificación pública Dropbox permanece incluida.
+
+La confirmación de sincronización Android fue proporcionada por Katherine. El perfil Enterprise sigue siendo local, sin cuentas/roles compartidos. OneDrive y Google Drive son próximos proveedores, no destinos activos. [Manual vigente](Manual.md) · [APIs](API-Setup.md). Las secciones siguientes conservan antecedentes técnicos; el uso actual se describe en el manual.
+
 ## Revisión 34: conexiones y sincronización por base común
 
 Desarrollo e IA siguen usando SQL interno; no se envían bases de sincronización ni credenciales al proveedor. Guardar configuración conserva preferencias y claves mediante almacenes propios del dispositivo. La identificación pública OAuth de Dropbox está incluida en la distribución y no es una credencial de acceso.

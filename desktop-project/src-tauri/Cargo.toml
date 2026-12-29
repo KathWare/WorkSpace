@@ -1,6 +1,6 @@
 [package]
 name = "kathware-workspace"
-version = "1.4.35"
+version = "1.5.0"
 description = "KathWare WorkSpace para Windows"
 authors = ["Katherine Vargas"]
 edition = "2021"

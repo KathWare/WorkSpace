@@ -10,13 +10,15 @@ await mkdir(output, { recursive: true });
 await copyFile(new URL('WorkSpace.html', root), new URL('index.html', output));
 const html = await readFile(new URL('index.html', output));
 const version = html.toString('utf8').match(/const WORKSPACE_VERSION="([^"]+)"/)[1];
-const revision = Number(version.match(/-rev(\d+)$/)[1]);
+// KWComment La estable conserva un número interno de build independiente del nombre público.
+const revision = Number(html.toString('utf8').match(/const WORKSPACE_BUILD=(\d+);/)?.[1] || version.match(/-rev(\d+)$/)?.[1]);
+if (!Number.isInteger(revision) || revision < 1) throw Error('Falta el número de compilación del motor.');
 const config = JSON.parse(await readFile(new URL('src-tauri/tauri.conf.json', project), 'utf8'));
-const expected = version.split('.').slice(0,2).join('.') + '.' + revision;
+const expected = /^\d+\.\d+\.\d+$/.test(version) ? version : version.split('.').slice(0,2).join('.') + '.' + revision;
 if (config.version !== expected) throw Error('Actualizá la versión del contenedor Windows a ' + expected + '.');
 let key = (process.env.WORKSPACE_DROPBOX_APP_KEY || '').trim();
-// La clave de aplicación es pública. Recuperarla del paquete vigente permite
-// distribuir la misma conexión sin copiar tokens ni configuraciones personales.
+// KWComment La identificación de aplicación es pública. Recuperarla del paquete vigente permite
+// KWComment distribuir la misma conexión sin copiar tokens ni configuraciones personales.
 if (!key) {
   key = execFileSync(process.platform === 'win32' ? 'python' : 'python3', [
     '-c', 'import json,sys,zipfile;z=zipfile.ZipFile(sys.argv[1]);print(json.loads(z.read("assets/workspace-config.json")).get("dropboxAppKey",""))',

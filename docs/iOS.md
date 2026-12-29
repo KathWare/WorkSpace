@@ -1,6 +1,6 @@
 # Integración de WorkSpace con iOS
 
-28/12/2026. Documento de integración vigente en la revisión 35. La entrega compilada de esta revisión corresponde a Android y Windows. iOS está documentado como siguiente plataforma; no existe todavía un proyecto iOS, una IPA ni una prueba de VoiceOver de WorkSpace. No se contrata una membresía de Apple por esta tarea.
+29/12/2026. Documento de integración vigente para el motor estable 1.5.0. La entrega compilada de esta versión corresponde a Android y Windows. iOS está documentado como siguiente plataforma; no existe todavía un proyecto iOS, una IPA ni una prueba de VoiceOver de WorkSpace. No se contrata una membresía de Apple por esta tarea.
 
 ## Motor compartido y alcance
 

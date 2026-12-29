@@ -102,7 +102,7 @@ jobs:
           Copy-Item desktop-project/dist/source-manifest.json release-output/windows-source.json
           Copy-Item docs/iOS.md release-output/iOS.md
           $desktop = Get-Content desktop-project/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
-          @{revision=$android.revision;engineVersion=$android.version;windowsVersion=$desktop.version;commit=$env:GITHUB_SHA;webSha256=$shared;signingExpected=($env:EXPECT_SIGNED -eq 'true');installers=$records} |
+          @{revision=$android.revision;status=$android.status;engineVersion=$android.version;windowsVersion=$desktop.version;commit=$env:GITHUB_SHA;webSha256=$shared;signingExpected=($env:EXPECT_SIGNED -eq 'true');installers=$records} |
             ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 release-output/windows-manifest.json
           Get-ChildItem release-output -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } |
             Set-Content -Encoding utf8 release-output/SHA256SUMS.txt
@@ -120,12 +120,14 @@ jobs:
             const manifest = JSON.parse(fs.readFileSync('release-output/windows-manifest.json','utf8').replace(/^\uFEFF/,''));
             const tag = 'v' + manifest.engineVersion;
             const signed = manifest.installers.every(x=>x.signatureStatus==='Valid');
+            // KWComment El canal se declara en el manifiesto: las candidatas históricas y la primera estable conservan sus propios tags.
+            const stable = manifest.status === 'stable';
             const body = [
-              'Candidata de prueba: WorkSpace '+manifest.engineVersion+'.',
+              (stable ? 'WorkSpace estable ' : 'Candidata de prueba: WorkSpace ')+manifest.engineVersion+'.',
               'Windows x64: WorkSpace.exe por usuario y WorkSpace.msi. Android: WorkSpace.apk. Navegador: WorkSpace.html. Los nombres de archivo se conservan entre revisiones.',
               'Los tres paquetes usan el mismo HTML. El instalador incorpora la aplicación; no requiere instalar Rust, Node.js ni Visual Studio.',
               signed ? 'Instaladores con firma Authenticode válida según el runner Windows.' : '**Instaladores de prueba sin firma Authenticode de confianza. Windows puede mostrar una advertencia de editor desconocido o SmartScreen.**',
-              'Pendientes de uso real: NVDA/TalkBack, actualización sobre una instalación anterior, notificaciones y conexión real con Dropbox.',
+              'Dropbox Android fue confirmado por Katherine. La compatibilidad con cada lector de pantalla, actualización y notificaciones debe comprobarse en el dispositivo de uso.',
               'Las notificaciones Windows requieren la app abierta. Los datos de Windows se guardan en su perfil local, separado del navegador.',
               'Documentación y pruebas: https://github.com/KathWare/WorkSpace/blob/main/docs/Windows.md',
               'Integración iOS documentada, pendiente de implementación y pruebas: https://github.com/KathWare/WorkSpace/blob/main/docs/iOS.md',
@@ -135,14 +137,14 @@ jobs:
             const releases = (await github.rest.repos.listReleases({owner,repo,per_page:100})).data;
             let release = releases.find(x=>x.tag_name===tag);
             if (release && release.target_commitish!==context.sha) throw Error('La versión ya pertenece a otro commit; no se reescribirá su historial.');
-            if (!release) release = (await github.rest.repos.createRelease({owner,repo,tag_name:tag,target_commitish:context.sha,name:'WorkSpace',body,draft:true,prerelease:true})).data;
+            if (!release) release = (await github.rest.repos.createRelease({owner,repo,tag_name:tag,target_commitish:context.sha,name:'WorkSpace',body,draft:true,prerelease:!stable})).data;
             for (const name of fs.readdirSync('release-output')) {
               const data = fs.readFileSync(path.join('release-output',name));
               const existing = release.assets.find(x=>x.name===name);
               if (existing) await github.rest.repos.deleteReleaseAsset({owner,repo,asset_id:existing.id});
               await github.rest.repos.uploadReleaseAsset({owner,repo,release_id:release.id,name,data});
             }
-            await github.rest.repos.updateRelease({owner,repo,release_id:release.id,body,draft:false,prerelease:true});
+            await github.rest.repos.updateRelease({owner,repo,release_id:release.id,body,draft:false,prerelease:!stable,make_latest:stable?'true':'false'});
       - name: Retirar copia temporal del certificado
         if: always()
         shell: pwsh

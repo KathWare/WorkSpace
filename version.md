@@ -1,5 +1,18 @@
 # Historial de Workspace
 
+## 1.5.0 · primera estable
+
+29/12/2026. Katherine confirmó que Dropbox funcionó en Android y pidió la primera estable, después de la candidata 1.4.0-rc.8-rev35. Se usa 1.5.0 para que Windows actualice desde 1.4.35 sin retroceder su versión. Build interno y versionCode Android 36; misma identidad, certificado, origen y upgradeCode. Se conserva main y las releases históricas.
+
+- Configuración reorganizada en General, Sincronización, Accesibilidad y apariencia, Notificaciones, APIs de IA, Editor SQL, Modo desarrollador y Backup JSON e intercambio. Encabezados, enlaces de foco y un guardado general, conservando los controles y sus eventos.
+- Las claves Gemini/OpenAI y la cuenta Dropbox se recuperan con sus almacenes del dispositivo sin contraseña adicional. Se retiran las funciones y UI de bóvedas con contraseña; los blobs antiguos no se borran. Si una clave estaba solo allí, la candidata anterior permite recuperarla y recordarla con Guardar configuración antes de actualizar.
+- README y manual integrado reescritos como guías de uso actual, sin cronologías de revisiones. Se agregan instrucciones para generar claves de Gemini/OpenAI, registrar una distribución Dropbox propia y habilitar lectura/escritura. La identificación pública Dropbox sigue incluida; las claves personales no se publican ni se exportan.
+- El editor SQL se abre desde Configuración. Los perfiles siguen separados de las herramientas y no son permisos de empresa. No cambia el formato del backup, las identidades ni el dialecto SQL de IA.
+- Roadmap de OneDrive y Google Drive, con OAuth del distribuidor, revisión por proveedor y recuperación de conflictos. iOS continúa documentado, sin IPA.
+- Nueva suite de regresión stable.cjs; diecinueve suites locales satisfactorias y APK verificada. Mapa actualizado con 17 módulos y 1.006 funciones/manejadores; 1.523 comentarios KWComment en el HTML.
+- El workflow publica según status del manifiesto: stable usa prerelease false y latest. HTML, APK, EXE y MSI conservan nombres de descarga fijos. [Pruebas y evidencias](docs/Testing-1.5.0.md).
+- La entrega se publica en GitHub. Katherine reemplazará manualmente los cuatro archivos de Dropbox antes de difundir el post. El borrador y la continuidad se documentan en el registro compartido existente de Drive; no se publica el post durante este trabajo.
+
 ## 1.4.0 RC 8 · revisión 35
 
 28/12/2026. Corrige la revisión 34 sobre 1bfdbb8f78d34b4fa652bbbec2369b551a461682 sin reescribir main. Se confirmó que el error reportado aparecía en Android; el cuerpo de esa petición real no se obtuvo.

@@ -1,1213 +1,1131 @@
-## Revisión 35
-
-`dropboxFailure` reconoce texto plano y JSON con causas y permisos conocidos, sin mostrar el cuerpo recibido. `authorizedDropboxSession` valida una autorización antes de sustituir la anterior. `downloadDropbox` distingue el segundo fallo de transporte y evita repetir un permiso ausente por otra vía. Hay 1.532 comentarios en el HTML (40 HTML, 143 CSS, 1.349 JavaScript), todos con KWComment. [Permisos](Dropbox-rev35.md) · [Pruebas](Testing-rev35.md).
-
-## Revisión 34
-
-`KWComment WS:MODULO wsSyncMerge` compara una base común y combina cambios compatibles; `pendingDropboxAuth` conserva el intento PKCE temporal; `downloadDropbox` recupera una descarga mediante un enlace temporal oficial. `wsConfigurationWriters` integra las conexiones con Guardar configuración y `wsTransaction` comprueba la base esperada antes de aplicar cambios remotos. Hay 1.530 comentarios verificados (40 HTML, 143 CSS, 1.347 JavaScript), todos con KWComment. [Uso](Dropbox-rev34.md) · [Pruebas](Testing-rev34.md). Los recuentos anteriores corresponden a sus revisiones históricas.
-
 # Mapa del código de WorkSpace
 
-Revisión 33: se incorpora `KWComment WS:MODULO wsSynchronization`, coordinador del botón, estados y destinos; `reviewDropbox` gestiona la revisión; `setSyncSettings` conserva preferencias; `localStatus` comunica el guardado local. Hay 1.512 comentarios verificados con KWComment. [Uso y estado](Sync-rev33.md). Los recuentos de las etapas de anotación anteriores se conservan como evidencia histórica.
+Motor 1.5.0. Todos los comentarios del HTML propio comienzan con KWComment: 40 HTML, 143 CSS y 1.340 JavaScript, 1.523 en total. Se conservan marcadores WS:MODULO, WS:FUNCION, WS:ESTADO, WS:ESTILO y WS:INTERFAZ. Los enlaces llevan a las líneas del código vigente.
 
-Revisión 32: se añaden los recorridos `KWComment WS:FUNCION syncProposalControls` y `KWComment WS:FUNCION prepareSqlRequest`. El primero bloquea la validación vacía; el segundo recupera un pedido sin enviarlo. La anotación y los recuentos siguientes describen la etapa original 31; la corrección funcional se valida por separado en [Testing-rev32-native.md](Testing-rev32-native.md).
+Buscá KWComment para recorrer cualquier tipo de comentario sin cambiar de delimitador. Para una función concreta buscá KWComment WS:FUNCION y su nombre. Los marcadores @workspace-section identifican los bloques de auditoría pública.
 
-Revisión 31. Los comentarios están en el HTML original, sin separar ni duplicar el motor. Todos los comentarios empiezan con `KWComment`; buscá esa palabra para recorrerlos sin cambiar delimitadores. Para una parte concreta, usá `KWComment WS:INDICE`, `WS:MODULO`, `WS:FUNCION`, `WS:ESTADO`, `WS:ENLACE`, `WS:ESTILO` o `WS:INTERFAZ`. Se usan comentarios HTML, CSS y JavaScript según la sección.
+## Módulos
 
-La anotación comprobó que los diez scripts ejecutables conservan el mismo árbol sintáctico antes y después de insertar los comentarios. Esta equivalencia verifica solo la etapa de anotación; las modificaciones funcionales se validan en las suites. Digest de esa comparación: `c229d4da8d4e70a012c81a20c423f2c2bf6d7d5fffc1b1b452d9a32aa7e334b7`.
+| Marcador | Propósito | Código |
+| --- | --- | --- |
+| rules | Motor de reglas | [L2961](../WorkSpace.html#L2961) |
+| storage | Persistencia local | [L3995](../WorkSpace.html#L3995) |
+| rule-sql | SQL de reglas | [L6521](../WorkSpace.html#L6521) |
+| audit | Lectura del código público | [L8814](../WorkSpace.html#L8814) |
+| plan | Planificación y validación | [L8999](../WorkSpace.html#L8999) |
+| sql | SQL de Workspace | [L9613](../WorkSpace.html#L9613) |
+| import | Importación | [L9925](../WorkSpace.html#L9925) |
+| assistant | Asistente de IA | [L10260](../WorkSpace.html#L10260) |
+| sync-merge | Base común y combinación de sincronización | [L11716](../WorkSpace.html#L11716) |
+| integrations | Integraciones | [L11768](../WorkSpace.html#L11768) |
+| learning | Aprendizaje | [L12186](../WorkSpace.html#L12186) |
+| commands | Consultas locales | [L12323](../WorkSpace.html#L12323) |
+| natural | Consultas y navegación por código | [L12500](../WorkSpace.html#L12500) |
+| requests | Solicitudes de IA y borradores | [L12584](../WorkSpace.html#L12584) |
+| database | Edición local y conciliación de identidades | [L12751](../WorkSpace.html#L12751) |
+| experience | Modos de uso y contexto SQL | [L12953](../WorkSpace.html#L12953) |
+| settings | Configuración organizada | [L13293](../WorkSpace.html#L13293) |
 
-Hay 995 funciones, métodos o manejadores con marcador y 1356 comentarios nuevos en total. Los callbacks breves de recorridos se explican en su función contenedora. Las cadenas de datos, las expresiones SQL y el catálogo JSON se conservan como datos; no se insertan comentarios dentro de ellos.
+La configuración organizada está en wsSettings. attachDeviceKeys recupera o elimina claves del dispositivo sin contraseña adicional. Las conexiones se guardan mediante wsConfigurationWriters. wsSyncMerge compara la base común y wsSynchronization coordina los destinos y estados. Las preferencias y credenciales conservan sus almacenes e identidades anteriores.
 
-El HTML conserva implementaciones históricas y adaptadores que luego se sustituyen. El orden de ejecución y las asignaciones posteriores determinan la versión activa; no se eliminan esas capas durante una revisión de documentación. Los marcadores `@workspace-section` mantienen el particionado para auditoría.
+## Índice de funciones comentadas
 
-El prefijo común `KWComment` está verificado en 1497 comentarios: 40 de HTML, 143 de CSS y 1314 de JavaScript, sin comentarios omitidos. La incorporación del prefijo también conservó el árbol de los diez scripts; digest de esa etapa: `d34e2e6a3993905e9b389a4471ce7e5b539e6eacd6bb22d13ff9f4785a7dbfaf`. Los literales y cadenas de datos no se tratan como comentarios.
+### Núcleo
 
-## Recorridos principales
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| workspaceTemplateOf | Resuelve la sección de un elemento conservando compatibilidad con datos anteriores. Entradas: element. | [L582](../WorkSpace.html#L582) |
+| workspaceEngineDefaults | Resuelve una parte acotada de la operación de su módulo (workspaceEngineDefaults). | [L584](../WorkSpace.html#L584) |
+| normalizeWorkspaceEngine | Completa la estructura del motor sin inventar registros de uso. Entradas: config. | [L586](../WorkSpace.html#L586) |
+| applyWorkspaceRules | Ejecuta las reglas declarativas autorizadas para una operación. Entradas: element, previous, config. | [L594](../WorkSpace.html#L594) |
+| equals | Resuelve una parte acotada de la operación de su módulo (equals). | [L595](../WorkSpace.html#L595) |
+| notEquals | Resuelve una parte acotada de la operación de su módulo (notEquals). | [L595](../WorkSpace.html#L595) |
+| isEmpty | Resuelve una parte acotada de la operación de su módulo (isEmpty). | [L595](../WorkSpace.html#L595) |
+| isNotEmpty | Resuelve una parte acotada de la operación de su módulo (isNotEmpty). | [L595](../WorkSpace.html#L595) |
+| changed | Publica el valor validado del editor visual a su borrador. | [L595](../WorkSpace.html#L595) |
+| greaterThan | Resuelve una parte acotada de la operación de su módulo (greaterThan). | [L595](../WorkSpace.html#L595) |
+| lessThan | Resuelve una parte acotada de la operación de su módulo (lessThan). | [L595](../WorkSpace.html#L595) |
+| - | Resuelve una parte acotada de la operación de su módulo ($). Entradas: id. | [L607](../WorkSpace.html#L607) |
+| announce | Resuelve una parte acotada de la operación de su módulo (announce). Entradas: msg, area, important. | [L608](../WorkSpace.html#L608) |
+| fillSelect | Sincroniza el estado y los controles de la operación actual (fillSelect). Entradas: id, values. | [L613](../WorkSpace.html#L613) |
+| addBlankOption | Resuelve una parte acotada de la operación de su módulo (addBlankOption). Entradas: selectId, label. | [L622](../WorkSpace.html#L622) |
+| openDB | Abre IndexedDB y crea los almacenes necesarios sin reemplazar los datos existentes. | [L630](../WorkSpace.html#L630) |
+| req.onupgradeneeded | Resuelve una parte acotada de la operación de su módulo (req.onupgradeneeded). Entradas: e. | [L634](../WorkSpace.html#L634) |
+| req.onsuccess | Resuelve una parte acotada de la operación de su módulo (req.onsuccess). Entradas: e. | [L648](../WorkSpace.html#L648) |
+| req.onerror | Resuelve una parte acotada de la operación de su módulo (req.onerror). | [L649](../WorkSpace.html#L649) |
+| store | Obtiene el almacén de registros para la transacción solicitada. Entradas: mode, storeName. | [L652](../WorkSpace.html#L652) |
+| getAll | Lee los elementos persistidos para consultas, validaciones y vistas. | [L654](../WorkSpace.html#L654) |
+| r.onsuccess | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L655](../WorkSpace.html#L655) |
+| r.onerror | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L655](../WorkSpace.html#L655) |
+| normalizeElementRecord | Completa la identidad y metadatos de un elemento persistido. Entradas: raw. | [L658](../WorkSpace.html#L658) |
+| migrateLegacyElementsToRecords | Adapta identidades de tareas antiguas al modelo de registros. | [L669](../WorkSpace.html#L669) |
+| tx.onerror | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L680](../WorkSpace.html#L680) |
+| tx.onabort | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L681](../WorkSpace.html#L681) |
+| saveTask | Persiste un elemento por el recorrido de compatibilidad de tareas. Entradas: t. | [L684](../WorkSpace.html#L684) |
+| deleteTask | Elimina el elemento indicado del almacén local. Entradas: id. | [L686](../WorkSpace.html#L686) |
+| r.onsuccess-2 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L687](../WorkSpace.html#L687) |
+| r.onerror-2 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L687](../WorkSpace.html#L687) |
+| clearTasks | Vacía el almacén de elementos durante un reemplazo explícito. | [L688](../WorkSpace.html#L688) |
+| r.onsuccess-3 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L689](../WorkSpace.html#L689) |
+| r.onerror-3 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L689](../WorkSpace.html#L689) |
+| getAllSessions | Recupera las sesiones del registro de tiempo. | [L690](../WorkSpace.html#L690) |
+| r.onsuccess-4 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L691](../WorkSpace.html#L691) |
+| r.onerror-4 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L691](../WorkSpace.html#L691) |
+| saveSession | Persiste una sesión de trabajo o pausa con sus tiempos. Entradas: s. | [L692](../WorkSpace.html#L692) |
+| r.onsuccess-5 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L693](../WorkSpace.html#L693) |
+| r.onerror-5 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L693](../WorkSpace.html#L693) |
+| clearSessions | Vacía las sesiones durante una restauración explícita. | [L694](../WorkSpace.html#L694) |
+| r.onsuccess-6 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L695](../WorkSpace.html#L695) |
+| r.onerror-6 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L695](../WorkSpace.html#L695) |
+| uuid | Genera una identidad local para un registro nuevo. | [L696](../WorkSpace.html#L696) |
+| escapeHtml | Escapa texto antes de incorporarlo a una representación HTML. Entradas: s. | [L699](../WorkSpace.html#L699) |
+| markdown | Resuelve una parte acotada de la operación de su módulo (markdown). Entradas: md. | [L701](../WorkSpace.html#L701) |
+| configStore | Accede a las preferencias internas del dispositivo, separadas del backup portable. Entradas: mode. | [L723](../WorkSpace.html#L723) |
+| loadConfig | Recupera preferencias y aplica los valores compatibles con esta instalación. | [L725](../WorkSpace.html#L725) |
+| r.onsuccess-7 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L729](../WorkSpace.html#L729) |
+| r.onerror-7 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L730](../WorkSpace.html#L730) |
+| persistConfig | Guarda la configuración local del motor. | [L733](../WorkSpace.html#L733) |
+| ensureUiPreferences | Comprueba condiciones y datos antes de continuar (ensureUiPreferences). | [L735](../WorkSpace.html#L735) |
+| updateNotificationSettings | Refleja permisos y preferencias de avisos en la configuración visible. | [L737](../WorkSpace.html#L737) |
+| playNoticeSound | Emite el sonido configurado para un aviso. | [L745](../WorkSpace.html#L745) |
+| o.onended | Resuelve una parte acotada de la operación de su módulo (o.onended). | [L748](../WorkSpace.html#L748) |
+| sendSystemNotice | Solicita y presenta un aviso utilizando la capacidad disponible del dispositivo. Entradas: key, title, body. | [L752](../WorkSpace.html#L752) |
+| n.onclick | Resuelve una parte acotada de la operación de su módulo (n.onclick). | [L756](../WorkSpace.html#L756) |
+| evento-enableNotifications-onclick | Resuelve una parte acotada de la operación de su módulo (evento-enableNotifications-onclick). | [L761](../WorkSpace.html#L761) |
+| syncConfigGlobals | Actualiza los adaptadores de interfaz desde la configuración vigente. | [L768](../WorkSpace.html#L768) |
+| refillSelect | Sincroniza el estado y los controles de la operación actual (refillSelect). Entradas: id, values, blank, blankLabel. | [L775](../WorkSpace.html#L775) |
+| selectedFilterValues | Resuelve valores o coincidencias para la operación actual (selectedFilterValues). Entradas: id. | [L782](../WorkSpace.html#L782) |
+| refillCheckboxFilter | Sincroniza el estado y los controles de la operación actual (refillCheckboxFilter). Entradas: id, values, label. | [L786](../WorkSpace.html#L786) |
+| sprintFilterValue | Resuelve una parte acotada de la operación de su módulo (sprintFilterValue). Entradas: t, current. | [L798](../WorkSpace.html#L798) |
+| refillSprintFilter | Sincroniza el estado y los controles de la operación actual (refillSprintFilter). | [L804](../WorkSpace.html#L804) |
+| updateBulkSprintTarget | Sincroniza el estado y los controles de la operación actual (updateBulkSprintTarget). | [L814](../WorkSpace.html#L814) |
+| refillSelects | Sincroniza el estado y los controles de la operación actual (refillSelects). | [L821](../WorkSpace.html#L821) |
+| calendarPattern | Obtiene el patrón de etiquetas del calendario. Entradas: c. | [L834](../WorkSpace.html#L834) |
+| calendarLabel | Genera una etiqueta del calendario configurado. Entradas: x, c. | [L836](../WorkSpace.html#L836) |
+| sprintForDate | Calcula el ciclo que corresponde a una fecha según el calendario configurado. Entradas: dateValue. | [L840](../WorkSpace.html#L840) |
+| sprintLabel | Genera la etiqueta visible de un ciclo. Entradas: x. | [L849](../WorkSpace.html#L849) |
+| sprintOptionsAroundCurrent | Construye las opciones de ciclos próximos al actual. | [L851](../WorkSpace.html#L851) |
+| refillSprintSelect | Sincroniza el estado y los controles de la operación actual (refillSprintSelect). Entradas: selected. | [L862](../WorkSpace.html#L862) |
+| setDefaultSprint | Resuelve una parte acotada de la operación de su módulo (setDefaultSprint). | [L872](../WorkSpace.html#L872) |
+| sprintEnd | Calcula el último día de un ciclo. Entradas: x. | [L877](../WorkSpace.html#L877) |
+| sprintMidpoints | Calcula los puntos intermedios usados por las revisiones del ciclo. Entradas: x. | [L879](../WorkSpace.html#L879) |
+| localDate | Formatea una fecha para los controles locales. Entradas: d. | [L881](../WorkSpace.html#L881) |
+| updateSprintInfo | Presenta el ciclo actual y sus fechas en la interfaz. | [L883](../WorkSpace.html#L883) |
+| renameConfigValue | Resuelve una parte acotada de la operación de su módulo (renameConfigValue). Entradas: kind, oldValue, newValue. | [L890](../WorkSpace.html#L890) |
+| deleteConfigValue | Prepara o persiste el cambio correspondiente con las validaciones del módulo (deleteConfigValue). Entradas: kind, value, replacement. | [L897](../WorkSpace.html#L897) |
+| renderColumnLabelsEditor | Construye o actualiza los controles y la representación visible (renderColumnLabelsEditor). | [L904](../WorkSpace.html#L904) |
+| renderConfigLists | Construye o actualiza los controles y la representación visible (renderConfigLists). | [L915](../WorkSpace.html#L915) |
+| normalizeLegacyConfig | Adapta la forma anterior de configuración conservando sus valores. | [L949](../WorkSpace.html#L949) |
+| normalizeLegacyTask | Adapta los campos históricos de una tarea al formato compatible. Entradas: t. | [L968](../WorkSpace.html#L968) |
+| migrateTo08 | Aplica la migración histórica correspondiente a las instalaciones anteriores. | [L988](../WorkSpace.html#L988) |
+| r.onsuccess-8 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L991](../WorkSpace.html#L991) |
+| r.onerror-8 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L991](../WorkSpace.html#L991) |
+| r.onsuccess-9 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L997](../WorkSpace.html#L997) |
+| r.onerror-9 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L997](../WorkSpace.html#L997) |
+| applyStatePriorityRule | Sincroniza el estado y los controles de la operación actual (applyStatePriorityRule). Entradas: task. | [L1001](../WorkSpace.html#L1001) |
+| isoLocalDate | Obtiene la fecha local en formato de calendario. Entradas: d. | [L1003](../WorkSpace.html#L1003) |
+| priorityPolicy | Resuelve una parte acotada de la operación de su módulo (priorityPolicy). Entradas: priorityLabel. | [L1008](../WorkSpace.html#L1008) |
+| sprintFromLabel | Interpreta una etiqueta de ciclo con el calendario vigente. Entradas: label. | [L1013](../WorkSpace.html#L1013) |
+| recalculateTaskDates | Resuelve una parte acotada de la operación de su módulo (recalculateTaskDates). | [L1028](../WorkSpace.html#L1028) |
+| updateSortHeaderIndicators | Sincroniza el estado y los controles de la operación actual (updateSortHeaderIndicators). Entradas: root. | [L1031](../WorkSpace.html#L1031) |
+| columnLabel | Resuelve una parte acotada de la operación de su módulo (columnLabel). Entradas: key. | [L1054](../WorkSpace.html#L1054) |
+| captureCurrentView | Captura columnas, filtros y orden de la vista actual. | [L1056](../WorkSpace.html#L1056) |
+| ensureTemplateViews | Comprueba condiciones y datos antes de continuar (ensureTemplateViews). | [L1064](../WorkSpace.html#L1064) |
+| restoreTemplateView | Recupera la vista guardada de la sección. Entradas: templateId. | [L1072](../WorkSpace.html#L1072) |
+| restoreDefaultView | Selecciona la vista inicial configurada. | [L1088](../WorkSpace.html#L1088) |
+| applyColumnLabels | Aplica nombres visibles a columnas y controles. | [L1096](../WorkSpace.html#L1096) |
+| checkHourlyNotice | Comprueba condiciones y datos antes de continuar (checkHourlyNotice). | [L1107](../WorkSpace.html#L1107) |
+| wsSortKey | Obtiene el valor que se usa para ordenar una columna. Entradas: value. | [L1122](../WorkSpace.html#L1122) |
+| wsCompareSortValues | Compara valores tipados para el orden de la vista. Entradas: a, b, field, direction, options. | [L1127](../WorkSpace.html#L1127) |
+| missing | Resuelve una parte acotada de la operación de su módulo (missing). Entradas: value. | [L1132](../WorkSpace.html#L1132) |
+| find | Busca una coincidencia en el conjunto local del módulo. Entradas: key. | [L1140](../WorkSpace.html#L1140) |
+| compareValues | Resuelve una parte acotada de la operación de su módulo (compareValues). Entradas: a, b, key. | [L1149](../WorkSpace.html#L1149) |
+| formatDuration | Convierte una duración acumulada a texto legible. Entradas: ms. | [L1156](../WorkSpace.html#L1156) |
+| sessionDurations | Suma trabajo y pausas de una sesión sin reescribir el historial. Entradas: s, now. | [L1158](../WorkSpace.html#L1158) |
+| currentSessionState | Determina la fase activa de una sesión. Entradas: s. | [L1160](../WorkSpace.html#L1160) |
+| addDays | Resuelve una parte acotada de la operación de su módulo (addDays). Entradas: date, days. | [L1165](../WorkSpace.html#L1165) |
+| pendingTask | Resuelve valores o coincidencias para la operación actual (pendingTask). Entradas: t. | [L1170](../WorkSpace.html#L1170) |
+| manualEvents | Resuelve una parte acotada de la operación de su módulo (manualEvents). Entradas: t. | [L1172](../WorkSpace.html#L1172) |
+| reviewedInSprint | Resuelve una parte acotada de la operación de su módulo (reviewedInSprint). Entradas: t, label. | [L1174](../WorkSpace.html#L1174) |
+| recordManualChange | Prepara o persiste el cambio correspondiente con las validaciones del módulo (recordManualChange). Entradas: t, old, fields, at. | [L1180](../WorkSpace.html#L1180) |
+| taskDueAlerts | Calcula avisos de vencimiento sin modificar los elementos. Entradas: tasks, now. | [L1188](../WorkSpace.html#L1188) |
+| matchesDueFilter | Resuelve valores o coincidencias para la operación actual (matchesDueFilter). Entradas: t, value, now. | [L1201](../WorkSpace.html#L1201) |
+| publishTaskAlerts | Anuncia los avisos que corresponden a los registros consultados. Entradas: tasks. | [L1210](../WorkSpace.html#L1210) |
+| migrateTo016 | Aplica la migración histórica de sesiones y tareas cuando corresponde. | [L1223](../WorkSpace.html#L1223) |
+| r.onsuccess-10 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L1226](../WorkSpace.html#L1226) |
+| r.onerror-10 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L1226](../WorkSpace.html#L1226) |
+| r.onsuccess-11 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L1235](../WorkSpace.html#L1235) |
+| r.onerror-11 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L1235](../WorkSpace.html#L1235) |
+| updateAutomaticSprints | Sincroniza el estado y los controles de la operación actual (updateAutomaticSprints). | [L1240](../WorkSpace.html#L1240) |
+| updateSelectionUI | Sincroniza el contador de selección y las acciones por lote. | [L1273](../WorkSpace.html#L1273) |
+| makeQuickSelect | Construye o actualiza los controles y la representación visible (makeQuickSelect). Entradas: task, field, values, label. | [L1286](../WorkSpace.html#L1286) |
+| applyQuickEdit | Sincroniza el estado y los controles de la operación actual (applyQuickEdit). Entradas: task, field, value. | [L1300](../WorkSpace.html#L1300) |
+| renderMarkdown | Convierte Markdown a la representación visual permitida por la aplicación. Entradas: md, headingOffset. | [L1318](../WorkSpace.html#L1318) |
+| escape | Resuelve una parte acotada de la operación de su módulo (escape). Entradas: s. | [L1320](../WorkSpace.html#L1320) |
+| escapeAttr | Resuelve una parte acotada de la operación de su módulo (escapeAttr). Entradas: s. | [L1321](../WorkSpace.html#L1321) |
+| formatText | Genera una representación estable y legible del dato (formatText). Entradas: s. | [L1322](../WorkSpace.html#L1322) |
+| inline | Resuelve una parte acotada de la operación de su módulo (inline). Entradas: s. | [L1326](../WorkSpace.html#L1326) |
+| isSep | Resuelve una parte acotada de la operación de su módulo (isSep). Entradas: line. | [L1362](../WorkSpace.html#L1362) |
+| cells | Resuelve una parte acotada de la operación de su módulo (cells). Entradas: line. | [L1366](../WorkSpace.html#L1366) |
+| renderInlineMarkdown | Presenta formato Markdown dentro de un texto breve. Entradas: value. | [L1420](../WorkSpace.html#L1420) |
+| hasMarkdownLink | Resuelve una parte acotada de la operación de su módulo (hasMarkdownLink). Entradas: value. | [L1426](../WorkSpace.html#L1426) |
+| plainLabel | Genera una representación estable y legible del dato (plainLabel). Entradas: value. | [L1431](../WorkSpace.html#L1431) |
+| migrateLegacyLink | Prepara o persiste el cambio correspondiente con las validaciones del módulo (migrateLegacyLink). Entradas: task. | [L1436](../WorkSpace.html#L1436) |
+| migrateTo0172 | Actualiza referencias históricas de enlaces conservando el contenido. | [L1456](../WorkSpace.html#L1456) |
+| r.onsuccess-12 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L1459](../WorkSpace.html#L1459) |
+| r.onerror-12 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L1459](../WorkSpace.html#L1459) |
+| r.onsuccess-13 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L1463](../WorkSpace.html#L1463) |
+| r.onerror-13 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L1463](../WorkSpace.html#L1463) |
+| buildHistorySection | Presenta las entradas del historial de un registro. Entradas: t. | [L1466](../WorkSpace.html#L1466) |
+| buildTaskDetail | Construye el detalle de una tarea del recorrido compatible. Entradas: t. | [L1484](../WorkSpace.html#L1484) |
+| copyMarkdownText | Resuelve una parte acotada de la operación de su módulo (copyMarkdownText). Entradas: value. | [L1515](../WorkSpace.html#L1515) |
+| render | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. | [L1537](../WorkSpace.html#L1537) |
+| resetForm | Resuelve una parte acotada de la operación de su módulo (resetForm). | [L1591](../WorkSpace.html#L1591) |
+| showEditor | Construye o actualiza los controles y la representación visible (showEditor). | [L1600](../WorkSpace.html#L1600) |
+| updateReviewFields | Sincroniza el estado y los controles de la operación actual (updateReviewFields). Entradas: lastReviewedAt. | [L1607](../WorkSpace.html#L1607) |
+| evento-reviewTask-onclick | Resuelve una parte acotada de la operación de su módulo (evento-reviewTask-onclick). | [L1614](../WorkSpace.html#L1614) |
+| evento-copyEditorMarkdown-onclick | Resuelve una parte acotada de la operación de su módulo (evento-copyEditorMarkdown-onclick). | [L1622](../WorkSpace.html#L1622) |
+| evento-newTask-onclick | Resuelve una parte acotada de la operación de su módulo (evento-newTask-onclick). | [L1623](../WorkSpace.html#L1623) |
+| evento-cancelEdit-onclick | Resuelve una parte acotada de la operación de su módulo (evento-cancelEdit-onclick). | [L1624](../WorkSpace.html#L1624) |
+| evento-taskForm-onsubmit | Resuelve una parte acotada de la operación de su módulo (evento-taskForm-onsubmit). Entradas: e. | [L1626](../WorkSpace.html#L1626) |
+| evento-clearSelection-onclick | Resuelve una parte acotada de la operación de su módulo (evento-clearSelection-onclick). | [L1685](../WorkSpace.html#L1685) |
+| evento-clearFilters-onclick | Resuelve una parte acotada de la operación de su módulo (evento-clearFilters-onclick). | [L1689](../WorkSpace.html#L1689) |
+| evento-applyBulk-onclick | Resuelve una parte acotada de la operación de su módulo (evento-applyBulk-onclick). | [L1700](../WorkSpace.html#L1700) |
+| applyBulkArchive | Sincroniza el estado y los controles de la operación actual (applyBulkArchive). Entradas: restore. | [L1741](../WorkSpace.html#L1741) |
+| evento-migrateBulk-onclick | Resuelve una parte acotada de la operación de su módulo (evento-migrateBulk-onclick). | [L1752](../WorkSpace.html#L1752) |
+| evento-archiveBulk-onclick | Resuelve una parte acotada de la operación de su módulo (evento-archiveBulk-onclick). | [L1753](../WorkSpace.html#L1753) |
+| evento-restoreBulk-onclick | Resuelve una parte acotada de la operación de su módulo (evento-restoreBulk-onclick). | [L1754](../WorkSpace.html#L1754) |
+| evento-deleteBulk-onclick | Resuelve una parte acotada de la operación de su módulo (evento-deleteBulk-onclick). | [L1755](../WorkSpace.html#L1755) |
+| request.onsuccess | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L1770](../WorkSpace.html#L1770) |
+| tx.onerror-2 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L1771](../WorkSpace.html#L1771) |
+| tx.onabort-2 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L1771](../WorkSpace.html#L1771) |
+| evento-taskList-onclick | Resuelve una parte acotada de la operación de su módulo (evento-taskList-onclick). Entradas: e. | [L1789](../WorkSpace.html#L1789) |
+| evento-taskTable-query | Resuelve una parte acotada de la operación de su módulo (evento-taskTable-query). Entradas: e. | [L1821](../WorkSpace.html#L1821) |
+| evento-togglePreview-onclick | Resuelve una parte acotada de la operación de su módulo (evento-togglePreview-onclick). | [L1822](../WorkSpace.html#L1822) |
+| renderStructuredContent | Presenta contenido Markdown, CSV o JSON almacenado como contenido del usuario. Entradas: host, content, format. | [L1828](../WorkSpace.html#L1828) |
+| updatePreview | Actualiza la vista previa sin guardar cambios. | [L1850](../WorkSpace.html#L1850) |
+| evento-openConfig-onclick | Resuelve una parte acotada de la operación de su módulo (evento-openConfig-onclick). | [L1870](../WorkSpace.html#L1870) |
+| evento-closeConfig-onclick | Resuelve una parte acotada de la operación de su módulo (evento-closeConfig-onclick). | [L1871](../WorkSpace.html#L1871) |
+| evento-configLists-onclick | Resuelve una parte acotada de la operación de su módulo (evento-configLists-onclick). Entradas: e. | [L1872](../WorkSpace.html#L1872) |
+| evento-resetColumnLabels-onclick | Resuelve una parte acotada de la operación de su módulo (evento-resetColumnLabels-onclick). | [L1884](../WorkSpace.html#L1884) |
+| evento-saveDefaultView-onclick | Resuelve una parte acotada de la operación de su módulo (evento-saveDefaultView-onclick). | [L1888](../WorkSpace.html#L1888) |
+| evento-resetDefaultView-onclick | Resuelve una parte acotada de la operación de su módulo (evento-resetDefaultView-onclick). | [L1896](../WorkSpace.html#L1896) |
+| evento-saveConfig-onclick | Resuelve una parte acotada de la operación de su módulo (evento-saveConfig-onclick). | [L1905](../WorkSpace.html#L1905) |
+| switchMainView | Alterna la sección principal y administra el foco de navegación. Entradas: view. | [L1936](../WorkSpace.html#L1936) |
+| drawReadmeSqlPlayground | Construye el simulador del manual con datos ficticios y sin persistencia. | [L1955](../WorkSpace.html#L1955) |
+| addRow | Resuelve una parte acotada de la operación de su módulo (addRow). Entradas: labelText, control. | [L1963](../WorkSpace.html#L1963) |
+| evento-openReadme-onclick | Resuelve una parte acotada de la operación de su módulo (evento-openReadme-onclick). | [L2004](../WorkSpace.html#L2004) |
+| evento-closeReadme-onclick | Resuelve una parte acotada de la operación de su módulo (evento-closeReadme-onclick). | [L2004](../WorkSpace.html#L2004) |
+| updateTicketFields | Sincroniza el estado y los controles de la operación actual (updateTicketFields). | [L2007](../WorkSpace.html#L2007) |
+| recalculateTicketForm | Resuelve una parte acotada de la operación de su módulo (recalculateTicketForm). | [L2011](../WorkSpace.html#L2011) |
+| recalculateFormDates | Resuelve una parte acotada de la operación de su módulo (recalculateFormDates). | [L2013](../WorkSpace.html#L2013) |
+| applySprintMode | Sincroniza el estado y los controles de la operación actual (applySprintMode). | [L2031](../WorkSpace.html#L2031) |
+| pomSetting | Resuelve una parte acotada de la operación de su módulo (pomSetting). Entradas: id. | [L2050](../WorkSpace.html#L2050) |
+| pomPhaseLabel | Resuelve una parte acotada de la operación de su módulo (pomPhaseLabel). Entradas: p. | [L2051](../WorkSpace.html#L2051) |
+| pomLimit | Resuelve una parte acotada de la operación de su módulo (pomLimit). Entradas: p. | [L2053](../WorkSpace.html#L2053) |
+| pomElapsed | Resuelve una parte acotada de la operación de su módulo (pomElapsed). Entradas: p, now. | [L2055](../WorkSpace.html#L2055) |
+| advancePomodoro | Avanza de fase en el temporizador y registra la transición. | [L2057](../WorkSpace.html#L2057) |
+| openTimePanel | Abre el panel de seguimiento de tiempo para el registro elegido. Entradas: t, focusHeading. | [L2081](../WorkSpace.html#L2081) |
+| updateTimePanel | Actualiza los tiempos y acciones disponibles del panel. | [L2091](../WorkSpace.html#L2091) |
+| evento-timeStart-onclick | Resuelve una parte acotada de la operación de su módulo (evento-timeStart-onclick). | [L2109](../WorkSpace.html#L2109) |
+| evento-timePause-onclick | Resuelve una parte acotada de la operación de su módulo (evento-timePause-onclick). | [L2115](../WorkSpace.html#L2115) |
+| evento-timeStop-onclick | Resuelve una parte acotada de la operación de su módulo (evento-timeStop-onclick). | [L2121](../WorkSpace.html#L2121) |
+| heartbeatSessions | Actualiza la presentación y persistencia del seguimiento de tiempo abierto. | [L2129](../WorkSpace.html#L2129) |
+| evento-timeClose-onclick | Resuelve una parte acotada de la operación de su módulo (evento-timeClose-onclick). | [L2140](../WorkSpace.html#L2140) |
+| restoreOpenSession | Recupera una sesión pendiente al abrir la aplicación. | [L2153](../WorkSpace.html#L2153) |
+| resolveRecovery | Aplica la decisión explícita sobre una sesión interrumpida. Entradas: action. | [L2179](../WorkSpace.html#L2179) |
+| evento-recoveryContinue-onclick | Resuelve una parte acotada de la operación de su módulo (evento-recoveryContinue-onclick). | [L2200](../WorkSpace.html#L2200) |
+| evento-recoveryPause-onclick | Resuelve una parte acotada de la operación de su módulo (evento-recoveryPause-onclick). | [L2201](../WorkSpace.html#L2201) |
+| evento-recoveryStop-onclick | Resuelve una parte acotada de la operación de su módulo (evento-recoveryStop-onclick). | [L2202](../WorkSpace.html#L2202) |
+| rememberBackupHandle | Persiste el destino local y espera la confirmación de la transacción IndexedDB. Entradas: handle. | [L2208](../WorkSpace.html#L2208) |
+| tx.oncomplete | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L2213](../WorkSpace.html#L2213) |
+| tx.onerror-3 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L2213](../WorkSpace.html#L2213) |
+| recoverBackupHandle | Recupera la referencia del JSON de backup elegido anteriormente. | [L2216](../WorkSpace.html#L2216) |
+| request.onsuccess-2 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L2221](../WorkSpace.html#L2221) |
+| request.onerror | Resuelve una parte acotada de la operación de su módulo (request.onerror). | [L2222](../WorkSpace.html#L2222) |
+| buildBackupData | Construye el backup portable con estructura, elementos, configuración e historial. | [L2228](../WorkSpace.html#L2228) |
+| writeBackup | Escribe y cierra el archivo de backup elegido. Entradas: handle. | [L2257](../WorkSpace.html#L2257) |
+| formatBackupDateTime | Presenta fecha y hora del guardado en el formato local de la interfaz. Entradas: value. | [L2267](../WorkSpace.html#L2267) |
+| showLastBackupInfo | Recupera la fecha legada del backup para compatibilidad. | [L2273](../WorkSpace.html#L2273) |
+| recordBackupSaved | Registra la fecha por el recorrido histórico de exportación. | [L2279](../WorkSpace.html#L2279) |
+| evento-saveBackup-onclick | Resuelve una parte acotada de la operación de su módulo (evento-saveBackup-onclick). | [L2288](../WorkSpace.html#L2288) |
+| downloadBackup | Prepara una copia descargable sin afirmar que se confirmó una escritura local. | [L2324](../WorkSpace.html#L2324) |
+| replaceWorkspaceBackupAtomically | Restaura registros, sesiones y configuración en una sola transacción. Entradas: tasks, sessions, config. | [L2339](../WorkSpace.html#L2339) |
+| tx.oncomplete-2 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L2348](../WorkSpace.html#L2348) |
+| tx.onerror-4 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L2348](../WorkSpace.html#L2348) |
+| tx.onabort-3 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L2349](../WorkSpace.html#L2349) |
+| validateImport | Valida el formato de entrada antes de ofrecer su restauración. Entradas: data. | [L2352](../WorkSpace.html#L2352) |
+| evento-importJson-onchange | Resuelve una parte acotada de la operación de su módulo (evento-importJson-onchange). Entradas: e. | [L2374](../WorkSpace.html#L2374) |
+| backup.onclick | Resuelve una parte acotada de la operación de su módulo (backup.onclick). | [L2384](../WorkSpace.html#L2384) |
+| importButton.onclick | Resuelve una parte acotada de la operación de su módulo (importButton.onclick). | [L2386](../WorkSpace.html#L2386) |
+| bulletStatus | Resuelve una parte acotada de la operación de su módulo (bulletStatus). Entradas: value. | [L2411](../WorkSpace.html#L2411) |
+| migrateTo018 | Aplica la migración histórica de revisión y estados. | [L2413](../WorkSpace.html#L2413) |
+| r.onsuccess-14 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L2416](../WorkSpace.html#L2416) |
+| r.onerror-14 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L2416](../WorkSpace.html#L2416) |
+| r.onsuccess-15 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L2434](../WorkSpace.html#L2434) |
+| r.onerror-15 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L2434](../WorkSpace.html#L2434) |
+| migrateTo0181 | Completa la migración histórica de registros cuando está pendiente. | [L2438](../WorkSpace.html#L2438) |
+| r.onsuccess-16 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L2441](../WorkSpace.html#L2441) |
+| r.onerror-16 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L2441](../WorkSpace.html#L2441) |
+| r.onsuccess-17 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L2454](../WorkSpace.html#L2454) |
+| r.onerror-17 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L2454](../WorkSpace.html#L2454) |
+| migrateSelectedToSprint | Reasigna el ciclo de los elementos seleccionados por el recorrido compatible. | [L2457](../WorkSpace.html#L2457) |
+| applyWorkspaceSpace | Sincroniza el estado y los controles de la operación actual (applyWorkspaceSpace). Entradas: moveFocus. | [L2484](../WorkSpace.html#L2484) |
+| wsFields | Resuelve una parte acotada de la operación de su módulo (wsFields). Entradas: id. | [L2510](../WorkSpace.html#L2510) |
+| openWsElement | Conecta una acción con su editor o recorrido de navegación (openWsElement). Entradas: element. | [L2517](../WorkSpace.html#L2517) |
+| evento-wsElementCancel-onclick | Resuelve una parte acotada de la operación de su módulo (evento-wsElementCancel-onclick). | [L2535](../WorkSpace.html#L2535) |
+| evento-wsElementForm-onsubmit | Resuelve una parte acotada de la operación de su módulo (evento-wsElementForm-onsubmit). Entradas: e. | [L2536](../WorkSpace.html#L2536) |
+| organizeWorkspaceNavigation | Resuelve una parte acotada de la operación de su módulo (organizeWorkspaceNavigation). | [L2559](../WorkSpace.html#L2559) |
+| initializeApp | Coordina apertura de base, recuperación, preferencias, vistas y temporizadores. | [L2588](../WorkSpace.html#L2588) |
+| initializeAppearance | Recupera y valida tema, contraste, tamaño del texto y densidad. | [L2654](../WorkSpace.html#L2654) |
+| applyAppearance | Aplica las preferencias visuales mediante atributos y estilos de la raíz. | [L2661](../WorkSpace.html#L2661) |
+| saveAppearance | Persiste la apariencia elegida y comunica errores de guardado. | [L2663](../WorkSpace.html#L2663) |
+| -id-.onchange | Resuelve una parte acotada de la operación de su módulo ($(id).onchange). | [L2665](../WorkSpace.html#L2665) |
+| evento-uiDensity-onchange | Resuelve una parte acotada de la operación de su módulo (evento-uiDensity-onchange). | [L2666](../WorkSpace.html#L2666) |
+| evento-resetAppearance-onclick | Resuelve una parte acotada de la operación de su módulo (evento-resetAppearance-onclick). | [L2667](../WorkSpace.html#L2667) |
+| adminNode | Resuelve una parte acotada de la operación de su módulo (adminNode). Entradas: tag, text. | [L2670](../WorkSpace.html#L2670) |
+| adminButton | Resuelve una parte acotada de la operación de su módulo (adminButton). Entradas: host, label, fn. | [L2672](../WorkSpace.html#L2672) |
+| b.onclick | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L2673](../WorkSpace.html#L2673) |
+| adminOptions | Resuelve una parte acotada de la operación de su módulo (adminOptions). | [L2674](../WorkSpace.html#L2674) |
+| refreshAdminOptions | Sincroniza el estado y los controles de la operación actual (refreshAdminOptions). | [L2676](../WorkSpace.html#L2676) |
+| adminSave | Resuelve una parte acotada de la operación de su módulo (adminSave). | [L2678](../WorkSpace.html#L2678) |
+| drawAdmin | Construye o actualiza los controles y la representación visible (drawAdmin). | [L2680](../WorkSpace.html#L2680) |
+| evento-openTemplateAdmin-onclick | Resuelve una parte acotada de la operación de su módulo (evento-openTemplateAdmin-onclick). | [L2682](../WorkSpace.html#L2682) |
+| evento-adminClose-onclick | Resuelve una parte acotada de la operación de su módulo (evento-adminClose-onclick). | [L2682](../WorkSpace.html#L2682) |
+| evento-adminCreate-onclick | Resuelve una parte acotada de la operación de su módulo (evento-adminCreate-onclick). | [L2682](../WorkSpace.html#L2682) |
+| evento-adminRename-onclick | Resuelve una parte acotada de la operación de su módulo (evento-adminRename-onclick). | [L2682](../WorkSpace.html#L2682) |
+| evento-saveConfig-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-saveConfig-onclick). | [L2686](../WorkSpace.html#L2686) |
+| drawRelations | Construye o actualiza los controles y la representación visible (drawRelations). | [L2690](../WorkSpace.html#L2690) |
+| check.onchange | Comprueba condiciones y datos antes de continuar (check.onchange). | [L2690](../WorkSpace.html#L2690) |
+| openWsElement-2 | Conecta una acción con su editor o recorrido de navegación (openWsElement). Entradas: element. | [L2690](../WorkSpace.html#L2690) |
+| templateValues | Resuelve una parte acotada de la operación de su módulo (templateValues). Entradas: id, key. | [L2698](../WorkSpace.html#L2698) |
+| syncTemplateControls | Sincroniza el estado y los controles de la operación actual (syncTemplateControls). Entradas: force. | [L2700](../WorkSpace.html#L2700) |
+| show | Construye o actualiza los controles y la representación visible (show). Entradas: node, yes. | [L2703](../WorkSpace.html#L2703) |
+| x.oninput | Resuelve una parte acotada de la operación de su módulo (x.oninput). | [L2714](../WorkSpace.html#L2714) |
+| matchExtraFilters | Resuelve valores o coincidencias para la operación actual (matchExtraFilters). Entradas: t. | [L2717](../WorkSpace.html#L2717) |
+| extraBulkChanges | Resuelve una parte acotada de la operación de su módulo (extraBulkChanges). | [L2719](../WorkSpace.html#L2719) |
+| drawRuleEditor | Construye o actualiza los controles y la representación visible (drawRuleEditor). Entradas: id, host, engine. | [L2721](../WorkSpace.html#L2721) |
+| control | Resuelve una parte acotada de la operación de su módulo (control). Entradas: parent, label, value, options, change. | [L2726](../WorkSpace.html#L2726) |
+| x.onchange | Resuelve una parte acotada de la operación de su módulo (x.onchange). | [L2727](../WorkSpace.html#L2727) |
+| draw | Actualiza la presentación del módulo desde sus datos locales. | [L2728](../WorkSpace.html#L2728) |
+| cb.onchange | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L2729](../WorkSpace.html#L2729) |
+| normalize | Comprueba y normaliza la estructura de una propuesta interna. Entradas: x. | [L2742](../WorkSpace.html#L2742) |
+| make | Construye o actualiza los controles y la representación visible (make). Entradas: tag, txt. | [L2743](../WorkSpace.html#L2743) |
+| validatePackage | Comprueba condiciones y datos antes de continuar (validatePackage). Entradas: pkg. | [L2745](../WorkSpace.html#L2745) |
+| showPackage | Construye o actualiza los controles y la representación visible (showPackage). Entradas: pkg. | [L2758](../WorkSpace.html#L2758) |
+| b.onclick-2 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L2765](../WorkSpace.html#L2765) |
+| evento-exportTemplatePackage-onclick | Resuelve una parte acotada de la operación de su módulo (evento-exportTemplatePackage-onclick). | [L2768](../WorkSpace.html#L2768) |
+| parseCSV | Interpreta o adapta datos conservando los límites del motor (parseCSV). Entradas: text. | [L2769](../WorkSpace.html#L2769) |
+| parseMD | Interpreta o adapta datos conservando los límites del motor (parseMD). Entradas: text. | [L2784](../WorkSpace.html#L2784) |
+| parseJSON | Interpreta o adapta datos conservando los límites del motor (parseJSON). Entradas: text. | [L2792](../WorkSpace.html#L2792) |
+| guess | Interpreta o adapta datos conservando los límites del motor (guess). Entradas: field. | [L2796](../WorkSpace.html#L2796) |
+| templateChoices | Resuelve una parte acotada de la operación de su módulo (templateChoices). Entradas: select. | [L2798](../WorkSpace.html#L2798) |
+| atomicUpsert | Prepara o persiste el cambio correspondiente con las validaciones del módulo (atomicUpsert). Entradas: changes, nextConfig. | [L2800](../WorkSpace.html#L2800) |
+| show-2 | Construye o actualiza los controles y la representación visible (show). | [L2802](../WorkSpace.html#L2802) |
+| updateMode | Sincroniza el estado y los controles de la operación actual (updateMode). | [L2810](../WorkSpace.html#L2810) |
+| sync | Sincroniza el estado y los controles de la operación actual (sync). | [L2820](../WorkSpace.html#L2820) |
+| refreshMatch | Sincroniza el estado y los controles de la operación actual (refreshMatch). | [L2826](../WorkSpace.html#L2826) |
+| check.onclick | Comprueba condiciones y datos antes de continuar (check.onclick). | [L2832](../WorkSpace.html#L2832) |
+| save.onclick | Prepara o persiste el cambio correspondiente con las validaciones del módulo (save.onclick). | [L2859](../WorkSpace.html#L2859) |
+| wsSafeKey | Resuelve una parte acotada de la operación de su módulo (wsSafeKey). Entradas: k. | [L2953](../WorkSpace.html#L2953) |
+| wsEqual | Resuelve una parte acotada de la operación de su módulo (wsEqual). Entradas: a, b. | [L2957](../WorkSpace.html#L2957) |
+| wsEmpty | Resuelve una parte acotada de la operación de su módulo (wsEmpty). Entradas: v. | [L2958](../WorkSpace.html#L2958) |
+| wsClone | Resuelve una parte acotada de la operación de su módulo (wsClone). Entradas: v. | [L2960](../WorkSpace.html#L2960) |
 
-- Arranque y almacenamiento: `initializeApp`, `openDB`, `wsTransaction`.
-- Tipos, identidades y campos: `definitionPackage`, `wsAssignCodes`, `wsControl`, `wsReadControl`.
-- Editor visual: `wsStructuredEditor`, `openWsElement`, `drawUniversalRule`, `drawTemplateFields`.
-- SQL: `wsSqlTokenize`, `wsSqlParse`, `wsSqlFormatRule`, `globalThis.wsAiSql`, `globalThis.wsDatabase`.
-- IA: `updateContext`, `refreshSqlContext`, `generate`, `prepare`, `renderChanges`.
-- Perfiles: `globalThis.wsExperience`, `setExperience`, `profile`.
-- Backup y conexión: `globalThis.wsLocalBackup`, `globalThis.wsCloudSync`.
+### Motor de reglas
 
-## Índice de funciones y estado
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| num | Resuelve una parte acotada de la operación de su módulo (num). Entradas: v. | [L3021](../WorkSpace.html#L3021) |
+| day | Resuelve una parte acotada de la operación de su módulo (day). Entradas: v. | [L3026](../WorkSpace.html#L3026) |
+| own | Resuelve una parte acotada de la operación de su módulo (own). Entradas: o, k. | [L3040](../WorkSpace.html#L3040) |
+| validateExpr | Comprueba forma, operaciones y referencias de una expresión declarativa. Entradas: x, depth. | [L3045](../WorkSpace.html#L3045) |
+| safeTree | Comprueba límites y claves de una estructura interna. Entradas: x, d. | [L3103](../WorkSpace.html#L3103) |
+| dependencies | Resuelve las referencias de dependencias de las reglas. Entradas: x, out. | [L3114](../WorkSpace.html#L3114) |
+| validate | Valida los datos del módulo antes de permitir su aplicación. Entradas: p. | [L3122](../WorkSpace.html#L3122) |
+| visit | Resuelve una parte acotada de la operación de su módulo (visit). Entradas: id. | [L3296](../WorkSpace.html#L3296) |
+| evaluate | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: x, c, depth. | [L3314](../WorkSpace.html#L3314) |
+| evaluateNode | Resuelve un nodo del árbol declarativo sin ejecutar código arbitrario. Entradas: x, c, depth. | [L3325](../WorkSpace.html#L3325) |
+| v | Resuelve una parte acotada de la operación de su módulo (v). Entradas: i. | [L3368](../WorkSpace.html#L3368) |
+| fn | Resuelve una parte acotada de la operación de su módulo (fn). Entradas: z, i. | [L3531](../WorkSpace.html#L3531) |
+| run | Ejecuta la regla o simulación preparada con sus límites de contexto. Entradas: r, record, previous, context, parameters, pkg, internal. | [L3612](../WorkSpace.html#L3612) |
+| evaluate-2 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: x, c. | [L3729](../WorkSpace.html#L3729) |
+| definitionPackage | Obtiene el catálogo de definiciones del motor activo. Entradas: config. | [L3751](../WorkSpace.html#L3751) |
+| wsSyncFieldCatalog | Sincroniza campos declarados en secciones con el catálogo compartido. Entradas: config. | [L3757](../WorkSpace.html#L3757) |
+| wsApplyFieldRecord | Aplica una definición de campo a las secciones asociadas. Entradas: config, record. | [L3785](../WorkSpace.html#L3785) |
+| wsTemplate | Busca una sección por su identidad interna. Entradas: id, config. | [L3812](../WorkSpace.html#L3812) |
+| allWsFields | Resuelve los campos propios y comunes de una sección. Entradas: id. | [L3818](../WorkSpace.html#L3818) |
+| wsFields-2 | Resuelve una parte acotada de la operación de su módulo (wsFields). Entradas: id. | [L3832](../WorkSpace.html#L3832) |
+| adminOptions-2 | Resuelve una parte acotada de la operación de su módulo (adminOptions). | [L3835](../WorkSpace.html#L3835) |
+| classificationFor | Resuelve la clasificación que proporciona opciones a un campo. Entradas: id, f. | [L3844](../WorkSpace.html#L3844) |
+| templateValues-2 | Resuelve una parte acotada de la operación de su módulo (templateValues). Entradas: id, key. | [L3854](../WorkSpace.html#L3854) |
+| migrateDefinitionConfig | Adapta las definiciones históricas a la configuración actual. Entradas: legacyData. | [L3859](../WorkSpace.html#L3859) |
+| preserveLegacyContentVisibility | Conserva las preferencias anteriores de visibilidad del contenido. Entradas: config. | [L3871](../WorkSpace.html#L3871) |
+| wsContext | Construye el contexto local de evaluación de reglas y consultas. Entradas: records, extra. | [L3881](../WorkSpace.html#L3881) |
+| queryRule | Aplica una consulta declarativa sobre los registros disponibles. Entradas: uid, record, extra. | [L3893](../WorkSpace.html#L3893) |
+| applyWorkspaceRules-2 | Ejecuta las reglas declarativas autorizadas para una operación. Entradas: record, previous, config, trigger, context. | [L3902](../WorkSpace.html#L3902) |
+| pendingTask-2 | Resuelve valores o coincidencias para la operación actual (pendingTask). Entradas: t. | [L3936](../WorkSpace.html#L3936) |
+| wsIndexCodes | Construye índices entre KathWare ID e identidades internas. Entradas: records. | [L3951](../WorkSpace.html#L3951) |
+| wsCodeTransform | Traduce referencias públicas y locales sin cambiar la identidad persistida. Entradas: value, decode. | [L3960](../WorkSpace.html#L3960) |
+| wsAssignCodes | Asigna códigos públicos únicos a los registros que todavía no los tienen. Entradas: records, previous, config. | [L3969](../WorkSpace.html#L3969) |
 
-| Marcador | Propósito |
-| --- | --- |
-| `KWComment WS:MODULO nucleo` | Modelo de registros, persistencia, vistas, formularios, reglas, importación y compatibilidad histórica. |
-| `KWComment WS:FUNCION workspaceTemplateOf` | Resuelve la sección de un elemento conservando compatibilidad con datos anteriores. |
-| `KWComment WS:FUNCION workspaceEngineDefaults` | Resuelve una parte acotada de la operación de su módulo (workspaceEngineDefaults). |
-| `KWComment WS:FUNCION normalizeWorkspaceEngine` | Completa la estructura del motor sin inventar registros de uso. |
-| `KWComment WS:FUNCION applyWorkspaceRules` | Ejecuta las reglas declarativas autorizadas para una operación. |
-| `KWComment WS:FUNCION equals` | Resuelve una parte acotada de la operación de su módulo (equals). |
-| `KWComment WS:FUNCION notEquals` | Resuelve una parte acotada de la operación de su módulo (notEquals). |
-| `KWComment WS:FUNCION isEmpty` | Resuelve una parte acotada de la operación de su módulo (isEmpty). |
-| `KWComment WS:FUNCION isNotEmpty` | Resuelve una parte acotada de la operación de su módulo (isNotEmpty). |
-| `KWComment WS:FUNCION changed` | Publica el valor validado del editor visual a su borrador. |
-| `KWComment WS:FUNCION greaterThan` | Resuelve una parte acotada de la operación de su módulo (greaterThan). |
-| `KWComment WS:FUNCION lessThan` | Resuelve una parte acotada de la operación de su módulo (lessThan). |
-| `KWComment WS:FUNCION -` | Resuelve una parte acotada de la operación de su módulo ($). |
-| `KWComment WS:FUNCION announce` | Resuelve una parte acotada de la operación de su módulo (announce). |
-| `KWComment WS:FUNCION fillSelect` | Sincroniza el estado y los controles de la operación actual (fillSelect). |
-| `KWComment WS:FUNCION addBlankOption` | Resuelve una parte acotada de la operación de su módulo (addBlankOption). |
-| `KWComment WS:FUNCION openDB` | Abre IndexedDB y crea los almacenes necesarios sin reemplazar los datos existentes. |
-| `KWComment WS:FUNCION req.onupgradeneeded` | Resuelve una parte acotada de la operación de su módulo (req.onupgradeneeded). |
-| `KWComment WS:FUNCION req.onsuccess` | Resuelve una parte acotada de la operación de su módulo (req.onsuccess). |
-| `KWComment WS:FUNCION req.onerror` | Resuelve una parte acotada de la operación de su módulo (req.onerror). |
-| `KWComment WS:FUNCION store` | Obtiene el almacén de registros para la transacción solicitada. |
-| `KWComment WS:FUNCION getAll` | Lee los elementos persistidos para consultas, validaciones y vistas. |
-| `KWComment WS:FUNCION r.onsuccess` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION normalizeElementRecord` | Completa la identidad y metadatos de un elemento persistido. |
-| `KWComment WS:FUNCION migrateLegacyElementsToRecords` | Adapta identidades de tareas antiguas al modelo de registros. |
-| `KWComment WS:FUNCION tx.onerror` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION tx.onabort` | Resuelve una parte acotada de la operación de su módulo (tx.onabort). |
-| `KWComment WS:FUNCION saveTask` | Persiste un elemento por el recorrido de compatibilidad de tareas. |
-| `KWComment WS:FUNCION deleteTask` | Elimina el elemento indicado del almacén local. |
-| `KWComment WS:FUNCION r.onsuccess-2` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-2` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION clearTasks` | Vacía el almacén de elementos durante un reemplazo explícito. |
-| `KWComment WS:FUNCION r.onsuccess-3` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-3` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION getAllSessions` | Recupera las sesiones del registro de tiempo. |
-| `KWComment WS:FUNCION r.onsuccess-4` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-4` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION saveSession` | Persiste una sesión de trabajo o pausa con sus tiempos. |
-| `KWComment WS:FUNCION r.onsuccess-5` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-5` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION clearSessions` | Vacía las sesiones durante una restauración explícita. |
-| `KWComment WS:FUNCION r.onsuccess-6` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-6` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION uuid` | Genera una identidad local para un registro nuevo. |
-| `KWComment WS:FUNCION escapeHtml` | Escapa texto antes de incorporarlo a una representación HTML. |
-| `KWComment WS:FUNCION markdown` | Resuelve una parte acotada de la operación de su módulo (markdown). |
-| `KWComment WS:FUNCION configStore` | Accede a las preferencias internas del dispositivo, separadas del backup portable. |
-| `KWComment WS:FUNCION loadConfig` | Recupera preferencias y aplica los valores compatibles con esta instalación. |
-| `KWComment WS:FUNCION r.onsuccess-7` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-7` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION persistConfig` | Guarda la configuración local del motor. |
-| `KWComment WS:FUNCION ensureUiPreferences` | Comprueba condiciones y datos antes de continuar (ensureUiPreferences). |
-| `KWComment WS:FUNCION updateNotificationSettings` | Refleja permisos y preferencias de avisos en la configuración visible. |
-| `KWComment WS:FUNCION playNoticeSound` | Emite el sonido configurado para un aviso. |
-| `KWComment WS:FUNCION o.onended` | Resuelve una parte acotada de la operación de su módulo (o.onended). |
-| `KWComment WS:FUNCION sendSystemNotice` | Solicita y presenta un aviso utilizando la capacidad disponible del dispositivo. |
-| `KWComment WS:FUNCION n.onclick` | Resuelve una parte acotada de la operación de su módulo (n.onclick). |
-| `KWComment WS:FUNCION evento-enableNotifications-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-enableNotifications-onclick). |
-| `KWComment WS:FUNCION syncConfigGlobals` | Actualiza los adaptadores de interfaz desde la configuración vigente. |
-| `KWComment WS:FUNCION refillSelect` | Sincroniza el estado y los controles de la operación actual (refillSelect). |
-| `KWComment WS:FUNCION selectedFilterValues` | Resuelve valores o coincidencias para la operación actual (selectedFilterValues). |
-| `KWComment WS:FUNCION refillCheckboxFilter` | Sincroniza el estado y los controles de la operación actual (refillCheckboxFilter). |
-| `KWComment WS:FUNCION sprintFilterValue` | Resuelve una parte acotada de la operación de su módulo (sprintFilterValue). |
-| `KWComment WS:FUNCION refillSprintFilter` | Sincroniza el estado y los controles de la operación actual (refillSprintFilter). |
-| `KWComment WS:FUNCION updateBulkSprintTarget` | Sincroniza el estado y los controles de la operación actual (updateBulkSprintTarget). |
-| `KWComment WS:FUNCION refillSelects` | Sincroniza el estado y los controles de la operación actual (refillSelects). |
-| `KWComment WS:FUNCION calendarPattern` | Obtiene el patrón de etiquetas del calendario. |
-| `KWComment WS:FUNCION calendarLabel` | Genera una etiqueta del calendario configurado. |
-| `KWComment WS:FUNCION sprintForDate` | Calcula el ciclo que corresponde a una fecha según el calendario configurado. |
-| `KWComment WS:FUNCION sprintLabel` | Genera la etiqueta visible de un ciclo. |
-| `KWComment WS:FUNCION sprintOptionsAroundCurrent` | Construye las opciones de ciclos próximos al actual. |
-| `KWComment WS:FUNCION refillSprintSelect` | Sincroniza el estado y los controles de la operación actual (refillSprintSelect). |
-| `KWComment WS:FUNCION setDefaultSprint` | Resuelve una parte acotada de la operación de su módulo (setDefaultSprint). |
-| `KWComment WS:FUNCION sprintEnd` | Calcula el último día de un ciclo. |
-| `KWComment WS:FUNCION sprintMidpoints` | Calcula los puntos intermedios usados por las revisiones del ciclo. |
-| `KWComment WS:FUNCION localDate` | Formatea una fecha para los controles locales. |
-| `KWComment WS:FUNCION updateSprintInfo` | Presenta el ciclo actual y sus fechas en la interfaz. |
-| `KWComment WS:FUNCION renameConfigValue` | Resuelve una parte acotada de la operación de su módulo (renameConfigValue). |
-| `KWComment WS:FUNCION deleteConfigValue` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (deleteConfigValue). |
-| `KWComment WS:FUNCION renderColumnLabelsEditor` | Construye o actualiza los controles y la representación visible (renderColumnLabelsEditor). |
-| `KWComment WS:FUNCION renderConfigLists` | Construye o actualiza los controles y la representación visible (renderConfigLists). |
-| `KWComment WS:FUNCION normalizeLegacyConfig` | Adapta la forma anterior de configuración conservando sus valores. |
-| `KWComment WS:FUNCION normalizeLegacyTask` | Adapta los campos históricos de una tarea al formato compatible. |
-| `KWComment WS:FUNCION migrateTo08` | Aplica la migración histórica correspondiente a las instalaciones anteriores. |
-| `KWComment WS:FUNCION r.onsuccess-8` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-8` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION r.onsuccess-9` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-9` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION applyStatePriorityRule` | Sincroniza el estado y los controles de la operación actual (applyStatePriorityRule). |
-| `KWComment WS:FUNCION isoLocalDate` | Obtiene la fecha local en formato de calendario. |
-| `KWComment WS:FUNCION priorityPolicy` | Resuelve una parte acotada de la operación de su módulo (priorityPolicy). |
-| `KWComment WS:FUNCION sprintFromLabel` | Interpreta una etiqueta de ciclo con el calendario vigente. |
-| `KWComment WS:FUNCION recalculateTaskDates` | Resuelve una parte acotada de la operación de su módulo (recalculateTaskDates). |
-| `KWComment WS:FUNCION updateSortHeaderIndicators` | Sincroniza el estado y los controles de la operación actual (updateSortHeaderIndicators). |
-| `KWComment WS:FUNCION columnLabel` | Resuelve una parte acotada de la operación de su módulo (columnLabel). |
-| `KWComment WS:FUNCION captureCurrentView` | Captura columnas, filtros y orden de la vista actual. |
-| `KWComment WS:FUNCION ensureTemplateViews` | Comprueba condiciones y datos antes de continuar (ensureTemplateViews). |
-| `KWComment WS:FUNCION restoreTemplateView` | Recupera la vista guardada de la sección. |
-| `KWComment WS:FUNCION restoreDefaultView` | Selecciona la vista inicial configurada. |
-| `KWComment WS:FUNCION applyColumnLabels` | Aplica nombres visibles a columnas y controles. |
-| `KWComment WS:FUNCION checkHourlyNotice` | Comprueba condiciones y datos antes de continuar (checkHourlyNotice). |
-| `KWComment WS:FUNCION wsSortKey` | Obtiene el valor que se usa para ordenar una columna. |
-| `KWComment WS:FUNCION wsCompareSortValues` | Compara valores tipados para el orden de la vista. |
-| `KWComment WS:FUNCION missing` | Resuelve una parte acotada de la operación de su módulo (missing). |
-| `KWComment WS:FUNCION find` | Busca una coincidencia en el conjunto local del módulo. |
-| `KWComment WS:FUNCION compareValues` | Resuelve una parte acotada de la operación de su módulo (compareValues). |
-| `KWComment WS:FUNCION formatDuration` | Convierte una duración acumulada a texto legible. |
-| `KWComment WS:FUNCION sessionDurations` | Suma trabajo y pausas de una sesión sin reescribir el historial. |
-| `KWComment WS:FUNCION currentSessionState` | Determina la fase activa de una sesión. |
-| `KWComment WS:FUNCION addDays` | Resuelve una parte acotada de la operación de su módulo (addDays). |
-| `KWComment WS:FUNCION pendingTask` | Resuelve valores o coincidencias para la operación actual (pendingTask). |
-| `KWComment WS:FUNCION manualEvents` | Resuelve una parte acotada de la operación de su módulo (manualEvents). |
-| `KWComment WS:FUNCION reviewedInSprint` | Resuelve una parte acotada de la operación de su módulo (reviewedInSprint). |
-| `KWComment WS:FUNCION recordManualChange` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (recordManualChange). |
-| `KWComment WS:FUNCION taskDueAlerts` | Calcula avisos de vencimiento sin modificar los elementos. |
-| `KWComment WS:FUNCION matchesDueFilter` | Resuelve valores o coincidencias para la operación actual (matchesDueFilter). |
-| `KWComment WS:FUNCION publishTaskAlerts` | Anuncia los avisos que corresponden a los registros consultados. |
-| `KWComment WS:FUNCION migrateTo016` | Aplica la migración histórica de sesiones y tareas cuando corresponde. |
-| `KWComment WS:FUNCION r.onsuccess-10` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-10` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION r.onsuccess-11` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-11` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION updateAutomaticSprints` | Sincroniza el estado y los controles de la operación actual (updateAutomaticSprints). |
-| `KWComment WS:FUNCION updateSelectionUI` | Sincroniza el contador de selección y las acciones por lote. |
-| `KWComment WS:FUNCION makeQuickSelect` | Construye o actualiza los controles y la representación visible (makeQuickSelect). |
-| `KWComment WS:FUNCION applyQuickEdit` | Sincroniza el estado y los controles de la operación actual (applyQuickEdit). |
-| `KWComment WS:FUNCION renderMarkdown` | Convierte Markdown a la representación visual permitida por la aplicación. |
-| `KWComment WS:FUNCION escape` | Resuelve una parte acotada de la operación de su módulo (escape). |
-| `KWComment WS:FUNCION escapeAttr` | Resuelve una parte acotada de la operación de su módulo (escapeAttr). |
-| `KWComment WS:FUNCION formatText` | Genera una representación estable y legible del dato (formatText). |
-| `KWComment WS:FUNCION inline` | Resuelve una parte acotada de la operación de su módulo (inline). |
-| `KWComment WS:FUNCION isSep` | Resuelve una parte acotada de la operación de su módulo (isSep). |
-| `KWComment WS:FUNCION cells` | Resuelve una parte acotada de la operación de su módulo (cells). |
-| `KWComment WS:FUNCION renderInlineMarkdown` | Presenta formato Markdown dentro de un texto breve. |
-| `KWComment WS:FUNCION hasMarkdownLink` | Resuelve una parte acotada de la operación de su módulo (hasMarkdownLink). |
-| `KWComment WS:FUNCION plainLabel` | Genera una representación estable y legible del dato (plainLabel). |
-| `KWComment WS:FUNCION migrateLegacyLink` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (migrateLegacyLink). |
-| `KWComment WS:FUNCION migrateTo0172` | Actualiza referencias históricas de enlaces conservando el contenido. |
-| `KWComment WS:FUNCION r.onsuccess-12` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-12` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION r.onsuccess-13` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-13` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION buildHistorySection` | Presenta las entradas del historial de un registro. |
-| `KWComment WS:FUNCION buildTaskDetail` | Construye el detalle de una tarea del recorrido compatible. |
-| `KWComment WS:FUNCION copyMarkdownText` | Resuelve una parte acotada de la operación de su módulo (copyMarkdownText). |
-| `KWComment WS:FUNCION render` | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. |
-| `KWComment WS:FUNCION resetForm` | Resuelve una parte acotada de la operación de su módulo (resetForm). |
-| `KWComment WS:FUNCION showEditor` | Construye o actualiza los controles y la representación visible (showEditor). |
-| `KWComment WS:FUNCION updateReviewFields` | Sincroniza el estado y los controles de la operación actual (updateReviewFields). |
-| `KWComment WS:FUNCION evento-reviewTask-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-reviewTask-onclick). |
-| `KWComment WS:FUNCION evento-copyEditorMarkdown-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-copyEditorMarkdown-onclick). |
-| `KWComment WS:FUNCION evento-newTask-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-newTask-onclick). |
-| `KWComment WS:FUNCION evento-cancelEdit-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-cancelEdit-onclick). |
-| `KWComment WS:FUNCION evento-taskForm-onsubmit` | Resuelve una parte acotada de la operación de su módulo (evento-taskForm-onsubmit). |
-| `KWComment WS:FUNCION evento-clearSelection-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-clearSelection-onclick). |
-| `KWComment WS:FUNCION evento-clearFilters-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-clearFilters-onclick). |
-| `KWComment WS:FUNCION evento-applyBulk-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-applyBulk-onclick). |
-| `KWComment WS:FUNCION applyBulkArchive` | Sincroniza el estado y los controles de la operación actual (applyBulkArchive). |
-| `KWComment WS:FUNCION evento-migrateBulk-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-migrateBulk-onclick). |
-| `KWComment WS:FUNCION evento-archiveBulk-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-archiveBulk-onclick). |
-| `KWComment WS:FUNCION evento-restoreBulk-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-restoreBulk-onclick). |
-| `KWComment WS:FUNCION evento-deleteBulk-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-deleteBulk-onclick). |
-| `KWComment WS:FUNCION request.onsuccess` | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). |
-| `KWComment WS:FUNCION tx.onerror-2` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION tx.onabort-2` | Resuelve una parte acotada de la operación de su módulo (tx.onabort). |
-| `KWComment WS:FUNCION evento-taskList-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-taskList-onclick). |
-| `KWComment WS:FUNCION evento-taskTable-query` | Resuelve una parte acotada de la operación de su módulo (evento-taskTable-query). |
-| `KWComment WS:FUNCION evento-togglePreview-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-togglePreview-onclick). |
-| `KWComment WS:FUNCION renderStructuredContent` | Presenta contenido Markdown, CSV o JSON almacenado como contenido del usuario. |
-| `KWComment WS:FUNCION updatePreview` | Actualiza la vista previa sin guardar cambios. |
-| `KWComment WS:FUNCION evento-openConfig-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-openConfig-onclick). |
-| `KWComment WS:FUNCION evento-closeConfig-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-closeConfig-onclick). |
-| `KWComment WS:FUNCION evento-configLists-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-configLists-onclick). |
-| `KWComment WS:FUNCION evento-resetColumnLabels-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-resetColumnLabels-onclick). |
-| `KWComment WS:FUNCION evento-saveDefaultView-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-saveDefaultView-onclick). |
-| `KWComment WS:FUNCION evento-resetDefaultView-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-resetDefaultView-onclick). |
-| `KWComment WS:FUNCION evento-saveConfig-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-saveConfig-onclick). |
-| `KWComment WS:FUNCION switchMainView` | Alterna la sección principal y administra el foco de navegación. |
-| `KWComment WS:FUNCION drawReadmeSqlPlayground` | Construye el simulador del manual con datos ficticios y sin persistencia. |
-| `KWComment WS:FUNCION addRow` | Resuelve una parte acotada de la operación de su módulo (addRow). |
-| `KWComment WS:FUNCION evento-openReadme-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-openReadme-onclick). |
-| `KWComment WS:FUNCION evento-closeReadme-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-closeReadme-onclick). |
-| `KWComment WS:FUNCION updateTicketFields` | Sincroniza el estado y los controles de la operación actual (updateTicketFields). |
-| `KWComment WS:FUNCION recalculateTicketForm` | Resuelve una parte acotada de la operación de su módulo (recalculateTicketForm). |
-| `KWComment WS:FUNCION recalculateFormDates` | Resuelve una parte acotada de la operación de su módulo (recalculateFormDates). |
-| `KWComment WS:FUNCION applySprintMode` | Sincroniza el estado y los controles de la operación actual (applySprintMode). |
-| `KWComment WS:FUNCION pomSetting` | Resuelve una parte acotada de la operación de su módulo (pomSetting). |
-| `KWComment WS:FUNCION pomPhaseLabel` | Resuelve una parte acotada de la operación de su módulo (pomPhaseLabel). |
-| `KWComment WS:FUNCION pomLimit` | Resuelve una parte acotada de la operación de su módulo (pomLimit). |
-| `KWComment WS:FUNCION pomElapsed` | Resuelve una parte acotada de la operación de su módulo (pomElapsed). |
-| `KWComment WS:FUNCION advancePomodoro` | Avanza de fase en el temporizador y registra la transición. |
-| `KWComment WS:FUNCION openTimePanel` | Abre el panel de seguimiento de tiempo para el registro elegido. |
-| `KWComment WS:FUNCION updateTimePanel` | Actualiza los tiempos y acciones disponibles del panel. |
-| `KWComment WS:FUNCION evento-timeStart-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-timeStart-onclick). |
-| `KWComment WS:FUNCION evento-timePause-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-timePause-onclick). |
-| `KWComment WS:FUNCION evento-timeStop-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-timeStop-onclick). |
-| `KWComment WS:FUNCION heartbeatSessions` | Actualiza la presentación y persistencia del seguimiento de tiempo abierto. |
-| `KWComment WS:FUNCION evento-timeClose-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-timeClose-onclick). |
-| `KWComment WS:FUNCION restoreOpenSession` | Recupera una sesión pendiente al abrir la aplicación. |
-| `KWComment WS:FUNCION resolveRecovery` | Aplica la decisión explícita sobre una sesión interrumpida. |
-| `KWComment WS:FUNCION evento-recoveryContinue-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-recoveryContinue-onclick). |
-| `KWComment WS:FUNCION evento-recoveryPause-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-recoveryPause-onclick). |
-| `KWComment WS:FUNCION evento-recoveryStop-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-recoveryStop-onclick). |
-| `KWComment WS:FUNCION rememberBackupHandle` | Persiste el destino local y espera la confirmación de la transacción IndexedDB. |
-| `KWComment WS:FUNCION tx.oncomplete` | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). |
-| `KWComment WS:FUNCION tx.onerror-3` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION recoverBackupHandle` | Recupera la referencia del JSON de backup elegido anteriormente. |
-| `KWComment WS:FUNCION request.onsuccess-2` | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). |
-| `KWComment WS:FUNCION request.onerror` | Resuelve una parte acotada de la operación de su módulo (request.onerror). |
-| `KWComment WS:FUNCION buildBackupData` | Construye el backup portable con estructura, elementos, configuración e historial. |
-| `KWComment WS:FUNCION writeBackup` | Escribe y cierra el archivo de backup elegido. |
-| `KWComment WS:FUNCION formatBackupDateTime` | Presenta fecha y hora del guardado en el formato local de la interfaz. |
-| `KWComment WS:FUNCION showLastBackupInfo` | Recupera la fecha legada del backup para compatibilidad. |
-| `KWComment WS:FUNCION recordBackupSaved` | Registra la fecha por el recorrido histórico de exportación. |
-| `KWComment WS:FUNCION evento-saveBackup-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-saveBackup-onclick). |
-| `KWComment WS:FUNCION downloadBackup` | Prepara una copia descargable sin afirmar que se confirmó una escritura local. |
-| `KWComment WS:FUNCION replaceWorkspaceBackupAtomically` | Restaura registros, sesiones y configuración en una sola transacción. |
-| `KWComment WS:FUNCION tx.oncomplete-2` | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). |
-| `KWComment WS:FUNCION tx.onerror-4` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION tx.onabort-3` | Resuelve una parte acotada de la operación de su módulo (tx.onabort). |
-| `KWComment WS:FUNCION validateImport` | Valida el formato de entrada antes de ofrecer su restauración. |
-| `KWComment WS:FUNCION evento-importJson-onchange` | Resuelve una parte acotada de la operación de su módulo (evento-importJson-onchange). |
-| `KWComment WS:FUNCION backup.onclick` | Resuelve una parte acotada de la operación de su módulo (backup.onclick). |
-| `KWComment WS:FUNCION importButton.onclick` | Resuelve una parte acotada de la operación de su módulo (importButton.onclick). |
-| `KWComment WS:FUNCION bulletStatus` | Resuelve una parte acotada de la operación de su módulo (bulletStatus). |
-| `KWComment WS:FUNCION migrateTo018` | Aplica la migración histórica de revisión y estados. |
-| `KWComment WS:FUNCION r.onsuccess-14` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-14` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION r.onsuccess-15` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-15` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION migrateTo0181` | Completa la migración histórica de registros cuando está pendiente. |
-| `KWComment WS:FUNCION r.onsuccess-16` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-16` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION r.onsuccess-17` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-17` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION migrateSelectedToSprint` | Reasigna el ciclo de los elementos seleccionados por el recorrido compatible. |
-| `KWComment WS:FUNCION applyWorkspaceSpace` | Sincroniza el estado y los controles de la operación actual (applyWorkspaceSpace). |
-| `KWComment WS:FUNCION wsFields` | Resuelve una parte acotada de la operación de su módulo (wsFields). |
-| `KWComment WS:FUNCION openWsElement` | Conecta una acción con su editor o recorrido de navegación (openWsElement). |
-| `KWComment WS:FUNCION evento-wsElementCancel-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-wsElementCancel-onclick). |
-| `KWComment WS:FUNCION evento-wsElementForm-onsubmit` | Resuelve una parte acotada de la operación de su módulo (evento-wsElementForm-onsubmit). |
-| `KWComment WS:FUNCION organizeWorkspaceNavigation` | Resuelve una parte acotada de la operación de su módulo (organizeWorkspaceNavigation). |
-| `KWComment WS:FUNCION initializeApp` | Coordina apertura de base, recuperación, preferencias, vistas y temporizadores. |
-| `KWComment WS:FUNCION initializeAppearance` | Recupera y valida tema, contraste, tamaño del texto y densidad. |
-| `KWComment WS:FUNCION applyAppearance` | Aplica las preferencias visuales mediante atributos y estilos de la raíz. |
-| `KWComment WS:FUNCION saveAppearance` | Persiste la apariencia elegida y comunica errores de guardado. |
-| `KWComment WS:FUNCION -id-.onchange` | Resuelve una parte acotada de la operación de su módulo ($(id).onchange). |
-| `KWComment WS:FUNCION evento-uiDensity-onchange` | Resuelve una parte acotada de la operación de su módulo (evento-uiDensity-onchange). |
-| `KWComment WS:FUNCION evento-resetAppearance-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-resetAppearance-onclick). |
-| `KWComment WS:FUNCION adminNode` | Resuelve una parte acotada de la operación de su módulo (adminNode). |
-| `KWComment WS:FUNCION adminButton` | Resuelve una parte acotada de la operación de su módulo (adminButton). |
-| `KWComment WS:FUNCION b.onclick` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION adminOptions` | Resuelve una parte acotada de la operación de su módulo (adminOptions). |
-| `KWComment WS:FUNCION refreshAdminOptions` | Sincroniza el estado y los controles de la operación actual (refreshAdminOptions). |
-| `KWComment WS:FUNCION adminSave` | Resuelve una parte acotada de la operación de su módulo (adminSave). |
-| `KWComment WS:FUNCION drawAdmin` | Construye o actualiza los controles y la representación visible (drawAdmin). |
-| `KWComment WS:FUNCION evento-openTemplateAdmin-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-openTemplateAdmin-onclick). |
-| `KWComment WS:FUNCION evento-adminClose-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-adminClose-onclick). |
-| `KWComment WS:FUNCION evento-adminCreate-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-adminCreate-onclick). |
-| `KWComment WS:FUNCION evento-adminRename-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-adminRename-onclick). |
-| `KWComment WS:FUNCION evento-saveConfig-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-saveConfig-onclick). |
-| `KWComment WS:FUNCION drawRelations` | Construye o actualiza los controles y la representación visible (drawRelations). |
-| `KWComment WS:FUNCION check.onchange` | Comprueba condiciones y datos antes de continuar (check.onchange). |
-| `KWComment WS:FUNCION openWsElement-2` | Conecta una acción con su editor o recorrido de navegación (openWsElement). |
-| `KWComment WS:FUNCION templateValues` | Resuelve una parte acotada de la operación de su módulo (templateValues). |
-| `KWComment WS:FUNCION syncTemplateControls` | Sincroniza el estado y los controles de la operación actual (syncTemplateControls). |
-| `KWComment WS:FUNCION show` | Construye o actualiza los controles y la representación visible (show). |
-| `KWComment WS:FUNCION x.oninput` | Resuelve una parte acotada de la operación de su módulo (x.oninput). |
-| `KWComment WS:FUNCION matchExtraFilters` | Resuelve valores o coincidencias para la operación actual (matchExtraFilters). |
-| `KWComment WS:FUNCION extraBulkChanges` | Resuelve una parte acotada de la operación de su módulo (extraBulkChanges). |
-| `KWComment WS:FUNCION drawRuleEditor` | Construye o actualiza los controles y la representación visible (drawRuleEditor). |
-| `KWComment WS:FUNCION control` | Resuelve una parte acotada de la operación de su módulo (control). |
-| `KWComment WS:FUNCION x.onchange` | Resuelve una parte acotada de la operación de su módulo (x.onchange). |
-| `KWComment WS:FUNCION draw` | Actualiza la presentación del módulo desde sus datos locales. |
-| `KWComment WS:FUNCION cb.onchange` | Resuelve una parte acotada de la operación de su módulo (cb.onchange). |
-| `KWComment WS:FUNCION normalize` | Comprueba y normaliza la estructura de una propuesta interna. |
-| `KWComment WS:FUNCION make` | Construye o actualiza los controles y la representación visible (make). |
-| `KWComment WS:FUNCION validatePackage` | Comprueba condiciones y datos antes de continuar (validatePackage). |
-| `KWComment WS:FUNCION showPackage` | Construye o actualiza los controles y la representación visible (showPackage). |
-| `KWComment WS:FUNCION b.onclick-2` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION evento-exportTemplatePackage-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-exportTemplatePackage-onclick). |
-| `KWComment WS:FUNCION parseCSV` | Interpreta o adapta datos conservando los límites del motor (parseCSV). |
-| `KWComment WS:FUNCION parseMD` | Interpreta o adapta datos conservando los límites del motor (parseMD). |
-| `KWComment WS:FUNCION parseJSON` | Interpreta o adapta datos conservando los límites del motor (parseJSON). |
-| `KWComment WS:FUNCION guess` | Interpreta o adapta datos conservando los límites del motor (guess). |
-| `KWComment WS:FUNCION templateChoices` | Resuelve una parte acotada de la operación de su módulo (templateChoices). |
-| `KWComment WS:FUNCION atomicUpsert` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (atomicUpsert). |
-| `KWComment WS:FUNCION show-2` | Construye o actualiza los controles y la representación visible (show). |
-| `KWComment WS:FUNCION updateMode` | Sincroniza el estado y los controles de la operación actual (updateMode). |
-| `KWComment WS:FUNCION sync` | Sincroniza el estado y los controles de la operación actual (sync). |
-| `KWComment WS:FUNCION refreshMatch` | Sincroniza el estado y los controles de la operación actual (refreshMatch). |
-| `KWComment WS:FUNCION check.onclick` | Comprueba condiciones y datos antes de continuar (check.onclick). |
-| `KWComment WS:FUNCION save.onclick` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (save.onclick). |
-| `KWComment WS:FUNCION wsSafeKey` | Resuelve una parte acotada de la operación de su módulo (wsSafeKey). |
-| `KWComment WS:FUNCION wsEqual` | Resuelve una parte acotada de la operación de su módulo (wsEqual). |
-| `KWComment WS:FUNCION wsEmpty` | Resuelve una parte acotada de la operación de su módulo (wsEmpty). |
-| `KWComment WS:FUNCION wsClone` | Resuelve una parte acotada de la operación de su módulo (wsClone). |
-| `KWComment WS:FUNCION num` | Resuelve una parte acotada de la operación de su módulo (num). |
-| `KWComment WS:FUNCION day` | Resuelve una parte acotada de la operación de su módulo (day). |
-| `KWComment WS:FUNCION own` | Resuelve una parte acotada de la operación de su módulo (own). |
-| `KWComment WS:FUNCION validateExpr` | Comprueba forma, operaciones y referencias de una expresión declarativa. |
-| `KWComment WS:FUNCION safeTree` | Comprueba límites y claves de una estructura interna. |
-| `KWComment WS:FUNCION dependencies` | Resuelve las referencias de dependencias de las reglas. |
-| `KWComment WS:FUNCION validate` | Valida los datos del módulo antes de permitir su aplicación. |
-| `KWComment WS:FUNCION visit` | Resuelve una parte acotada de la operación de su módulo (visit). |
-| `KWComment WS:FUNCION evaluate` | Evalúa una expresión declarativa utilizando el contexto local autorizado. |
-| `KWComment WS:FUNCION evaluateNode` | Resuelve un nodo del árbol declarativo sin ejecutar código arbitrario. |
-| `KWComment WS:FUNCION v` | Resuelve una parte acotada de la operación de su módulo (v). |
-| `KWComment WS:FUNCION fn` | Resuelve una parte acotada de la operación de su módulo (fn). |
-| `KWComment WS:FUNCION run` | Ejecuta la regla o simulación preparada con sus límites de contexto. |
-| `KWComment WS:FUNCION evaluate-2` | Evalúa una expresión declarativa utilizando el contexto local autorizado. |
-| `KWComment WS:FUNCION definitionPackage` | Obtiene el catálogo de definiciones del motor activo. |
-| `KWComment WS:FUNCION wsSyncFieldCatalog` | Sincroniza campos declarados en secciones con el catálogo compartido. |
-| `KWComment WS:FUNCION wsApplyFieldRecord` | Aplica una definición de campo a las secciones asociadas. |
-| `KWComment WS:FUNCION wsTemplate` | Busca una sección por su identidad interna. |
-| `KWComment WS:FUNCION allWsFields` | Resuelve los campos propios y comunes de una sección. |
-| `KWComment WS:FUNCION wsFields-2` | Resuelve una parte acotada de la operación de su módulo (wsFields). |
-| `KWComment WS:FUNCION adminOptions-2` | Resuelve una parte acotada de la operación de su módulo (adminOptions). |
-| `KWComment WS:FUNCION classificationFor` | Resuelve la clasificación que proporciona opciones a un campo. |
-| `KWComment WS:FUNCION templateValues-2` | Resuelve una parte acotada de la operación de su módulo (templateValues). |
-| `KWComment WS:FUNCION migrateDefinitionConfig` | Adapta las definiciones históricas a la configuración actual. |
-| `KWComment WS:FUNCION preserveLegacyContentVisibility` | Conserva las preferencias anteriores de visibilidad del contenido. |
-| `KWComment WS:FUNCION wsContext` | Construye el contexto local de evaluación de reglas y consultas. |
-| `KWComment WS:FUNCION queryRule` | Aplica una consulta declarativa sobre los registros disponibles. |
-| `KWComment WS:FUNCION applyWorkspaceRules-2` | Ejecuta las reglas declarativas autorizadas para una operación. |
-| `KWComment WS:FUNCION pendingTask-2` | Resuelve valores o coincidencias para la operación actual (pendingTask). |
-| `KWComment WS:FUNCION wsIndexCodes` | Construye índices entre KathWare ID e identidades internas. |
-| `KWComment WS:FUNCION wsCodeTransform` | Traduce referencias públicas y locales sin cambiar la identidad persistida. |
-| `KWComment WS:FUNCION wsAssignCodes` | Asigna códigos públicos únicos a los registros que todavía no los tienen. |
-| `KWComment WS:FUNCION wsTransaction` | Valida y confirma escrituras de elementos y definiciones en una transacción local. |
-| `KWComment WS:FUNCION rowsReq.onsuccess` | Resuelve una parte acotada de la operación de su módulo (rowsReq.onsuccess). |
-| `KWComment WS:FUNCION cfgReq.onsuccess` | Resuelve una parte acotada de la operación de su módulo (cfgReq.onsuccess). |
-| `KWComment WS:FUNCION tx.oncomplete-3` | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). |
-| `KWComment WS:FUNCION tx.onerror-5` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION tx.onabort-4` | Resuelve una parte acotada de la operación de su módulo (tx.onabort). |
-| `KWComment WS:FUNCION prepareElement` | Prepara un elemento y valida sus campos antes de escribirlo. |
-| `KWComment WS:FUNCION kindSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (kindSelect.onchange). |
-| `KWComment WS:FUNCION wsDisplayFields` | Resuelve una parte acotada de la operación de su módulo (wsDisplayFields). |
-| `KWComment WS:FUNCION wsRecordFields` | Obtiene los campos visibles o editables del tipo de registro actual. |
-| `KWComment WS:FUNCION wsValue` | Lee un campo del registro según su ruta y tipo. |
-| `KWComment WS:FUNCION wsSet` | Asigna un campo usando el adaptador del tipo de registro. |
-| `KWComment WS:FUNCION wsRows` | Obtiene los elementos o definiciones de la sección y tipo activos. |
-| `KWComment WS:FUNCION wsOptions` | Resuelve opciones declaradas o derivadas de una clasificación. |
-| `KWComment WS:FUNCION wsRelationName` | Obtiene el nombre visible de un registro relacionado. |
-| `KWComment WS:FUNCION wsRelationText` | Construye el texto usado para buscar una relación. |
-| `KWComment WS:FUNCION wsRelationPicker` | Construye el buscador visual de relaciones sin exigir identidades técnicas. |
-| `KWComment WS:FUNCION storeSelection` | Resuelve una parte acotada de la operación de su módulo (storeSelection). |
-| `KWComment WS:FUNCION draw-2` | Actualiza la presentación del módulo desde sus datos locales. |
-| `KWComment WS:FUNCION host.wsSetSelection` | Resuelve una parte acotada de la operación de su módulo (host.wsSetSelection). |
-| `KWComment WS:FUNCION search.oninput` | Resuelve una parte acotada de la operación de su módulo (search.oninput). |
-| `KWComment WS:FUNCION fold.ontoggle` | Resuelve una parte acotada de la operación de su módulo (fold.ontoggle). |
-| `KWComment WS:FUNCION wsDataExpression` | Representa datos literales como expresiones del dialecto SQL interno. |
-| `KWComment WS:FUNCION wsReadableValue` | Presenta listas y propiedades como texto legible, sin exigir editar JSON. |
-| `KWComment WS:FUNCION wsStructuredEditor` | Construye controles visuales recursivos para listas, propiedades y valores tipados. |
-| `KWComment WS:FUNCION changed-2` | Publica el valor validado del editor visual a su borrador. |
-| `KWComment WS:FUNCION part` | Construye un valor o fragmento del editor recursivo y su lectura tipada. |
-| `KWComment WS:FUNCION paint` | Reconstruye los controles del borrador actual sin escribir en la base. |
-| `KWComment WS:FUNCION getter` | Resuelve valores o coincidencias para la operación actual (getter). |
-| `KWComment WS:FUNCION getter-2` | Resuelve valores o coincidencias para la operación actual (getter). |
-| `KWComment WS:FUNCION append` | Agrega un control de valor o propiedad al grupo visual correspondiente. |
-| `KWComment WS:FUNCION getter-3` | Resuelve valores o coincidencias para la operación actual (getter). |
-| `KWComment WS:FUNCION getter-4` | Resuelve valores o coincidencias para la operación actual (getter). |
-| `KWComment WS:FUNCION getter-5` | Resuelve valores o coincidencias para la operación actual (getter). |
-| `KWComment WS:FUNCION type.onchange` | Resuelve una parte acotada de la operación de su módulo (type.onchange). |
-| `KWComment WS:FUNCION draw-3` | Actualiza la presentación del módulo desde sus datos locales. |
-| `KWComment WS:FUNCION host.wsGetValue` | Resuelve una parte acotada de la operación de su módulo (host.wsGetValue). |
-| `KWComment WS:FUNCION host.wsSetValue` | Resuelve una parte acotada de la operación de su módulo (host.wsSetValue). |
-| `KWComment WS:FUNCION wsControl` | Construye el control visual adecuado para el tipo de campo. |
-| `KWComment WS:FUNCION wsReadControl` | Lee y valida el valor tipado de un control visual. |
-| `KWComment WS:FUNCION wsReadInputs` | Aplica los valores de los controles al borrador del registro. |
-| `KWComment WS:FUNCION ownRelationId` | Resuelve una parte acotada de la operación de su módulo (ownRelationId). |
-| `KWComment WS:FUNCION change` | Resuelve una parte acotada de la operación de su módulo (change). |
-| `KWComment WS:FUNCION change-2` | Resuelve una parte acotada de la operación de su módulo (change). |
-| `KWComment WS:FUNCION wsRelationRows` | Recupera los registros que pueden mostrarse como relaciones. |
-| `KWComment WS:FUNCION wsDrawRelations` | Actualiza los controles visuales de relaciones del editor. |
-| `KWComment WS:FUNCION wsValidateRelations` | Rechaza relaciones propias y ciclos de parentesco. |
-| `KWComment WS:FUNCION wsReviewButton.onclick` | Resuelve una parte acotada de la operación de su módulo (wsReviewButton.onclick). |
-| `KWComment WS:FUNCION openWsElement-3` | Conecta una acción con su editor o recorrido de navegación (openWsElement). |
-| `KWComment WS:FUNCION updateFieldChoices` | Sincroniza el estado y los controles de la operación actual (updateFieldChoices). |
-| `KWComment WS:FUNCION evento-newTask-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-newTask-onclick). |
-| `KWComment WS:FUNCION evento-wsElementCancel-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-wsElementCancel-onclick). |
-| `KWComment WS:FUNCION evento-wsElementForm-onsubmit-2` | Resuelve una parte acotada de la operación de su módulo (evento-wsElementForm-onsubmit). |
-| `KWComment WS:FUNCION syncDefinitionAdapters` | Actualiza adaptadores de secciones y campos desde las definiciones validadas. |
-| `KWComment WS:FUNCION applyQuickEdit-2` | Sincroniza el estado y los controles de la operación actual (applyQuickEdit). |
-| `KWComment WS:FUNCION wsText` | Obtiene la representación breve de un valor para tablas y filtros. |
-| `KWComment WS:FUNCION wsRelatedRecordLink` | Construye un enlace accesible al registro relacionado. |
-| `KWComment WS:FUNCION wsRenderValue` | Presenta un campo respetando tipo, formato y referencias disponibles. |
-| `KWComment WS:FUNCION name` | Genera una representación estable y legible del dato (name). |
-| `KWComment WS:FUNCION wsChangeCycle` | Calcula el cambio de ciclo y conserva las propiedades que no se editan. |
-| `KWComment WS:FUNCION wsSyncAutomaticCycles` | Actualiza ciclos locales solo en los registros configurados para ese comportamiento. |
-| `KWComment WS:FUNCION wsDeadlineField` | Resuelve una parte acotada de la operación de su módulo (wsDeadlineField). |
-| `KWComment WS:FUNCION wsDeadlineTimestamp` | Resuelve fecha, hora y zona de un vencimiento. |
-| `KWComment WS:FUNCION wsTemporalState` | Clasifica el estado temporal de un elemento para vistas y filtros. |
-| `KWComment WS:FUNCION taskDueAlerts-2` | Calcula avisos de vencimiento sin modificar los elementos. |
-| `KWComment WS:FUNCION matchesDueFilter-2` | Resuelve valores o coincidencias para la operación actual (matchesDueFilter). |
-| `KWComment WS:FUNCION wsMatchesBaseView` | Aplica los filtros principales de la sección a un elemento. |
-| `KWComment WS:FUNCION publishTaskAlerts-2` | Anuncia los avisos que corresponden a los registros consultados. |
-| `KWComment WS:FUNCION wsUpdateDueFilterCounts` | Actualiza los contadores de vencimiento con los mismos filtros de la tabla. |
-| `KWComment WS:FUNCION upgradeOperationalDefinitions` | Resuelve una parte acotada de la operación de su módulo (upgradeOperationalDefinitions). |
-| `KWComment WS:FUNCION wsNormalizeFilterAliases` | Interpreta o adapta datos conservando los límites del motor (wsNormalizeFilterAliases). |
-| `KWComment WS:FUNCION wsBulkFields` | Resuelve una parte acotada de la operación de su módulo (wsBulkFields). |
-| `KWComment WS:FUNCION wsBuildBulkField` | Construye un control tipado para una modificación por lote. |
-| `KWComment WS:FUNCION showHint` | Construye o actualiza los controles y la representación visible (showHint). |
-| `KWComment WS:FUNCION reset` | Resuelve una parte acotada de la operación de su módulo (reset). |
-| `KWComment WS:FUNCION wsReadBulkField` | Interpreta la opción elegida sin confundir no cambiar, cero, falso y vacío. |
-| `KWComment WS:FUNCION wsRefreshTransfer` | Actualiza destinos y opciones de copia o movimiento. |
-| `KWComment WS:FUNCION wsSourceKeys` | Resuelve una parte acotada de la operación de su módulo (wsSourceKeys). |
-| `KWComment WS:FUNCION visit-2` | Resuelve una parte acotada de la operación de su módulo (visit). |
-| `KWComment WS:FUNCION wsCheckDestinationRule` | Comprueba compatibilidad entre la regla y la sección de destino. |
-| `KWComment WS:FUNCION wsNextFieldKey` | Genera una clave de campo que no colisiona con las existentes. |
-| `KWComment WS:FUNCION wsTransferSelection` | Prepara copias o movimientos del conjunto seleccionado conservando referencias. |
-| `KWComment WS:FUNCION wsTransferAction` | Resuelve una parte acotada de la operación de su módulo (wsTransferAction). |
-| `KWComment WS:FUNCION wsFilterData` | Obtiene el valor de un campo para los filtros universales. |
-| `KWComment WS:FUNCION wsMatchesFilters` | Evalúa las condiciones de filtro configuradas para la vista. |
-| `KWComment WS:FUNCION syncTemplateControls-2` | Sincroniza el estado y los controles de la operación actual (syncTemplateControls). |
-| `KWComment WS:FUNCION check.onchange-2` | Comprueba condiciones y datos antes de continuar (check.onchange). |
-| `KWComment WS:FUNCION x.onchange-2` | Resuelve una parte acotada de la operación de su módulo (x.onchange). |
-| `KWComment WS:FUNCION update` | Actualiza el registro elegido conservando identidad e historial. |
-| `KWComment WS:FUNCION captureCurrentView-2` | Captura columnas, filtros y orden de la vista actual. |
-| `KWComment WS:FUNCION restoreTemplateView-2` | Recupera la vista guardada de la sección. |
-| `KWComment WS:FUNCION evento-clearFilters-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-clearFilters-onclick). |
-| `KWComment WS:FUNCION wsAppendRecordContent` | Agrega el contenido del registro a su presentación detallada. |
-| `KWComment WS:FUNCION wsUpdateEditorPreview` | Actualiza la vista previa del borrador sin guardarlo. |
-| `KWComment WS:FUNCION wsPreviewButton.onclick` | Resuelve una parte acotada de la operación de su módulo (wsPreviewButton.onclick). |
-| `KWComment WS:FUNCION wsDetail` | Construye el detalle de un registro con sus campos e historial. |
-| `KWComment WS:FUNCION wsMoveRecord` | Prepara y valida el movimiento de un registro a otra sección. |
-| `KWComment WS:FUNCION getKey` | Resuelve valores o coincidencias para la operación actual (getKey). |
-| `KWComment WS:FUNCION render-2` | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. |
-| `KWComment WS:FUNCION moveUp.onclick` | Resuelve una parte acotada de la operación de su módulo (moveUp.onclick). |
-| `KWComment WS:FUNCION moveDown.onclick` | Resuelve una parte acotada de la operación de su módulo (moveDown.onclick). |
-| `KWComment WS:FUNCION evento-taskList-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-taskList-onclick). |
-| `KWComment WS:FUNCION evento-applyBulk-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-applyBulk-onclick). |
-| `KWComment WS:FUNCION wsArchive` | Archiva o restaura un registro y mantiene su historial. |
-| `KWComment WS:FUNCION evento-archiveBulk-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-archiveBulk-onclick). |
-| `KWComment WS:FUNCION evento-restoreBulk-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-restoreBulk-onclick). |
-| `KWComment WS:FUNCION evento-deleteBulk-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-deleteBulk-onclick). |
-| `KWComment WS:FUNCION wsRefreshCycleChoices` | Sincroniza el estado y los controles de la operación actual (wsRefreshCycleChoices). |
-| `KWComment WS:FUNCION evento-migrateBulk-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-migrateBulk-onclick). |
-| `KWComment WS:FUNCION wsLabeled` | Asocia un texto visible con su control de formulario. |
-| `KWComment WS:FUNCION wsSelect` | Construye una lista de opciones con el valor seleccionado. |
-| `KWComment WS:FUNCION wsExpressionEditor` | Edita expresiones declarativas mediante tablas y controles visuales. |
-| `KWComment WS:FUNCION ruleChoices` | Resuelve una parte acotada de la operación de su módulo (ruleChoices). |
-| `KWComment WS:FUNCION publish` | Propaga el borrador visual y vuelve a dibujar su representación. |
-| `KWComment WS:FUNCION rowFor` | Construye una fila con encabezado, valor y acciones para una expresión. |
-| `KWComment WS:FUNCION addExpression` | Agrega recursivamente una expresión y sus argumentos al editor visual. |
-| `KWComment WS:FUNCION own-2` | Resuelve una parte acotada de la operación de su módulo (own). |
-| `KWComment WS:FUNCION set` | Resuelve una parte acotada de la operación de su módulo (set). |
-| `KWComment WS:FUNCION modeSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (modeSelect.onchange). |
-| `KWComment WS:FUNCION mutate` | Resuelve una parte acotada de la operación de su módulo (mutate). |
-| `KWComment WS:FUNCION op.onchange` | Resuelve una parte acotada de la operación de su módulo (op.onchange). |
-| `KWComment WS:FUNCION select.onchange` | Resuelve una parte acotada de la operación de su módulo (select.onchange). |
-| `KWComment WS:FUNCION input.onchange` | Resuelve una parte acotada de la operación de su módulo (input.onchange). |
-| `KWComment WS:FUNCION select.onchange-2` | Resuelve una parte acotada de la operación de su módulo (select.onchange). |
-| `KWComment WS:FUNCION select.onchange-3` | Resuelve una parte acotada de la operación de su módulo (select.onchange). |
-| `KWComment WS:FUNCION select.onchange-4` | Resuelve una parte acotada de la operación de su módulo (select.onchange). |
-| `KWComment WS:FUNCION keyInput.onchange` | Resuelve una parte acotada de la operación de su módulo (keyInput.onchange). |
-| `KWComment WS:FUNCION keyInput.onchange-2` | Resuelve una parte acotada de la operación de su módulo (keyInput.onchange). |
-| `KWComment WS:FUNCION typeSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (typeSelect.onchange). |
-| `KWComment WS:FUNCION commit` | Confirma los valores de los controles en el borrador, sin guardado implícito. |
-| `KWComment WS:FUNCION typeSelect.onchange-2` | Resuelve una parte acotada de la operación de su módulo (typeSelect.onchange). |
-| `KWComment WS:FUNCION cells.value.lastElementChild.onchange` | Resuelve una parte acotada de la operación de su módulo (cells.value.lastElementChild.onchange). |
-| `KWComment WS:FUNCION paint-2` | Reconstruye los controles del borrador actual sin escribir en la base. |
-| `KWComment WS:FUNCION wsSqlQuoteText` | Escapa un literal de texto del SQL interno. |
-| `KWComment WS:FUNCION wsSqlQuoteName` | Escapa un nombre de campo del SQL interno. |
-| `KWComment WS:FUNCION wsSqlFieldName` | Resuelve una etiqueta visible de campo sin introducir ambigüedad. |
-| `KWComment WS:FUNCION wsSqlTemplateName` | Obtiene el nombre inequívoco de una sección para mostrar SQL. |
-| `KWComment WS:FUNCION wsSqlRuleName` | Obtiene el nombre inequívoco de una regla para mostrar SQL. |
-| `KWComment WS:FUNCION wsSqlSnake` | Resuelve una parte acotada de la operación de su módulo (wsSqlSnake). |
-| `KWComment WS:FUNCION wsSqlFormatExpr` | Representa una expresión declarativa mediante el dialecto SQL interno. |
-| `KWComment WS:FUNCION v-2` | Resuelve una parte acotada de la operación de su módulo (v). |
-| `KWComment WS:FUNCION wsSqlFormatRule` | Genera SQL a partir de la configuración visual de una regla. |
-| `KWComment WS:FUNCION wsSqlTokenize` | Divide SQL en tokens con posición para informar errores de sintaxis. |
-| `KWComment WS:FUNCION push` | Resuelve una parte acotada de la operación de su módulo (push). |
-| `KWComment WS:FUNCION wsSqlParse` | Interpreta el dialecto SQL de reglas y produce una definición validable. |
-| `KWComment WS:FUNCION peek` | Resuelve una parte acotada de la operación de su módulo (peek). |
-| `KWComment WS:FUNCION take` | Resuelve una parte acotada de la operación de su módulo (take). |
-| `KWComment WS:FUNCION fail` | Resuelve una parte acotada de la operación de su módulo (fail). |
-| `KWComment WS:FUNCION need` | Resuelve una parte acotada de la operación de su módulo (need). |
-| `KWComment WS:FUNCION maybe` | Resuelve una parte acotada de la operación de su módulo (maybe). |
-| `KWComment WS:FUNCION collectBaseFields` | Resuelve una parte acotada de la operación de su módulo (collectBaseFields). |
-| `KWComment WS:FUNCION resolveTemplate` | Resuelve una parte acotada de la operación de su módulo (resolveTemplate). |
-| `KWComment WS:FUNCION resolveRule` | Resuelve una parte acotada de la operación de su módulo (resolveRule). |
-| `KWComment WS:FUNCION resolveTargetField` | Resuelve una parte acotada de la operación de su módulo (resolveTargetField). |
-| `KWComment WS:FUNCION resolveField` | Resuelve una parte acotada de la operación de su módulo (resolveField). |
-| `KWComment WS:FUNCION primary` | Resuelve una parte acotada de la operación de su módulo (primary). |
-| `KWComment WS:FUNCION call` | Resuelve una parte acotada de la operación de su módulo (call). |
-| `KWComment WS:FUNCION expr` | Resuelve una parte acotada de la operación de su módulo (expr). |
-| `KWComment WS:FUNCION drawUniversalRule` | Construye el editor visual de reglas y su representación SQL de desarrollo. |
-| `KWComment WS:FUNCION refreshSqlView` | Sincroniza el estado y los controles de la operación actual (refreshSqlView). |
-| `KWComment WS:FUNCION cb.onchange-2` | Resuelve una parte acotada de la operación de su módulo (cb.onchange). |
-| `KWComment WS:FUNCION cb.onchange-3` | Resuelve una parte acotada de la operación de su módulo (cb.onchange). |
-| `KWComment WS:FUNCION conditionParts` | Resuelve una parte acotada de la operación de su módulo (conditionParts). |
-| `KWComment WS:FUNCION simpleAtom` | Resuelve una parte acotada de la operación de su módulo (simpleAtom). |
-| `KWComment WS:FUNCION renderConditions` | Construye o actualiza los controles y la representación visible (renderConditions). |
-| `KWComment WS:FUNCION commit-2` | Confirma los valores de los controles en el borrador, sin guardado implícito. |
-| `KWComment WS:FUNCION drawRows` | Construye o actualiza los controles y la representación visible (drawRows). |
-| `KWComment WS:FUNCION op.onchange-2` | Resuelve una parte acotada de la operación de su módulo (op.onchange). |
-| `KWComment WS:FUNCION field.onchange` | Resuelve una parte acotada de la operación de su módulo (field.onchange). |
-| `KWComment WS:FUNCION type.onchange-2` | Resuelve una parte acotada de la operación de su módulo (type.onchange). |
-| `KWComment WS:FUNCION valueSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (valueSelect.onchange). |
-| `KWComment WS:FUNCION input.onchange-2` | Resuelve una parte acotada de la operación de su módulo (input.onchange). |
-| `KWComment WS:FUNCION joinSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (joinSelect.onchange). |
-| `KWComment WS:FUNCION renderConditionAdvanced` | Construye o actualiza los controles y la representación visible (renderConditionAdvanced). |
-| `KWComment WS:FUNCION renderActions` | Construye o actualiza los controles y la representación visible (renderActions). |
-| `KWComment WS:FUNCION type.onchange-3` | Resuelve una parte acotada de la operación de su módulo (type.onchange). |
-| `KWComment WS:FUNCION templateSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (templateSelect.onchange). |
-| `KWComment WS:FUNCION matchSelect.onchange` | Resuelve valores o coincidencias para la operación actual (matchSelect.onchange). |
-| `KWComment WS:FUNCION fieldChoice.onchange` | Resuelve una parte acotada de la operación de su módulo (fieldChoice.onchange). |
-| `KWComment WS:FUNCION target.onchange` | Resuelve una parte acotada de la operación de su módulo (target.onchange). |
-| `KWComment WS:FUNCION renderInputs` | Construye o actualiza los controles y la representación visible (renderInputs). |
-| `KWComment WS:FUNCION key.onchange` | Resuelve una parte acotada de la operación de su módulo (key.onchange). |
-| `KWComment WS:FUNCION label.onchange` | Genera una representación estable y legible del dato (label.onchange). |
-| `KWComment WS:FUNCION typeChoice.onchange` | Resuelve una parte acotada de la operación de su módulo (typeChoice.onchange). |
-| `KWComment WS:FUNCION required.onchange` | Resuelve una parte acotada de la operación de su módulo (required.onchange). |
-| `KWComment WS:FUNCION renderParameters` | Construye o actualiza los controles y la representación visible (renderParameters). |
-| `KWComment WS:FUNCION input.onchange-3` | Resuelve una parte acotada de la operación de su módulo (input.onchange). |
-| `KWComment WS:FUNCION renameReference` | Resuelve una parte acotada de la operación de su módulo (renameReference). |
-| `KWComment WS:FUNCION renderOutput` | Construye o actualiza los controles y la representación visible (renderOutput). |
-| `KWComment WS:FUNCION renderDependencies` | Construye o actualiza los controles y la representación visible (renderDependencies). |
-| `KWComment WS:FUNCION select.onchange-5` | Resuelve una parte acotada de la operación de su módulo (select.onchange). |
-| `KWComment WS:FUNCION drawTemplateFields` | Construye el editor visual de campos de una sección. |
-| `KWComment WS:FUNCION draw-4` | Actualiza la presentación del módulo desde sus datos locales. |
-| `KWComment WS:FUNCION name.oninput` | Genera una representación estable y legible del dato (name.oninput). |
-| `KWComment WS:FUNCION type.onchange-4` | Resuelve una parte acotada de la operación de su módulo (type.onchange). |
-| `KWComment WS:FUNCION role.onchange` | Resuelve una parte acotada de la operación de su módulo (role.onchange). |
-| `KWComment WS:FUNCION required.onchange-2` | Resuelve una parte acotada de la operación de su módulo (required.onchange). |
-| `KWComment WS:FUNCION inTable.onchange` | Resuelve una parte acotada de la operación de su módulo (inTable.onchange). |
-| `KWComment WS:FUNCION show.onchange` | Construye o actualiza los controles y la representación visible (show.onchange). |
-| `KWComment WS:FUNCION options.onchange` | Resuelve una parte acotada de la operación de su módulo (options.onchange). |
-| `KWComment WS:FUNCION classification.onchange` | Resuelve una parte acotada de la operación de su módulo (classification.onchange). |
-| `KWComment WS:FUNCION checkbox.onchange` | Comprueba condiciones y datos antes de continuar (checkbox.onchange). |
-| `KWComment WS:FUNCION cb.onchange-4` | Resuelve una parte acotada de la operación de su módulo (cb.onchange). |
-| `KWComment WS:FUNCION drawAdmin-2` | Construye o actualiza los controles y la representación visible (drawAdmin). |
-| `KWComment WS:FUNCION evento-adminCreate-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-adminCreate-onclick). |
-| `KWComment WS:FUNCION evento-adminRename-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-adminRename-onclick). |
-| `KWComment WS:FUNCION wsDownload` | Prepara una descarga portable de Workspace. |
-| `KWComment WS:FUNCION buildBackupData-2` | Construye el backup portable con estructura, elementos, configuración e historial. |
-| `KWComment WS:FUNCION updateExportScopeHelp` | Sincroniza el estado y los controles de la operación actual (updateExportScopeHelp). |
-| `KWComment WS:FUNCION wsRuleDependencies` | Resuelve las dependencias transitivas de las reglas elegidas. |
-| `KWComment WS:FUNCION walk` | Resuelve una parte acotada de la operación de su módulo (walk). |
-| `KWComment WS:FUNCION wsValidateRulePackage` | Comprueba estructura y referencias de un paquete de reglas. |
-| `KWComment WS:FUNCION wsRuleExport` | Exporta reglas seleccionadas junto con sus dependencias necesarias. |
-| `KWComment WS:FUNCION wsExport` | Construye una exportación según el alcance elegido. |
-| `KWComment WS:FUNCION walk-2` | Resuelve una parte acotada de la operación de su módulo (walk). |
-| `KWComment WS:FUNCION wsDownloadText` | Prepara una descarga de texto con nombre y tipo explícitos. |
-| `KWComment WS:FUNCION wsExchangeRows` | Obtiene los registros incluidos en el alcance de intercambio. |
-| `KWComment WS:FUNCION wsExchangeText` | Representa registros como CSV o Markdown. |
-| `KWComment WS:FUNCION value` | Resuelve una parte acotada de la operación de su módulo (value). |
-| `KWComment WS:FUNCION quote` | Resuelve una parte acotada de la operación de su módulo (quote). |
-| `KWComment WS:FUNCION fillCalendarEditor` | Sincroniza el estado y los controles de la operación actual (fillCalendarEditor). |
-| `KWComment WS:FUNCION importFile.onchange` | Resuelve una parte acotada de la operación de su módulo (importFile.onchange). |
-| `KWComment WS:FUNCION evento-openWorkspaceDefinitions-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-openWorkspaceDefinitions-onclick). |
-| `KWComment WS:FUNCION evento-exportTemplatePackage-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-exportTemplatePackage-onclick). |
-| `KWComment WS:FUNCION prepareLegacyImportedConfig` | Adapta el catálogo anterior durante una importación explícita. |
-| `KWComment WS:FUNCION add` | Resuelve una parte acotada de la operación de su módulo (add). |
-| `KWComment WS:FUNCION wsSafeImportTree` | Rechaza propiedades peligrosas y estructuras excesivas antes de importar. |
-| `KWComment WS:FUNCION validatePortableSettings` | Valida las preferencias que pueden trasladarse con un paquete. |
-| `KWComment WS:FUNCION portableSettings` | Extrae únicamente las preferencias permitidas para compartir. |
-| `KWComment WS:FUNCION showWorkspaceImport` | Presenta la revisión de la importación antes de confirmar su escritura. |
-| `KWComment WS:FUNCION updateImportModeHelp` | Sincroniza el estado y los controles de la operación actual (updateImportModeHelp). |
-| `KWComment WS:FUNCION drawMergePreview` | Construye o actualiza los controles y la representación visible (drawMergePreview). |
-| `KWComment WS:FUNCION pageDraw` | Resuelve una parte acotada de la operación de su módulo (pageDraw). |
-| `KWComment WS:FUNCION b.onclick-3` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION remap` | Interpreta o adapta datos conservando los límites del motor (remap). |
-| `KWComment WS:FUNCION downloadBackup-2` | Prepara una copia descargable sin afirmar que se confirmó una escritura local. |
-| `KWComment WS:FUNCION validateImport-2` | Valida el formato de entrada antes de ofrecer su restauración. |
-| `KWComment WS:FUNCION evento-importJson-onchange-2` | Resuelve una parte acotada de la operación de su módulo (evento-importJson-onchange). |
-| `KWComment WS:FUNCION coerceImportField` | Convierte valores de importación a los tipos declarados y explica la fila con error. |
-| `KWComment WS:FUNCION fail-2` | Resuelve una parte acotada de la operación de su módulo (fail). |
-| `KWComment WS:FUNCION switchMainView-2` | Alterna la sección principal y administra el foco de navegación. |
-| `KWComment WS:FUNCION applyWorkspaceSpace-2` | Sincroniza el estado y los controles de la operación actual (applyWorkspaceSpace). |
-| `KWComment WS:FUNCION kindSelect.onchange-2` | Resuelve una parte acotada de la operación de su módulo (kindSelect.onchange). |
-| `KWComment WS:FUNCION loadConfig-2` | Recupera preferencias y aplica los valores compatibles con esta instalación. |
-| `KWComment WS:FUNCION r.onsuccess-18` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-18` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION evento-saveDefaultView-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-saveDefaultView-onclick). |
-| `KWComment WS:FUNCION evento-resetDefaultView-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-resetDefaultView-onclick). |
-| `KWComment WS:FUNCION restoreDefaultView-2` | Selecciona la vista inicial configurada. |
-| `KWComment WS:FUNCION wsRuleNeedsPreviousValue` | Resuelve una parte acotada de la operación de su módulo (wsRuleNeedsPreviousValue). |
-| `KWComment WS:FUNCION updateRuleScopeHint` | Sincroniza el estado y los controles de la operación actual (updateRuleScopeHint). |
-| `KWComment WS:FUNCION refreshManualRules` | Sincroniza el estado y los controles de la operación actual (refreshManualRules). |
-| `KWComment WS:FUNCION wsExecutionLog.ontoggle` | Resuelve una parte acotada de la operación de su módulo (wsExecutionLog.ontoggle). |
-| `KWComment WS:FUNCION wsCheckFieldCompatibility` | Comprueba la compatibilidad de un cambio de tipo con los valores existentes. |
-| `KWComment WS:FUNCION wsPlanClassification` | Prepara la reasignación de opciones de clasificación con revisión previa. |
-| `KWComment WS:FUNCION convert` | Resuelve una parte acotada de la operación de su módulo (convert). |
-| `KWComment WS:ESTADO DB_NAME-DB_VERSION-STORE-SESSION_STORE` | Estado y dependencias de DB_NAME, DB_VERSION, STORE, SESSION_STORE. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO WORKSPACE_VERSION` | Versión del motor compartido: debe coincidir con título, catálogo y manifiesto de la entrega. |
-| `KWComment WS:ESTADO WORKSPACE_RECORD_TYPES` | Estado y dependencias de WORKSPACE_RECORD_TYPES. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO WORKSPACE_ENGINE_SCHEMA` | Estado y dependencias de WORKSPACE_ENGINE_SCHEMA. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO WORKSPACE_OPERATORS` | Estado y dependencias de WORKSPACE_OPERATORS. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO WORKSPACE_ACTIONS` | Estado y dependencias de WORKSPACE_ACTIONS. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO LEGACY_WORKSPACE_TEMPLATES` | Estado y dependencias de LEGACY_WORKSPACE_TEMPLATES. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO STATES` | Estado y dependencias de STATES. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO PRIORITIES` | Estado y dependencias de PRIORITIES. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO CATEGORIES` | Estado y dependencias de CATEGORIES. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO db` | Estado y dependencias de db. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO DEFAULT_CONFIG` | Estado y dependencias de DEFAULT_CONFIG. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO appConfig` | Estado y dependencias de appConfig. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO notificationSeen` | Estado y dependencias de notificationSeen. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO COLUMN_KEYS` | Estado y dependencias de COLUMN_KEYS. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO COLUMN_DEFAULTS` | Estado y dependencias de COLUMN_DEFAULTS. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO selectedTimeTaskId-activeSession-timerInterval-recoverySession-heartbeatBusy` | Estado y dependencias de selectedTimeTaskId, activeSession, timerInterval, recoverySession, heartbeatBusy. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO hourlyAnnounced` | Estado y dependencias de hourlyAnnounced. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO HEARTBEAT_INTERVAL` | Estado y dependencias de HEARTBEAT_INTERVAL. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO REVIEW_WINDOW_MS` | Estado y dependencias de REVIEW_WINDOW_MS. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO expandedTasks` | Estado y dependencias de expandedTasks. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO selectedTaskIds` | Estado y dependencias de selectedTaskIds. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO visibleTaskIds` | Estado y dependencias de visibleTaskIds. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO workspaceRenderGeneration` | Estado y dependencias de workspaceRenderGeneration. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO reviewDraftDate` | Estado y dependencias de reviewDraftDate. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO README_MD` | Manual integrado y portable. La guía vigente se mantiene también en docs/Manual.md; esta cadena se incluye en los backups. |
-| `KWComment WS:ESTADO pomodoroBusy` | Estado y dependencias de pomodoroBusy. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO backupHandle` | Estado y dependencias de backupHandle. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO BACKUP_HANDLE_KEY` | Estado y dependencias de BACKUP_HANDLE_KEY. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO BACKUP_SAVED_AT_KEY` | Estado y dependencias de BACKUP_SAVED_AT_KEY. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO BULLET_STATES` | Estado y dependencias de BULLET_STATES. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO BULLET_SYMBOLS` | Estado y dependencias de BULLET_SYMBOLS. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO appearanceDefaults` | Estado y dependencias de appearanceDefaults. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE -adminTemplate-.onchange` | Conecta $("adminTemplate").onchange con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO saveLegacyConfig` | Estado y dependencias de saveLegacyConfig. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO relHost` | Estado y dependencias de relHost. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO relSearch` | Estado y dependencias de relSearch. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE relSearch.type` | Conecta relSearch.type con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO relList` | Estado y dependencias de relList. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO relGeneration` | Estado y dependencias de relGeneration. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE relSearch.oninput` | Conecta relSearch.oninput con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO originalOpenWsElement` | Estado y dependencias de originalOpenWsElement. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO extraFilters` | Estado y dependencias de extraFilters. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE extraFilters.id` | Conecta extraFilters.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO extraBulk` | Estado y dependencias de extraBulk. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE extraBulk.id` | Conecta extraBulk.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO controlsSignature` | Estado y dependencias de controlsSignature. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO DECLARATIVE_DEFAULTS` | Catálogo inicial de tipos y operaciones. Las configuraciones de cada instalación agregan sus propias definiciones. |
-| `KWComment WS:ESTADO WS_TYPES` | Estado y dependencias de WS_TYPES. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO WS_PROTECTED` | Estado y dependencias de WS_PROTECTED. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO Declarative` | Estado y dependencias de Declarative. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO legacyWsFields-legacyAdminOptions` | Estado y dependencias de legacyWsFields, legacyAdminOptions. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO WS_CODE_PREFIX` | Estado y dependencias de WS_CODE_PREFIX. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsCodeIndex` | Estado y dependencias de wsCodeIndex. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsKind-wsEditing-wsReview-wsRelations-wsEditorGeneration` | Estado y dependencias de wsKind, wsEditing, wsReview, wsRelations, wsEditorGeneration. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsTypeNames` | Estado y dependencias de wsTypeNames. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO kindSelect` | Estado y dependencias de kindSelect. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsDefFields` | Estado y dependencias de wsDefFields. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsEditorStatus` | Estado y dependencias de wsEditorStatus. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsEditorStatus.id` | Conecta wsEditorStatus.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE -wsParentId-.type` | Conecta $("wsParentId").type con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE -wsRelated-.hidden` | Conecta $("wsRelated").hidden con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE relHost.hidden` | Conecta relHost.hidden con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsRelUI` | Estado y dependencias de wsRelUI. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsRelUI.id` | Conecta wsRelUI.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO parentPicker` | Estado y dependencias de parentPicker. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO relatedPicker` | Estado y dependencias de relatedPicker. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO relationSearch` | Estado y dependencias de relationSearch. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE relationSearch.id` | Conecta relationSearch.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE relatedPicker.querySelector-ul-.id` | Conecta relatedPicker.querySelector("ul").id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO relationTable` | Estado y dependencias de relationTable. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE relationTable.className` | Conecta relationTable.className con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO relationHead-relationHeader` | Estado y dependencias de relationHead, relationHeader. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO relationBody` | Estado y dependencias de relationBody. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE -wsParentId-.closest-fieldset-.hidden` | Conecta $("wsParentId").closest("fieldset").hidden con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsHistoryUI` | Estado y dependencias de wsHistoryUI. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsHistoryContent` | Estado y dependencias de wsHistoryContent. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsReviewButton` | Estado y dependencias de wsReviewButton. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsReviewButton.type` | Conecta wsReviewButton.type con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsReviewButton.id` | Conecta wsReviewButton.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsRuleDraft-wsTemplateDraft` | Estado y dependencias de wsRuleDraft, wsTemplateDraft. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsTransferBox` | Estado y dependencias de wsTransferBox. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsTransferBox.id` | Conecta wsTransferBox.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsTransferHelp` | Estado y dependencias de wsTransferHelp. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsTransferLabel-wsTransferTarget` | Estado y dependencias de wsTransferLabel, wsTransferTarget. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsTransferTarget.id` | Conecta wsTransferTarget.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsTransferMove-wsTransferCopy-wsCopyHere` | Estado y dependencias de wsTransferMove, wsTransferCopy, wsCopyHere. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsTransferMove.onclick` | Conecta wsTransferMove.onclick con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsTransferCopy.onclick` | Conecta wsTransferCopy.onclick con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsCopyHere.onclick` | Conecta wsCopyHere.onclick con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsFilterState` | Estado y dependencias de wsFilterState. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsFilterDraft` | Estado y dependencias de wsFilterDraft. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE matchExtraFilters-2` | Conecta matchExtraFilters con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO legacyCaptureView-legacyRestoreTemplateView` | Estado y dependencias de legacyCaptureView, legacyRestoreTemplateView. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO WS_OP_NAMES` | Estado y dependencias de WS_OP_NAMES. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsPreviewButton-wsEditorPreview` | Estado y dependencias de wsPreviewButton, wsEditorPreview. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsPreviewButton.id` | Conecta wsPreviewButton.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsPreviewButton.type` | Conecta wsPreviewButton.type con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsEditorPreview.id` | Conecta wsEditorPreview.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsEditorPreview.className` | Conecta wsEditorPreview.className con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsEditorPreview.hidden` | Conecta wsEditorPreview.hidden con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsLegacyDelete` | Estado y dependencias de wsLegacyDelete. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsCyclePicker` | Estado y dependencias de wsCyclePicker. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsCycleSelect` | Estado y dependencias de wsCycleSelect. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsCycleSelect.id` | Conecta wsCycleSelect.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE -migrateBulk-.textContent` | Conecta $("migrateBulk").textContent con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsExportPanel` | Estado y dependencias de wsExportPanel. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsExportPanel.id` | Conecta wsExportPanel.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsExportSection-wsImportSection` | Estado y dependencias de wsExportSection, wsImportSection. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsExportSection.id` | Conecta wsExportSection.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsImportSection.id` | Conecta wsImportSection.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsExportHeading-wsImportHeading` | Estado y dependencias de wsExportHeading, wsImportHeading. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsExportHeading.id` | Conecta wsExportHeading.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE wsImportHeading.id` | Conecta wsImportHeading.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO exportScope` | Estado y dependencias de exportScope. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE exportScope.id` | Conecta exportScope.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO exportData` | Estado y dependencias de exportData. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE exportData.type` | Conecta exportData.type con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE exportData.id` | Conecta exportData.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO exportDataLabel` | Estado y dependencias de exportDataLabel. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO exportStatus` | Estado y dependencias de exportStatus. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE exportStatus.id` | Conecta exportStatus.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO wsImportStatus` | Estado y dependencias de wsImportStatus. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE wsImportStatus.id` | Conecta wsImportStatus.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO exchangeFormat` | Estado y dependencias de exchangeFormat. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO importFile` | Estado y dependencias de importFile. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE importFile.type` | Conecta importFile.type con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE importFile.accept` | Conecta importFile.accept con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE importFile.id` | Conecta importFile.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO importControls-importPreview` | Estado y dependencias de importControls, importPreview. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO calendarPanel` | Estado y dependencias de calendarPanel. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO calendarInputs` | Estado y dependencias de calendarInputs. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO calendarStatus` | Estado y dependencias de calendarStatus. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE -packageRecords-.checked` | Conecta $("packageRecords").checked con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO legacyBackupDownload` | Estado y dependencias de legacyBackupDownload. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO legacyImportValidate` | Estado y dependencias de legacyImportValidate. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO originalImportHandler` | Estado y dependencias de originalImportHandler. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO legacySwitchMainView` | Estado y dependencias de legacySwitchMainView. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsCurrentMainView-wsConfigReturnView` | Estado y dependencias de wsCurrentMainView, wsConfigReturnView. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO legacyApplySpace` | Estado y dependencias de legacyApplySpace. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO kindChange` | Estado y dependencias de kindChange. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO legacyRestoreDefault` | Estado y dependencias de legacyRestoreDefault. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO ruleAction` | Estado y dependencias de ruleAction. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE ruleAction.id` | Conecta ruleAction.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO manualRuleDetails` | Estado y dependencias de manualRuleDetails. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO actionPanel` | Estado y dependencias de actionPanel. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO useAll` | Estado y dependencias de useAll. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE useAll.type` | Conecta useAll.type con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE useAll.id` | Conecta useAll.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO scopeHint` | Estado y dependencias de scopeHint. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ENLACE scopeHint.id` | Conecta scopeHint.id con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ESTADO actionResult` | Estado y dependencias de actionResult. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsExecutionLog` | Estado y dependencias de wsExecutionLog. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO logHost` | Estado y dependencias de logHost. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:ESTADO wsClassificationReview` | Estado y dependencias de wsClassificationReview. Se utilizan en este módulo; su persistencia se realiza por los adaptadores explícitos. |
-| `KWComment WS:MODULO compositor` | Borradores locales con historial y adjuntos, independientes de la base de registros. |
-| `KWComment WS:FUNCION el` | Resuelve una parte acotada de la operación de su módulo (el). |
-| `KWComment WS:FUNCION fresh` | Resuelve una parte acotada de la operación de su módulo (fresh). |
-| `KWComment WS:FUNCION stamp` | Resuelve una parte acotada de la operación de su módulo (stamp). |
-| `KWComment WS:FUNCION name-2` | Genera una representación estable y legible del dato (name). |
-| `KWComment WS:FUNCION say` | Resuelve una parte acotada de la operación de su módulo (say). |
-| `KWComment WS:FUNCION fail-3` | Resuelve una parte acotada de la operación de su módulo (fail). |
-| `KWComment WS:FUNCION items` | Resuelve una parte acotada de la operación de su módulo (items). |
-| `KWComment WS:FUNCION menu` | Resuelve una parte acotada de la operación de su módulo (menu). |
-| `KWComment WS:FUNCION preview` | Construye una vista previa sin escribir registros. |
-| `KWComment WS:FUNCION historyList` | Resuelve una parte acotada de la operación de su módulo (historyList). |
-| `KWComment WS:FUNCION load` | Recupera los datos persistidos o la fuente autorizada de este módulo. |
-| `KWComment WS:FUNCION persist` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (persist). |
-| `KWComment WS:FUNCION edit` | Conecta una acción con su editor o recorrido de navegación (edit). |
-| `KWComment WS:FUNCION el-Open-.onclick` | Resuelve una parte acotada de la operación de su módulo (el("Open").onclick). |
-| `KWComment WS:FUNCION el-New-.onclick` | Resuelve una parte acotada de la operación de su módulo (el("New").onclick). |
-| `KWComment WS:FUNCION list.onchange` | Resuelve una parte acotada de la operación de su módulo (list.onchange). |
-| `KWComment WS:FUNCION el-Save-.onclick` | Resuelve una parte acotada de la operación de su módulo (el("Save").onclick). |
-| `KWComment WS:FUNCION el-History-.ontoggle` | Resuelve una parte acotada de la operación de su módulo (el("History").ontoggle). |
-| `KWComment WS:FUNCION el-Restore-.onclick` | Resuelve una parte acotada de la operación de su módulo (el("Restore").onclick). |
-| `KWComment WS:FUNCION el-Copy-.onclick` | Resuelve una parte acotada de la operación de su módulo (el("Copy").onclick). |
-| `KWComment WS:FUNCION el-Download-.onclick` | Resuelve una parte acotada de la operación de su módulo (el("Download").onclick). |
-| `KWComment WS:FUNCION el-Remove-.onclick` | Resuelve una parte acotada de la operación de su módulo (el("Remove").onclick). |
-| `KWComment WS:FUNCION dialog.oncancel` | Resuelve una parte acotada de la operación de su módulo (dialog.oncancel). |
-| `KWComment WS:FUNCION el-Close-.onclick` | Resuelve una parte acotada de la operación de su módulo (el("Close").onclick). |
-| `KWComment WS:FUNCION dialog.onclose` | Resuelve una parte acotada de la operación de su módulo (dialog.onclose). |
-| `KWComment WS:FUNCION id` | Resuelve una parte acotada de la operación de su módulo (id). |
-| `KWComment WS:FUNCION saveText` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (saveText). |
-| `KWComment WS:MODULO asistente` | Resultados locales, catálogo, validación, dialecto SQL y asistente con revisión de cambios. |
-| `KWComment WS:FUNCION globalThis.wsResultTable` | Resuelve una parte acotada de la operación de su módulo (wsResultTable). |
-| `KWComment WS:FUNCION el-2` | Resuelve una parte acotada de la operación de su módulo (el). |
-| `KWComment WS:FUNCION value-2` | Resuelve una parte acotada de la operación de su módulo (value). |
-| `KWComment WS:FUNCION draw-5` | Actualiza la presentación del módulo desde sus datos locales. |
-| `KWComment WS:FUNCION b.onclick-4` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION b.onclick-5` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION search.oninput-2` | Resuelve una parte acotada de la operación de su módulo (search.oninput). |
-| `KWComment WS:FUNCION prev.onclick` | Resuelve una parte acotada de la operación de su módulo (prev.onclick). |
-| `KWComment WS:FUNCION next.onclick` | Resuelve una parte acotada de la operación de su módulo (next.onclick). |
-| `KWComment WS:FUNCION chunks` | Divide código o archivos en fragmentos para análisis acotado. |
-| `KWComment WS:FUNCION flush` | Resuelve una parte acotada de la operación de su módulo (flush). |
-| `KWComment WS:FUNCION load-2` | Recupera los datos persistidos o la fuente autorizada de este módulo. |
-| `KWComment WS:FUNCION report` | Resuelve una parte acotada de la operación de su módulo (report). |
-| `KWComment WS:FUNCION clean` | Resuelve una parte acotada de la operación de su módulo (clean). |
-| `KWComment WS:FUNCION markdown-2` | Resuelve una parte acotada de la operación de su módulo (markdown). |
-| `KWComment WS:FUNCION globalThis.wsIssueDraft` | Resuelve una parte acotada de la operación de su módulo (wsIssueDraft). |
-| `KWComment WS:FUNCION run-2` | Ejecuta la regla o simulación preparada con sus límites de contexto. |
-| `KWComment WS:FUNCION evaluate-3` | Evalúa una expresión declarativa utilizando el contexto local autorizado. |
-| `KWComment WS:FUNCION available` | Resuelve una parte acotada de la operación de su módulo (available). |
-| `KWComment WS:FUNCION database` | Resuelve una parte acotada de la operación de su módulo (database). |
-| `KWComment WS:FUNCION r.onupgradeneeded` | Resuelve una parte acotada de la operación de su módulo (r.onupgradeneeded). |
-| `KWComment WS:FUNCION r.onsuccess-19` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION db.onversionchange` | Resuelve una parte acotada de la operación de su módulo (db.onversionchange). |
-| `KWComment WS:FUNCION r.onerror-19` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION r.onblocked` | Resuelve una parte acotada de la operación de su módulo (r.onblocked). |
-| `KWComment WS:FUNCION id-2` | Resuelve una parte acotada de la operación de su módulo (id). |
-| `KWComment WS:FUNCION transaction` | Resuelve una parte acotada de la operación de su módulo (transaction). |
-| `KWComment WS:FUNCION req.onsuccess-2` | Resuelve una parte acotada de la operación de su módulo (req.onsuccess). |
-| `KWComment WS:FUNCION tx.oncomplete-4` | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). |
-| `KWComment WS:FUNCION tx.onerror-6` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION tx.onabort-5` | Resuelve una parte acotada de la operación de su módulo (tx.onabort). |
-| `KWComment WS:FUNCION aad` | Resuelve una parte acotada de la operación de su módulo (aad). |
-| `KWComment WS:FUNCION save` | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. |
-| `KWComment WS:FUNCION load-3` | Recupera los datos persistidos o la fuente autorizada de este módulo. |
-| `KWComment WS:FUNCION remove` | Elimina la preferencia o entrada explícitamente elegida en este módulo. |
-| `KWComment WS:FUNCION emptyDefinitions` | Resuelve una parte acotada de la operación de su módulo (emptyDefinitions). |
-| `KWComment WS:FUNCION allowedSettings` | Resuelve una parte acotada de la operación de su módulo (allowedSettings). |
-| `KWComment WS:FUNCION catalog` | Construye el catálogo autorizado de tipos, secciones, campos y registros. |
-| `KWComment WS:FUNCION searchFields` | Resuelve una parte acotada de la operación de su módulo (searchFields). |
-| `KWComment WS:FUNCION context` | Construye el contexto de trabajo que utilizará el planificador. |
-| `KWComment WS:FUNCION compactContext` | Reduce el contexto conservando identidades, tipos y estructura autorizada. |
-| `KWComment WS:FUNCION describeSchema` | Describe campos y formatos de las secciones sin enviar sus elementos. |
-| `KWComment WS:FUNCION normalize-2` | Comprueba y normaliza la estructura de una propuesta interna. |
-| `KWComment WS:FUNCION repairProposal` | Adapta formas compatibles de propuesta sin ampliar la selección autorizada. |
-| `KWComment WS:FUNCION compileSql` | Interpreta las reglas SQL incluidas en una propuesta. |
-| `KWComment WS:FUNCION settings` | Resuelve una parte acotada de la operación de su módulo (settings). |
-| `KWComment WS:FUNCION checkElement` | Comprueba condiciones y datos antes de continuar (checkElement). |
-| `KWComment WS:FUNCION prepare` | Prepara y valida la operación de este módulo antes de permitir su confirmación. |
-| `KWComment WS:FUNCION evaluateExpression` | Resuelve una parte acotada de la operación de su módulo (evaluateExpression). |
-| `KWComment WS:FUNCION recordError` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (recordError). |
-| `KWComment WS:FUNCION evaluate-4` | Evalúa una expresión declarativa utilizando el contexto local autorizado. |
-| `KWComment WS:FUNCION find-2` | Busca una coincidencia en el conjunto local del módulo. |
-| `KWComment WS:FUNCION resolve` | Resuelve una parte acotada de la operación de su módulo (resolve). |
-| `KWComment WS:FUNCION template` | Resuelve una parte acotada de la operación de su módulo (template). |
-| `KWComment WS:FUNCION setValues` | Resuelve una parte acotada de la operación de su módulo (setValues). |
-| `KWComment WS:FUNCION automatic` | Resuelve una parte acotada de la operación de su módulo (automatic). |
-| `KWComment WS:FUNCION references` | Resuelve una parte acotada de la operación de su módulo (references). |
-| `KWComment WS:FUNCION allowedSettingsFrom` | Resuelve una parte acotada de la operación de su módulo (allowedSettingsFrom). |
-| `KWComment WS:FUNCION unchanged` | Resuelve una parte acotada de la operación de su módulo (unchanged). |
-| `KWComment WS:FUNCION query` | Consulta registros o definiciones con los criterios del motor. |
-| `KWComment WS:FUNCION evaluate-5` | Evalúa una expresión declarativa utilizando el contexto local autorizado. |
-| `KWComment WS:FUNCION attachVault` | Resuelve una parte acotada de la operación de su módulo (attachVault). |
-| `KWComment WS:FUNCION loadNative` | Resuelve una parte acotada de la operación de su módulo (loadNative). |
-| `KWComment WS:FUNCION action` | Resuelve una parte acotada de la operación de su módulo (action). |
-| `KWComment WS:FUNCION b.onclick-6` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION run-3` | Ejecuta la regla o simulación preparada con sus límites de contexto. |
-| `KWComment WS:FUNCION b.onclick-7` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION bytes` | Resuelve una parte acotada de la operación de su módulo (bytes). |
-| `KWComment WS:FUNCION encode` | Resuelve una parte acotada de la operación de su módulo (encode). |
-| `KWComment WS:FUNCION decode` | Resuelve una parte acotada de la operación de su módulo (decode). |
-| `KWComment WS:FUNCION derive` | Deriva una clave local de la contraseña usando los parámetros configurados. |
-| `KWComment WS:FUNCION read` | Lee o consulta el estado del módulo con sus filtros y límites. |
-| `KWComment WS:FUNCION r.onsuccess-20` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-20` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION write` | Resuelve una parte acotada de la operación de su módulo (write). |
-| `KWComment WS:FUNCION tx.onerror-7` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION tx.onabort-6` | Resuelve una parte acotada de la operación de su módulo (tx.onabort). |
-| `KWComment WS:FUNCION action-2` | Resuelve una parte acotada de la operación de su módulo (action). |
-| `KWComment WS:FUNCION b.onclick-8` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION reset-2` | Resuelve una parte acotada de la operación de su módulo (reset). |
-| `KWComment WS:FUNCION node` | Resuelve una parte acotada de la operación de su módulo (node). |
-| `KWComment WS:FUNCION fields` | Resuelve una parte acotada de la operación de su módulo (fields). |
-| `KWComment WS:FUNCION dataExpr` | Resuelve una parte acotada de la operación de su módulo (dataExpr). |
-| `KWComment WS:FUNCION formatExpr` | Genera una representación estable y legible del dato (formatExpr). |
-| `KWComment WS:FUNCION pairs` | Resuelve una parte acotada de la operación de su módulo (pairs). |
-| `KWComment WS:FUNCION hasLegacy` | Resuelve una parte acotada de la operación de su módulo (hasLegacy). |
-| `KWComment WS:FUNCION format` | Genera la representación SQL de la propuesta o expresión interna. |
-| `KWComment WS:FUNCION insert` | Resuelve una parte acotada de la operación de su módulo (insert). |
-| `KWComment WS:FUNCION parse` | Interpreta texto del dialecto o formato de entrada de este módulo. |
-| `KWComment WS:FUNCION pos` | Resuelve una parte acotada de la operación de su módulo (pos). |
-| `KWComment WS:FUNCION is` | Resuelve una parte acotada de la operación de su módulo (is). |
-| `KWComment WS:FUNCION fail-4` | Resuelve una parte acotada de la operación de su módulo (fail). |
-| `KWComment WS:FUNCION take-2` | Resuelve una parte acotada de la operación de su módulo (take). |
-| `KWComment WS:FUNCION need-2` | Resuelve una parte acotada de la operación de su módulo (need). |
-| `KWComment WS:FUNCION maybe-2` | Resuelve una parte acotada de la operación de su módulo (maybe). |
-| `KWComment WS:FUNCION text` | Genera una representación estable y legible del dato (text). |
-| `KWComment WS:FUNCION name-3` | Genera una representación estable y legible del dato (name). |
-| `KWComment WS:FUNCION expr-2` | Resuelve una parte acotada de la operación de su módulo (expr). |
-| `KWComment WS:FUNCION group` | Resuelve una parte acotada de la operación de su módulo (group). |
-| `KWComment WS:FUNCION data` | Resuelve una parte acotada de la operación de su módulo (data). |
-| `KWComment WS:FUNCION add-2` | Resuelve una parte acotada de la operación de su módulo (add). |
-| `KWComment WS:FUNCION readPairs` | Resuelve valores o coincidencias para la operación actual (readPairs). |
-| `KWComment WS:FUNCION takeValue` | Resuelve una parte acotada de la operación de su módulo (takeValue). |
-| `KWComment WS:FUNCION display` | Representa un valor para lectura sin ejecutar su contenido. |
-| `KWComment WS:FUNCION chunks-2` | Divide código o archivos en fragmentos para análisis acotado. |
-| `KWComment WS:FUNCION jsonTokens` | Lee tokens JSON por partes con límites de tamaño. |
-| `KWComment WS:FUNCION walkJSON` | Recorre un archivo JSON local sin convertirlo en una interfaz de edición. |
-| `KWComment WS:FUNCION take-3` | Resuelve una parte acotada de la operación de su módulo (take). |
-| `KWComment WS:FUNCION need-3` | Resuelve una parte acotada de la operación de su módulo (need). |
-| `KWComment WS:FUNCION value-3` | Resuelve una parte acotada de la operación de su módulo (value). |
-| `KWComment WS:FUNCION lines` | Resuelve una parte acotada de la operación de su módulo (lines). |
-| `KWComment WS:FUNCION walkCSV` | Recorre registros CSV conservando comillas y saltos válidos. |
-| `KWComment WS:FUNCION finish` | Resuelve una parte acotada de la operación de su módulo (finish). |
-| `KWComment WS:FUNCION walkMD` | Extrae registros del formato Markdown admitido. |
-| `KWComment WS:FUNCION walk-3` | Resuelve una parte acotada de la operación de su módulo (walk). |
-| `KWComment WS:FUNCION sampleValue` | Resuelve una parte acotada de la operación de su módulo (sampleValue). |
-| `KWComment WS:FUNCION scan` | Analiza el archivo local y registra las colecciones que se pueden importar. |
-| `KWComment WS:FUNCION rows` | Recorre las filas de la colección elegida del archivo local. |
-| `KWComment WS:FUNCION emit` | Resuelve una parte acotada de la operación de su módulo (emit). |
-| `KWComment WS:FUNCION coerce` | Interpreta o adapta datos conservando los límites del motor (coerce). |
-| `KWComment WS:FUNCION preview-2` | Construye una vista previa sin escribir registros. |
-| `KWComment WS:FUNCION evaluate-6` | Evalúa una expresión declarativa utilizando el contexto local autorizado. |
-| `KWComment WS:FUNCION expand` | Convierte el mapeo revisado en operaciones locales de importación. |
-| `KWComment WS:FUNCION normalize-3` | Comprueba y normaliza la estructura de una propuesta interna. |
-| `KWComment WS:FUNCION describe` | Resuelve una parte acotada de la operación de su módulo (describe). |
-| `KWComment WS:FUNCION sample` | Resuelve una parte acotada de la operación de su módulo (sample). |
-| `KWComment WS:FUNCION wsOpenIssue` | Prepara un formulario de reporte para que la persona lo revise en GitHub. |
-| `KWComment WS:FUNCION field` | Resuelve una parte acotada de la operación de su módulo (field). |
-| `KWComment WS:FUNCION update-2` | Actualiza el registro elegido conservando identidad e historial. |
-| `KWComment WS:FUNCION close.onclick` | Resuelve una parte acotada de la operación de su módulo (close.onclick). |
-| `KWComment WS:FUNCION d.onclose` | Resuelve una parte acotada de la operación de su módulo (d.onclose). |
-| `KWComment WS:FUNCION node-2` | Resuelve una parte acotada de la operación de su módulo (node). |
-| `KWComment WS:FUNCION button` | Resuelve una parte acotada de la operación de su módulo (button). |
-| `KWComment WS:FUNCION label` | Genera una representación estable y legible del dato (label). |
-| `KWComment WS:FUNCION select` | Resuelve una parte acotada de la operación de su módulo (select). |
-| `KWComment WS:FUNCION input` | Resuelve una parte acotada de la operación de su módulo (input). |
-| `KWComment WS:FUNCION area` | Resuelve una parte acotada de la operación de su módulo (area). |
-| `KWComment WS:FUNCION showKeyState` | Construye o actualiza los controles y la representación visible (showKeyState). |
-| `KWComment WS:FUNCION remember` | Resuelve una parte acotada de la operación de su módulo (remember). |
-| `KWComment WS:FUNCION selectAudit` | Selecciona el fragmento público de código que se compartirá para una auditoría. |
-| `KWComment WS:FUNCION loadAudit` | Recupera el código del repositorio público y conserva su revisión de origen. |
-| `KWComment WS:FUNCION auditEnabled.onchange` | Resuelve una parte acotada de la operación de su módulo (auditEnabled.onchange). |
-| `KWComment WS:FUNCION showAuditReport` | Presenta hallazgos y permite documentarlos después de revisarlos. |
-| `KWComment WS:FUNCION refreshSqlContext` | Sincroniza el catálogo SQL para IA con su vista previa visual. |
-| `KWComment WS:FUNCION memoryEnabled.onchange` | Resuelve una parte acotada de la operación de su módulo (memoryEnabled.onchange). |
-| `KWComment WS:FUNCION importContext` | Resuelve una parte acotada de la operación de su módulo (importContext). |
-| `KWComment WS:FUNCION syncImportContext` | Sincroniza el estado y los controles de la operación actual (syncImportContext). |
-| `KWComment WS:FUNCION drawSourceSchema` | Construye o actualiza los controles y la representación visible (drawSourceSchema). |
-| `KWComment WS:FUNCION progressText` | Resuelve una parte acotada de la operación de su módulo (progressText). |
-| `KWComment WS:FUNCION loadSource` | Analiza localmente un archivo antes de ofrecer datos a la IA. |
-| `KWComment WS:FUNCION sourceFile.onchange` | Resuelve una parte acotada de la operación de su módulo (sourceFile.onchange). |
-| `KWComment WS:FUNCION datasetSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (datasetSelect.onchange). |
-| `KWComment WS:FUNCION allowSettings.onchange` | Resuelve una parte acotada de la operación de su módulo (allowSettings.onchange). |
-| `KWComment WS:FUNCION registerRecordAliases` | Resuelve nombres de referencia sin exponer ni editar identidades protegidas. |
-| `KWComment WS:FUNCION register` | Conecta una acción con su editor o recorrido de navegación (register). |
-| `KWComment WS:FUNCION replaceSqlReferences` | Sustituye referencias exactas dentro de literales SQL. |
-| `KWComment WS:FUNCION refreshPlanSql` | Genera SQL desde el estado interno de la propuesta para su edición técnica. |
-| `KWComment WS:FUNCION commitPlanSql` | Interpreta los cambios del editor SQL y actualiza la propuesta pendiente. |
-| `KWComment WS:FUNCION planSql.oninput` | Resuelve una parte acotada de la operación de su módulo (planSql.oninput). |
-| `KWComment WS:FUNCION planFile.onchange` | Resuelve una parte acotada de la operación de su módulo (planFile.onchange). |
-| `KWComment WS:FUNCION drawImportRows` | Presenta filas de importación con selección y paginación. |
-| `KWComment WS:FUNCION updateCount` | Sincroniza el estado y los controles de la operación actual (updateCount). |
-| `KWComment WS:FUNCION cb.onchange-5` | Resuelve una parte acotada de la operación de su módulo (cb.onchange). |
-| `KWComment WS:FUNCION prepareImport` | Construye la revisión de filas antes de aplicar una importación propuesta. |
-| `KWComment WS:FUNCION runQueries` | Ejecuta consultas locales de solo lectura sobre el alcance autorizado. |
-| `KWComment WS:FUNCION syncAuditMode` | Ajusta los controles visibles y el contexto cuando se audita código público. |
-| `KWComment WS:FUNCION allowSettingsPlaceholder` | Resuelve una parte acotada de la operación de su módulo (allowSettingsPlaceholder). |
-| `KWComment WS:FUNCION journalWrite` | Resuelve una parte acotada de la operación de su módulo (journalWrite). |
-| `KWComment WS:FUNCION hideInternalIds` | Resuelve una parte acotada de la operación de su módulo (hideInternalIds). |
-| `KWComment WS:FUNCION say-2` | Resuelve una parte acotada de la operación de su módulo (say). |
-| `KWComment WS:FUNCION showDiagnostic` | Construye o actualiza los controles y la representación visible (showDiagnostic). |
-| `KWComment WS:FUNCION describeFailure` | Resuelve una parte acotada de la operación de su módulo (describeFailure). |
-| `KWComment WS:FUNCION invalidate` | Resuelve una parte acotada de la operación de su módulo (invalidate). |
-| `KWComment WS:FUNCION invalidateConsent` | Resuelve una parte acotada de la operación de su módulo (invalidateConsent). |
-| `KWComment WS:FUNCION defaults` | Resuelve una parte acotada de la operación de su módulo (defaults). |
-| `KWComment WS:FUNCION provider.onchange` | Resuelve una parte acotada de la operación de su módulo (provider.onchange). |
-| `KWComment WS:FUNCION request.onsuccess-3` | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). |
-| `KWComment WS:FUNCION modelChoice.onchange` | Resuelve una parte acotada de la operación de su módulo (modelChoice.onchange). |
-| `KWComment WS:FUNCION updateContext` | Reconstruye el contexto autorizado de la IA y descarta consentimientos anteriores. |
-| `KWComment WS:FUNCION normalizeSearch` | Interpreta o adapta datos conservando los límites del motor (normalizeSearch). |
-| `KWComment WS:FUNCION renderPicker` | Presenta la lista paginada de registros disponibles para compartir. |
-| `KWComment WS:FUNCION cb.onchange-6` | Resuelve una parte acotada de la operación de su módulo (cb.onchange). |
-| `KWComment WS:FUNCION updatePickerStatus` | Cuenta elementos y definiciones seleccionados sin ampliar su alcance. |
-| `KWComment WS:FUNCION pickerSearch.oninput` | Resuelve una parte acotada de la operación de su módulo (pickerSearch.oninput). |
-| `KWComment WS:FUNCION fieldSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (fieldSelect.onchange). |
-| `KWComment WS:FUNCION allDefs.onchange` | Resuelve una parte acotada de la operación de su módulo (allDefs.onchange). |
-| `KWComment WS:FUNCION pickerTemplateSelect.onchange` | Resuelve una parte acotada de la operación de su módulo (pickerTemplateSelect.onchange). |
-| `KWComment WS:FUNCION contextChoice.onchange` | Resuelve una parte acotada de la operación de su módulo (contextChoice.onchange). |
-| `KWComment WS:FUNCION drawSqlEditors` | Sincroniza las propuestas SQL con sus controles visuales de revisión. |
-| `KWComment WS:FUNCION sync-2` | Sincroniza el estado y los controles de la operación actual (sync). |
-| `KWComment WS:FUNCION sync-3` | Sincroniza el estado y los controles de la operación actual (sync). |
-| `KWComment WS:FUNCION sql.oninput` | Resuelve una parte acotada de la operación de su módulo (sql.oninput). |
-| `KWComment WS:FUNCION retryDelay` | Espera entre reintentos de una solicitud y respeta su cancelación. |
-| `KWComment WS:FUNCION cancel` | Resuelve una parte acotada de la operación de su módulo (cancel). |
-| `KWComment WS:FUNCION availableModels` | Consulta modelos disponibles solo después de un envío autorizado. |
-| `KWComment WS:FUNCION generate` | Envía una solicitud autorizada al proveedor y valida la respuesta SQL recibida. |
-| `KWComment WS:FUNCION prepareDefinitions` | Combina parches de definiciones con los datos existentes y valida el resultado. |
-| `KWComment WS:FUNCION prepare-2` | Prepara y valida la operación de este módulo antes de permitir su confirmación. |
-| `KWComment WS:FUNCION previewNames` | Construye el mapa de nombres visibles usado para explicar los cambios. |
-| `KWComment WS:FUNCION add-3` | Resuelve una parte acotada de la operación de su módulo (add). |
-| `KWComment WS:FUNCION valueText` | Presenta valores de la revisión con nombres visibles y sin metadatos internos. |
-| `KWComment WS:FUNCION displayReference` | Resuelve una parte acotada de la operación de su módulo (displayReference). |
-| `KWComment WS:FUNCION renderChanges` | Presenta el resumen o detalle de una propuesta antes de su aprobación. |
-| `KWComment WS:FUNCION show-3` | Construye o actualiza los controles y la representación visible (show). |
-| `KWComment WS:FUNCION draw-6` | Actualiza la presentación del módulo desde sus datos locales. |
-| `KWComment WS:FUNCION approval.onchange` | Resuelve una parte acotada de la operación de su módulo (approval.onchange). |
-| `KWComment WS:FUNCION close` | Resuelve una parte acotada de la operación de su módulo (close). |
-| `KWComment WS:FUNCION tx.onerror-8` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION fileStore` | Resuelve una parte acotada de la operación de su módulo (fileStore). |
-| `KWComment WS:FUNCION request.onupgradeneeded` | Resuelve una parte acotada de la operación de su módulo (request.onupgradeneeded). |
-| `KWComment WS:FUNCION request.onsuccess-4` | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). |
-| `KWComment WS:FUNCION request.onerror-2` | Resuelve una parte acotada de la operación de su módulo (request.onerror). |
-| `KWComment WS:FUNCION request.onblocked` | Resuelve una parte acotada de la operación de su módulo (request.onblocked). |
-| `KWComment WS:FUNCION request.onsuccess-5` | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). |
-| `KWComment WS:FUNCION tx.oncomplete-5` | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). |
-| `KWComment WS:FUNCION tx.onabort-7` | Resuelve una parte acotada de la operación de su módulo (tx.onabort). |
-| `KWComment WS:FUNCION refreshDraftFiles` | Recupera adjuntos locales del borrador y actualiza su lista. |
-| `KWComment WS:FUNCION draftFile.onchange` | Resuelve una parte acotada de la operación de su módulo (draftFile.onchange). |
-| `KWComment WS:FUNCION refreshAiAttachments` | Ofrece los adjuntos locales al importador del asistente. |
-| `KWComment WS:FUNCION attachedChoice.onchange` | Resuelve una parte acotada de la operación de su módulo (attachedChoice.onchange). |
-| `KWComment WS:FUNCION openComposer` | Abre el compositor conservando el borrador correspondiente. |
-| `KWComment WS:FUNCION globalThis.wsOpenAiSettings` | Conecta una acción con su editor o recorrido de navegación (wsOpenAiSettings). |
-| `KWComment WS:FUNCION chatKey` | Resuelve una parte acotada de la operación de su módulo (chatKey). |
-| `KWComment WS:FUNCION rememberChat` | Conserva el intercambio autorizado de la conversación actual. |
-| `KWComment WS:FUNCION globalThis.wsOpenChat` | Conecta una acción con su editor o recorrido de navegación (wsOpenChat). |
-| `KWComment WS:FUNCION setRequestMode` | Configura los controles del asistente para el tipo de consulta elegido. |
-| `KWComment WS:FUNCION requestMode.onchange` | Resuelve una parte acotada de la operación de su módulo (requestMode.onchange). |
-| `KWComment WS:FUNCION commandForm.onsubmit` | Resuelve una parte acotada de la operación de su módulo (commandForm.onsubmit). |
-| `KWComment WS:FUNCION mainAi.onclick` | Resuelve una parte acotada de la operación de su módulo (mainAi.onclick). |
-| `KWComment WS:FUNCION document.getElementById-wsSaveCommand-.onclick` | Resuelve una parte acotada de la operación de su módulo (document.getElementById("wsSaveCommand").onclick). |
-| `KWComment WS:FUNCION draftAi.onclick` | Resuelve una parte acotada de la operación de su módulo (draftAi.onclick). |
-| `KWComment WS:FUNCION shortcut.onclick` | Resuelve una parte acotada de la operación de su módulo (shortcut.onclick). |
-| `KWComment WS:ENLACE globalThis.wsAudit` | Conecta globalThis.wsAudit con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsDemoFixture` | Conecta globalThis.wsDemoFixture con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsSimulation` | Conecta globalThis.wsSimulation con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsBrowserSecrets` | Conecta globalThis.wsBrowserSecrets con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsAiPlan` | Conecta globalThis.wsAiPlan con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsAiSql` | Conecta globalThis.wsAiSql con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsAiImport` | Conecta globalThis.wsAiImport con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:MODULO workspaceIntegrations` | Adaptadores de avisos y autorización/sincronización con Dropbox. |
-| `KWComment WS:FUNCION el-3` | Resuelve una parte acotada de la operación de su módulo (el). |
-| `KWComment WS:FUNCION button-2` | Resuelve una parte acotada de la operación de su módulo (button). |
-| `KWComment WS:FUNCION b.onclick-9` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION label-2` | Genera una representación estable y legible del dato (label). |
-| `KWComment WS:FUNCION input-2` | Resuelve una parte acotada de la operación de su módulo (input). |
-| `KWComment WS:FUNCION read-2` | Lee o consulta el estado del módulo con sus filtros y límites. |
-| `KWComment WS:FUNCION r.onsuccess-21` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-21` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION write-2` | Resuelve una parte acotada de la operación de su módulo (write). |
-| `KWComment WS:FUNCION tx.onerror-9` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION tx.onabort-8` | Resuelve una parte acotada de la operación de su módulo (tx.onabort). |
-| `KWComment WS:FUNCION native` | Resuelve una parte acotada de la operación de su módulo (native). |
-| `KWComment WS:FUNCION fillTemplates` | Actualiza las opciones de secciones disponibles. |
-| `KWComment WS:FUNCION fillFields` | Actualiza las opciones de campos de la sección elegida. |
-| `KWComment WS:FUNCION showRules` | Presenta reglas de avisos con sus campos y fechas. |
-| `KWComment WS:FUNCION permission` | Resuelve una parte acotada de la operación de su módulo (permission). |
-| `KWComment WS:FUNCION scheduleNow` | Resuelve una parte acotada de la operación de su módulo (scheduleNow). |
-| `KWComment WS:FUNCION schedule` | Programa avisos nativos después de revisar sus permisos. |
-| `KWComment WS:FUNCION scheduleUpload` | Programa el próximo intento de sincronización con la aplicación abierta. |
-| `KWComment WS:FUNCION connected` | Actualiza el estado local después de autorizar una conexión. |
-| `KWComment WS:FUNCION rememberDropbox` | Guarda la conexión autorizada fuera de las exportaciones. |
-| `KWComment WS:FUNCION rememberDevice.onchange` | Resuelve una parte acotada de la operación de su módulo (rememberDevice.onchange). |
-| `KWComment WS:FUNCION loadBrowserDropbox` | Recupera la conexión guardada en este perfil de navegador. |
-| `KWComment WS:FUNCION b64` | Resuelve una parte acotada de la operación de su módulo (b64). |
-| `KWComment WS:FUNCION unb64` | Resuelve una parte acotada de la operación de su módulo (unb64). |
-| `KWComment WS:FUNCION url64` | Resuelve una parte acotada de la operación de su módulo (url64). |
-| `KWComment WS:FUNCION derive-2` | Deriva una clave local de la contraseña usando los parámetros configurados. |
-| `KWComment WS:FUNCION saveVault` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (saveVault). |
-| `KWComment WS:FUNCION tokenRequest` | Solicita tokens al proveedor usando el flujo configurado. |
-| `KWComment WS:FUNCION access` | Obtiene o renueva el token de acceso autorizado de Dropbox. |
-| `KWComment WS:FUNCION api` | Ejecuta una llamada a Dropbox usando la conexión de esta instalación. |
-| `KWComment WS:FUNCION revKey` | Resuelve una parte acotada de la operación de su módulo (revKey). |
-| `KWComment WS:FUNCION send` | Escribe el backup autorizado en Dropbox respetando la revisión conocida. |
-| `KWComment WS:FUNCION queuedSend` | Coordina la cola de sincronización sin duplicar escrituras. |
-| `KWComment WS:FUNCION finishRedirect` | Completa la autorización de Dropbox y valida el retorno esperado. |
-| `KWComment WS:FUNCION auto.onchange` | Resuelve una parte acotada de la operación de su módulo (auto.onchange). |
-| `KWComment WS:FUNCION wsTransaction-2` | Valida y confirma escrituras de elementos y definiciones en una transacción local. |
-| `KWComment WS:FUNCION synchronize` | Ejecuta una sincronización explícita con control de conflictos. |
-| `KWComment WS:FUNCION setStorageMode` | Persiste si el dispositivo usa solo local, Dropbox manual o automático. |
-| `KWComment WS:FUNCION mode` | Resuelve una parte acotada de la operación de su módulo (mode). |
-| `KWComment WS:FUNCION connected-2` | Actualiza el estado local después de autorizar una conexión. |
-| `KWComment WS:FUNCION pending` | Resuelve valores o coincidencias para la operación actual (pending). |
-| `KWComment WS:FUNCION evento-saveBackup-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-saveBackup-onclick). |
-| `KWComment WS:FUNCION retry` | Resuelve una parte acotada de la operación de su módulo (retry). |
-| `KWComment WS:MODULO workspaceLearning` | Historial de IA, ejemplos aprobados y consultas de lectura. |
-| `KWComment WS:FUNCION serial` | Genera una representación estable y legible del dato (serial). |
-| `KWComment WS:FUNCION create` | Crea el registro de este módulo con identidad nueva. |
-| `KWComment WS:FUNCION update-3` | Actualiza el registro elegido conservando identidad e historial. |
-| `KWComment WS:FUNCION markdownResults` | Resuelve una parte acotada de la operación de su módulo (markdownResults). |
-| `KWComment WS:FUNCION cell` | Resuelve una parte acotada de la operación de su módulo (cell). |
-| `KWComment WS:FUNCION responseMarkdown` | Prepara una respuesta legible para el historial de la solicitud. |
-| `KWComment WS:FUNCION examples` | Selecciona ejemplos aprobados y pertinentes del historial local. |
-| `KWComment WS:FUNCION words` | Resuelve una parte acotada de la operación de su módulo (words). |
-| `KWComment WS:FUNCION dataset` | Exporta ejemplos realmente aplicados para un entrenamiento posterior. |
-| `KWComment WS:FUNCION suggestions` | Convierte hallazgos revisados en registros pendientes de mejoras. |
-| `KWComment WS:FUNCION changes` | Obtiene los valores anteriores y posteriores que documentan una aplicación. |
-| `KWComment WS:FUNCION values` | Resuelve una parte acotada de la operación de su módulo (values). |
-| `KWComment WS:FUNCION norm` | Resuelve una parte acotada de la operación de su módulo (norm). |
-| `KWComment WS:FUNCION stem` | Resuelve una parte acotada de la operación de su módulo (stem). |
-| `KWComment WS:FUNCION words-2` | Resuelve una parte acotada de la operación de su módulo (words). |
-| `KWComment WS:FUNCION terms` | Resuelve una parte acotada de la operación de su módulo (terms). |
-| `KWComment WS:FUNCION overlaps` | Resuelve una parte acotada de la operación de su módulo (overlaps). |
-| `KWComment WS:FUNCION matchTemplate` | Resuelve valores o coincidencias para la operación actual (matchTemplate). |
-| `KWComment WS:FUNCION read-3` | Lee o consulta el estado del módulo con sus filtros y límites. |
-| `KWComment WS:FUNCION draw-7` | Actualiza la presentación del módulo desde sus datos locales. |
-| `KWComment WS:ENLACE globalThis.wsLearning` | Conecta globalThis.wsLearning con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsCommand` | Conecta globalThis.wsCommand con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:MODULO workspaceRevision19` | Conciliación de importaciones y reorganización de la interfaz de configuración. |
-| `KWComment WS:FUNCION wsImportedElementPlan` | Reconcilia identidades entrantes sin confundir copias ni códigos colisionados. |
-| `KWComment WS:FUNCION content` | Resuelve una parte acotada de la operación de su módulo (content). |
-| `KWComment WS:FUNCION wsMergeImportedElements` | Combina elementos importados conservando la identidad y referencias locales. |
-| `KWComment WS:FUNCION ai.onclick` | Resuelve una parte acotada de la operación de su módulo (ai.onclick). |
-| `KWComment WS:FUNCION b.onclick-10` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:MODULO workspaceNatural` | Búsqueda y navegación local desde la entrada común. |
-| `KWComment WS:FUNCION norm-2` | Resuelve una parte acotada de la operación de su módulo (norm). |
-| `KWComment WS:FUNCION all` | Resuelve una parte acotada de la operación de su módulo (all). |
-| `KWComment WS:FUNCION find-3` | Busca una coincidencia en el conjunto local del módulo. |
-| `KWComment WS:FUNCION searchTerm` | Resuelve una parte acotada de la operación de su módulo (searchTerm). |
-| `KWComment WS:FUNCION freeSearch` | Resuelve una parte acotada de la operación de su módulo (freeSearch). |
-| `KWComment WS:FUNCION read-4` | Lee o consulta el estado del módulo con sus filtros y límites. |
-| `KWComment WS:FUNCION open` | Conecta una acción con su editor o recorrido de navegación (open). |
-| `KWComment WS:FUNCION navigate` | Conecta una acción con su editor o recorrido de navegación (navigate). |
-| `KWComment WS:FUNCION changeRequest` | Resuelve una parte acotada de la operación de su módulo (changeRequest). |
-| `KWComment WS:FUNCION actionRequest` | Resuelve una parte acotada de la operación de su módulo (actionRequest). |
-| `KWComment WS:ENLACE globalThis.wsNatural` | Conecta globalThis.wsNatural con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:MODULO workspaceRequests` | Solicitudes, borradores y conversación vinculados a registros. |
-| `KWComment WS:FUNCION serial-2` | Genera una representación estable y legible del dato (serial). |
-| `KWComment WS:FUNCION ensure` | Comprueba condiciones y datos antes de continuar (ensure). |
-| `KWComment WS:FUNCION create-2` | Crea el registro de este módulo con identidad nueva. |
-| `KWComment WS:FUNCION update-4` | Actualiza el registro elegido conservando identidad e historial. |
-| `KWComment WS:FUNCION response` | Conserva una respuesta vinculada a su solicitud de origen. |
-| `KWComment WS:FUNCION message` | Resuelve una parte acotada de la operación de su módulo (message). |
-| `KWComment WS:FUNCION save-2` | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. |
-| `KWComment WS:FUNCION openSection` | Conecta una acción con su editor o recorrido de navegación (openSection). |
-| `KWComment WS:FUNCION selected` | Resuelve valores o coincidencias para la operación actual (selected). |
-| `KWComment WS:FUNCION searchSection` | Resuelve una parte acotada de la operación de su módulo (searchSection). |
-| `KWComment WS:FUNCION open-2` | Conecta una acción con su editor o recorrido de navegación (open). |
-| `KWComment WS:FUNCION install` | Conecta una acción con su editor o recorrido de navegación (install). |
-| `KWComment WS:FUNCION evento-wsSaveCommand-onclick` | Resuelve una parte acotada de la operación de su módulo (evento-wsSaveCommand-onclick). |
-| `KWComment WS:FUNCION send.onclick` | Resuelve una parte acotada de la operación de su módulo (send.onclick). |
-| `KWComment WS:FUNCION saveRequest.onclick` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (saveRequest.onclick). |
-| `KWComment WS:FUNCION form.onsubmit` | Resuelve una parte acotada de la operación de su módulo (form.onsubmit). |
-| `KWComment WS:FUNCION view.onchange` | Resuelve una parte acotada de la operación de su módulo (view.onchange). |
-| `KWComment WS:FUNCION b.onclick-11` | Resuelve una parte acotada de la operación de su módulo (b.onclick). |
-| `KWComment WS:FUNCION sendOne.onclick` | Resuelve una parte acotada de la operación de su módulo (sendOne.onclick). |
-| `KWComment WS:FUNCION wsMatchesBaseView-2` | Aplica los filtros principales de la sección a un elemento. |
-| `KWComment WS:FUNCION shortcut.onclick-2` | Resuelve una parte acotada de la operación de su módulo (shortcut.onclick). |
-| `KWComment WS:FUNCION recover.onclick` | Resuelve una parte acotada de la operación de su módulo (recover.onclick). |
-| `KWComment WS:FUNCION refresh` | Sincroniza los controles con el estado vigente del módulo. |
-| `KWComment WS:ENLACE globalThis.wsRequests` | Conecta globalThis.wsRequests con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:MODULO workspaceDatabase` | Identidades, lotes sobre definiciones y editor SQL de la base. |
-| `KWComment WS:FUNCION wsDefinitionView` | Expone metadatos de una definición como campos de consulta y edición. |
-| `KWComment WS:FUNCION wsReconcileImportData` | Reconcilia alias de origen durante una importación validada. |
-| `KWComment WS:FUNCION remap-2` | Interpreta o adapta datos conservando los límites del motor (remap). |
-| `KWComment WS:FUNCION wsResolveDefinition` | Resuelve la identidad inequívoca de una definición existente. |
-| `KWComment WS:FUNCION wsExpandDefinitionBatches` | Aplica criterios de lote a definiciones respetando la selección autorizada. |
-| `KWComment WS:FUNCION evaluate-7` | Evalúa una expresión declarativa utilizando el contexto local autorizado. |
-| `KWComment WS:FUNCION edit-2` | Conecta una acción con su editor o recorrido de navegación (edit). |
-| `KWComment WS:FUNCION wsChangeSummary` | Resume las cantidades, tipos y acciones de los cambios preparados. |
-| `KWComment WS:FUNCION prepare-3` | Prepara y valida la operación de este módulo antes de permitir su confirmación. |
-| `KWComment WS:FUNCION apply` | Sincroniza el estado y los controles de la operación actual (apply). |
-| `KWComment WS:FUNCION evento-closeConfig-onclick-2` | Resuelve una parte acotada de la operación de su módulo (evento-closeConfig-onclick). |
-| `KWComment WS:FUNCION approval.onchange-2` | Resuelve una parte acotada de la operación de su módulo (approval.onchange). |
-| `KWComment WS:FUNCION sql.oninput-2` | Resuelve una parte acotada de la operación de su módulo (sql.oninput). |
-| `KWComment WS:FUNCION visibility` | Resuelve una parte acotada de la operación de su módulo (visibility). |
-| `KWComment WS:FUNCION open.onclick` | Conecta una acción con su editor o recorrido de navegación (open.onclick). |
-| `KWComment WS:ENLACE globalThis.wsDatabase` | Conecta globalThis.wsDatabase con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:MODULO workspaceRevision29` | Contexto SQL, perfiles, herramientas y guardado local recordado. |
-| `KWComment WS:FUNCION q` | Resuelve una parte acotada de la operación de su módulo (q). |
-| `KWComment WS:FUNCION n` | Resuelve una parte acotada de la operación de su módulo (n). |
-| `KWComment WS:FUNCION data-2` | Resuelve una parte acotada de la operación de su módulo (data). |
-| `KWComment WS:FUNCION render-3` | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. |
-| `KWComment WS:FUNCION prompt` | Compone instrucciones y contexto SQL para una solicitud autorizada de IA. |
-| `KWComment WS:FUNCION globalThis.wsSaveText` | Prepara o persiste el cambio correspondiente con las validaciones del módulo (wsSaveText). |
-| `KWComment WS:FUNCION native-2` | Resuelve una parte acotada de la operación de su módulo (native). |
-| `KWComment WS:FUNCION canRemember` | Resuelve una parte acotada de la operación de su módulo (canRemember). |
-| `KWComment WS:FUNCION pref` | Resuelve una parte acotada de la operación de su módulo (pref). |
-| `KWComment WS:FUNCION r.onsuccess-22` | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). |
-| `KWComment WS:FUNCION r.onerror-22` | Resuelve una parte acotada de la operación de su módulo (r.onerror). |
-| `KWComment WS:FUNCION put` | Resuelve una parte acotada de la operación de su módulo (put). |
-| `KWComment WS:FUNCION tx.oncomplete-6` | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). |
-| `KWComment WS:FUNCION tx.onerror-10` | Resuelve una parte acotada de la operación de su módulo (tx.onerror). |
-| `KWComment WS:FUNCION render-4` | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. |
-| `KWComment WS:FUNCION recordSaved` | Registra fecha y destino solo después de una escritura confirmada. |
-| `KWComment WS:FUNCION save-3` | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. |
-| `KWComment WS:FUNCION forget` | Olvida el destino recordado sin borrar el archivo ni la fecha de guardado. |
-| `KWComment WS:FUNCION bind` | Asocia los controles de backup con su estado y las opciones de destino. |
-| `KWComment WS:FUNCION button.onclick` | Resuelve una parte acotada de la operación de su módulo (button.onclick). |
-| `KWComment WS:FUNCION lastSaved` | Resuelve una parte acotada de la operación de su módulo (lastSaved). |
-| `KWComment WS:FUNCION fileName` | Resuelve una parte acotada de la operación de su módulo (fileName). |
-| `KWComment WS:FUNCION globalThis.wsDatabaseBrowser` | Resuelve una parte acotada de la operación de su módulo (wsDatabaseBrowser). |
-| `KWComment WS:FUNCION add-4` | Resuelve una parte acotada de la operación de su módulo (add). |
-| `KWComment WS:FUNCION loadConfig-3` | Recupera preferencias y aplica los valores compatibles con esta instalación. |
-| `KWComment WS:FUNCION current` | Resuelve el modo actual conservando compatibilidad con preferencias previas. |
-| `KWComment WS:FUNCION profile` | Resuelve el perfil Básico o Enterprise y su compatibilidad con modos anteriores. |
-| `KWComment WS:FUNCION refresh-2` | Sincroniza los controles con el estado vigente del módulo. |
-| `KWComment WS:FUNCION setExperience` | Persiste perfil y herramientas de interfaz por separado sin cambiar los registros. |
-| `KWComment WS:FUNCION mode.onchange` | Resuelve una parte acotada de la operación de su módulo (mode.onchange). |
-| `KWComment WS:FUNCION usageProfile.onchange` | Resuelve una parte acotada de la operación de su módulo (usageProfile.onchange). |
-| `KWComment WS:FUNCION interfaceMode.onchange` | Resuelve una parte acotada de la operación de su módulo (interfaceMode.onchange). |
-| `KWComment WS:FUNCION storage.onchange` | Resuelve una parte acotada de la operación de su módulo (storage.onchange). |
-| `KWComment WS:FUNCION skip.onclick` | Resuelve una parte acotada de la operación de su módulo (skip.onclick). |
-| `KWComment WS:ENLACE globalThis.wsSqlContext` | Conecta globalThis.wsSqlContext con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsLocalBackup` | Conecta globalThis.wsLocalBackup con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
-| `KWComment WS:ENLACE globalThis.wsExperience` | Conecta globalThis.wsExperience con el estado o la implementación de este módulo. Las redefiniciones conservan compatibilidad con recorridos anteriores. |
+### Persistencia local
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| wsTransaction | Valida y confirma escrituras de elementos y definiciones en una transacción local. Entradas: changes, config, sessions, . | [L3996](../WorkSpace.html#L3996) |
+| rowsReq.onsuccess | Resuelve una parte acotada de la operación de su módulo (rowsReq.onsuccess). | [L4004](../WorkSpace.html#L4004) |
+| cfgReq.onsuccess | Resuelve una parte acotada de la operación de su módulo (cfgReq.onsuccess). | [L4006](../WorkSpace.html#L4006) |
+| tx.oncomplete-3 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L4037](../WorkSpace.html#L4037) |
+| tx.onerror-5 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L4041](../WorkSpace.html#L4041) |
+| tx.onabort-4 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L4042](../WorkSpace.html#L4042) |
+| prepareElement | Prepara un elemento y valida sus campos antes de escribirlo. Entradas: item, old, . | [L4046](../WorkSpace.html#L4046) |
+| kindSelect.onchange | Resuelve una parte acotada de la operación de su módulo (kindSelect.onchange). | [L4125](../WorkSpace.html#L4125) |
+| wsDisplayFields | Resuelve una parte acotada de la operación de su módulo (wsDisplayFields). | [L4204](../WorkSpace.html#L4204) |
+| wsRecordFields | Obtiene los campos visibles o editables del tipo de registro actual. Entradas: context. | [L4210](../WorkSpace.html#L4210) |
+| wsValue | Lee un campo del registro según su ruta y tipo. Entradas: r, f. | [L4229](../WorkSpace.html#L4229) |
+| wsSet | Asigna un campo usando el adaptador del tipo de registro. Entradas: r, f, v. | [L4233](../WorkSpace.html#L4233) |
+| wsRows | Obtiene los elementos o definiciones de la sección y tipo activos. | [L4240](../WorkSpace.html#L4240) |
+| wsOptions | Resuelve opciones declaradas o derivadas de una clasificación. Entradas: f, id. | [L4255](../WorkSpace.html#L4255) |
+| wsRelationName | Obtiene el nombre visible de un registro relacionado. Entradas: r. | [L4259](../WorkSpace.html#L4259) |
+| wsRelationText | Construye el texto usado para buscar una relación. Entradas: r. | [L4266](../WorkSpace.html#L4266) |
+| wsRelationPicker | Construye el buscador visual de relaciones sin exigir identidades técnicas. Entradas: label, initial, . | [L4275](../WorkSpace.html#L4275) |
+| storeSelection | Resuelve una parte acotada de la operación de su módulo (storeSelection). | [L4291](../WorkSpace.html#L4291) |
+| draw-2 | Actualiza la presentación del módulo desde sus datos locales. | [L4296](../WorkSpace.html#L4296) |
+| host.wsSetSelection | Resuelve una parte acotada de la operación de su módulo (host.wsSetSelection). Entradas: values, reset. | [L4331](../WorkSpace.html#L4331) |
+| search.oninput | Resuelve una parte acotada de la operación de su módulo (search.oninput). | [L4337](../WorkSpace.html#L4337) |
+| fold.ontoggle | Resuelve una parte acotada de la operación de su módulo (fold.ontoggle). | [L4338](../WorkSpace.html#L4338) |
+| wsDataExpression | Representa datos literales como expresiones del dialecto SQL interno. Entradas: value. | [L4342](../WorkSpace.html#L4342) |
+| wsReadableValue | Presenta listas y propiedades como texto legible, sin exigir editar JSON. Entradas: value. | [L4348](../WorkSpace.html#L4348) |
+| wsStructuredEditor | Construye controles visuales recursivos para listas, propiedades y valores tipados. Entradas: host, initial, onChange, name, rootType. | [L4356](../WorkSpace.html#L4356) |
+| changed-2 | Publica el valor validado del editor visual a su borrador. | [L4360](../WorkSpace.html#L4360) |
+| part | Construye un valor o fragmento del editor recursivo y su lectura tipada. Entradas: container, current, label, depth, fixedType. | [L4361](../WorkSpace.html#L4361) |
+| paint | Reconstruye los controles del borrador actual sin escribir en la base. Entradas: next. | [L4368](../WorkSpace.html#L4368) |
+| getter | Resuelve valores o coincidencias para la operación actual (getter). | [L4371](../WorkSpace.html#L4371) |
+| getter-2 | Resuelve valores o coincidencias para la operación actual (getter). | [L4374](../WorkSpace.html#L4374) |
+| append | Agrega un control de valor o propiedad al grupo visual correspondiente. Entradas: key, item. | [L4375](../WorkSpace.html#L4375) |
+| getter-3 | Resuelve valores o coincidencias para la operación actual (getter). | [L4388](../WorkSpace.html#L4388) |
+| getter-4 | Resuelve valores o coincidencias para la operación actual (getter). | [L4389](../WorkSpace.html#L4389) |
+| getter-5 | Resuelve valores o coincidencias para la operación actual (getter). | [L4394](../WorkSpace.html#L4394) |
+| type.onchange | Resuelve una parte acotada de la operación de su módulo (type.onchange). | [L4397](../WorkSpace.html#L4397) |
+| draw-3 | Actualiza la presentación del módulo desde sus datos locales. | [L4400](../WorkSpace.html#L4400) |
+| host.wsGetValue | Resuelve una parte acotada de la operación de su módulo (host.wsGetValue). | [L4402](../WorkSpace.html#L4402) |
+| host.wsSetValue | Resuelve una parte acotada de la operación de su módulo (host.wsSetValue). Entradas: v. | [L4403](../WorkSpace.html#L4403) |
+| wsControl | Construye el control visual adecuado para el tipo de campo. Entradas: f, value, id, blank. | [L4406](../WorkSpace.html#L4406) |
+| wsReadControl | Lee y valida el valor tipado de un control visual. Entradas: node, f. | [L4502](../WorkSpace.html#L4502) |
+| wsReadInputs | Aplica los valores de los controles al borrador del registro. Entradas: host, item, fields. | [L4537](../WorkSpace.html#L4537) |
+| ownRelationId | Resuelve una parte acotada de la operación de su módulo (ownRelationId). | [L4567](../WorkSpace.html#L4567) |
+| change | Resuelve una parte acotada de la operación de su módulo (change). Entradas: values. | [L4571](../WorkSpace.html#L4571) |
+| change-2 | Resuelve una parte acotada de la operación de su módulo (change). Entradas: values. | [L4576](../WorkSpace.html#L4576) |
+| wsRelationRows | Recupera los registros que pueden mostrarse como relaciones. | [L4595](../WorkSpace.html#L4595) |
+| wsDrawRelations | Actualiza los controles visuales de relaciones del editor. | [L4602](../WorkSpace.html#L4602) |
+| wsValidateRelations | Rechaza relaciones propias y ciclos de parentesco. Entradas: item, rows. | [L4609](../WorkSpace.html#L4609) |
+| wsReviewButton.onclick | Resuelve una parte acotada de la operación de su módulo (wsReviewButton.onclick). | [L4640](../WorkSpace.html#L4640) |
+| openWsElement-3 | Conecta una acción con su editor o recorrido de navegación (openWsElement). Entradas: element. | [L4658](../WorkSpace.html#L4658) |
+| updateFieldChoices | Sincroniza el estado y los controles de la operación actual (updateFieldChoices). | [L4744](../WorkSpace.html#L4744) |
+| evento-newTask-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-newTask-onclick). | [L4812](../WorkSpace.html#L4812) |
+| evento-wsElementCancel-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-wsElementCancel-onclick). | [L4821](../WorkSpace.html#L4821) |
+| evento-wsElementForm-onsubmit-2 | Resuelve una parte acotada de la operación de su módulo (evento-wsElementForm-onsubmit). Entradas: e. | [L4825](../WorkSpace.html#L4825) |
+| syncDefinitionAdapters | Actualiza adaptadores de secciones y campos desde las definiciones validadas. Entradas: config. | [L4947](../WorkSpace.html#L4947) |
+| applyQuickEdit-2 | Sincroniza el estado y los controles de la operación actual (applyQuickEdit). Entradas: task, field, value. | [L5003](../WorkSpace.html#L5003) |
+| wsText | Obtiene la representación breve de un valor para tablas y filtros. Entradas: v, f. | [L5028](../WorkSpace.html#L5028) |
+| wsRelatedRecordLink | Construye un enlace accesible al registro relacionado. Entradas: record, label. | [L5041](../WorkSpace.html#L5041) |
+| wsRenderValue | Presenta un campo respetando tipo, formato y referencias disponibles. Entradas: host, r, f. | [L5048](../WorkSpace.html#L5048) |
+| name | Genera una representación estable y legible del dato (name). Entradas: value. | [L5054](../WorkSpace.html#L5054) |
+| wsChangeCycle | Calcula el cambio de ciclo y conserva las propiedades que no se editan. Entradas: old, target, . | [L5101](../WorkSpace.html#L5101) |
+| wsSyncAutomaticCycles | Actualiza ciclos locales solo en los registros configurados para ese comportamiento. | [L5116](../WorkSpace.html#L5116) |
+| wsDeadlineField | Resuelve una parte acotada de la operación de su módulo (wsDeadlineField). Entradas: id. | [L5131](../WorkSpace.html#L5131) |
+| wsDeadlineTimestamp | Resuelve fecha, hora y zona de un vencimiento. Entradas: value, type. | [L5137](../WorkSpace.html#L5137) |
+| wsTemporalState | Clasifica el estado temporal de un elemento para vistas y filtros. Entradas: record, now. | [L5152](../WorkSpace.html#L5152) |
+| taskDueAlerts-2 | Calcula avisos de vencimiento sin modificar los elementos. Entradas: records, now. | [L5179](../WorkSpace.html#L5179) |
+| matchesDueFilter-2 | Resuelve valores o coincidencias para la operación actual (matchesDueFilter). Entradas: record, value, now. | [L5189](../WorkSpace.html#L5189) |
+| wsMatchesBaseView | Aplica los filtros principales de la sección a un elemento. Entradas: record. | [L5194](../WorkSpace.html#L5194) |
+| publishTaskAlerts-2 | Anuncia los avisos que corresponden a los registros consultados. Entradas: records, now. | [L5207](../WorkSpace.html#L5207) |
+| wsUpdateDueFilterCounts | Actualiza los contadores de vencimiento con los mismos filtros de la tabla. Entradas: records, now. | [L5235](../WorkSpace.html#L5235) |
+| upgradeOperationalDefinitions | Resuelve una parte acotada de la operación de su módulo (upgradeOperationalDefinitions). Entradas: config. | [L5253](../WorkSpace.html#L5253) |
+| wsNormalizeFilterAliases | Interpreta o adapta datos conservando los límites del motor (wsNormalizeFilterAliases). Entradas: fields, filters. | [L5263](../WorkSpace.html#L5263) |
+| wsBulkFields | Resuelve una parte acotada de la operación de su módulo (wsBulkFields). | [L5281](../WorkSpace.html#L5281) |
+| wsBuildBulkField | Construye un control tipado para una modificación por lote. Entradas: field, templateId. | [L5288](../WorkSpace.html#L5288) |
+| showHint | Construye o actualiza los controles y la representación visible (showHint). Entradas: text. | [L5301](../WorkSpace.html#L5301) |
+| reset | Resuelve una parte acotada de la operación de su módulo (reset). | [L5303](../WorkSpace.html#L5303) |
+| wsReadBulkField | Interpreta la opción elegida sin confundir no cambiar, cero, falso y vacío. Entradas: wrap, field. | [L5330](../WorkSpace.html#L5330) |
+| wsRefreshTransfer | Actualiza destinos y opciones de copia o movimiento. | [L5359](../WorkSpace.html#L5359) |
+| wsSourceKeys | Resuelve una parte acotada de la operación de su módulo (wsSourceKeys). Entradas: data. | [L5370](../WorkSpace.html#L5370) |
+| visit-2 | Resuelve una parte acotada de la operación de su módulo (visit). Entradas: n. | [L5372](../WorkSpace.html#L5372) |
+| wsCheckDestinationRule | Comprueba compatibilidad entre la regla y la sección de destino. Entradas: data, template. | [L5385](../WorkSpace.html#L5385) |
+| wsNextFieldKey | Genera una clave de campo que no colisiona con las existentes. Entradas: pkg, base. | [L5390](../WorkSpace.html#L5390) |
+| wsTransferSelection | Prepara copias o movimientos del conjunto seleccionado conservando referencias. Entradas: mode, targetId, explicitRows. | [L5396](../WorkSpace.html#L5396) |
+| wsTransferAction | Resuelve una parte acotada de la operación de su módulo (wsTransferAction). Entradas: mode, target. | [L5480](../WorkSpace.html#L5480) |
+| wsFilterData | Obtiene el valor de un campo para los filtros universales. | [L5492](../WorkSpace.html#L5492) |
+| wsMatchesFilters | Evalúa las condiciones de filtro configuradas para la vista. Entradas: r. | [L5496](../WorkSpace.html#L5496) |
+| syncTemplateControls-2 | Sincroniza el estado y los controles de la operación actual (syncTemplateControls). Entradas: force. | [L5518](../WorkSpace.html#L5518) |
+| check.onchange-2 | Comprueba condiciones y datos antes de continuar (check.onchange). | [L5581](../WorkSpace.html#L5581) |
+| x.onchange-2 | Resuelve una parte acotada de la operación de su módulo (x.onchange). | [L5595](../WorkSpace.html#L5595) |
+| update | Actualiza el registro elegido conservando identidad e historial. | [L5648](../WorkSpace.html#L5648) |
+| captureCurrentView-2 | Captura columnas, filtros y orden de la vista actual. | [L5671](../WorkSpace.html#L5671) |
+| restoreTemplateView-2 | Recupera la vista guardada de la sección. Entradas: id. | [L5680](../WorkSpace.html#L5680) |
+| evento-clearFilters-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-clearFilters-onclick). | [L5703](../WorkSpace.html#L5703) |
+| wsAppendRecordContent | Agrega el contenido del registro a su presentación detallada. Entradas: host, record, fields. | [L5736](../WorkSpace.html#L5736) |
+| wsUpdateEditorPreview | Actualiza la vista previa del borrador sin guardarlo. | [L5782](../WorkSpace.html#L5782) |
+| wsPreviewButton.onclick | Resuelve una parte acotada de la operación de su módulo (wsPreviewButton.onclick). | [L5795](../WorkSpace.html#L5795) |
+| wsDetail | Construye el detalle de un registro con sus campos e historial. Entradas: r, fields, key. | [L5803](../WorkSpace.html#L5803) |
+| wsMoveRecord | Prepara y valida el movimiento de un registro a otra sección. Entradas: key, direction. | [L5872](../WorkSpace.html#L5872) |
+| getKey | Resuelve valores o coincidencias para la operación actual (getKey). Entradas: record. | [L5876](../WorkSpace.html#L5876) |
+| render-2 | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. | [L5902](../WorkSpace.html#L5902) |
+| moveUp.onclick | Resuelve una parte acotada de la operación de su módulo (moveUp.onclick). | [L6000](../WorkSpace.html#L6000) |
+| moveDown.onclick | Resuelve una parte acotada de la operación de su módulo (moveDown.onclick). | [L6001](../WorkSpace.html#L6001) |
+| evento-taskList-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-taskList-onclick). Entradas: e. | [L6018](../WorkSpace.html#L6018) |
+| evento-applyBulk-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-applyBulk-onclick). | [L6087](../WorkSpace.html#L6087) |
+| wsArchive | Archiva o restaura un registro y mantiene su historial. Entradas: restore. | [L6134](../WorkSpace.html#L6134) |
+| evento-archiveBulk-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-archiveBulk-onclick). | [L6168](../WorkSpace.html#L6168) |
+| evento-restoreBulk-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-restoreBulk-onclick). | [L6169](../WorkSpace.html#L6169) |
+| evento-deleteBulk-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-deleteBulk-onclick). | [L6172](../WorkSpace.html#L6172) |
+| wsRefreshCycleChoices | Sincroniza el estado y los controles de la operación actual (wsRefreshCycleChoices). | [L6227](../WorkSpace.html#L6227) |
+| evento-migrateBulk-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-migrateBulk-onclick). | [L6240](../WorkSpace.html#L6240) |
+| wsLabeled | Asocia un texto visible con su control de formulario. Entradas: host, label, node. | [L6254](../WorkSpace.html#L6254) |
+| wsSelect | Construye una lista de opciones con el valor seleccionado. Entradas: choices, value. | [L6261](../WorkSpace.html#L6261) |
+| wsExpressionEditor | Edita expresiones declarativas mediante tablas y controles visuales. Entradas: host, initial, onChange, fields, label. | [L6272](../WorkSpace.html#L6272) |
+| ruleChoices | Resuelve una parte acotada de la operación de su módulo (ruleChoices). | [L6283](../WorkSpace.html#L6283) |
+| publish | Propaga el borrador visual y vuelve a dibujar su representación. | [L6284](../WorkSpace.html#L6284) |
+| rowFor | Construye una fila con encabezado, valor y acciones para una expresión. Entradas: name, depth. | [L6286](../WorkSpace.html#L6286) |
+| addExpression | Agrega recursivamente una expresión y sus argumentos al editor visual. Entradas: x, replace, name, depth. | [L6291](../WorkSpace.html#L6291) |
+| own-2 | Resuelve una parte acotada de la operación de su módulo (own). Entradas: key. | [L6295](../WorkSpace.html#L6295) |
+| set | Resuelve una parte acotada de la operación de su módulo (set). Entradas: next. | [L6299](../WorkSpace.html#L6299) |
+| modeSelect.onchange | Resuelve una parte acotada de la operación de su módulo (modeSelect.onchange). | [L6300](../WorkSpace.html#L6300) |
+| mutate | Resuelve una parte acotada de la operación de su módulo (mutate). Entradas: fn. | [L6307](../WorkSpace.html#L6307) |
+| op.onchange | Resuelve una parte acotada de la operación de su módulo (op.onchange). | [L6324](../WorkSpace.html#L6324) |
+| select.onchange | Resuelve una parte acotada de la operación de su módulo (select.onchange). | [L6331](../WorkSpace.html#L6331) |
+| input.onchange | Resuelve una parte acotada de la operación de su módulo (input.onchange). | [L6333](../WorkSpace.html#L6333) |
+| select.onchange-2 | Resuelve una parte acotada de la operación de su módulo (select.onchange). | [L6337](../WorkSpace.html#L6337) |
+| select.onchange-3 | Resuelve una parte acotada de la operación de su módulo (select.onchange). | [L6339](../WorkSpace.html#L6339) |
+| select.onchange-4 | Resuelve una parte acotada de la operación de su módulo (select.onchange). | [L6342](../WorkSpace.html#L6342) |
+| keyInput.onchange | Resuelve una parte acotada de la operación de su módulo (keyInput.onchange). | [L6346](../WorkSpace.html#L6346) |
+| keyInput.onchange-2 | Resuelve una parte acotada de la operación de su módulo (keyInput.onchange). | [L6355](../WorkSpace.html#L6355) |
+| typeSelect.onchange | Resuelve una parte acotada de la operación de su módulo (typeSelect.onchange). | [L6367](../WorkSpace.html#L6367) |
+| commit | Confirma los valores de los controles en el borrador, sin guardado implícito. | [L6372](../WorkSpace.html#L6372) |
+| typeSelect.onchange-2 | Resuelve una parte acotada de la operación de su módulo (typeSelect.onchange). | [L6373](../WorkSpace.html#L6373) |
+| cells.value.lastElementChild.onchange | Resuelve una parte acotada de la operación de su módulo (cells.value.lastElementChild.onchange). | [L6378](../WorkSpace.html#L6378) |
+| paint-2 | Reconstruye los controles del borrador actual sin escribir en la base. | [L6383](../WorkSpace.html#L6383) |
+| wsSqlQuoteText | Escapa un literal de texto del SQL interno. Entradas: value. | [L6388](../WorkSpace.html#L6388) |
+| wsSqlQuoteName | Escapa un nombre de campo del SQL interno. Entradas: value. | [L6392](../WorkSpace.html#L6392) |
+| wsSqlFieldName | Resuelve una etiqueta visible de campo sin introducir ambigüedad. Entradas: key, fields. | [L6396](../WorkSpace.html#L6396) |
+| wsSqlTemplateName | Obtiene el nombre inequívoco de una sección para mostrar SQL. Entradas: id. | [L6404](../WorkSpace.html#L6404) |
+| wsSqlRuleName | Obtiene el nombre inequívoco de una regla para mostrar SQL. Entradas: id. | [L6409](../WorkSpace.html#L6409) |
+| wsSqlSnake | Resuelve una parte acotada de la operación de su módulo (wsSqlSnake). Entradas: name. | [L6416](../WorkSpace.html#L6416) |
+| wsSqlFormatExpr | Representa una expresión declarativa mediante el dialecto SQL interno. Entradas: x, fields. | [L6420](../WorkSpace.html#L6420) |
+| v-2 | Resuelve una parte acotada de la operación de su módulo (v). Entradas: i. | [L6442](../WorkSpace.html#L6442) |
+| wsSqlFormatRule | Genera SQL a partir de la configuración visual de una regla. Entradas: draft, fields. | [L6460](../WorkSpace.html#L6460) |
+| wsSqlTokenize | Divide SQL en tokens con posición para informar errores de sintaxis. Entradas: source. | [L6490](../WorkSpace.html#L6490) |
+| push | Resuelve una parte acotada de la operación de su módulo (push). Entradas: type, value, startLine, startCol. | [L6493](../WorkSpace.html#L6493) |
+
+### SQL de reglas
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| wsSqlParse | Interpreta el dialecto SQL de reglas y produce una definición validable. Entradas: source, base, fields, sandbox. | [L6522](../WorkSpace.html#L6522) |
+| peek | Resuelve una parte acotada de la operación de su módulo (peek). Entradas: v. | [L6525](../WorkSpace.html#L6525) |
+| take | Resuelve una parte acotada de la operación de su módulo (take). | [L6526](../WorkSpace.html#L6526) |
+| fail | Resuelve una parte acotada de la operación de su módulo (fail). Entradas: message, t. | [L6527](../WorkSpace.html#L6527) |
+| need | Resuelve una parte acotada de la operación de su módulo (need). Entradas: v. | [L6528](../WorkSpace.html#L6528) |
+| maybe | Resuelve una parte acotada de la operación de su módulo (maybe). Entradas: v. | [L6529](../WorkSpace.html#L6529) |
+| collectBaseFields | Resuelve una parte acotada de la operación de su módulo (collectBaseFields). Entradas: node. | [L6531](../WorkSpace.html#L6531) |
+| resolveTemplate | Resuelve una parte acotada de la operación de su módulo (resolveTemplate). Entradas: name, t. | [L6533](../WorkSpace.html#L6533) |
+| resolveRule | Resuelve una parte acotada de la operación de su módulo (resolveRule). Entradas: name, t. | [L6534](../WorkSpace.html#L6534) |
+| resolveTargetField | Resuelve una parte acotada de la operación de su módulo (resolveTargetField). Entradas: name, templateId, t. | [L6535](../WorkSpace.html#L6535) |
+| resolveField | Resuelve una parte acotada de la operación de su módulo (resolveField). Entradas: name, t. | [L6536](../WorkSpace.html#L6536) |
+| primary | Resuelve una parte acotada de la operación de su módulo (primary). | [L6545](../WorkSpace.html#L6545) |
+| call | Resuelve una parte acotada de la operación de su módulo (call). Entradas: name, args, t. | [L6587](../WorkSpace.html#L6587) |
+| expr | Resuelve una parte acotada de la operación de su módulo (expr). Entradas: min. | [L6622](../WorkSpace.html#L6622) |
+| drawUniversalRule | Construye el editor visual de reglas y su representación SQL de desarrollo. Entradas: host, draft, id. | [L6691](../WorkSpace.html#L6691) |
+| refreshSqlView | Sincroniza el estado y los controles de la operación actual (refreshSqlView). | [L6698](../WorkSpace.html#L6698) |
+| cb.onchange-2 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L6724](../WorkSpace.html#L6724) |
+| cb.onchange-3 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L6751](../WorkSpace.html#L6751) |
+| conditionParts | Resuelve una parte acotada de la operación de su módulo (conditionParts). | [L6771](../WorkSpace.html#L6771) |
+| simpleAtom | Resuelve una parte acotada de la operación de su módulo (simpleAtom). Entradas: c. | [L6780](../WorkSpace.html#L6780) |
+| renderConditions | Construye o actualiza los controles y la representación visible (renderConditions). | [L6789](../WorkSpace.html#L6789) |
+| commit-2 | Confirma los valores de los controles en el borrador, sin guardado implícito. | [L6814](../WorkSpace.html#L6814) |
+| drawRows | Construye o actualiza los controles y la representación visible (drawRows). | [L6816](../WorkSpace.html#L6816) |
+| op.onchange-2 | Resuelve una parte acotada de la operación de su módulo (op.onchange). | [L6820](../WorkSpace.html#L6820) |
+| field.onchange | Resuelve una parte acotada de la operación de su módulo (field.onchange). | [L6824](../WorkSpace.html#L6824) |
+| type.onchange-2 | Resuelve una parte acotada de la operación de su módulo (type.onchange). | [L6831](../WorkSpace.html#L6831) |
+| valueSelect.onchange | Resuelve una parte acotada de la operación de su módulo (valueSelect.onchange). | [L6835](../WorkSpace.html#L6835) |
+| input.onchange-2 | Resuelve una parte acotada de la operación de su módulo (input.onchange). | [L6839](../WorkSpace.html#L6839) |
+| joinSelect.onchange | Resuelve una parte acotada de la operación de su módulo (joinSelect.onchange). | [L6845](../WorkSpace.html#L6845) |
+| renderConditionAdvanced | Construye o actualiza los controles y la representación visible (renderConditionAdvanced). | [L6857](../WorkSpace.html#L6857) |
+| renderActions | Construye o actualiza los controles y la representación visible (renderActions). | [L6871](../WorkSpace.html#L6871) |
+| type.onchange-3 | Resuelve una parte acotada de la operación de su módulo (type.onchange). | [L6882](../WorkSpace.html#L6882) |
+| templateSelect.onchange | Resuelve una parte acotada de la operación de su módulo (templateSelect.onchange). | [L6886](../WorkSpace.html#L6886) |
+| matchSelect.onchange | Resuelve valores o coincidencias para la operación actual (matchSelect.onchange). | [L6890](../WorkSpace.html#L6890) |
+| fieldChoice.onchange | Resuelve una parte acotada de la operación de su módulo (fieldChoice.onchange). | [L6899](../WorkSpace.html#L6899) |
+| target.onchange | Resuelve una parte acotada de la operación de su módulo (target.onchange). | [L6907](../WorkSpace.html#L6907) |
+| renderInputs | Construye o actualiza los controles y la representación visible (renderInputs). | [L6936](../WorkSpace.html#L6936) |
+| key.onchange | Resuelve una parte acotada de la operación de su módulo (key.onchange). | [L6941](../WorkSpace.html#L6941) |
+| label.onchange | Genera una representación estable y legible del dato (label.onchange). | [L6942](../WorkSpace.html#L6942) |
+| typeChoice.onchange | Resuelve una parte acotada de la operación de su módulo (typeChoice.onchange). | [L6943](../WorkSpace.html#L6943) |
+| required.onchange | Resuelve una parte acotada de la operación de su módulo (required.onchange). | [L6944](../WorkSpace.html#L6944) |
+| renderParameters | Construye o actualiza los controles y la representación visible (renderParameters). | [L6950](../WorkSpace.html#L6950) |
+| input.onchange-3 | Resuelve una parte acotada de la operación de su módulo (input.onchange). | [L6956](../WorkSpace.html#L6956) |
+| renameReference | Resuelve una parte acotada de la operación de su módulo (renameReference). Entradas: node. | [L6956](../WorkSpace.html#L6956) |
+| renderOutput | Construye o actualiza los controles y la representación visible (renderOutput). | [L6970](../WorkSpace.html#L6970) |
+| renderDependencies | Construye o actualiza los controles y la representación visible (renderDependencies). | [L6980](../WorkSpace.html#L6980) |
+| select.onchange-5 | Resuelve una parte acotada de la operación de su módulo (select.onchange). | [L6985](../WorkSpace.html#L6985) |
+| drawTemplateFields | Construye el editor visual de campos de una sección. Entradas: host, draft. | [L7043](../WorkSpace.html#L7043) |
+| draw-4 | Actualiza la presentación del módulo desde sus datos locales. | [L7064](../WorkSpace.html#L7064) |
+| name.oninput | Genera una representación estable y legible del dato (name.oninput). | [L7072](../WorkSpace.html#L7072) |
+| type.onchange-4 | Resuelve una parte acotada de la operación de su módulo (type.onchange). | [L7089](../WorkSpace.html#L7089) |
+| role.onchange | Resuelve una parte acotada de la operación de su módulo (role.onchange). | [L7101](../WorkSpace.html#L7101) |
+| required.onchange-2 | Resuelve una parte acotada de la operación de su módulo (required.onchange). | [L7111](../WorkSpace.html#L7111) |
+| inTable.onchange | Resuelve una parte acotada de la operación de su módulo (inTable.onchange). | [L7119](../WorkSpace.html#L7119) |
+| show.onchange | Construye o actualiza los controles y la representación visible (show.onchange). | [L7138](../WorkSpace.html#L7138) |
+| options.onchange | Resuelve una parte acotada de la operación de su módulo (options.onchange). | [L7150](../WorkSpace.html#L7150) |
+| classification.onchange | Resuelve una parte acotada de la operación de su módulo (classification.onchange). | [L7161](../WorkSpace.html#L7161) |
+| checkbox.onchange | Comprueba condiciones y datos antes de continuar (checkbox.onchange). | [L7246](../WorkSpace.html#L7246) |
+| cb.onchange-4 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L7277](../WorkSpace.html#L7277) |
+| drawAdmin-2 | Construye o actualiza los controles y la representación visible (drawAdmin). | [L7286](../WorkSpace.html#L7286) |
+| evento-adminCreate-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-adminCreate-onclick). | [L7337](../WorkSpace.html#L7337) |
+| evento-adminRename-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-adminRename-onclick). | [L7342](../WorkSpace.html#L7342) |
+| wsDownload | Prepara una descarga portable de Workspace. Entradas: data, name. | [L7352](../WorkSpace.html#L7352) |
+| buildBackupData-2 | Construye el backup portable con estructura, elementos, configuración e historial. | [L7365](../WorkSpace.html#L7365) |
+| updateExportScopeHelp | Sincroniza el estado y los controles de la operación actual (updateExportScopeHelp). | [L7429](../WorkSpace.html#L7429) |
+| wsRuleDependencies | Resuelve las dependencias transitivas de las reglas elegidas. Entradas: r. | [L7442](../WorkSpace.html#L7442) |
+| walk | Resuelve una parte acotada de la operación de su módulo (walk). Entradas: x. | [L7445](../WorkSpace.html#L7445) |
+| wsValidateRulePackage | Comprueba estructura y referencias de un paquete de reglas. Entradas: incoming, current. | [L7454](../WorkSpace.html#L7454) |
+| wsRuleExport | Exporta reglas seleccionadas junto con sus dependencias necesarias. Entradas: selectedOnly. | [L7479](../WorkSpace.html#L7479) |
+| wsExport | Construye una exportación según el alcance elegido. Entradas: scope. | [L7495](../WorkSpace.html#L7495) |
+| walk-2 | Resuelve una parte acotada de la operación de su módulo (walk). Entradas: x. | [L7544](../WorkSpace.html#L7544) |
+| wsDownloadText | Prepara una descarga de texto con nombre y tipo explícitos. Entradas: content, name, mime. | [L7596](../WorkSpace.html#L7596) |
+| wsExchangeRows | Obtiene los registros incluidos en el alcance de intercambio. Entradas: rows. | [L7602](../WorkSpace.html#L7602) |
+| wsExchangeText | Representa registros como CSV o Markdown. Entradas: rows, format. | [L7609](../WorkSpace.html#L7609) |
+| value | Resuelve una parte acotada de la operación de su módulo (value). Entradas: v. | [L7612](../WorkSpace.html#L7612) |
+| quote | Resuelve una parte acotada de la operación de su módulo (quote). Entradas: v. | [L7614](../WorkSpace.html#L7614) |
+| fillCalendarEditor | Sincroniza el estado y los controles de la operación actual (fillCalendarEditor). | [L7669](../WorkSpace.html#L7669) |
+| importFile.onchange | Resuelve una parte acotada de la operación de su módulo (importFile.onchange). | [L7689](../WorkSpace.html#L7689) |
+| evento-openWorkspaceDefinitions-onclick | Resuelve una parte acotada de la operación de su módulo (evento-openWorkspaceDefinitions-onclick). | [L7708](../WorkSpace.html#L7708) |
+| evento-exportTemplatePackage-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-exportTemplatePackage-onclick). | [L7719](../WorkSpace.html#L7719) |
+| prepareLegacyImportedConfig | Adapta el catálogo anterior durante una importación explícita. Entradas: next, records. | [L7730](../WorkSpace.html#L7730) |
+| add | Resuelve una parte acotada de la operación de su módulo (add). Entradas: key, value. | [L7746](../WorkSpace.html#L7746) |
+| wsSafeImportTree | Rechaza propiedades peligrosas y estructuras excesivas antes de importar. Entradas: x, depth. | [L7762](../WorkSpace.html#L7762) |
+| validatePortableSettings | Valida las preferencias que pueden trasladarse con un paquete. Entradas: settings. | [L7772](../WorkSpace.html#L7772) |
+| portableSettings | Extrae únicamente las preferencias permitidas para compartir. Entradas: config. | [L7803](../WorkSpace.html#L7803) |
+| showWorkspaceImport | Presenta la revisión de la importación antes de confirmar su escritura. Entradas: data, controls, preview, status. | [L7810](../WorkSpace.html#L7810) |
+| updateImportModeHelp | Sincroniza el estado y los controles de la operación actual (updateImportModeHelp). | [L7894](../WorkSpace.html#L7894) |
+| drawMergePreview | Construye o actualiza los controles y la representación visible (drawMergePreview). | [L7920](../WorkSpace.html#L7920) |
+| pageDraw | Resuelve una parte acotada de la operación de su módulo (pageDraw). | [L7932](../WorkSpace.html#L7932) |
+| b.onclick-3 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L7935](../WorkSpace.html#L7935) |
+| remap | Interpreta o adapta datos conservando los límites del motor (remap). Entradas: x. | [L7988](../WorkSpace.html#L7988) |
+| downloadBackup-2 | Prepara una copia descargable sin afirmar que se confirmó una escritura local. | [L8104](../WorkSpace.html#L8104) |
+| validateImport-2 | Valida el formato de entrada antes de ofrecer su restauración. Entradas: data. | [L8111](../WorkSpace.html#L8111) |
+| evento-importJson-onchange-2 | Resuelve una parte acotada de la operación de su módulo (evento-importJson-onchange). Entradas: e. | [L8120](../WorkSpace.html#L8120) |
+| coerceImportField | Convierte valores de importación a los tipos declarados y explica la fila con error. Entradas: value, type, label, row. | [L8151](../WorkSpace.html#L8151) |
+| fail-2 | Resuelve una parte acotada de la operación de su módulo (fail). Entradas: message. | [L8153](../WorkSpace.html#L8153) |
+| switchMainView-2 | Alterna la sección principal y administra el foco de navegación. Entradas: view. | [L8204](../WorkSpace.html#L8204) |
+| applyWorkspaceSpace-2 | Sincroniza el estado y los controles de la operación actual (applyWorkspaceSpace). Entradas: moveFocus. | [L8222](../WorkSpace.html#L8222) |
+| kindSelect.onchange-2 | Resuelve una parte acotada de la operación de su módulo (kindSelect.onchange). | [L8239](../WorkSpace.html#L8239) |
+| loadConfig-2 | Recupera preferencias y aplica los valores compatibles con esta instalación. | [L8244](../WorkSpace.html#L8244) |
+| r.onsuccess-18 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L8247](../WorkSpace.html#L8247) |
+| r.onerror-18 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L8248](../WorkSpace.html#L8248) |
+| evento-saveDefaultView-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-saveDefaultView-onclick). | [L8261](../WorkSpace.html#L8261) |
+| evento-resetDefaultView-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-resetDefaultView-onclick). | [L8274](../WorkSpace.html#L8274) |
+| restoreDefaultView-2 | Selecciona la vista inicial configurada. | [L8290](../WorkSpace.html#L8290) |
+| wsRuleNeedsPreviousValue | Resuelve una parte acotada de la operación de su módulo (wsRuleNeedsPreviousValue). Entradas: expression. | [L8295](../WorkSpace.html#L8295) |
+| updateRuleScopeHint | Sincroniza el estado y los controles de la operación actual (updateRuleScopeHint). | [L8328](../WorkSpace.html#L8328) |
+| refreshManualRules | Sincroniza el estado y los controles de la operación actual (refreshManualRules). | [L8350](../WorkSpace.html#L8350) |
+| wsExecutionLog.ontoggle | Resuelve una parte acotada de la operación de su módulo (wsExecutionLog.ontoggle). | [L8473](../WorkSpace.html#L8473) |
+| wsCheckFieldCompatibility | Comprueba la compatibilidad de un cambio de tipo con los valores existentes. Entradas: template, old, rows. | [L8492](../WorkSpace.html#L8492) |
+| wsPlanClassification | Prepara la reasignación de opciones de clasificación con revisión previa. Entradas: old, item, rows. | [L8527](../WorkSpace.html#L8527) |
+| convert | Resuelve una parte acotada de la operación de su módulo (convert). Entradas: v. | [L8584](../WorkSpace.html#L8584) |
+| el | Resuelve una parte acotada de la operación de su módulo (el). Entradas: id. | [L8632](../WorkSpace.html#L8632) |
+| fresh | Resuelve una parte acotada de la operación de su módulo (fresh). | [L8635](../WorkSpace.html#L8635) |
+| stamp | Resuelve una parte acotada de la operación de su módulo (stamp). Entradas: t. | [L8637](../WorkSpace.html#L8637) |
+| name-2 | Genera una representación estable y legible del dato (name). Entradas: d. | [L8638](../WorkSpace.html#L8638) |
+| say | Resuelve una parte acotada de la operación de su módulo (say). Entradas: s. | [L8639](../WorkSpace.html#L8639) |
+| fail-3 | Resuelve una parte acotada de la operación de su módulo (fail). | [L8640](../WorkSpace.html#L8640) |
+| items | Resuelve una parte acotada de la operación de su módulo (items). | [L8645](../WorkSpace.html#L8645) |
+| menu | Resuelve una parte acotada de la operación de su módulo (menu). | [L8653](../WorkSpace.html#L8653) |
+| preview | Construye una vista previa sin escribir registros. | [L8660](../WorkSpace.html#L8660) |
+| historyList | Resuelve una parte acotada de la operación de su módulo (historyList). | [L8666](../WorkSpace.html#L8666) |
+| load | Recupera los datos persistidos o la fuente autorizada de este módulo. Entradas: entry. | [L8671](../WorkSpace.html#L8671) |
+| persist | Prepara o persiste el cambio correspondiente con las validaciones del módulo (persist). Entradas: force. | [L8679](../WorkSpace.html#L8679) |
+| edit | Conecta una acción con su editor o recorrido de navegación (edit). Entradas: e. | [L8707](../WorkSpace.html#L8707) |
+| el-Open-.onclick | Resuelve una parte acotada de la operación de su módulo (el("Open").onclick). | [L8717](../WorkSpace.html#L8717) |
+| el-New-.onclick | Resuelve una parte acotada de la operación de su módulo (el("New").onclick). | [L8722](../WorkSpace.html#L8722) |
+| list.onchange | Resuelve una parte acotada de la operación de su módulo (list.onchange). | [L8723](../WorkSpace.html#L8723) |
+| el-Save-.onclick | Resuelve una parte acotada de la operación de su módulo (el("Save").onclick). | [L8728](../WorkSpace.html#L8728) |
+| el-History-.ontoggle | Resuelve una parte acotada de la operación de su módulo (el("History").ontoggle). | [L8729](../WorkSpace.html#L8729) |
+| el-Restore-.onclick | Resuelve una parte acotada de la operación de su módulo (el("Restore").onclick). | [L8731](../WorkSpace.html#L8731) |
+| el-Copy-.onclick | Resuelve una parte acotada de la operación de su módulo (el("Copy").onclick). | [L8738](../WorkSpace.html#L8738) |
+| el-Download-.onclick | Resuelve una parte acotada de la operación de su módulo (el("Download").onclick). | [L8743](../WorkSpace.html#L8743) |
+| el-Remove-.onclick | Resuelve una parte acotada de la operación de su módulo (el("Remove").onclick). | [L8749](../WorkSpace.html#L8749) |
+| dialog.oncancel | Resuelve una parte acotada de la operación de su módulo (dialog.oncancel). Entradas: e. | [L8756](../WorkSpace.html#L8756) |
+| el-Close-.onclick | Resuelve una parte acotada de la operación de su módulo (el("Close").onclick). | [L8757](../WorkSpace.html#L8757) |
+| dialog.onclose | Resuelve una parte acotada de la operación de su módulo (dialog.onclose). | [L8758](../WorkSpace.html#L8758) |
+| id | Resuelve una parte acotada de la operación de su módulo (id). | [L8759](../WorkSpace.html#L8759) |
+| saveText | Prepara o persiste el cambio correspondiente con las validaciones del módulo (saveText). Entradas: text. | [L8759](../WorkSpace.html#L8759) |
+| globalThis.wsResultTable | Resuelve una parte acotada de la operación de su módulo (wsResultTable). Entradas: host, result. | [L8770](../WorkSpace.html#L8770) |
+| el-2 | Resuelve una parte acotada de la operación de su módulo (el). Entradas: tag, text. | [L8771](../WorkSpace.html#L8771) |
+| value-2 | Resuelve una parte acotada de la operación de su módulo (value). Entradas: v. | [L8783](../WorkSpace.html#L8783) |
+| draw-5 | Actualiza la presentación del módulo desde sus datos locales. | [L8786](../WorkSpace.html#L8786) |
+| b.onclick-4 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L8795](../WorkSpace.html#L8795) |
+| b.onclick-5 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L8803](../WorkSpace.html#L8803) |
+| search.oninput-2 | Resuelve una parte acotada de la operación de su módulo (search.oninput). | [L8810](../WorkSpace.html#L8810) |
+| prev.onclick | Resuelve una parte acotada de la operación de su módulo (prev.onclick). | [L8810](../WorkSpace.html#L8810) |
+| next.onclick | Resuelve una parte acotada de la operación de su módulo (next.onclick). | [L8810](../WorkSpace.html#L8810) |
+
+### Lectura del código público
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| chunks | Divide código o archivos en fragmentos para análisis acotado. Entradas: html. | [L8834](../WorkSpace.html#L8834) |
+| flush | Resuelve una parte acotada de la operación de su módulo (flush). | [L8854](../WorkSpace.html#L8854) |
+| load-2 | Recupera los datos persistidos o la fuente autorizada de este módulo. Entradas: signal. | [L8868](../WorkSpace.html#L8868) |
+| report | Resuelve una parte acotada de la operación de su módulo (report). Entradas: value, source. | [L8879](../WorkSpace.html#L8879) |
+| clean | Resuelve una parte acotada de la operación de su módulo (clean). Entradas: v, n. | [L8881](../WorkSpace.html#L8881) |
+| markdown-2 | Resuelve una parte acotada de la operación de su módulo (markdown). Entradas: r. | [L8888](../WorkSpace.html#L8888) |
+| globalThis.wsIssueDraft | Resuelve una parte acotada de la operación de su módulo (wsIssueDraft). Entradas: title, body. | [L8899](../WorkSpace.html#L8899) |
+| run-2 | Ejecuta la regla o simulación preparada con sus límites de contexto. Entradas: sql, fixture. | [L8910](../WorkSpace.html#L8910) |
+| evaluate-3 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: expr, record. | [L8921](../WorkSpace.html#L8921) |
+| available | Resuelve una parte acotada de la operación de su módulo (available). | [L8949](../WorkSpace.html#L8949) |
+| database | Resuelve una parte acotada de la operación de su módulo (database). | [L8951](../WorkSpace.html#L8951) |
+| r.onupgradeneeded | Resuelve una parte acotada de la operación de su módulo (r.onupgradeneeded). | [L8956](../WorkSpace.html#L8956) |
+| r.onsuccess-19 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L8957](../WorkSpace.html#L8957) |
+| db.onversionchange | Resuelve una parte acotada de la operación de su módulo (db.onversionchange). | [L8957](../WorkSpace.html#L8957) |
+| r.onerror-19 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L8958](../WorkSpace.html#L8958) |
+| r.onblocked | Resuelve una parte acotada de la operación de su módulo (r.onblocked). | [L8959](../WorkSpace.html#L8959) |
+| id-2 | Resuelve una parte acotada de la operación de su módulo (id). Entradas: slot. | [L8963](../WorkSpace.html#L8963) |
+| transaction | Resuelve una parte acotada de la operación de su módulo (transaction). Entradas: mode, fn. | [L8965](../WorkSpace.html#L8965) |
+| req.onsuccess-2 | Resuelve una parte acotada de la operación de su módulo (req.onsuccess). | [L8970](../WorkSpace.html#L8970) |
+| tx.oncomplete-4 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L8972](../WorkSpace.html#L8972) |
+| tx.onerror-6 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L8972](../WorkSpace.html#L8972) |
+| tx.onabort-5 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L8973](../WorkSpace.html#L8973) |
+| aad | Resuelve una parte acotada de la operación de su módulo (aad). Entradas: slot. | [L8976](../WorkSpace.html#L8976) |
+| save | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. Entradas: slot, value. | [L8977](../WorkSpace.html#L8977) |
+| load-3 | Recupera los datos persistidos o la fuente autorizada de este módulo. Entradas: slot. | [L8986](../WorkSpace.html#L8986) |
+| remove | Elimina la preferencia o entrada explícitamente elegida en este módulo. Entradas: slot. | [L8994](../WorkSpace.html#L8994) |
+
+### Planificación y validación
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| emptyDefinitions | Resuelve una parte acotada de la operación de su módulo (emptyDefinitions). | [L9002](../WorkSpace.html#L9002) |
+| allowedSettings | Resuelve una parte acotada de la operación de su módulo (allowedSettings). | [L9003](../WorkSpace.html#L9003) |
+| catalog | Construye el catálogo autorizado de tipos, secciones, campos y registros. | [L9008](../WorkSpace.html#L9008) |
+| searchFields | Resuelve una parte acotada de la operación de su módulo (searchFields). Entradas: obj, prefix, out. | [L9018](../WorkSpace.html#L9018) |
+| context | Construye el contexto de trabajo que utilizará el planificador. Entradas: kind, ids, definitionIds. | [L9044](../WorkSpace.html#L9044) |
+| compactContext | Reduce el contexto conservando identidades, tipos y estructura autorizada. Entradas: ctx. | [L9063](../WorkSpace.html#L9063) |
+| describeSchema | Describe campos y formatos de las secciones sin enviar sus elementos. | [L9096](../WorkSpace.html#L9096) |
+| normalize-2 | Comprueba y normaliza la estructura de una propuesta interna. Entradas: value. | [L9116](../WorkSpace.html#L9116) |
+| repairProposal | Adapta formas compatibles de propuesta sin ampliar la selección autorizada. Entradas: input, context. | [L9122](../WorkSpace.html#L9122) |
+| compileSql | Interpreta las reglas SQL incluidas en una propuesta. Entradas: plan. | [L9148](../WorkSpace.html#L9148) |
+| settings | Resuelve una parte acotada de la operación de su módulo (settings). Entradas: next, patch. | [L9176](../WorkSpace.html#L9176) |
+| checkElement | Comprueba condiciones y datos antes de continuar (checkElement). Entradas: r, pkg, rows. | [L9201](../WorkSpace.html#L9201) |
+| prepare | Prepara y valida la operación de este módulo antes de permitir su confirmación. Entradas: plan, next, definitionChanges, permittedContext, maxOperations. | [L9222](../WorkSpace.html#L9222) |
+| evaluateExpression | Resuelve una parte acotada de la operación de su módulo (evaluateExpression). Entradas: expr, record. | [L9279](../WorkSpace.html#L9279) |
+| recordError | Prepara o persiste el cambio correspondiente con las validaciones del módulo (recordError). Entradas: e, source, where. | [L9283](../WorkSpace.html#L9283) |
+| evaluate-4 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: expr, depth. | [L9304](../WorkSpace.html#L9304) |
+| find-2 | Busca una coincidencia en el conjunto local del módulo. Entradas: id. | [L9348](../WorkSpace.html#L9348) |
+| resolve | Resuelve una parte acotada de la operación de su módulo (resolve). Entradas: id. | [L9349](../WorkSpace.html#L9349) |
+| template | Resuelve una parte acotada de la operación de su módulo (template). Entradas: id. | [L9350](../WorkSpace.html#L9350) |
+| setValues | Resuelve una parte acotada de la operación de su módulo (setValues). Entradas: r, values. | [L9351](../WorkSpace.html#L9351) |
+| automatic | Resuelve una parte acotada de la operación de su módulo (automatic). Entradas: r, old, trigger. | [L9359](../WorkSpace.html#L9359) |
+| references | Resuelve una parte acotada de la operación de su módulo (references). Entradas: value. | [L9486](../WorkSpace.html#L9486) |
+| allowedSettingsFrom | Resuelve una parte acotada de la operación de su módulo (allowedSettingsFrom). Entradas: config. | [L9535](../WorkSpace.html#L9535) |
+| unchanged | Resuelve una parte acotada de la operación de su módulo (unchanged). Entradas: snapshot. | [L9539](../WorkSpace.html#L9539) |
+| query | Consulta registros o definiciones con los criterios del motor. Entradas: queries, permitted, simulationRows. | [L9542](../WorkSpace.html#L9542) |
+| evaluate-5 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: expr, record. | [L9549](../WorkSpace.html#L9549) |
+| attachDeviceKeys | Recupera y elimina claves recordadas sin una contraseña adicional; Guardar configuración conserva las nuevas. | [L9586](../WorkSpace.html#L9586) |
+| loadDeviceKey | Evita que una lectura tardía reemplace otra clave que se está editando. | [L9590](../WorkSpace.html#L9590) |
+| forgetDeviceKey | Elimina solo la clave del proveedor elegido y actualiza su estado sin contraseña adicional. | [L9597](../WorkSpace.html#L9597) |
+| resetDeviceKeyLoad | Invalida lecturas en curso cuando cambia la sesión o el proveedor. | [L9603](../WorkSpace.html#L9603) |
+| node | Resuelve una parte acotada de la operación de su módulo (node). Entradas: tag, text. | [L9606](../WorkSpace.html#L9606) |
+
+### SQL de Workspace
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| fields | Resuelve una parte acotada de la operación de su módulo (fields). Entradas: plan, extraFields. | [L9620](../WorkSpace.html#L9620) |
+| dataExpr | Resuelve una parte acotada de la operación de su módulo (dataExpr). Entradas: value. | [L9629](../WorkSpace.html#L9629) |
+| formatExpr | Genera una representación estable y legible del dato (formatExpr). Entradas: value, fs. | [L9638](../WorkSpace.html#L9638) |
+| pairs | Resuelve una parte acotada de la operación de su módulo (pairs). Entradas: values, fs, mode. | [L9644](../WorkSpace.html#L9644) |
+| hasLegacy | Resuelve una parte acotada de la operación de su módulo (hasLegacy). Entradas: x. | [L9649](../WorkSpace.html#L9649) |
+| format | Genera la representación SQL de la propuesta o expresión interna. Entradas: input. | [L9653](../WorkSpace.html#L9653) |
+| insert | Resuelve una parte acotada de la operación de su módulo (insert). Entradas: table, value. | [L9656](../WorkSpace.html#L9656) |
+| parse | Interpreta texto del dialecto o formato de entrada de este módulo. Entradas: source, extraFields. | [L9740](../WorkSpace.html#L9740) |
+| pos | Resuelve una parte acotada de la operación de su módulo (pos). Entradas: t. | [L9745](../WorkSpace.html#L9745) |
+| is | Resuelve una parte acotada de la operación de su módulo (is). Entradas: v, at. | [L9747](../WorkSpace.html#L9747) |
+| fail-4 | Resuelve una parte acotada de la operación de su módulo (fail). Entradas: m. | [L9748](../WorkSpace.html#L9748) |
+| take-2 | Resuelve una parte acotada de la operación de su módulo (take). | [L9749](../WorkSpace.html#L9749) |
+| need-2 | Resuelve una parte acotada de la operación de su módulo (need). Entradas: v. | [L9750](../WorkSpace.html#L9750) |
+| maybe-2 | Resuelve una parte acotada de la operación de su módulo (maybe). Entradas: v. | [L9751](../WorkSpace.html#L9751) |
+| text | Genera una representación estable y legible del dato (text). | [L9752](../WorkSpace.html#L9752) |
+| name-3 | Genera una representación estable y legible del dato (name). | [L9753](../WorkSpace.html#L9753) |
+| expr-2 | Resuelve una parte acotada de la operación de su módulo (expr). Entradas: s, fs. | [L9754](../WorkSpace.html#L9754) |
+| group | Resuelve una parte acotada de la operación de su módulo (group). | [L9756](../WorkSpace.html#L9756) |
+| data | Resuelve una parte acotada de la operación de su módulo (data). Entradas: s, fs. | [L9768](../WorkSpace.html#L9768) |
+| add-2 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: key, value. | [L9769](../WorkSpace.html#L9769) |
+| readPairs | Resuelve valores o coincidencias para la operación actual (readPairs). Entradas: fs, mode. | [L9770](../WorkSpace.html#L9770) |
+| takeValue | Resuelve una parte acotada de la operación de su módulo (takeValue). Entradas: s. | [L9788](../WorkSpace.html#L9788) |
+| display | Representa un valor para lectura sin ejecutar su contenido. Entradas: value. | [L9914](../WorkSpace.html#L9914) |
+
+### Importación
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| chunks-2 | Divide código o archivos en fragmentos para análisis acotado. Entradas: file, progress. | [L9929](../WorkSpace.html#L9929) |
+| jsonTokens | Lee tokens JSON por partes con límites de tamaño. Entradas: file, progress. | [L9938](../WorkSpace.html#L9938) |
+| walkJSON | Recorre un archivo JSON local sin convertirlo en una interfaz de edición. Entradas: file, emit, progress. | [L9958](../WorkSpace.html#L9958) |
+| take-3 | Resuelve una parte acotada de la operación de su módulo (take). | [L9961](../WorkSpace.html#L9961) |
+| need-3 | Resuelve una parte acotada de la operación de su módulo (need). Entradas: t. | [L9964](../WorkSpace.html#L9964) |
+| value-3 | Resuelve una parte acotada de la operación de su módulo (value). Entradas: path, capture. | [L9965](../WorkSpace.html#L9965) |
+| lines | Resuelve una parte acotada de la operación de su módulo (lines). Entradas: file, progress. | [L10000](../WorkSpace.html#L10000) |
+| walkCSV | Recorre registros CSV conservando comillas y saltos válidos. Entradas: file, emit, progress. | [L10010](../WorkSpace.html#L10010) |
+| finish | Resuelve una parte acotada de la operación de su módulo (finish). | [L10013](../WorkSpace.html#L10013) |
+| walkMD | Extrae registros del formato Markdown admitido. Entradas: file, emit, progress. | [L10039](../WorkSpace.html#L10039) |
+| walk-3 | Resuelve una parte acotada de la operación de su módulo (walk). Entradas: file, emit, progress. | [L10053](../WorkSpace.html#L10053) |
+| sampleValue | Resuelve una parte acotada de la operación de su módulo (sampleValue). Entradas: v, depth. | [L10061](../WorkSpace.html#L10061) |
+| scan | Analiza el archivo local y registra las colecciones que se pueden importar. Entradas: file, progress. | [L10069](../WorkSpace.html#L10069) |
+| rows | Recorre las filas de la colección elegida del archivo local. Entradas: state, datasetId, visit, progress. | [L10096](../WorkSpace.html#L10096) |
+| emit | Resuelve una parte acotada de la operación de su módulo (emit). Entradas: id, path, index, row. | [L10099](../WorkSpace.html#L10099) |
+| coerce | Interpreta o adapta datos conservando los límites del motor (coerce). Entradas: value, field, row. | [L10106](../WorkSpace.html#L10106) |
+| preview-2 | Construye una vista previa sin escribir registros. Entradas: planImports, state, progress, plan. | [L10125](../WorkSpace.html#L10125) |
+| evaluate-6 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: e. | [L10142](../WorkSpace.html#L10142) |
+| expand | Convierte el mapeo revisado en operaciones locales de importación. Entradas: plan, preview, context. | [L10168](../WorkSpace.html#L10168) |
+| normalize-3 | Comprueba y normaliza la estructura de una propuesta interna. Entradas: value. | [L10189](../WorkSpace.html#L10189) |
+| describe | Resuelve una parte acotada de la operación de su módulo (describe). Entradas: state. | [L10226](../WorkSpace.html#L10226) |
+| sample | Resuelve una parte acotada de la operación de su módulo (sample). Entradas: state, id. | [L10233](../WorkSpace.html#L10233) |
+| wsOpenIssue | Prepara un formulario de reporte para que la persona lo revise en GitHub. Entradas: initialTitle, initialBody. | [L10244](../WorkSpace.html#L10244) |
+| field | Resuelve una parte acotada de la operación de su módulo (field). Entradas: name, tag. | [L10249](../WorkSpace.html#L10249) |
+| update-2 | Actualiza el registro elegido conservando identidad e historial. | [L10254](../WorkSpace.html#L10254) |
+| close.onclick | Resuelve una parte acotada de la operación de su módulo (close.onclick). | [L10255](../WorkSpace.html#L10255) |
+| d.onclose | Resuelve una parte acotada de la operación de su módulo (d.onclose). | [L10256](../WorkSpace.html#L10256) |
+
+### Asistente de IA
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| node-2 | Resuelve una parte acotada de la operación de su módulo (node). Entradas: tag, text. | [L10263](../WorkSpace.html#L10263) |
+| button | Resuelve una parte acotada de la operación de su módulo (button). Entradas: host, label, fn. | [L10268](../WorkSpace.html#L10268) |
+| label | Genera una representación estable y legible del dato (label). Entradas: host, text, input. | [L10272](../WorkSpace.html#L10272) |
+| select | Resuelve una parte acotada de la operación de su módulo (select). Entradas: items. | [L10275](../WorkSpace.html#L10275) |
+| input | Resuelve una parte acotada de la operación de su módulo (input). Entradas: type. | [L10282](../WorkSpace.html#L10282) |
+| area | Resuelve una parte acotada de la operación de su módulo (area). Entradas: rows. | [L10283](../WorkSpace.html#L10283) |
+| openConnectionSettings | Abre Configuración sin descartar la solicitud ni su propuesta pendiente. | [L10302](../WorkSpace.html#L10302) |
+| showKeyState | Construye o actualiza los controles y la representación visible (showKeyState). | [L10315](../WorkSpace.html#L10315) |
+| remember | Resuelve una parte acotada de la operación de su módulo (remember). Entradas: id, secret. | [L10318](../WorkSpace.html#L10318) |
+| selectAudit | Selecciona el fragmento público de código que se compartirá para una auditoría. | [L10339](../WorkSpace.html#L10339) |
+| loadAudit | Recupera el código del repositorio público y conserva su revisión de origen. | [L10347](../WorkSpace.html#L10347) |
+| auditEnabled.onchange | Resuelve una parte acotada de la operación de su módulo (auditEnabled.onchange). | [L10360](../WorkSpace.html#L10360) |
+| showAuditReport | Presenta hallazgos y permite documentarlos después de revisarlos. Entradas: report. | [L10365](../WorkSpace.html#L10365) |
+| refreshSqlContext | Sincroniza el catálogo SQL para IA con su vista previa visual. | [L10428](../WorkSpace.html#L10428) |
+| memoryEnabled.onchange | Resuelve una parte acotada de la operación de su módulo (memoryEnabled.onchange). | [L10442](../WorkSpace.html#L10442) |
+| importContext | Resuelve una parte acotada de la operación de su módulo (importContext). Entradas: base. | [L10454](../WorkSpace.html#L10454) |
+| syncImportContext | Sincroniza el estado y los controles de la operación actual (syncImportContext). | [L10466](../WorkSpace.html#L10466) |
+| drawSourceSchema | Construye o actualiza los controles y la representación visible (drawSourceSchema). | [L10471](../WorkSpace.html#L10471) |
+| progressText | Resuelve una parte acotada de la operación de su módulo (progressText). Entradas: seq, phase. | [L10480](../WorkSpace.html#L10480) |
+| loadSource | Analiza localmente un archivo antes de ofrecer datos a la IA. Entradas: file. | [L10489](../WorkSpace.html#L10489) |
+| sourceFile.onchange | Resuelve una parte acotada de la operación de su módulo (sourceFile.onchange). | [L10507](../WorkSpace.html#L10507) |
+| datasetSelect.onchange | Resuelve una parte acotada de la operación de su módulo (datasetSelect.onchange). | [L10508](../WorkSpace.html#L10508) |
+| allowSettings.onchange | Resuelve una parte acotada de la operación de su módulo (allowSettings.onchange). | [L10512](../WorkSpace.html#L10512) |
+| registerRecordAliases | Resuelve nombres de referencia sin exponer ni editar identidades protegidas. | [L10532](../WorkSpace.html#L10532) |
+| register | Conecta una acción con su editor o recorrido de navegación (register). Entradas: r, prefix. | [L10534](../WorkSpace.html#L10534) |
+| replaceSqlReferences | Sustituye referencias exactas dentro de literales SQL. Entradas: sql, replacements. | [L10548](../WorkSpace.html#L10548) |
+| refreshPlanSql | Genera SQL desde el estado interno de la propuesta para su edición técnica. | [L10557](../WorkSpace.html#L10557) |
+| commitPlanSql | Interpreta los cambios del editor SQL y actualiza la propuesta pendiente. | [L10566](../WorkSpace.html#L10566) |
+| planSql.oninput | Resuelve una parte acotada de la operación de su módulo (planSql.oninput). | [L10572](../WorkSpace.html#L10572) |
+| planFile.onchange | Resuelve una parte acotada de la operación de su módulo (planFile.onchange). | [L10577](../WorkSpace.html#L10577) |
+| drawImportRows | Presenta filas de importación con selección y paginación. | [L10604](../WorkSpace.html#L10604) |
+| updateCount | Sincroniza el estado y los controles de la operación actual (updateCount). | [L10612](../WorkSpace.html#L10612) |
+| cb.onchange-5 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L10620](../WorkSpace.html#L10620) |
+| prepareImport | Construye la revisión de filas antes de aplicar una importación propuesta. Entradas: plan. | [L10632](../WorkSpace.html#L10632) |
+| prepareSqlRequest | Recupera el pedido para una nueva propuesta sin enviar ni ampliar su alcance. | [L10649](../WorkSpace.html#L10649) |
+| runQueries | Ejecuta consultas locales de solo lectura sobre el alcance autorizado. | [L10655](../WorkSpace.html#L10655) |
+| syncAuditMode | Ajusta los controles visibles y el contexto cuando se audita código público. | [L10667](../WorkSpace.html#L10667) |
+| allowSettingsPlaceholder | Resuelve una parte acotada de la operación de su módulo (allowSettingsPlaceholder). | [L10676](../WorkSpace.html#L10676) |
+| journalWrite | Resuelve una parte acotada de la operación de su módulo (journalWrite). Entradas: id, patch. | [L10684](../WorkSpace.html#L10684) |
+| hideInternalIds | Resuelve una parte acotada de la operación de su módulo (hideInternalIds). Entradas: s. | [L10687](../WorkSpace.html#L10687) |
+| say-2 | Resuelve una parte acotada de la operación de su módulo (say). Entradas: s. | [L10688](../WorkSpace.html#L10688) |
+| showDiagnostic | Construye o actualiza los controles y la representación visible (showDiagnostic). | [L10689](../WorkSpace.html#L10689) |
+| describeFailure | Resuelve una parte acotada de la operación de su módulo (describeFailure). Entradas: response, stage, model, apiKey. | [L10694](../WorkSpace.html#L10694) |
+| invalidate | Resuelve una parte acotada de la operación de su módulo (invalidate). | [L10713](../WorkSpace.html#L10713) |
+| syncProposalControls | Impide validar un borrador vacío y conserva bloqueada la aprobación hasta la vista previa. | [L10719](../WorkSpace.html#L10719) |
+| invalidateConsent | Resuelve una parte acotada de la operación de su módulo (invalidateConsent). | [L10721](../WorkSpace.html#L10721) |
+| defaults | Resuelve una parte acotada de la operación de su módulo (defaults). | [L10722](../WorkSpace.html#L10722) |
+| provider.onchange | Resuelve una parte acotada de la operación de su módulo (provider.onchange). | [L10734](../WorkSpace.html#L10734) |
+| request.onsuccess-3 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L10737](../WorkSpace.html#L10737) |
+| modelChoice.onchange | Resuelve una parte acotada de la operación de su módulo (modelChoice.onchange). | [L10744](../WorkSpace.html#L10744) |
+| updateContext | Reconstruye el contexto autorizado de la IA y descarta consentimientos anteriores. | [L10772](../WorkSpace.html#L10772) |
+| normalizeSearch | Interpreta o adapta datos conservando los límites del motor (normalizeSearch). Entradas: s. | [L10825](../WorkSpace.html#L10825) |
+| renderPicker | Presenta la lista paginada de registros disponibles para compartir. | [L10826](../WorkSpace.html#L10826) |
+| cb.onchange-6 | Resuelve una parte acotada de la operación de su módulo (cb.onchange). | [L10854](../WorkSpace.html#L10854) |
+| updatePickerStatus | Cuenta elementos y definiciones seleccionados sin ampliar su alcance. Entradas: count, pages. | [L10865](../WorkSpace.html#L10865) |
+| pickerSearch.oninput | Resuelve una parte acotada de la operación de su módulo (pickerSearch.oninput). | [L10875](../WorkSpace.html#L10875) |
+| fieldSelect.onchange | Resuelve una parte acotada de la operación de su módulo (fieldSelect.onchange). | [L10877](../WorkSpace.html#L10877) |
+| allDefs.onchange | Resuelve una parte acotada de la operación de su módulo (allDefs.onchange). | [L10878](../WorkSpace.html#L10878) |
+| pickerTemplateSelect.onchange | Resuelve una parte acotada de la operación de su módulo (pickerTemplateSelect.onchange). | [L10884](../WorkSpace.html#L10884) |
+| contextChoice.onchange | Resuelve una parte acotada de la operación de su módulo (contextChoice.onchange). | [L10891](../WorkSpace.html#L10891) |
+| drawSqlEditors | Sincroniza las propuestas SQL con sus controles visuales de revisión. | [L10923](../WorkSpace.html#L10923) |
+| sync-2 | Sincroniza el estado y los controles de la operación actual (sync). | [L10937](../WorkSpace.html#L10937) |
+| sync-3 | Sincroniza el estado y los controles de la operación actual (sync). | [L10956](../WorkSpace.html#L10956) |
+| sql.oninput | Resuelve una parte acotada de la operación de su módulo (sql.oninput). | [L10966](../WorkSpace.html#L10966) |
+| retryDelay | Espera entre reintentos de una solicitud y respeta su cancelación. Entradas: attempt, signal. | [L10980](../WorkSpace.html#L10980) |
+| cancel | Resuelve una parte acotada de la operación de su módulo (cancel). | [L10984](../WorkSpace.html#L10984) |
+| availableModels | Consulta modelos disponibles solo después de un envío autorizado. Entradas: gemini, apiKey, signal. | [L10990](../WorkSpace.html#L10990) |
+| generate | Envía una solicitud autorizada al proveedor y valida la respuesta SQL recibida. | [L11033](../WorkSpace.html#L11033) |
+| prepareDefinitions | Combina parches de definiciones con los datos existentes y valida el resultado. Entradas: pkg. | [L11239](../WorkSpace.html#L11239) |
+| prepare-2 | Prepara y valida la operación de este módulo antes de permitir su confirmación. | [L11300](../WorkSpace.html#L11300) |
+| previewNames | Construye el mapa de nombres visibles usado para explicar los cambios. Entradas: changes, config. | [L11318](../WorkSpace.html#L11318) |
+| add-3 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: id, label. | [L11321](../WorkSpace.html#L11321) |
+| valueText | Presenta valores de la revisión con nombres visibles y sin metadatos internos. Entradas: v, names. | [L11332](../WorkSpace.html#L11332) |
+| displayReference | Resuelve una parte acotada de la operación de su módulo (displayReference). Entradas: v, names. | [L11341](../WorkSpace.html#L11341) |
+| renderChanges | Presenta el resumen o detalle de una propuesta antes de su aprobación. Entradas: changes, nextConfig, detailed. | [L11345](../WorkSpace.html#L11345) |
+| show-3 | Construye o actualiza los controles y la representación visible (show). Entradas: v. | [L11351](../WorkSpace.html#L11351) |
+| draw-6 | Actualiza la presentación del módulo desde sus datos locales. | [L11393](../WorkSpace.html#L11393) |
+| approval.onchange | Resuelve una parte acotada de la operación de su módulo (approval.onchange). | [L11476](../WorkSpace.html#L11476) |
+| close | Resuelve una parte acotada de la operación de su módulo (close). | [L11479](../WorkSpace.html#L11479) |
+| saveAiConfiguration | Guarda preferencias y claves pendientes en su almacén seguro sin enviarlas al proveedor. | [L11506](../WorkSpace.html#L11506) |
+| fileStore | Resuelve una parte acotada de la operación de su módulo (fileStore). Entradas: mode, operation. | [L11530](../WorkSpace.html#L11530) |
+| request.onupgradeneeded | Resuelve una parte acotada de la operación de su módulo (request.onupgradeneeded). | [L11534](../WorkSpace.html#L11534) |
+| request.onsuccess-4 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L11535](../WorkSpace.html#L11535) |
+| request.onerror-2 | Resuelve una parte acotada de la operación de su módulo (request.onerror). | [L11536](../WorkSpace.html#L11536) |
+| request.onblocked | Resuelve una parte acotada de la operación de su módulo (request.onblocked). | [L11537](../WorkSpace.html#L11537) |
+| request.onsuccess-5 | Resuelve una parte acotada de la operación de su módulo (request.onsuccess). | [L11543](../WorkSpace.html#L11543) |
+| tx.oncomplete-5 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L11544](../WorkSpace.html#L11544) |
+| tx.onabort-7 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L11545](../WorkSpace.html#L11545) |
+| refreshDraftFiles | Recupera adjuntos locales del borrador y actualiza su lista. | [L11548](../WorkSpace.html#L11548) |
+| draftFile.onchange | Resuelve una parte acotada de la operación de su módulo (draftFile.onchange). | [L11569](../WorkSpace.html#L11569) |
+| refreshAiAttachments | Ofrece los adjuntos locales al importador del asistente. | [L11586](../WorkSpace.html#L11586) |
+| attachedChoice.onchange | Resuelve una parte acotada de la operación de su módulo (attachedChoice.onchange). | [L11594](../WorkSpace.html#L11594) |
+| openComposer | Abre el compositor conservando el borrador correspondiente. Entradas: from, importMode, scope, command. | [L11598](../WorkSpace.html#L11598) |
+| globalThis.wsOpenAiSettings | Conecta una acción con su editor o recorrido de navegación (wsOpenAiSettings). | [L11612](../WorkSpace.html#L11612) |
+| chatKey | Resuelve una parte acotada de la operación de su módulo (chatKey). | [L11618](../WorkSpace.html#L11618) |
+| rememberChat | Conserva el intercambio autorizado de la conversación actual. Entradas: question, answer. | [L11619](../WorkSpace.html#L11619) |
+| globalThis.wsOpenChat | Conecta una acción con su editor o recorrido de navegación (wsOpenChat). Entradas: text, id, from. | [L11624](../WorkSpace.html#L11624) |
+| setRequestMode | Configura los controles del asistente para el tipo de consulta elegido. Entradas: mode. | [L11636](../WorkSpace.html#L11636) |
+| requestMode.onchange | Resuelve una parte acotada de la operación de su módulo (requestMode.onchange). | [L11642](../WorkSpace.html#L11642) |
+| commandForm.onsubmit | Resuelve una parte acotada de la operación de su módulo (commandForm.onsubmit). Entradas: e. | [L11645](../WorkSpace.html#L11645) |
+| mainAi.onclick | Resuelve una parte acotada de la operación de su módulo (mainAi.onclick). | [L11686](../WorkSpace.html#L11686) |
+| document.getElementById-wsSaveCommand-.onclick | Resuelve una parte acotada de la operación de su módulo (document.getElementById("wsSaveCommand").onclick). | [L11688](../WorkSpace.html#L11688) |
+| draftAi.onclick | Resuelve una parte acotada de la operación de su módulo (draftAi.onclick). | [L11692](../WorkSpace.html#L11692) |
+| shortcut.onclick | Resuelve una parte acotada de la operación de su módulo (shortcut.onclick). | [L11706](../WorkSpace.html#L11706) |
+
+### Base común y combinación de sincronización
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| stableSyncValue | Compara valores por contenido sin depender del orden de las propiedades. | [L11719](../WorkSpace.html#L11719) |
+| syncModel | Separa datos replicados, metadatos de exportación y preferencias propias del dispositivo. | [L11721](../WorkSpace.html#L11721) |
+| mergeSyncSnapshots | Detecta edición contra eliminación y cambios contradictorios sin elegir un ganador por fecha. | [L11728](../WorkSpace.html#L11728) |
+| mergeSyncValue | Combina propiedades distintas; conserva el conflicto cuando ambas copias editaron el mismo valor. | [L11734](../WorkSpace.html#L11734) |
+| mergeSyncCollection | Mantiene identidades y reconoce eliminaciones a partir de la copia común. | [L11742](../WorkSpace.html#L11742) |
+| equalSyncSnapshots | Ignora fecha/manual de exportación y orden de filas al identificar la misma copia. | [L11758](../WorkSpace.html#L11758) |
+| compactSyncBaseline | Guarda la base común del dispositivo sin duplicar manuales ni metadatos efímeros. | [L11760](../WorkSpace.html#L11760) |
+
+### Integraciones
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| el-3 | Resuelve una parte acotada de la operación de su módulo (el). Entradas: tag, text. | [L11771](../WorkSpace.html#L11771) |
+| button-2 | Resuelve una parte acotada de la operación de su módulo (button). Entradas: host, text, fn. | [L11772](../WorkSpace.html#L11772) |
+| b.onclick-9 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L11772](../WorkSpace.html#L11772) |
+| label-2 | Genera una representación estable y legible del dato (label). Entradas: host, text, input. | [L11773](../WorkSpace.html#L11773) |
+| input-2 | Resuelve una parte acotada de la operación de su módulo (input). Entradas: type. | [L11774](../WorkSpace.html#L11774) |
+| read-2 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: k. | [L11775](../WorkSpace.html#L11775) |
+| r.onsuccess-21 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L11775](../WorkSpace.html#L11775) |
+| r.onerror-21 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L11775](../WorkSpace.html#L11775) |
+| write-2 | Resuelve una parte acotada de la operación de su módulo (write). Entradas: k, v. | [L11776](../WorkSpace.html#L11776) |
+| tx.onerror-9 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L11776](../WorkSpace.html#L11776) |
+| tx.onabort-8 | Resuelve una parte acotada de la operación de su módulo (tx.onabort). | [L11776](../WorkSpace.html#L11776) |
+| native | Resuelve una parte acotada de la operación de su módulo (native). | [L11777](../WorkSpace.html#L11777) |
+| fillTemplates | Actualiza las opciones de secciones disponibles. | [L11785](../WorkSpace.html#L11785) |
+| fillFields | Actualiza las opciones de campos de la sección elegida. | [L11792](../WorkSpace.html#L11792) |
+| showRules | Presenta reglas de avisos con sus campos y fechas. | [L11795](../WorkSpace.html#L11795) |
+| permission | Resuelve una parte acotada de la operación de su módulo (permission). | [L11801](../WorkSpace.html#L11801) |
+| scheduleNow | Resuelve una parte acotada de la operación de su módulo (scheduleNow). | [L11806](../WorkSpace.html#L11806) |
+| schedule | Programa avisos nativos después de revisar sus permisos. | [L11830](../WorkSpace.html#L11830) |
+| scheduleUpload | Programa el próximo intento de sincronización con la aplicación abierta. | [L11864](../WorkSpace.html#L11864) |
+| setStatus | Comunica el resultado Dropbox al estado accesible común sin exportar secretos. | [L11866](../WorkSpace.html#L11866) |
+| markDirty | Conserva cambios pendientes hasta que Dropbox confirme el guardado. | [L11868](../WorkSpace.html#L11868) |
+| connected | Actualiza el estado local después de autorizar una conexión. | [L11871](../WorkSpace.html#L11871) |
+| rememberDropbox | Guarda la conexión autorizada fuera de las exportaciones. | [L11877](../WorkSpace.html#L11877) |
+| loadBrowserDropbox | Recupera la conexión guardada en este perfil de navegador. | [L11898](../WorkSpace.html#L11898) |
+| b64 | Resuelve una parte acotada de la operación de su módulo (b64). Entradas: a. | [L11912](../WorkSpace.html#L11912) |
+| url64 | Resuelve una parte acotada de la operación de su módulo (url64). Entradas: a. | [L11913](../WorkSpace.html#L11913) |
+| tokenRequest | Solicita tokens al proveedor usando el flujo configurado. Entradas: params. | [L11914](../WorkSpace.html#L11914) |
+| access | Obtiene o renueva el token de acceso autorizado de Dropbox. | [L11921](../WorkSpace.html#L11921) |
+| api | Ejecuta una llamada a Dropbox usando la conexión de esta instalación. Entradas: route, body, content. | [L11930](../WorkSpace.html#L11930) |
+| dropboxFailure | Clasifica el error de Dropbox sin mostrar el cuerpo ni los tokens de la petición. | [L11931](../WorkSpace.html#L11931) |
+| saveDropboxConfiguration | Integra preferencias, clave pública y conexión con Guardar configuración. | [L11956](../WorkSpace.html#L11956) |
+| revKey | Resuelve una parte acotada de la operación de su módulo (revKey). | [L11965](../WorkSpace.html#L11965) |
+| send | Escribe el backup autorizado en Dropbox respetando la revisión conocida. | [L11966](../WorkSpace.html#L11966) |
+| queuedSend | Coordina la cola de sincronización sin duplicar escrituras. | [L12011](../WorkSpace.html#L12011) |
+| pendingDropboxAuth | Conserva temporalmente PKCE fuera del backup para completar el permiso aunque la app se recargue. | [L12013](../WorkSpace.html#L12013) |
+| clearDropboxAuth | Elimina únicamente el intento temporal de conexión al completarlo o desconectar. | [L12021](../WorkSpace.html#L12021) |
+| authorizedDropboxSession | Valida la nueva autorización antes de sustituir una conexión ya recordada. | [L12041](../WorkSpace.html#L12041) |
+| completeConnection | Completa el código OAuth al guardar la configuración y conserva la conexión autorizada. | [L12047](../WorkSpace.html#L12047) |
+| finishRedirect | Completa la autorización de Dropbox y valida el retorno esperado. | [L12060](../WorkSpace.html#L12060) |
+| downloadDropbox | Usa la descarga normal y un enlace temporal oficial si el cliente rechaza ese transporte. | [L12078](../WorkSpace.html#L12078) |
+| reviewDropbox | Descarga con GET y vincula la revisión solamente tras importar o elegir reemplazarla. | [L12091](../WorkSpace.html#L12091) |
+| wsTransaction-2 | Valida y confirma escrituras de elementos y definiciones en una transacción local. Entradas: opciones. | [L12117](../WorkSpace.html#L12117) |
+| synchronize | Ejecuta una sincronización explícita con control de conflictos. | [L12148](../WorkSpace.html#L12148) |
+| setStorageMode | Persiste si el dispositivo usa solo local, Dropbox manual o automático. Entradas: mode. | [L12155](../WorkSpace.html#L12155) |
+| setSyncSettings | Persiste el destino y la automatización independientemente del perfil y de los datos portables. | [L12160](../WorkSpace.html#L12160) |
+| evento-saveBackup-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-saveBackup-onclick). | [L12171](../WorkSpace.html#L12171) |
+| retry | Revisa cambios con la app abierta sin ignorar conflictos ni solicitar permisos automáticamente. | [L12172](../WorkSpace.html#L12172) |
+
+### Aprendizaje
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| serial | Genera una representación estable y legible del dato (serial). Entradas: fn. | [L12209](../WorkSpace.html#L12209) |
+| create | Crea el registro de este módulo con identidad nueva. Entradas: question, conversationScope. | [L12215](../WorkSpace.html#L12215) |
+| update-3 | Actualiza el registro elegido conservando identidad e historial. Entradas: id, patch. | [L12245](../WorkSpace.html#L12245) |
+| markdownResults | Resuelve una parte acotada de la operación de su módulo (markdownResults). Entradas: results. | [L12254](../WorkSpace.html#L12254) |
+| cell | Resuelve una parte acotada de la operación de su módulo (cell). Entradas: v. | [L12256](../WorkSpace.html#L12256) |
+| responseMarkdown | Prepara una respuesta legible para el historial de la solicitud. Entradas: summary, plan, results. | [L12266](../WorkSpace.html#L12266) |
+| examples | Selecciona ejemplos aprobados y pertinentes del historial local. Entradas: question, scope. | [L12279](../WorkSpace.html#L12279) |
+| words | Resuelve una parte acotada de la operación de su módulo (words). Entradas: s. | [L12281](../WorkSpace.html#L12281) |
+| dataset | Exporta ejemplos realmente aplicados para un entrenamiento posterior. | [L12288](../WorkSpace.html#L12288) |
+| suggestions | Convierte hallazgos revisados en registros pendientes de mejoras. Entradas: report. | [L12293](../WorkSpace.html#L12293) |
+| changes | Obtiene los valores anteriores y posteriores que documentan una aplicación. Entradas: items. | [L12307](../WorkSpace.html#L12307) |
+| values | Resuelve una parte acotada de la operación de su módulo (values). Entradas: r. | [L12314](../WorkSpace.html#L12314) |
+
+### Consultas locales
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| norm | Resuelve una parte acotada de la operación de su módulo (norm). Entradas: v. | [L12326](../WorkSpace.html#L12326) |
+| stem | Resuelve una parte acotada de la operación de su módulo (stem). Entradas: w. | [L12327](../WorkSpace.html#L12327) |
+| words-2 | Resuelve una parte acotada de la operación de su módulo (words). Entradas: v. | [L12328](../WorkSpace.html#L12328) |
+| terms | Resuelve una parte acotada de la operación de su módulo (terms). Entradas: v. | [L12329](../WorkSpace.html#L12329) |
+| overlaps | Resuelve una parte acotada de la operación de su módulo (overlaps). Entradas: a, b. | [L12330](../WorkSpace.html#L12330) |
+| matchTemplate | Resuelve valores o coincidencias para la operación actual (matchTemplate). Entradas: text. | [L12331](../WorkSpace.html#L12331) |
+| read-3 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: text. | [L12342](../WorkSpace.html#L12342) |
+| draw-7 | Actualiza la presentación del módulo desde sus datos locales. Entradas: host, result. | [L12384](../WorkSpace.html#L12384) |
+| wsImportedElementPlan | Reconcilia identidades entrantes sin confundir copias ni códigos colisionados. Entradas: incoming, existing. | [L12401](../WorkSpace.html#L12401) |
+| content | Resuelve una parte acotada de la operación de su módulo (content). Entradas: x. | [L12428](../WorkSpace.html#L12428) |
+| wsMergeImportedElements | Combina elementos importados conservando la identidad y referencias locales. Entradas: incoming, existing. | [L12437](../WorkSpace.html#L12437) |
+| ai.onclick | Resuelve una parte acotada de la operación de su módulo (ai.onclick). | [L12481](../WorkSpace.html#L12481) |
+| b.onclick-10 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L12485](../WorkSpace.html#L12485) |
+
+### Consultas y navegación por código
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| norm-2 | Resuelve una parte acotada de la operación de su módulo (norm). Entradas: v. | [L12503](../WorkSpace.html#L12503) |
+| all | Resuelve una parte acotada de la operación de su módulo (all). | [L12506](../WorkSpace.html#L12506) |
+| find-3 | Busca una coincidencia en el conjunto local del módulo. Entradas: code. | [L12508](../WorkSpace.html#L12508) |
+| searchTerm | Resuelve una parte acotada de la operación de su módulo (searchTerm). Entradas: text. | [L12511](../WorkSpace.html#L12511) |
+| freeSearch | Resuelve una parte acotada de la operación de su módulo (freeSearch). Entradas: text. | [L12515](../WorkSpace.html#L12515) |
+| read-4 | Lee o consulta el estado del módulo con sus filtros y límites. Entradas: text. | [L12521](../WorkSpace.html#L12521) |
+| open | Conecta una acción con su editor o recorrido de navegación (open). Entradas: code. | [L12541](../WorkSpace.html#L12541) |
+| navigate | Conecta una acción con su editor o recorrido de navegación (navigate). Entradas: code, mode. | [L12543](../WorkSpace.html#L12543) |
+| changeRequest | Resuelve una parte acotada de la operación de su módulo (changeRequest). Entradas: text. | [L12567](../WorkSpace.html#L12567) |
+| actionRequest | Resuelve una parte acotada de la operación de su módulo (actionRequest). Entradas: text. | [L12572](../WorkSpace.html#L12572) |
+
+### Solicitudes de IA y borradores
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| serial-2 | Genera una representación estable y legible del dato (serial). Entradas: fn. | [L12596](../WorkSpace.html#L12596) |
+| ensure | Comprueba condiciones y datos antes de continuar (ensure). | [L12598](../WorkSpace.html#L12598) |
+| create-2 | Crea el registro de este módulo con identidad nueva. Entradas: text, request. | [L12609](../WorkSpace.html#L12609) |
+| update-4 | Actualiza el registro elegido conservando identidad e historial. Entradas: ids, status, response. | [L12625](../WorkSpace.html#L12625) |
+| response | Conserva una respuesta vinculada a su solicitud de origen. Entradas: id, markdown. | [L12642](../WorkSpace.html#L12642) |
+| message | Resuelve una parte acotada de la operación de su módulo (message). Entradas: text. | [L12644](../WorkSpace.html#L12644) |
+| save-2 | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. Entradas: request. | [L12646](../WorkSpace.html#L12646) |
+| openSection | Conecta una acción con su editor o recorrido de navegación (openSection). | [L12652](../WorkSpace.html#L12652) |
+| selected | Resuelve valores o coincidencias para la operación actual (selected). | [L12659](../WorkSpace.html#L12659) |
+| searchSection | Resuelve una parte acotada de la operación de su módulo (searchSection). Entradas: text. | [L12661](../WorkSpace.html#L12661) |
+| open-2 | Conecta una acción con su editor o recorrido de navegación (open). Entradas: code. | [L12672](../WorkSpace.html#L12672) |
+| install | Conecta una acción con su editor o recorrido de navegación (install). | [L12674](../WorkSpace.html#L12674) |
+| evento-wsSaveCommand-onclick | Resuelve una parte acotada de la operación de su módulo (evento-wsSaveCommand-onclick). | [L12679](../WorkSpace.html#L12679) |
+| send.onclick | Resuelve una parte acotada de la operación de su módulo (send.onclick). | [L12681](../WorkSpace.html#L12681) |
+| saveRequest.onclick | Prepara o persiste el cambio correspondiente con las validaciones del módulo (saveRequest.onclick). | [L12683](../WorkSpace.html#L12683) |
+| form.onsubmit | Resuelve una parte acotada de la operación de su módulo (form.onsubmit). Entradas: e. | [L12685](../WorkSpace.html#L12685) |
+| view.onchange | Resuelve una parte acotada de la operación de su módulo (view.onchange). | [L12701](../WorkSpace.html#L12701) |
+| b.onclick-11 | Resuelve una parte acotada de la operación de su módulo (b.onclick). | [L12704](../WorkSpace.html#L12704) |
+| sendOne.onclick | Resuelve una parte acotada de la operación de su módulo (sendOne.onclick). | [L12707](../WorkSpace.html#L12707) |
+| wsMatchesBaseView-2 | Aplica los filtros principales de la sección a un elemento. Entradas: r. | [L12714](../WorkSpace.html#L12714) |
+| shortcut.onclick-2 | Resuelve una parte acotada de la operación de su módulo (shortcut.onclick). | [L12719](../WorkSpace.html#L12719) |
+| recover.onclick | Resuelve una parte acotada de la operación de su módulo (recover.onclick). | [L12723](../WorkSpace.html#L12723) |
+| refresh | Sincroniza los controles con el estado vigente del módulo. | [L12729](../WorkSpace.html#L12729) |
+
+### Edición local y conciliación de identidades
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| wsDefinitionView | Expone metadatos de una definición como campos de consulta y edición. Entradas: record. | [L12752](../WorkSpace.html#L12752) |
+| wsReconcileImportData | Reconcilia alias de origen durante una importación validada. Entradas: input. | [L12758](../WorkSpace.html#L12758) |
+| remap-2 | Interpreta o adapta datos conservando los límites del motor (remap). Entradas: value. | [L12778](../WorkSpace.html#L12778) |
+| wsResolveDefinition | Resuelve la identidad inequívoca de una definición existente. Entradas: reference, pkg. | [L12801](../WorkSpace.html#L12801) |
+| wsExpandDefinitionBatches | Aplica criterios de lote a definiciones respetando la selección autorizada. Entradas: input, context. | [L12807](../WorkSpace.html#L12807) |
+| evaluate-7 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: value, record. | [L12815](../WorkSpace.html#L12815) |
+| edit-2 | Conecta una acción con su editor o recorrido de navegación (edit). Entradas: source, op. | [L12819](../WorkSpace.html#L12819) |
+| wsChangeSummary | Resume las cantidades, tipos y acciones de los cambios preparados. Entradas: host, changes, config. | [L12861](../WorkSpace.html#L12861) |
+| prepare-3 | Prepara y valida la operación de este módulo antes de permitir su confirmación. Entradas: sql. | [L12883](../WorkSpace.html#L12883) |
+| apply | Sincroniza el estado y los controles de la operación actual (apply). Entradas: result. | [L12892](../WorkSpace.html#L12892) |
+| evento-closeConfig-onclick-2 | Resuelve una parte acotada de la operación de su módulo (evento-closeConfig-onclick). | [L12900](../WorkSpace.html#L12900) |
+| approval.onchange-2 | Resuelve una parte acotada de la operación de su módulo (approval.onchange). | [L12924](../WorkSpace.html#L12924) |
+| sql.oninput-2 | Resuelve una parte acotada de la operación de su módulo (sql.oninput). | [L12925](../WorkSpace.html#L12925) |
+| visibility | Resuelve una parte acotada de la operación de su módulo (visibility). | [L12943](../WorkSpace.html#L12943) |
+| open.onclick | Conecta una acción con su editor o recorrido de navegación (open.onclick). | [L12945](../WorkSpace.html#L12945) |
+
+### Modos de uso y contexto SQL
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| q | Resuelve una parte acotada de la operación de su módulo (q). Entradas: v. | [L12956](../WorkSpace.html#L12956) |
+| n | Resuelve una parte acotada de la operación de su módulo (n). Entradas: v. | [L12957](../WorkSpace.html#L12957) |
+| data-2 | Resuelve una parte acotada de la operación de su módulo (data). Entradas: v. | [L12958](../WorkSpace.html#L12958) |
+| render-3 | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. Entradas: ctx. | [L12977](../WorkSpace.html#L12977) |
+| prompt | Compone instrucciones y contexto SQL para una solicitud autorizada de IA. Entradas: ctx, objective, chat. | [L13011](../WorkSpace.html#L13011) |
+| globalThis.wsSaveText | Prepara o persiste el cambio correspondiente con las validaciones del módulo (wsSaveText). Entradas: content, name, mime. | [L13017](../WorkSpace.html#L13017) |
+| localStatus | Anuncia también desde el botón principal los resultados y errores del archivo local. | [L13029](../WorkSpace.html#L13029) |
+| native-2 | Resuelve una parte acotada de la operación de su módulo (native). | [L13033](../WorkSpace.html#L13033) |
+| canRemember | Resuelve una parte acotada de la operación de su módulo (canRemember). | [L13034](../WorkSpace.html#L13034) |
+| pref | Resuelve una parte acotada de la operación de su módulo (pref). Entradas: key. | [L13035](../WorkSpace.html#L13035) |
+| r.onsuccess-22 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L13035](../WorkSpace.html#L13035) |
+| r.onerror-22 | Resuelve una parte acotada de la operación de su módulo (r.onerror). | [L13035](../WorkSpace.html#L13035) |
+| put | Resuelve una parte acotada de la operación de su módulo (put). Entradas: key, value. | [L13036](../WorkSpace.html#L13036) |
+| tx.oncomplete-6 | Resuelve una parte acotada de la operación de su módulo (tx.oncomplete). | [L13039](../WorkSpace.html#L13039) |
+| tx.onerror-10 | Resuelve una parte acotada de la operación de su módulo (tx.onerror). | [L13039](../WorkSpace.html#L13039) |
+| render-4 | Dibuja la vista de registros desde el estado vigente de filtros, sección y selección. | [L13041](../WorkSpace.html#L13041) |
+| recordSaved | Registra fecha y destino solo después de una escritura confirmada. Entradas: name, method. | [L13064](../WorkSpace.html#L13064) |
+| save-3 | Confirma el guardado preparado por este módulo y comunica cancelaciones o fallos. | [L13072](../WorkSpace.html#L13072) |
+| forget | Olvida el destino recordado sin borrar el archivo ni la fecha de guardado. | [L13117](../WorkSpace.html#L13117) |
+| bind | Asocia los controles de backup con su estado y las opciones de destino. Entradas: button, status. | [L13124](../WorkSpace.html#L13124) |
+| button.onclick | Resuelve una parte acotada de la operación de su módulo (button.onclick). | [L13132](../WorkSpace.html#L13132) |
+| lastSaved | Resuelve una parte acotada de la operación de su módulo (lastSaved). | [L13136](../WorkSpace.html#L13136) |
+| fileName | Resuelve una parte acotada de la operación de su módulo (fileName). | [L13136](../WorkSpace.html#L13136) |
+| syncPreference | Lee o escribe estado de este dispositivo fuera del backup portable. | [L13143](../WorkSpace.html#L13143) |
+| persistSyncState | Serializa las preferencias para no reemplazar un resultado nuevo con uno anterior. | [L13145](../WorkSpace.html#L13145) |
+| renderSyncStatus | Mantiene el estado y las fechas disponibles también fuera de Configuración. | [L13147](../WorkSpace.html#L13147) |
+| reportSyncStatus | Registra el último resultado y actualiza la región viva sin mover el foco. | [L13155](../WorkSpace.html#L13155) |
+| markLocalPending | Conserva la marca de cambios hasta un guardado local confirmado. | [L13157](../WorkSpace.html#L13157) |
+| synchronizationSnapshot | Compara datos reales sin incluir fechas de exportación ni secretos de conexión. | [L13159](../WorkSpace.html#L13159) |
+| synchronizeDestinations | Guarda cada destino elegido y comunica éxito parcial, cancelación o conflicto por separado. | [L13162](../WorkSpace.html#L13162) |
+| scheduleSynchronization | Programa solo destinos disponibles y no abre selectores ni reintenta conflictos en bucle. | [L13185](../WorkSpace.html#L13185) |
+| checkSynchronization | Detecta cambios de sesiones o configuración que no pasaron por una edición de elementos. | [L13192](../WorkSpace.html#L13192) |
+| globalThis.wsDatabaseBrowser | Resuelve una parte acotada de la operación de su módulo (wsDatabaseBrowser). Entradas: host, sql. | [L13202](../WorkSpace.html#L13202) |
+| add-4 | Resuelve una parte acotada de la operación de su módulo (add). Entradas: name, count, fields, query. | [L13209](../WorkSpace.html#L13209) |
+| loadConfig-3 | Recupera preferencias y aplica los valores compatibles con esta instalación. | [L13219](../WorkSpace.html#L13219) |
+| current | Resuelve el modo actual conservando compatibilidad con preferencias previas. | [L13241](../WorkSpace.html#L13241) |
+| profile | Resuelve el perfil Básico o Enterprise y su compatibilidad con modos anteriores. | [L13243](../WorkSpace.html#L13243) |
+| refresh-2 | Sincroniza los controles con el estado vigente del módulo. | [L13245](../WorkSpace.html#L13245) |
+| setExperience | Persiste perfil y herramientas de interfaz por separado sin cambiar los registros. Entradas: nextProfile, developer. | [L13258](../WorkSpace.html#L13258) |
+| mode.onchange | Resuelve una parte acotada de la operación de su módulo (mode.onchange). | [L13264](../WorkSpace.html#L13264) |
+| usageProfile.onchange | Resuelve una parte acotada de la operación de su módulo (usageProfile.onchange). | [L13265](../WorkSpace.html#L13265) |
+| interfaceMode.onchange | Resuelve una parte acotada de la operación de su módulo (interfaceMode.onchange). | [L13266](../WorkSpace.html#L13266) |
+| storage.onchange | Resuelve una parte acotada de la operación de su módulo (storage.onchange). | [L13267](../WorkSpace.html#L13267) |
+| skip.onclick | Resuelve una parte acotada de la operación de su módulo (skip.onclick). Entradas: e. | [L13270](../WorkSpace.html#L13270) |
+
+### Configuración organizada
+
+| Función o manejador | Propósito | Código |
+| --- | --- | --- |
+| settingsGroup | Crea una región con un encabezado al que se puede saltar con teclado o lector de pantalla. | [L13296](../WorkSpace.html#L13296) |
+| settingsSubsection | Ajusta la jerarquía de los encabezados al conservar un bloque dentro de su apartado. | [L13302](../WorkSpace.html#L13302) |
+| refreshSettingsTools | Mantiene visibles las opciones avanzadas solo cuando el modo de desarrollo está habilitado. | [L13335](../WorkSpace.html#L13335) |
+
+## Verificación
+
+Índice generado sobre el HTML con SHA-256 9802668e0517e5755a3ff9a40b0bfe06c1c9920ea758177eb9052f063aaf35c4. Los comentarios JavaScript se recorrieron con el analizador sintáctico, sin interpretar las cadenas del manual como comentarios. El chequeo de prefijos y sintaxis fue satisfactorio. Los índices anteriores permanecen en el historial Git.
