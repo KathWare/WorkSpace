@@ -1,4 +1,4 @@
-name: WorkSpace Windows
+name: WorkSpace Android y Windows
 on:
   workflow_dispatch:
   push:
@@ -16,7 +16,82 @@ concurrency:
   group: workspace-windows-release
   cancel-in-progress: false
 jobs:
+  configuration:
+    runs-on: ubuntu-latest
+    outputs:
+      native: ${{ steps.channel.outputs.native }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar disponibilidad de la firma persistente
+        env:
+          KEYSTORE_B64: ${{ secrets.WORKSPACE_SIGNING_KEYSTORE_B64 }}
+          WORKSPACE_SIGNING_PASSWORD: ${{ secrets.WORKSPACE_SIGNING_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_B64" && test -n "$WORKSPACE_SIGNING_PASSWORD" || { echo 'Falta configurar la firma Android persistente en GitHub Actions.'; exit 1; }
+      - id: channel
+        run: node -e "const m=require('./releases/manifest.json');require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'native='+String(!!m.nativeBuild)+'\n')"
+  android:
+    needs: configuration
+    if: needs.configuration.outputs.native == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: android-project/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - name: Instalar SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Verificar motor con datos ficticios
+        run: |
+          npm ci --prefix tests
+          npm test --prefix tests
+      - name: Preparar HTML y configuración
+        working-directory: android-project
+        env:
+          WORKSPACE_DROPBOX_APP_KEY: ${{ vars.WORKSPACE_DROPBOX_APP_KEY }}
+        run: |
+          if [ -z "$WORKSPACE_DROPBOX_APP_KEY" ]; then export WORKSPACE_DROPBOX_APP_KEY=$(python3 -c "import json,zipfile;print(json.loads(zipfile.ZipFile('../releases/WorkSpace.apk').read('assets/workspace-config.json'))['dropboxAppKey'])"); fi
+          npm ci
+          npm run android:sync
+          python3 scripts/configure-release.py
+      - name: Firmar APK
+        working-directory: android-project/android
+        env:
+          KEYSTORE_B64: ${{ secrets.WORKSPACE_SIGNING_KEYSTORE_B64 }}
+          WORKSPACE_SIGNING_PASSWORD: ${{ secrets.WORKSPACE_SIGNING_PASSWORD }}
+        run: |
+          set -eu
+          test -n "$KEYSTORE_B64" && test -n "$WORKSPACE_SIGNING_PASSWORD" || { echo "Falta la clave de firma persistente."; exit 1; }
+          umask 077
+          export WORKSPACE_SIGNING_FILE="$RUNNER_TEMP/workspace.p12"
+          trap 'rm -f "$WORKSPACE_SIGNING_FILE"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$WORKSPACE_SIGNING_FILE"
+          keytool -list -keystore "$WORKSPACE_SIGNING_FILE" -storetype PKCS12 -storepass:env WORKSPACE_SIGNING_PASSWORD -alias workspace > /dev/null || { echo 'El almacén y la contraseña de firma no coinciden.'; exit 1; }
+          bash gradlew assembleRelease
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
+      - name: Preparar APK y manifiesto de la entrega conjunta
+        run: |
+          mkdir -p native-android
+          cp android-project/android/app/build/outputs/apk/release/app-release.apk native-android/WorkSpace.apk
+          python3 scripts/manifest-android.py native-android/WorkSpace.apk native-android/manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WorkSpace-Android-compartido
+          path: native-android/*
+          if-no-files-found: error
+
   windows:
+    needs: android
     runs-on: windows-latest
     timeout-minutes: 60
     permissions:
@@ -25,6 +100,10 @@ jobs:
       TZ: America/Argentina/Buenos_Aires
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: WorkSpace-Android-compartido
+          path: releases
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
