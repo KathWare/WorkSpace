@@ -1,23 +1,23 @@
 {
-  "revision": 42,
+  "engineVersion": "1.6.0-work.45",
+  "webSha256": "b6a039fec0c76736781dc4612f24a2ebb55fa8d11bce5d7046d0714d9f99574c",
   "signingExpected": false,
-  "status": "testing",
-  "windowsVersion": "1.6.42",
-  "engineVersion": "1.6.0-beta.3",
-  "commit": "321d87fc3117b889e7554edcc48f9a113e05b3c8",
-  "webSha256": "18c80a48868743ce06c63486e6a4e636d0a1345466831b42472fb78d01121d0f",
+  "windowsVersion": "1.6.45",
   "installers": [
     {
-      "sha256": "42dd45afcfc23c2cbf385eeb3314c8d59c363686eb8b929d2b4e24ea089b7434",
-      "name": "WorkSpace.msi",
       "signatureStatus": "NotSigned",
-      "sourceName": "WorkSpace_1.6.42_x64_es-ES.msi"
+      "name": "WorkSpace.msi",
+      "sourceName": "WorkSpace_1.6.45_x64_es-ES.msi",
+      "sha256": "3db4e453cea4b6aebe48b1bf08aca6151693e5f8fe4d6ca38636096fcb0d6a3b"
     },
     {
-      "sha256": "b93dc3cdc9ec8af36ad54100449e166fd8bbaabdc78792738f2b2fdd9c64d606",
-      "name": "WorkSpace.exe",
       "signatureStatus": "NotSigned",
-      "sourceName": "WorkSpace_1.6.42_x64-setup.exe"
+      "name": "WorkSpace.exe",
+      "sourceName": "WorkSpace_1.6.45_x64-setup.exe",
+      "sha256": "ce4f844223ed253d9a8608bdd1c80ca0d4f8e465eeb86e215385cd1271d2ef22"
     }
-  ]
+  ],
+  "commit": "59d84b3f1b0dd4c7924a6d9a7a1fa90f7f029232",
+  "status": "testing",
+  "revision": 45
 }
