@@ -88,6 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: WorkSpace-Android-compartido
+          retention-days: 7
           path: native-android/*
           if-no-files-found: error
 
@@ -193,6 +194,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: WorkSpace-Windows-${{ github.sha }}
+          retention-days: 7
           path: release-output/*
           if-no-files-found: error
       - name: Publicar la candidata en GitHub Releases

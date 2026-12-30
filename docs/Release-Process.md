@@ -44,3 +44,7 @@ Corregir mediante un commit nuevo, documentando versión afectada, motivo y reem
 ## Manifiesto conjunto y ejecuciones reemplazadas
 
 El runner incorpora también versión/commit/hash HTML/URL de Windows al manifiesto general antes de marcarlo verificado; la información de la APK y del contenedor debe coincidir con la misma ejecución. Una nueva compilación de main cancela la anterior del mismo grupo antes de publicar sus paquetes. Las releases ya publicadas se conservan y no se reescriben.
+
+## Retención de artefactos temporales
+
+Los artefactos intermedios de GitHub Actions de la entrega conjunta se conservan durante siete días. Los archivos publicados en GitHub Releases y los manifiestos vigentes permanecen disponibles según el proceso de publicación.
