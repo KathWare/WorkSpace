@@ -1,5 +1,11 @@
 # Historial de Workspace
 
+## 1.6.0-beta.3 · preparación de contexto extenso, build 42
+
+30/12/2026. Corrección del cuadro principal y del selector, guardado de borradores agrupado, preparación de contexto y SQL por grupos con cancelación. El límite local pasa a 32.000.000 de caracteres. El conteo de entradas grandes se consulta al proveedor después del consentimiento. La respuesta de Gemini se contrasta con el límite del modelo. No se recortan registros. Se conserva la identidad y numeración de datos.
+
+El informe de Ferda muestra ANR vinculados a pantalla apagada y una excepción histórica de voz. Falta una traza del bloqueo durante la escritura. [Issue 5](https://github.com/KathWare/WorkSpace/issues/5) · [Pruebas](docs/Testing-1.6.0-beta.3.md).
+
 ## 1.6.0-beta.2 · diagnóstico, referencias públicas y solicitud conservada, build 41
 
 29/12/2026. Continúa la candidata conjunta beta.1 del commit 96e9d242fae1fc53fcdb4124e07672ae00e3c790, cuya compilación Android/Windows terminó correctamente en la [ejecución 52595265124](https://github.com/KathWare/WorkSpace/actions/runs/52595265124). Corrige el SQL generado que aún mostraba claves/UID de campos y las limpiezas automáticas de la solicitud. Android versionCode 41; Windows 1.6.41. La candidata requiere la batería de uso de Katherine antes de declararse estable.

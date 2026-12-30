@@ -60,8 +60,8 @@ async function open(app,provider='gemini'){
   choice.value='none';await choice.onchange();ctx=JSON.parse(control(w,'Contexto JSON','textarea').value);assert.ok(!ctx.records&&!ctx.workspaceRulesSql&&!ctx.catalog);assert.equal(control(w,'Revisé el objetivo','input').checked,false);
   choice.value='workspace';await choice.onchange();ctx=JSON.parse(control(w,'Contexto JSON','textarea').value);assert.ok(ctx.records.some(r=>r.notes==='PRIVATE-FIXTURE-MARKER'));
   const count=app.net.calls.length;await w.eval("(async()=>{const r=(await getAll()).find(r=>r.id==='issue-0');await wsTransaction([{...r,notes:'X'.repeat(1000100)}]);})()");
-  choice.value='template';await choice.onchange();assert.match(w.document.getElementById('wsAiContextSize').textContent,/no se enviará ni se recortará/);
-  control(w,'Revisé el objetivo','input').checked=true;await button(w,'Enviar solicitud a la IA').onclick();assert.equal(app.net.calls.length,count);assert.equal(control(w,'Revisé los cambios','input').disabled,true);
+  choice.value='template';await choice.onchange();assert.match(w.document.getElementById('wsAiContextSize').textContent,/tokens/);assert.equal(JSON.parse(control(w,'Contexto JSON','textarea').value).records.find(r=>r.title==='Incidencia 0 (Copia)').notes.length,1000100);
+  assert.equal(app.net.calls.length,count,'Preparar un contexto grande no llama al proveedor');assert.equal(control(w,'Revisé el objetivo','input').checked,false);
   button(w,'Cerrar asistente').click();await open(app);app.net.raw=JSON.stringify({candidates:[{finishReason:'MAX_TOKENS',content:{parts:[]}}]});
   await button(w,'Enviar solicitud a la IA').onclick();const last=plain(await w.eval("getAll().then(rs=>rs.filter(r=>r.templateId==='ai-learning').sort((a,b)=>b.consultedAt.localeCompare(a.consultedAt))[0])"));
   assert.match(last.failureReason,/MAX_TOKENS/);assert.equal(last.failureStage,'Lectura de la respuesta HTTP');assert.ok(!last.notes.includes('fixture-secret'));assert.ok(!last.appliedSql);

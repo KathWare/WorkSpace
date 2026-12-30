@@ -33,3 +33,7 @@ El importador universal reconoce el informe Debug y permite revisarlo antes de *
 El diario registra cantidades, caracteres, duración de preparación y número de nodos de la vista previa de IA, sin copiar el pedido en una métrica. Los detalles de reglas, secciones y registros se construyen al abrirlos y se paginan de a 25. Al cambiar de página se liberan los nodos anteriores. Los datos del envío autorizado continúan completos; un contexto demasiado grande se rechaza antes del envío, sin recortes silenciosos.
 
 Se conservan encabezados, controles con nombre, navegación por teclado y regiones de estado. La automatización verifica estructura y cantidad de nodos; la comprobación de fluidez y anuncios con NVDA/Ferda físicos queda en la batería de uso.
+
+## Escritura con lectores de pantalla
+
+El cuadro de solicitud no reconstruye el selector al escribir. La preparación extensa registra duración, cantidad de registros y nodos sin copiar el contenido en las métricas. El issue [5](https://github.com/KathWare/WorkSpace/issues/5) conserva los criterios de prueba. Un ANR de pantalla apagada no demuestra por sí solo la causa de una pausa al redactar. La prueba con Ferda y NVDA físicos sigue pendiente.

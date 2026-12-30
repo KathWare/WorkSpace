@@ -1,6 +1,6 @@
 {
   "name": "kathware-workspace-desktop",
-  "version": "1.6.41",
+  "version": "1.6.42",
   "private": true,
   "description": "Contenedor Windows de WorkSpace; el motor HTML se copia desde la raíz.",
   "engines": {

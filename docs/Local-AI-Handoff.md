@@ -43,3 +43,7 @@ Estas propuestas se contrastaron con el código; no se interpretaron como órden
 - **Modo trabajo**: solo HTML en main más archivo en la conversación, sin activar compilaciones. **Entrega personal con paquetes**: workflow conjunto `.github/workflows/windows-release.yml`, APK con identidad y certificado persistentes y Windows con identidad/origen/upgradeCode conservados. Los secretos permanecen en GitHub, no en el repo o en prompts.
 - Verificar salida real del workflow, hashes de Releases, certificado APK, versiones y el HTML byte por byte. Un script o un cambio de número de versión no es una compilación. EXE/MSI mantienen el nombre `WorkSpace`.
 - Guardar pruebas y revisiones en `version.md` y documentos técnicos; README/manual explican el uso actual. Documentar la entrega concreta en el registro compartido de Drive sin reemplazar entradas ajenas. No mezclar backups personales simultáneamente modificados por otra asistente: identificar por UID/importSource y resolver colisiones en una tarea separada.
+
+## Continuidad de contexto extenso
+
+La candidata 1.6.0-beta.3 separa escritura, búsqueda y preparación de contexto. Consultá [la guía de IA](AI-Guide.md) para los límites y [la batería](Testing-1.6.0-beta.3.md) para pruebas con datos ficticios. El conteo solo se solicita después de autorizar el envío. No se incorporan backups personales ni respuestas fallidas a los ejemplos aprobados.

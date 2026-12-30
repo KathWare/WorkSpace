@@ -228,6 +228,26 @@ jobs:
               await github.rest.repos.uploadReleaseAsset({owner,repo,release_id:release.id,name,data});
             }
             await github.rest.repos.updateRelease({owner,repo,release_id:release.id,body,draft:false,prerelease:!stable,make_latest:stable?'true':'false'});
+      - name: Guardar APK y manifiestos verificados en main
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          # KWComment Conservar el historial y rechazar la escritura si main avanzó durante la compilación.
+          git fetch origin main
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo consultar main.' }
+          $head = (git rev-parse origin/main).Trim()
+          if ($head -ne $env:GITHUB_SHA) { throw 'main cambió durante la compilación; no se sobrescribirá.' }
+          Copy-Item release-output/WorkSpace.apk releases/WorkSpace.apk -Force
+          Copy-Item release-output/manifest.json releases/manifest.json -Force
+          Copy-Item release-output/windows-manifest.json releases/windows-manifest.json -Force
+          Copy-Item release-output/windows-source.json releases/windows-source.json -Force
+          git add -- releases/WorkSpace.apk releases/manifest.json releases/windows-manifest.json releases/windows-source.json
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudieron preparar los archivos.' }
+          if (-not (git diff --cached --name-only)) { exit 0 }
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record verified native packages and manifests [skip ci]'
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo registrar la entrega.' }
+          git push origin HEAD:main
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo actualizar main.' }
       - name: Retirar copia temporal del certificado
         if: always()
         shell: pwsh

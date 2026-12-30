@@ -1,6 +1,6 @@
 {
   "name": "kathware-workspace-android",
-  "version": "1.6.0-beta.2",
+  "version": "1.6.0-beta.3",
   "private": true,
   "description": "Contenedor Android de KathWare Workspace",
   "engines": {
