@@ -9181,7 +9181,8 @@ globalThis.wsAiPlan = (() => {
     return {definitions,settings:allowedSettings(),...(kind==="selected"?{selection:{definitionIds:definitionIds===null?[]:definitions.records.map(r=>r.uid),elementIds:rows.map(r=>r.uid||r.id)}}:{}),records:rows.map(r => {
       const t = templatesById.get(workspaceTemplateOf(r));
       const fields = Object.fromEntries((t?.data.fields || []).filter(f => Object.hasOwn(r,f.key)).map(f => [f.key,r[f.key]]));
-      return {id:r.uid||r.id,uid:r.uid,recordCode:r.recordCode,templateId:workspaceTemplateOf(r),title:r.title,parentId:r.parentId,related:r.related,...fields};
+      // KWComment Conserva los valores históricos y los campos que ya no figuran en la plantilla.
+      return {...r,id:r.uid||r.id,uid:r.uid,recordCode:r.recordCode,templateId:workspaceTemplateOf(r),title:r.title,parentId:r.parentId,related:r.related,...fields};
     })};
   }
   /* KWComment WS:FUNCION compactContext — Reduce el contexto conservando identidades, tipos y estructura autorizada. Entradas: ctx. */
@@ -10996,7 +10997,10 @@ function wsOpenIssue(initialTitle="",initialBody=""){
       if(mode==="template"&&pickerTemplate)scopes.add(pickerTemplate);
       const support=["selected","template"].includes(mode)?wsAiPlan.scopedDefinitions([...scopes],definitions||[]):definitionPackage();
       if(mode==="template")value.definitions=support;
+      const fullDefinitions=mode==="workspace"?value.definitions?.records:null;
       if(["selected","template","workspace"].includes(mode)&&compact.checked)value=wsAiPlan.compactContext(value);
+      // KWComment Las definiciones completas se incluyen solo al elegir toda la base.
+      if(fullDefinitions)value.fullDefinitions=fullDefinitions;
       if(!allowSettings.checked)delete value.settings;
       if(mode!=="none") {
         const active=$("workspaceSpaceSelect").value;
@@ -13403,6 +13407,8 @@ globalThis.wsSqlContext=(()=>{
       if(d.data&&d.type!=="rule")out.push("-- Propiedades editables: "+data(wsSqlPublic.values(d)));
     }
     for(const c of ctx.catalog?.classifications||[])out.push("-- Clasificación "+q(c.recordCode||c.uid)+" "+q(c.title)+": "+data(wsSqlPublic.values({...c,type:"classification"})));
+    // KWComment Conserva también las propiedades históricas de las definiciones en el contexto completo.
+    for(const d of ctx.fullDefinitions||[])out.push("-- Definición completa "+q(d.recordCode||d.uid)+": "+data(d));
     if(recordLines){for(const line of recordLines)out.push(line);}
     else {
       const cache={templates:new Map(),columns:new Map()};
