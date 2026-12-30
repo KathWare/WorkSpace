@@ -22,3 +22,7 @@ Desde la raíz, ejecutar `npm ci --prefix tests --ignore-scripts` y `npm test --
 2. Abrir aprendizaje, cambiar de página, buscar un texto al final de un campo y leerlo por partes.
 3. Preparar una solicitud de IA sin enviarla y comprobar el foco y la conservación del borrador.
 4. Comprobar la sincronización y los avisos en el dispositivo con sus permisos habituales.
+
+## Compilación verificada
+
+La [ejecución 52772750913](https://github.com/KathWare/WorkSpace/actions/runs/52772750913) terminó correctamente para Android y Windows desde `59d84b3f1b0dd4c7924a6d9a7a1fa90f7f029232`. Los manifiestos confirman el mismo SHA-256 del HTML en ambas plataformas. Android usa la firma persistente y versionCode 45. Windows genera EXE y MSI con versión 1.6.45 y estado Authenticode NotSigned.

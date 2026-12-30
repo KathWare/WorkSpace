@@ -2,7 +2,7 @@
 
 ## 1.6.0-work.45 · lectura accesible del aprendizaje, build 45
 
-30/12/2026. La vista de aprendizaje pagina los registros y limita la representación inicial de campos extensos. La búsqueda conserva el contenido completo y la lectura y edición por partes preservan el resto del texto. La prueba manual confirmó la navegación en Chrome con JAWS. La candidata conjunta conserva la identidad Android y Windows. [Pruebas](docs/Testing-1.6.0-work.45.md) · [Entrega](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-work.45). La firma Windows y el resultado de compilación se registran en los manifiestos publicados.
+30/12/2026. La vista de aprendizaje pagina los registros y limita la representación inicial de campos extensos. La búsqueda conserva el contenido completo y la lectura y edición por partes preservan el resto del texto. La prueba manual confirmó la navegación en Chrome con JAWS. La candidata conjunta conserva la identidad Android y Windows. [Pruebas](docs/Testing-1.6.0-work.45.md) · [Entrega](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-work.45). La [compilación conjunta 52772750913](https://github.com/KathWare/WorkSpace/actions/runs/52772750913) terminó correctamente. EXE y MSI sin firma Authenticode; los hashes y el estado quedan en los manifiestos publicados.
 
 
 ## 1.6.0-beta.3 · preparación de contexto extenso, build 42
