@@ -2,7 +2,7 @@
 
 El modo Desarrollador permite crear, consultar y editar los siete tipos con WorkSpace SQL. El editor visual y la IA usan los mismos registros, validadores y transacciones. No necesitás editar el backup JSON. [Motor SQL y ejemplos](docs/SQL-Engine.md).
 
-El [motor actual](WorkSpace.html) reúne los modos Básico/Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. La [candidata conjunta](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.2) se publica después de verificar Android y Windows en GitHub Actions. Se puede compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
+El [motor actual](WorkSpace.html) reúne los modos Básico/Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. La [candidata conjunta](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.2) está publicada con Android y Windows compilados y verificados en GitHub Actions. Se puede compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
 
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
 

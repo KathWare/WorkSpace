@@ -1,20 +1,22 @@
 ## Contrato SQL vigente
 
+Las referencias públicas, el diagnóstico técnico separado y la política de sesión actuales se explican en [Guía para IA](AI-Guide.md), [Diagnóstico](Diagnostics.md) y [Continuidad local](Local-AI-Handoff.md). Los apartados identificados por revisión son antecedentes de la representación interna; no sustituyen la interfaz SQL actual.
+
 WorkSpace SQL permite INSERT INTO TYPE para los siete tipos, UPDATE/ARCHIVE/RESTORE/DELETE RECORD por identidad y ALTER RULE para la lógica de una regla existente de una sección. Los campos editables, expresiones, límites y ejemplos están en [Motor SQL](SQL-Engine.md). El editor visual y la IA usan los mismos adaptadores, validadores y almacenamiento. JSON conserva su función de backup e intercambio.
 
 El SQL generado por registro utiliza UPDATE RECORD, incluidos los campos ocultos de elementos; los constructores anteriores se conservan por compatibilidad. INSERT usa valores constantes y asigna identidades nuevas localmente; UPDATE RECORD evalúa expresiones sobre el registro original. Las referencias y claves internas conservan sus protecciones. Preparar o validar no escribe. Comparar el estado y guardar ocurre en una transacción IndexedDB, también en la aplicación de propuestas de IA.
 
 Los modos actuales son Básico y Desarrollador. Las preferencias anteriores se migran sin modificar registros ni conexiones. Enterprise se posterga. Las secciones históricas siguientes conservan decisiones anteriores; este contrato y el manual vigente prevalecen.
 
-## SQL de cada tipo y ciclo de una regla (HTML de prueba)
+## SQL de cada tipo y ciclo de una regla
 
 Todos los tipos comparten acceso por registro a Ver y editar SQL cuando están activadas las herramientas de desarrollo: elementos, secciones, campos, clasificaciones, reglas, tipos de campo y tipos de registro. El editor SQL de la base también permite elegir tipo, buscar por título/código y cargar el registro guardado sin el límite de las consultas de ejemplo. No se duplica la base ni se cambia la identidad. El SQL generado es una propuesta de actualización, no una consulta que se ejecute al abrirla. Preparar o validar no escribe; aplicar requiere revisar y aprobar.
 
-Para elementos se genera UPDATE ELEMENT con sus campos editables y las reglas de actualización siguen aplicándose al validar la escritura. Para definiciones se conserva la cláusula del dialecto INSERT INTO DEFINITIONS con constructores SQL tipados; un código existente prepara un parche, no un duplicado. Los campos del sistema y las claves internas mantienen sus protecciones. Compartir el modelo de registro no convierte todos los tipos en destinos válidos de cualquier operación.
+Para los siete tipos se genera UPDATE RECORD con sus propiedades públicas editables; las reglas de actualización de elementos siguen aplicándose al validar. UPDATE ELEMENT e INSERT INTO DEFINITIONS se mantienen como formas históricas de compatibilidad; un código existente prepara un parche, no un duplicado. Los campos del sistema y las claves internas mantienen sus protecciones. Compartir el modelo de registro no convierte todos los tipos en destinos válidos de cualquier operación.
 
 La edición de lógica propuesta por IA/SQL conserva la política de revisión: las reglas nuevas o modificadas quedan desactivadas. La vista previa y el resultado lo informan. Desde el SQL de una regla se puede preparar su habilitación/desactivación como operación separada; para una regla de una sola sección se puede preparar la ejecución manual sobre esa sección. Ambas acciones cargan SQL pendiente de validación/aprobación, no aplican cambios al pulsarlas. Habilitar no ejecuta la regla sobre datos existentes; ejecutarla manualmente no habilita sus eventos automáticos. Las entradas requeridas se validan y no se inventan.
 
-El analizador de reglas ya acepta títulos de sección y etiquetas de campo si son inequívocos; el SQL generado utiliza claves internas. ON EVENTS/FOR TEMPLATES definen cuándo y dónde se ejecuta una regla habilitada. SET de una URL no cambia el título si no hay otra acción que lo asigne. La regla de URL con parámetro se prueba con nombres visibles, número, cero y vacío, usando un dominio ficticio.
+El analizador de reglas ya acepta títulos de sección y etiquetas de campo si son inequívocos; el SQL generado utiliza códigos públicos o nombres legibles. Las claves generadas y catalogUid se resuelven dentro del adaptador y no se presentan como parámetros a corregir. ON EVENTS/FOR TEMPLATES definen cuándo y dónde se ejecuta una regla habilitada. SET de una URL no cambia el título si no hay otra acción que lo asigne. La regla de URL con parámetro se prueba con nombres visibles, número, cero y vacío, usando un dominio ficticio.
 
 ## Contexto de IA por alcance (HTML de prueba)
 
@@ -26,11 +28,11 @@ La búsqueda del explorador utiliza controles visibles de campo y texto. Selecci
 
 Los fallos posteriores al envío guardan etapa y motivo acotado en el historial, sin la clave ni el cuerpo completo de la respuesta del proveedor. Un fallo no es un ejemplo aplicado. Esto mejora el diagnóstico; no demuestra por sí solo la resolución de una respuesta real aún no reproducida.
 
-## Contrato vigente de la primera estable
+## Antecedente de la primera estable 1.5.0
 
 Motor 1.5.0. Se conserva schemaVersion del backup, identidades, KathWare ID y dialecto SQL. La reorganización de Configuración mueve controles conservando sus eventos. Las claves se recuerdan con los almacenes del dispositivo sin contraseña adicional; los blobs de bóvedas anteriores no se borran automáticamente. Ninguna credencial se agrega al backup ni al contexto de IA. La identificación pública Dropbox permanece incluida.
 
-La confirmación de sincronización Android fue proporcionada por Katherine. El perfil Enterprise sigue siendo local, sin cuentas/roles compartidos. OneDrive y Google Drive son próximos proveedores, no destinos activos. [Manual vigente](Manual.md) · [APIs](API-Setup.md). Las secciones siguientes conservan antecedentes técnicos; el uso actual se describe en el manual.
+La confirmación de sincronización Android fue proporcionada por Katherine. Los perfiles históricos se migran a Básico/Desarrollador; Enterprise queda postergado. No hay cuentas/roles compartidos. OneDrive y Google Drive son próximos proveedores, no destinos activos. [Manual vigente](Manual.md) · [APIs](API-Setup.md). Las secciones siguientes conservan antecedentes técnicos; el uso actual se describe en el manual.
 
 ## Revisión 34: conexiones y sincronización por base común
 
@@ -114,7 +116,9 @@ La programación de avisos usa Capacitor Local Notifications y permisos Android.
 
 Referencia de integración para 1.4.0 RC 8, revisión 25. La implementación autoritativa es [WorkSpace.html](../WorkSpace.html), en particular Declarative.validate, Declarative.run y el analizador SQL de reglas. El [catálogo](../engine-schema.json) enumera tipos y operaciones; no es un JSON Schema formal ni sustituye la validación del motor.
 
-## Paquetes e identidades
+## Representación interna de paquetes e identidades
+
+Esta sección describe almacenamiento y compatibilidad para mantener el motor. La autoría vigente usa SQL y referencias públicas según [Guía para IA](AI-Guide.md); el adaptador conserva o genera UID localmente, sin pedir que una IA o persona los construya.
 
 Un archivo de Workspace usa `format: "kathware-workspace"` y `schemaVersion: 2`. Contiene `definitions`; un paquete de definiciones usa `format: "kathware-definitions"`, `schemaVersion: 1` y `records`. Los backups pueden incluir elementos y sesiones. Para configurar reglas, exportá reglas y estructura sin elementos. Partí de [workspace-demo.json](../examples/workspace-demo.json) para obtener un paquete completo.
 

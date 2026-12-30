@@ -11,6 +11,7 @@
 - Vista de contexto bajo demanda y páginas de 25, con eliminación de nodos anteriores; caché de interpretación/SQL y esquema por revisión, pausas para anunciar preparación y métricas locales. La paginación no recorta el contenido autorizado. Ferda físico queda para la batería.
 - Sugerencias Gemini contrastadas con el código y traspaso técnico para la IA local. Se mantienen los documentos PDF/paquetes/iOS/MyTherapy; sin importar backups privados ni convertirlos en fixtures.
 - [Validación y compilación](docs/Testing-1.6.0-beta.2.md), [diagnóstico](docs/Diagnostics.md) y [continuidad local](docs/Local-AI-Handoff.md).
+- Compilación definitiva b1a2af85765ebaaf44631c26437f83f40f6fab85, [ejecución 52649704623](https://github.com/KathWare/WorkSpace/actions/runs/52649704623) satisfactoria y release publicada con diez assets. Descarga y comprobación de hashes, HTML/APK idénticos y certificado APK leído del binario; Windows 1.6.41 sin Authenticode. La ejecución anterior se canceló antes de publicar para corregir los metadatos Windows del manifiesto. Guía SQL vigente separada de la referencia histórica de planes.
 
 ## 1.6.0-beta.1 · documentos y paquetes, build 40
 

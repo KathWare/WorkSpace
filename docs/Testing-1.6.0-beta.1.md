@@ -30,3 +30,7 @@ La ejecución y la comprobación de los artefactos se incorporan aquí cuando te
 ## Límites y comprobaciones de uso pendientes
 
 Las pruebas locales usan JSDOM, IndexedDB y proveedores/red simulados; la conversión PDF sí usa las bibliotecas reales. Se verificó la composición del PDF ficticio, sin afirmar prueba física de todos los motores WebView o de NVDA/Ferda. Quedan las pruebas en los dispositivos, actualizaciones, permisos, Dropbox real de esta candidata y notificaciones. PDF sin capa textual necesita OCR; los gráficos/iconos no se infieren como registros y el PDF exportado aún no declara conformidad PDF/UA. El planificador completo de MyTherapy, informes gráficos accesibles e iOS siguen pendientes según sus guías.
+
+## Publicación posterior
+
+La ejecución [52595265124](https://github.com/KathWare/WorkSpace/actions/runs/52595265124) completó Android y Windows con éxito y publicó la [candidata beta.1](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.1), con nombres WorkSpace y diez assets. Su metadata se revisó; la verificación completa descargando los diez artefactos de la sucesora se documenta en [beta.2](Testing-1.6.0-beta.2.md). No se confunden los binarios de ambas revisiones.

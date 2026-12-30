@@ -20,7 +20,7 @@ En **Configuración → Backup JSON e intercambio → Importar y exportar Worksp
 4. La vista previa contiene exactamente el informe que se descargará como `WorkSpace-debug.json`. Se conserva el contenido autorizado completo: la paginación de la interfaz no corta los datos del archivo.
 5. Enviá ese archivo para que otra persona o IA lo revise. No hace falta entregar un backup completo. Las reglas y las estructuras personales siguen siendo tuyas: este paso no las publica ni las incorpora al motor.
 
-El formato es `kathware-workspace-debug`, versión de esquema 1. Contiene eventos, versión/plataforma y, si se eligió, contexto SQL y proyecciones públicas de los registros y definiciones. No contiene tokens de conexión, claves de IA ni material de firma. No es un volcado binario íntegro ni un formato para recuperar el almacenamiento privado.
+El formato es `kathware-workspace-debug`, versión de esquema 1. El importador admite informes de hasta 20 MiB y 10.000 eventos; para un historial más grande elegí un alcance menor o solo metadatos. Contiene eventos, versión/plataforma y, si se eligió, contexto SQL y proyecciones públicas de los registros y definiciones. No contiene tokens de conexión, claves de IA ni material de firma. No es un volcado binario íntegro ni un formato para recuperar el almacenamiento privado.
 
 ## Importar y GitHub
 
