@@ -28,3 +28,7 @@ El manifiesto del origen conserva la APK previamente incorporada durante la comp
 JSDOM/IndexedDB, proveedores y permisos simulados no sustituyen NVDA, Ferda/TalkBack ni WebView en dispositivos físicos. La reducción del árbol de vista previa está comprobada; no se atribuye una causa única al bloqueo histórico ni se promete que Ferda ya no se trabe. Quedan actualización nativa real, fluidez/anuncios y sincronización Dropbox de la candidata en los dispositivos de Katherine.
 
 PDF usa bibliotecas reales, con límites y pendientes de OCR, gráficos y PDF/UA documentados. MyTherapy es una evaluación de capacidades con datos ficticios, no una modalidad clínica completa. iOS está documentado; no hay IPA, firma ni prueba VoiceOver. Las propuestas de nuevas operaciones sobre objetos y depuración interactiva siguen en el [traspaso para la IA local](Local-AI-Handoff.md).
+
+## Coherencia del manifiesto conjunto
+
+La primera ejecución de esta candidata se sustituyó antes de publicar para corregir el manifiesto general: sus metadatos Windows conservaban la versión anterior del origen. El flujo ahora incorpora versión, commit, hash HTML y URL de la entrega Windows antes de marcarla verificada. Una ejecución nueva sustituye a la anterior en el mismo grupo; el motor HTML y sus 26 suites no cambiaron. La ejecución final se registra con los artefactos comprobados.

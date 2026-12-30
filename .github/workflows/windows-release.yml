@@ -14,7 +14,7 @@ permissions:
   contents: read
 concurrency:
   group: workspace-windows-release
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   configuration:
     runs-on: ubuntu-latest
@@ -177,12 +177,14 @@ jobs:
             Copy-Item $file.FullName (Join-Path release-output $assetName)
             $records += @{name=$assetName;sourceName=$file.Name;sha256=(Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower();signatureStatus=$signature.Status.ToString()}
           }
+          # KWComment El manifiesto general también debe describir Windows de esta ejecución, no el paquete anterior del origen.
+          $desktop = Get-Content desktop-project/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
+          $android.windows = @{manifest='releases/windows-manifest.json';engineVersion=$android.version;windowsVersion=$desktop.version;releaseUrl="https://github.com/$env:GITHUB_REPOSITORY/releases/tag/v$($android.version)";commit=$env:GITHUB_SHA;webSha256=$shared}
           $android.buildStatus = 'verified'
           $android | ConvertTo-Json -Depth 40 | Set-Content -Encoding utf8 releases/manifest.json
           Copy-Item WorkSpace.html,releases/WorkSpace.apk,releases/manifest.json,desktop-project/src-tauri/Cargo.lock release-output
           Copy-Item desktop-project/dist/source-manifest.json release-output/windows-source.json
           Copy-Item docs/iOS.md release-output/iOS.md
-          $desktop = Get-Content desktop-project/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
           @{revision=$android.revision;status=$android.status;engineVersion=$android.version;windowsVersion=$desktop.version;commit=$env:GITHUB_SHA;webSha256=$shared;signingExpected=($env:EXPECT_SIGNED -eq 'true');installers=$records} |
             ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 release-output/windows-manifest.json
           Get-ChildItem release-output -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } |

@@ -40,3 +40,7 @@ El README y el manual son guías vigentes. Los cambios por versión se registran
 Corregir mediante un commit nuevo, documentando versión afectada, motivo y reemplazo. En Android usar un versionCode mayor y el mismo certificado, incluso para recuperar un motor anterior. En Windows conservar identidad, origen y upgradeCode y no retroceder el número instalable. No requerir desinstalar para actualizar.
 
 [Historial](../version.md) · [Pruebas de esta estable](Testing-1.5.0.md) · [Manifiesto general](../releases/manifest.json).
+
+## Manifiesto conjunto y ejecuciones reemplazadas
+
+El runner incorpora también versión/commit/hash HTML/URL de Windows al manifiesto general antes de marcarlo verificado; la información de la APK y del contenedor debe coincidir con la misma ejecución. Una nueva compilación de main cancela la anterior del mismo grupo antes de publicar sus paquetes. Las releases ya publicadas se conservan y no se reescriben.
