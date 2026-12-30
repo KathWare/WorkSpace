@@ -10618,7 +10618,8 @@ function wsOpenIssue(initialTitle="",initialBody=""){
       contextCache.sql=tooLarge?"":sql;contextReady=!tooLarge;
       const largePreview=!tooLarge&&sql.length>limits.inlinePreviewCharacters;
       sqlContext.value=largePreview?"":contextCache.sql;
-      sqlContext.closest("label").hidden=largePreview;sqlPreviewActions.hidden=!largePreview;
+      const showSqlPreview=!auditEnabled.checked&&appConfig.developerMode;
+      sqlContext.closest("label").hidden=largePreview||!showSqlPreview;sqlPreviewActions.hidden=!largePreview||!showSqlPreview;
       contextSize.textContent=tooLarge?"El contexto supera el límite local de 32.000.000 de caracteres. No se recortó ni se enviará.":sql.length+" caracteres de contexto; aproximadamente "+Math.ceil(sql.length/4)+" tokens. Para entradas grandes se consulta al proveedor al enviar.";
       contextOverview.replaceChildren(node("h3","Datos que se compartirán"));
       const templates=ctx.catalog?.templates||ctx.workspaceSchema?.templates||ctx.definitions?.records?.filter(r=>r.type==="template").map(r=>({...r.data,title:r.title}))||[];
