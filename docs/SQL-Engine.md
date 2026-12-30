@@ -12,10 +12,10 @@ WorkSpace SQL es el contrato común de desarrollo y de la IA. El editor visual a
 | --- | --- |
 | Consultar un tipo | `SELECT * FROM TYPE 'field' LIMIT 500;` |
 | Consultar elementos | `SELECT * FROM TYPE 'element' LIMIT 500;` o `SELECT * FROM WORKSPACE LIMIT 500;` |
-| Consultar una sección | `SELECT * FROM TEMPLATE 'id-de-seccion' LIMIT 500;` |
-| Crear una definición | `INSERT INTO TYPE 'field' SET ("title" = 'Importe', "valueType" = 'number', "templateIds" = ARRAY['id-de-seccion']);` |
-| Crear un elemento | `INSERT INTO TYPE 'element' IN TEMPLATE 'id-de-seccion' SET ("title" = 'Nuevo');` |
-| Crear un elemento, forma abreviada | `INSERT INTO TEMPLATE 'id-de-seccion' SET ("title" = 'Nuevo');` |
+| Consultar una sección | `SELECT * FROM TEMPLATE 'Nombre visible de la sección' LIMIT 500;` |
+| Crear una definición | `INSERT INTO TYPE 'field' SET ("title" = 'Importe', "valueType" = 'number', "templateIds" = ARRAY['Nombre visible de la sección']);` |
+| Crear un elemento | `INSERT INTO TYPE 'element' IN TEMPLATE 'Nombre visible de la sección' SET ("title" = 'Nuevo');` |
+| Crear un elemento, forma abreviada | `INSERT INTO TEMPLATE 'Nombre visible de la sección' SET ("title" = 'Nuevo');` |
 | Actualizar cualquier registro existente | `UPDATE RECORD 'CODIGO-EXISTENTE' SET ("title" = UPPER("title"));` |
 | Archivar/restaurar un registro | `ARCHIVE RECORD 'CODIGO-EXISTENTE';` / `RESTORE RECORD 'CODIGO-EXISTENTE';` |
 | Eliminar un registro | `DELETE RECORD 'CODIGO-EXISTENTE';` |
@@ -92,3 +92,12 @@ Abrir, preparar o validar no escribe. Revisá la vista previa y autorizá la apl
 Las consultas devuelven 100 filas por defecto y permiten hasta 500, informando el total. Ese límite de presentación no limita el buscador de registros, el contexto autorizado ni el tamaño de un lote. Los lotes admiten hasta 10.000 operaciones, hasta 50 definiciones de lote y 500 definiciones nuevas/modificadas por propuesta. El SQL de una propuesta admite 500.000 caracteres. Las dependencias, tipos, referencias y claves protegidas siguen vigentes; no hay `JOIN`, servidor SQL, JavaScript generado ni ejecución con la app cerrada.
 
 Las pruebas automatizadas usan registros ficticios y no sustituyen la prueba con NVDA/Ferda y con los dispositivos de Katherine. Esta entrega sigue siendo candidata de prueba; el contrato documentado del motor no es una garantía de ausencia de errores.
+
+
+## Referencias públicas y campos nuevos
+
+El SQL generado para un registro utiliza su KathWare ID. Las secciones y asociaciones admiten el código PL existente o un nombre visible no ambiguo; los campos generados aparecen con su código CA o etiqueta. La resolución conserva los UID del almacenamiento sin mostrarlos. Los textos que coinciden con un código público siguen siendo textos en títulos, descripciones y valores literales; solo las referencias tipadas se convierten al guardarse.
+
+Un campo nuevo usa **Texto** de forma predeterminada y se asocia a la sección activa. Un campo de catálogo sin asociación se identifica como **Sin secciones asociadas (campo de catálogo)**. El SQL generado para él presenta tipo, etiqueta, opciones y asociaciones; no exige modificar `key`, `catalogUid` ni un objeto `definition`. Las formas estructuradas históricas siguen admitidas por compatibilidad, con validación y protección de identidades; no son la interfaz recomendada.
+
+El diagnóstico usa una vista técnica de solo lectura en Configuración, con códigos DB. Sus informes no son instrucciones SQL ejecutables ni forman otra colección de datos de negocio. [Detalles y exportación Debug](Diagnostics.md).

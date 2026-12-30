@@ -1,5 +1,17 @@
 # Historial de Workspace
 
+## 1.6.0-beta.2 · diagnóstico, referencias públicas y solicitud conservada, build 41
+
+29/12/2026. Continúa la candidata conjunta beta.1 del commit 96e9d242fae1fc53fcdb4124e07672ae00e3c790, cuya compilación Android/Windows terminó correctamente en la [ejecución 52595265124](https://github.com/KathWare/WorkSpace/actions/runs/52595265124). Corrige el SQL generado que aún mostraba claves/UID de campos y las limpiezas automáticas de la solicitud. Android versionCode 41; Windows 1.6.41. La candidata requiere la batería de uso de Katherine antes de declararse estable.
+
+- Tipo Texto predeterminado sin opción vacía; sin asociación se indica que es un campo de catálogo. SQL, tablas y contexto público usan KathWare ID y nombres; las referencias PL/CA se resuelven conservando identidades, con literales que coinciden con códigos protegidos de conversiones accidentales.
+- Diario del dispositivo con cambios confirmados antes/después, errores, versión/origen y trazas opcionales de reglas. Separa evaluación/simulación de guardado, no recurre sobre sí mismo ni bloquea el trabajo por un fallo de diario.
+- Debug en el intercambio universal: selección de alcance, metadatos por defecto, valores y reglas optativos, vista previa y descarga. Importar un informe lo guarda para revisión sin modificar el espacio de trabajo. Borrador de issue GitHub sin publicar ni adjuntar contenido personal.
+- El cuadro principal conserva su texto al buscar, guardar, enviar, fallar y cerrar la IA, y respeta ediciones durante el envío. Búfer ligero de sesión y acción explícita de limpiar; reinicio de runtime con campo vacío.
+- Vista de contexto bajo demanda y páginas de 25, con eliminación de nodos anteriores; caché de interpretación/SQL y esquema por revisión, pausas para anunciar preparación y métricas locales. La paginación no recorta el contenido autorizado. Ferda físico queda para la batería.
+- Sugerencias Gemini contrastadas con el código y traspaso técnico para la IA local. Se mantienen los documentos PDF/paquetes/iOS/MyTherapy; sin importar backups privados ni convertirlos en fixtures.
+- [Validación y compilación](docs/Testing-1.6.0-beta.2.md), [diagnóstico](docs/Diagnostics.md) y [continuidad local](docs/Local-AI-Handoff.md).
+
 ## 1.6.0-beta.1 · documentos y paquetes, build 40
 
 29/12/2026. Retoma el pedido autorizado de PDF/Markdown, formato portable, evaluación de MyTherapy y compilaciones después de la corrección urgente 1.5.1-work.3 (4e149d19266c8a495c807f52b4e344a11b14fc76). Los modos Básico/Desarrollador y el SQL común se conservan; Enterprise sigue postergado. La candidata usa Android versionCode 40 y Windows 1.6.40, con las mismas identidades y firma persistente.

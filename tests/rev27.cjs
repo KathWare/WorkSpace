@@ -56,13 +56,13 @@ function button(w,text,host=w.document){const b=[...host.querySelectorAll('butto
     assert.equal(w.document.getElementById('saveBackup').textContent,'Sincronizar');
     const field=w.document.getElementById('wsCommandText');
     field.value='Borrador sintético';await w.document.getElementById('wsSaveCommand').onclick();
-    assert.equal(field.value,'');assert.equal(await w.eval("getAll().then(rs=>rs.find(r=>r.workspaceDraftText==='Borrador sintético')?.templateId)"),'tasks');
-    field.value='Solicitud pendiente';await button(w,'Guardar solicitud').onclick();assert.equal(field.value,'');
+    assert.equal(field.value,'Borrador sintético');assert.equal(await w.eval("getAll().then(rs=>rs.find(r=>r.workspaceDraftText==='Borrador sintético')?.templateId)"),'tasks');
+    field.value='Solicitud pendiente';await button(w,'Guardar solicitud').onclick();assert.equal(field.value,'Solicitud pendiente');
     assert.equal(await w.eval("getAll().then(rs=>rs.find(r=>r.description==='Solicitud pendiente')?.requestStatus)"),'Pendiente');
     const count=await w.eval('getAll().then(rs=>rs.length)');field.value='Registro 1';
     await w.document.getElementById('wsCommandForm').onsubmit({preventDefault(){}});
-    assert.equal(field.value,'');assert.equal(await w.eval('getAll().then(rs=>rs.length)'),count);
-    console.log('PASS borradores en sección, solicitudes pendientes, búsqueda sin persistencia y entrada limpia');
+    assert.equal(field.value,'Registro 1');assert.equal(await w.eval('getAll().then(rs=>rs.length)'),count);
+    console.log('PASS borradores en sección, solicitudes pendientes, búsqueda sin persistencia y texto conservado');
     // Identidad estable, colisión de id legado y códigos distintos en importación.
     const before=json(await w.eval('getAll()'))[0];
     w.testIncoming=[{...before,id:'otro-id',recordCode:'EL-999999',description:'Importado'}];
@@ -85,16 +85,16 @@ function button(w,text,host=w.document){const b=[...host.querySelectorAll('butto
     await w.eval("wsTransaction([{id:'newer',uid:'newer',type:'element',templateId:'tasks',title:'Edición posterior'}])");
     await assert.rejects(w.wsDatabase.apply(stale),/base cambió/);
     console.log('PASS SQL local: lote de 120 sin nombres, consultas por sección y tipo, definiciones y revisión obsoleta');
-    // Un pedido enviado se registra una sola vez; no se conserva en el editor.
+    // KWComment Un pedido se registra una sola vez y conserva el texto para reintentar.
     field.value='Consulta sintética';await w.wsOpenChat(field.value,null,field);
     for(let i=0;i<100;i++){if(labelControl(w,'Contexto JSON','textarea').value.includes('catalog'))break;await pause(10)}
     const mode=labelControl(w,'Modelo','select');mode.value='custom';mode.dispatchEvent(new w.Event('change'));
     labelControl(w,'Identificador personalizado','input').value='fixture-model';labelControl(w,'Clave de API propia','input').value='fixture-ai-key';
     labelControl(w,'Revisé el objetivo','input').checked=true;
     await button(w,'Enviar solicitud a la IA').onclick();
-    assert.equal(field.value,'');
+    assert.equal(field.value,'Consulta sintética');
     assert.equal(await w.eval("getAll().then(rs=>rs.filter(r=>r.templateId==='ai-requests'&&r.description==='Consulta sintética'&&r.requestStatus==='Enviada').length)"),1);
-    const confirmBefore=app.confirmations;button(w,'Cerrar asistente').click();assert.equal(app.confirmations,confirmBefore);assert.equal(field.value,'');
+    const confirmBefore=app.confirmations;button(w,'Cerrar asistente').click();assert.equal(app.confirmations,confirmBefore);assert.equal(field.value,'Consulta sintética');
     assert.ok(!app.network.prompt.includes('Registro 119'));assert.match(app.network.prompt,/No pidas nombres ni IDs individuales/);
     app.network.answer={summary:'Actualizar descripciones de la sección con un lote local.',plan:{bulkOperations:[{action:'update',scope:'template',sourceTemplateId:'tasks',where:{op:'startsWith',args:[{field:'title'},'Registro ']},values:{description:'Propuesta simulada'}}]}};
     field.value='Actualizá la descripción de todos los registros de la sección';await w.wsOpenChat(field.value,null,field);
@@ -104,7 +104,7 @@ function button(w,text,host=w.document){const b=[...host.querySelectorAll('butto
     assert.ok(review, w.document.getElementById('wsAiDialog').textContent.slice(-2000));
     assert.match(review.textContent,/120 registros/);assert.ok(!review.textContent.includes('Registro 119'));
     assert.ok(button(w,'Mostrar registros y campos modificados',review));
-    button(w,'Cerrar asistente').click();assert.equal(app.confirmations,confirmBefore);assert.equal(field.value,'');
+    button(w,'Cerrar asistente').click();assert.equal(app.confirmations,confirmBefore);assert.equal(field.value,'Actualizá la descripción de todos los registros de la sección');
     console.log('PASS envío simulado: estado Enviada, contexto de estructura, respuesta guardada y cierre sin falso borrador');
     // Tabla de clasificaciones usa nombres de sección y campos.
     await w.eval("wsKind=kindSelect.value='classification';$('workspaceSpaceSelect').value='tasks';await render()".replace('await render()','render()'));

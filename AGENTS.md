@@ -49,3 +49,11 @@
 ## Prioridad de la entrega actual
 
 El 29/12/2026 Katherine pidió corregir primero el error `element is not defined` al crear campos y entregar ya el motor SQL. Se publica una entrega intermedia solo HTML de esos cambios, sin esperar documentos, backups nuevos o compilaciones. Después se retoma el pedido previamente autorizado de PDF/Markdown, paquetes, MyTherapy y Android/Windows/Dropbox; no se pierde esa autorización ni se declara esa segunda parte terminada.
+
+
+## Entrega conjunta y continuidad local, 29/12/2026
+
+- Katherine terminó el modo trabajo y autorizó HTML/APK/EXE/MSI, Releases y reemplazo de los archivos existentes en Dropbox conservando sus enlaces si la herramienta lo permite. Esta autorización sustituye la restricción histórica de no subir a Dropbox para esta entrega.
+- Leer `docs/Local-AI-Handoff.md` y `docs/Diagnostics.md`. Mantener el texto de solicitud durante la sesión y las ediciones hechas durante un envío; no limpiar por búsqueda, guardado, respuesta, error, cierre del diálogo o cambio al fondo.
+- Diario técnico local separado, exportación Debug por alcance y contexto privado optativo. No incorporar reglas/estructuras personales al núcleo; no publicar informes, claves ni contenido privado automáticamente. Importar Debug no ejecuta el SQL del informe.
+- La revisión de las sugerencias de Gemini no autoriza implementar propuestas futuras sin contrato. Registrar las capacidades ya existentes y los pendientes, especialmente objetos estructurados, calendario y MyTherapy.

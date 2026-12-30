@@ -227,3 +227,12 @@ Si falla una sincronización, conservá las dos copias y leé el resultado y la 
 Para un informe público, indicá versión, plataforma, pasos y mensaje sin publicar claves ni backups personales. [Problemas de GitHub](https://github.com/KathWare/WorkSpace/issues).
 
 OneDrive y Google Drive son próximos destinos, todavía no disponibles. iOS tiene una guía de integración pendiente de implementación nativa. Enterprise queda para una implementación futura; las cuentas compartidas y permisos empresariales no son funciones de esta entrega. [Plan de trabajo](Roadmap.md) · [Historial de versiones](../version.md).
+
+
+## Solicitud conservada y diagnóstico
+
+El cuadro principal recuerda el texto durante la sesión, incluidos envíos, errores y cierres del asistente. Conserva también lo que edites mientras llega la respuesta. Usá **Limpiar campo de solicitud** para vaciarlo. Una recarga o un nuevo inicio de la app comienza con el cuadro vacío; pasar al fondo para autorizar Dropbox no lo borra.
+
+Los detalles del contexto de IA se abren bajo demanda y se paginan de a 25. Esto reduce el árbol que recorre el lector de pantalla; los valores autorizados del envío siguen completos.
+
+**Configuración → Modo desarrollador → Diagnóstico y registro interno** ofrece el diario de cambios y errores y trazas opcionales de reglas. El formato **Debug** del exportador/importador universal permite preparar un informe del alcance elegido y revisarlo antes de compartir; importar un diagnóstico solo lo agrega al visor, sin aplicar instrucciones. Consultá [Diagnóstico](Diagnostics.md) para retención, privacidad, GitHub y límites.

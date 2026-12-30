@@ -1,6 +1,6 @@
 # Integración de WorkSpace con iOS
 
-29/12/2026. Documento de integración actualizado para el motor 1.6.0-beta.1. La entrega compilada de esta versión corresponde a Android y Windows. iOS está documentado como siguiente plataforma; no existe todavía un proyecto iOS, una IPA ni una prueba de VoiceOver de WorkSpace. No se contrata una membresía de Apple por esta tarea.
+29/12/2026. Documento de integración actualizado para el motor 1.6.0-beta.2. La entrega compilada de esta versión corresponde a Android y Windows. iOS está documentado como siguiente plataforma; no existe todavía un proyecto iOS, una IPA ni una prueba de VoiceOver de WorkSpace. No se contrata una membresía de Apple por esta tarea.
 
 ## Motor compartido y alcance
 

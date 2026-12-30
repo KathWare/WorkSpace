@@ -1,8 +1,8 @@
 # WorkSpace en Windows
 
-Descargá [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.msi). El EXE instala para la persona actual y el MSI ofrece otra forma de distribución. No necesitás instalar Rust, Visual Studio ni Node.js para usar la app.
+Descargá [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.2/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.2/WorkSpace.msi). El EXE instala para la persona actual y el MSI ofrece otra forma de distribución. No necesitás instalar Rust, Visual Studio ni Node.js para usar la app.
 
-El contenedor Tauri 2 utiliza WebView2 y el mismo WorkSpace.html que Android y navegador. El motor es 1.6.0-beta.1 y el contenedor es 1.6.40, manteniendo la secuencia por build de las candidatas. Mantiene com.kathware.workspace.windows, el origen https://tauri.localhost y el upgradeCode C2434529-94D6-4BD5-A728-D923F3387794. No cambiar estos valores al actualizar: identifican la instalación y su perfil de datos.
+El contenedor Tauri 2 utiliza WebView2 y el mismo WorkSpace.html que Android y navegador. El motor es 1.6.0-beta.2 y el contenedor es 1.6.41, manteniendo la secuencia por build de las candidatas. Mantiene com.kathware.workspace.windows, el origen https://tauri.localhost y el upgradeCode C2434529-94D6-4BD5-A728-D923F3387794. No cambiar estos valores al actualizar: identifican la instalación y su perfil de datos.
 
 Los instaladores actuales no tienen certificado Authenticode de confianza y Windows puede mostrar editor desconocido o SmartScreen. Se publica el estado real de firma en el manifiesto de cada entrega. [Última release](https://github.com/KathWare/WorkSpace/releases/latest).
 
@@ -28,4 +28,6 @@ La compilación automatizada no sustituye las pruebas físicas de actualización
 
 ## Evidencia de las compilaciones
 
-La candidata requiere que finalice el flujo conjunto de GitHub Actions y se verifiquen los cuatro archivos, el certificado Android, el HTML idéntico y los manifiestos. La ejecución se registra en [Pruebas de la candidata](Testing-1.6.0-beta.1.md) una vez concluida. Los manifiestos nativos del repositorio conservan los resultados anteriores hasta incorporar los artefactos nuevos, sin inventar hashes de compilación.
+La candidata requiere que finalice el flujo conjunto de GitHub Actions y se verifiquen los cuatro archivos, el certificado Android, el HTML idéntico y los manifiestos. La ejecución se registra en [Pruebas de la candidata](Testing-1.6.0-beta.2.md) una vez concluida. Los manifiestos nativos del repositorio conservan los resultados anteriores hasta incorporar los artefactos nuevos, sin inventar hashes de compilación.
+
+El [diagnóstico local](Diagnostics.md) conserva su base por el mismo origen de la app. El campo de solicitud solo se limpia al iniciar otra sesión, editarlo o pedirlo explícitamente; comprobar el foco y los anuncios con NVDA forma parte de la batería manual.

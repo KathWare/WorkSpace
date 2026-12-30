@@ -2,21 +2,27 @@
 
 El modo Desarrollador permite crear, consultar y editar los siete tipos con WorkSpace SQL. El editor visual y la IA usan los mismos registros, validadores y transacciones. No necesitás editar el backup JSON. [Motor SQL y ejemplos](docs/SQL-Engine.md).
 
-El [motor actual](WorkSpace.html) reúne los modos Básico/Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. La [candidata conjunta](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.1) se publica después de verificar Android y Windows en GitHub Actions. Se puede compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
+El [motor actual](WorkSpace.html) reúne los modos Básico/Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. La [candidata conjunta](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.2) se publica después de verificar Android y Windows en GitHub Actions. Se puede compartir con IA una sección completa y sus reglas o elegir registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
 
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
 
-La candidata actual es **1.6.0-beta.1**; la [estable anterior](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
+La candidata actual es **1.6.0-beta.2**; la [estable anterior](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
 
 ## Descargar e instalar
 
 | Plataforma | Descarga | Cómo empezar |
 | --- | --- | --- |
-| Navegador | [WorkSpace.html](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.html) | Guardá el HTML y abrilo con Chrome o Edge. Para actualizar, reemplazalo en la misma ubicación y usá el mismo navegador y perfil. |
-| Android | [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.apk) | Instalá la APK sobre la anterior para conservar sus datos. El sistema puede pedir permiso para instalar el archivo descargado. |
-| Windows x64 | [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.1/WorkSpace.msi) | Ejecutá uno de los instaladores. No necesitás herramientas de desarrollo. Conservá la instalación y su perfil para actualizar. |
+| Navegador | [WorkSpace.html](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.2/WorkSpace.html) | Guardá el HTML y abrilo con Chrome o Edge. Para actualizar, reemplazalo en la misma ubicación y usá el mismo navegador y perfil. |
+| Android | [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.2/WorkSpace.apk) | Instalá la APK sobre la anterior para conservar sus datos. El sistema puede pedir permiso para instalar el archivo descargado. |
+| Windows x64 | [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.2/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-beta.2/WorkSpace.msi) | Ejecutá uno de los instaladores. No necesitás herramientas de desarrollo. Conservá la instalación y su perfil para actualizar. |
 
 [Última estable y archivos](https://github.com/KathWare/WorkSpace/releases/latest). Los instaladores Windows actuales no tienen firma Authenticode: el sistema puede mostrar editor desconocido o SmartScreen. Los datos de la app instalada y los de cada navegador pertenecen a perfiles distintos; usá Sincronizar o un backup para trasladarlos.
+
+## Solicitudes y diagnóstico
+
+El cuadro principal conserva el texto al buscar, guardar, enviar y cerrar el asistente. Podés reintentar o editar la solicitud; **Limpiar campo de solicitud** lo vacía explícitamente. Se reinicia al recargar o volver a abrir la app. El guardado del texto durante la sesión no crea un backup por pulsación.
+
+En **Configuración → Modo desarrollador → Diagnóstico y registro interno** podés revisar cambios, errores y trazas opcionales de reglas. El exportador universal ofrece **Debug**, con alcance y vista previa: permite compartir solo el problema y añadir sus registros/reglas si lo elegís. Importar ese informe permite revisarlo sin ejecutar su SQL ni modificar la base. **Preparar reporte en GitHub** crea un borrador, no publica ni adjunta datos automáticamente. [Guía de diagnóstico](docs/Diagnostics.md).
 
 ## Probar la aplicación por primera vez
 
@@ -124,3 +130,5 @@ OneDrive y Google Drive todavía no son destinos de sincronización de esta entr
 El repositorio contiene el motor y ejemplos ficticios. Tus registros no se suben a GitHub. Evitá publicar tus backups personales. [Licencias](LICENSE.md) · [Seguridad](SECURITY.md) · [Contribuir](CONTRIBUTING.md).
 
 Autora: Katherine Vargas · [KathWare](https://kathware.com.ar/).
+
+El mantenimiento con una IA local cuenta con un [traspaso técnico](docs/Local-AI-Handoff.md), pruebas reproducibles y el mapa KWComment.

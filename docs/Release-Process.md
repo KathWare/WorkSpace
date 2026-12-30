@@ -31,7 +31,7 @@ La compilación automatizada no equivale a una prueba física con todos los lect
 | --- | --- |
 | Trabajo | HTML en main y archivo descargable en la conversación, salvo indicación distinta; evitar los flujos nativos con skip ci cuando el alcance es solo HTML. |
 | Personal | HTML, APK e instaladores Windows con el mismo motor, salvo indicación distinta. |
-| Este lanzamiento | GitHub y documentación de Drive. Katherine descarga desde Releases y reemplaza los archivos en Dropbox. El post queda como borrador. |
+| Este lanzamiento | GitHub y documentación de Drive. La entrega actual publica en GitHub y documenta en Drive. Katherine autorizó intentar reemplazar los cuatro archivos existentes en Dropbox conservando sus enlaces; si la herramienta no permite sobrescribir, se conservan los destinos y se informa la limitación. El post queda como borrador. |
 
 El README y el manual son guías vigentes. Los cambios por versión se registran en version.md. Las candidatas y sus pruebas anteriores permanecen en el historial y sus documentos de evidencia; no renombrar tags, reescribir main ni borrar silenciosamente una entrega.
 
