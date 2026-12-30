@@ -12,4 +12,4 @@ Build 42. Candidata de prueba con el mismo HTML en navegador, Android y Windows.
 
 ## Compilación
 
-La ejecución de GitHub Actions verifica las suites del motor, compila Android con firma persistente y Windows con Tauri, y compara los HTML empaquetados. La evidencia concreta de la ejecución y los hashes se registran después de publicar los binarios. Windows puede quedar sin Authenticode si no hay certificado configurado.
+La ejecución de GitHub Actions verifica las suites del motor, compila Android con firma persistente y Windows con Tauri, y compara los HTML empaquetados. La [ejecución 52743629796](https://github.com/KathWare/WorkSpace/actions/runs/52743629796) terminó correctamente con 27 pruebas automatizadas de script, APK firmada con el certificado persistente y EXE/MSI Windows 1.6.42. Los hashes de los cuatro archivos coinciden con los manifiestos y los digests de [la candidata publicada](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.3). EXE y MSI figuran como `NotSigned`; Windows puede advertir sobre el editor desconocido. La validación física con lectores de pantalla sigue pendiente.

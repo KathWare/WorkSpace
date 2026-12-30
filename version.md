@@ -4,7 +4,7 @@
 
 30/12/2026. Corrección del cuadro principal y del selector, guardado de borradores agrupado, preparación de contexto y SQL por grupos con cancelación. El límite local pasa a 32.000.000 de caracteres. El conteo de entradas grandes se consulta al proveedor después del consentimiento. La respuesta de Gemini se contrasta con el límite del modelo. No se recortan registros. Se conserva la identidad y numeración de datos.
 
-El informe de Ferda muestra ANR vinculados a pantalla apagada y una excepción histórica de voz. Falta una traza del bloqueo durante la escritura. [Issue 5](https://github.com/KathWare/WorkSpace/issues/5) · [Pruebas](docs/Testing-1.6.0-beta.3.md).
+El informe de Ferda muestra ANR vinculados a pantalla apagada y una excepción histórica de voz. Falta una traza del bloqueo durante la escritura. [Issue 5](https://github.com/KathWare/WorkSpace/issues/5) · [Pruebas](docs/Testing-1.6.0-beta.3.md) · [Entrega](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.3). Compilación conjunta verificada en la ejecución 52743629796. EXE y MSI sin Authenticode; prueba física pendiente.
 
 ## 1.6.0-beta.2 · diagnóstico, referencias públicas y solicitud conservada, build 41
 

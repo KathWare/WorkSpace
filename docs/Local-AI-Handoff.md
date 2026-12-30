@@ -4,7 +4,7 @@ El HTML raíz es el único motor. Katherine decide los requisitos y prueba con s
 
 ## Estado de esta entrega
 
-La candidata conjunta 1.6.0-beta.2, build 41, conserva los siete tipos SQL, modos Básico/Desarrollador, PDF/Markdown y paquetes portables. Añade referencias públicas en SQL, corrección de tipo de campo, diagnóstico exportable y conservación de la solicitud durante la sesión. Las evidencias locales y de los binarios se registran en `docs/Testing-1.6.0-beta.2.md` y `releases/`. No asumir que «candidata» equivale a aprobación humana o a nueva estable.
+La candidata conjunta 1.6.0-beta.3, build 42, conserva los siete tipos SQL, modos Básico/Desarrollador, PDF/Markdown y paquetes portables. Añade preparación de contexto por grupos, conteo de entradas grandes tras el consentimiento y conservación de campos históricos al compartir toda la base. Las evidencias de los binarios constan en `docs/Testing-1.6.0-beta.3.md` y `releases/`. La aprobación humana de la fluidez sigue pendiente.
 
 - Las funciones de UI, IA y desarrollo pasan por los mismos validadores y `wsTransaction`. No agregar reglas de Jira, medicación, publicaciones u otra actividad personal al núcleo. Una carencia del motor se implementa como capacidad general y se demuestra con una fixture sintética.
 - Los UID, claves generadas de campos y `catalogUid` pertenecen al almacenamiento. SQL y vistas usan KathWare ID o nombres visibles. Los adaptadores de compatibilidad aceptan archivos históricos sin pedir editar sus identificadores internos. El backup permanece como formato de recuperación/intercambio.
@@ -42,7 +42,7 @@ Estas propuestas se contrastaron con el código; no se interpretaron como órden
 - Cambiar motor, versión/revisión, manifiesto, documentación y mapa de comentarios juntos. Cada comentario explicativo propio empieza con KWComment. Las bibliotecas de terceros conservan sus licencias.
 - **Modo trabajo**: solo HTML en main más archivo en la conversación, sin activar compilaciones. **Entrega personal con paquetes**: workflow conjunto `.github/workflows/windows-release.yml`, APK con identidad y certificado persistentes y Windows con identidad/origen/upgradeCode conservados. Los secretos permanecen en GitHub, no en el repo o en prompts.
 - Verificar salida real del workflow, hashes de Releases, certificado APK, versiones y el HTML byte por byte. Un script o un cambio de número de versión no es una compilación. EXE/MSI mantienen el nombre `WorkSpace`.
-- Guardar pruebas y revisiones en `version.md` y documentos técnicos; README/manual explican el uso actual. Documentar la entrega concreta en el registro compartido de Drive sin reemplazar entradas ajenas. No mezclar backups personales simultáneamente modificados por otra asistente: identificar por UID/importSource y resolver colisiones en una tarea separada.
+- Guardar pruebas y revisiones en `version.md` y documentos técnicos; README/manual explican el uso actual. Conservar el enlace a la entrega concreta en el registro compartido de Drive cuando se actualice el control, sin reemplazar entradas ajenas. No mezclar backups personales simultáneamente modificados por otra asistente: identificar por UID/importSource y resolver colisiones en una tarea separada.
 
 ## Continuidad de contexto extenso
 
