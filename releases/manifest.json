@@ -15,7 +15,7 @@
   "nativeBuild": true,
   "scope": "all-platforms",
   "previousNativeRevision": 41,
-  "buildStatus": "pending",
+  "buildStatus": "verified",
   "previousNative": {
     "android": {
       "path": "releases/WorkSpace.apk",
@@ -37,5 +37,25 @@
       "engineVersion": "1.6.0-beta.2",
       "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.2"
     }
+  },
+  "android": {
+    "path": "releases/WorkSpace.apk",
+    "applicationId": "com.kathware.workspace.clean",
+    "versionCode": 42,
+    "versionName": "1.6.0-beta.3",
+    "sha256": "cf4901ca5a0797a4900b2a8c5472bb2efecc979015f91b20a994be6d269a5e9c",
+    "certificateSha256": "5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a",
+    "engineVersion": "1.6.0-beta.3",
+    "webSha256": "18c80a48868743ce06c63486e6a4e636d0a1345466831b42472fb78d01121d0f",
+    "bytes": 5003347,
+    "commit": "321d87fc3117b889e7554edcc48f9a113e05b3c8"
+  },
+  "windows": {
+    "manifest": "releases/windows-manifest.json",
+    "webSha256": "18c80a48868743ce06c63486e6a4e636d0a1345466831b42472fb78d01121d0f",
+    "commit": "321d87fc3117b889e7554edcc48f9a113e05b3c8",
+    "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.3",
+    "windowsVersion": "1.6.42",
+    "engineVersion": "1.6.0-beta.3"
   }
 }
