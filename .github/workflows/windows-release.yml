@@ -180,7 +180,7 @@ jobs:
           }
           # KWComment El manifiesto general también debe describir Windows de esta ejecución, no el paquete anterior del origen.
           $desktop = Get-Content desktop-project/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
-          $android.windows = @{manifest='releases/windows-manifest.json';engineVersion=$android.version;windowsVersion=$desktop.version;releaseUrl="https://github.com/$env:GITHUB_REPOSITORY/releases/tag/v$($android.version)";commit=$env:GITHUB_SHA;webSha256=$shared}
+          $android | Add-Member -NotePropertyName windows -NotePropertyValue @{manifest='releases/windows-manifest.json';engineVersion=$android.version;windowsVersion=$desktop.version;releaseUrl="https://github.com/$env:GITHUB_REPOSITORY/releases/tag/v$($android.version)";commit=$env:GITHUB_SHA;webSha256=$shared} -Force
           $android.buildStatus = 'verified'
           $android | ConvertTo-Json -Depth 40 | Set-Content -Encoding utf8 releases/manifest.json
           Copy-Item WorkSpace.html,releases/WorkSpace.apk,releases/manifest.json,desktop-project/src-tauri/Cargo.lock release-output
