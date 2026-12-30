@@ -10980,6 +10980,8 @@ function wsOpenIssue(initialTitle="",initialBody=""){
   async function updateContext() {
     const sequence=++contextSequence,mode=contextChoice.value,preparationStarted=performance.now();
     contextLoading=true;contextReady=false;invalidateConsent();invalidate();
+    // KWComment La vista anterior deja de ser válida apenas cambia el alcance.
+    sqlContext.value="";sqlContext.closest("label").hidden=true;sqlPreviewActions.hidden=true;
     contextSize.textContent="Preparando el contexto autorizado…";await new Promise(resolve=>setTimeout(resolve,0));
     if(sequence!==contextSequence)return;
     try {
@@ -11115,6 +11117,7 @@ function wsOpenIssue(initialTitle="",initialBody=""){
   contextChoice.onchange = /* KWComment WS:FUNCION contextChoice.onchange — Resuelve una parte acotada de la operación de su módulo (contextChoice.onchange). */ async () => {
     const sequence = ++contextSequence, mode = contextChoice.value;
     contextLoading = true; contextReady = false; invalidateConsent();invalidate(); context.value = "{}";
+    sqlContext.value="";sqlContext.closest("label").hidden=true;sqlPreviewActions.hidden=true;
     picker.hidden = !["selected","template"].includes(mode);
     catalog = null; chosenIds.clear(); pickerPage = 0; pickerSearch.value = "";
     if (picker.hidden) { await updateContext(); return; }
