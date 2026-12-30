@@ -1,61 +1,41 @@
 {
-  "revision": 42,
-  "version": "1.6.0-beta.3",
+  "revision": 45,
+  "version": "1.6.0-work.45",
   "status": "testing",
   "web": {
     "path": "WorkSpace.html",
-    "sha256": "18c80a48868743ce06c63486e6a4e636d0a1345466831b42472fb78d01121d0f",
-    "version": "1.6.0-beta.3",
-    "revision": 42
+    "sha256": "b6a039fec0c76736781dc4612f24a2ebb55fa8d11bce5d7046d0714d9f99574c",
+    "version": "1.6.0-work.45",
+    "revision": 45
   },
-  "validation": "docs/Testing-1.6.0-beta.3.md",
+  "validation": "docs/Testing-1.6.0-work.45.md",
   "releaseProcess": "docs/Release-Process.md",
-  "previousRevision": 41,
-  "previousCommit": "4f82fa9d0ac4c65e23dc754f66db447a86db756f",
+  "previousRevision": 44,
+  "previousCommit": "0b55178ff983b80dca589bf8a93589a50a15e58f",
   "nativeBuild": true,
   "scope": "all-platforms",
-  "previousNativeRevision": 41,
-  "buildStatus": "verified",
+  "previousNativeRevision": 42,
+  "buildStatus": "pending",
   "previousNative": {
     "android": {
       "path": "releases/WorkSpace.apk",
       "applicationId": "com.kathware.workspace.clean",
-      "versionCode": 41,
-      "versionName": "1.6.0-beta.2",
-      "sha256": "c9a5c64fbb2d499d82f1d5a43e63d0abfbf3a3ebf07c19128a18f210bc7daf2a",
+      "versionCode": 42,
+      "versionName": "1.6.0-beta.3",
+      "sha256": "cf4901ca5a0797a4900b2a8c5472bb2efecc979015f91b20a994be6d269a5e9c",
       "certificateSha256": "5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a",
-      "engineVersion": "1.6.0-beta.2",
-      "webSha256": "05db1d8b3b08500a90f52fd803a6c41a5ab4dadbd6516ceca40fc49fd6ef57e4",
-      "bytes": 5000027,
-      "commit": "b1a2af85765ebaaf44631c26437f83f40f6fab85"
+      "engineVersion": "1.6.0-beta.3",
+      "webSha256": "18c80a48868743ce06c63486e6a4e636d0a1345466831b42472fb78d01121d0f",
+      "bytes": 5003347,
+      "commit": "321d87fc3117b889e7554edcc48f9a113e05b3c8"
     },
     "windows": {
-      "webSha256": "05db1d8b3b08500a90f52fd803a6c41a5ab4dadbd6516ceca40fc49fd6ef57e4",
-      "windowsVersion": "1.6.41",
-      "commit": "b1a2af85765ebaaf44631c26437f83f40f6fab85",
       "manifest": "releases/windows-manifest.json",
-      "engineVersion": "1.6.0-beta.2",
-      "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.2"
+      "webSha256": "18c80a48868743ce06c63486e6a4e636d0a1345466831b42472fb78d01121d0f",
+      "commit": "321d87fc3117b889e7554edcc48f9a113e05b3c8",
+      "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.3",
+      "windowsVersion": "1.6.42",
+      "engineVersion": "1.6.0-beta.3"
     }
-  },
-  "android": {
-    "path": "releases/WorkSpace.apk",
-    "applicationId": "com.kathware.workspace.clean",
-    "versionCode": 42,
-    "versionName": "1.6.0-beta.3",
-    "sha256": "cf4901ca5a0797a4900b2a8c5472bb2efecc979015f91b20a994be6d269a5e9c",
-    "certificateSha256": "5c152694cfedd19fee6b181c7b4bd287f6ba634495dc605e7f3472d67de6984a",
-    "engineVersion": "1.6.0-beta.3",
-    "webSha256": "18c80a48868743ce06c63486e6a4e636d0a1345466831b42472fb78d01121d0f",
-    "bytes": 5003347,
-    "commit": "321d87fc3117b889e7554edcc48f9a113e05b3c8"
-  },
-  "windows": {
-    "manifest": "releases/windows-manifest.json",
-    "webSha256": "18c80a48868743ce06c63486e6a4e636d0a1345466831b42472fb78d01121d0f",
-    "commit": "321d87fc3117b889e7554edcc48f9a113e05b3c8",
-    "releaseUrl": "https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-beta.3",
-    "windowsVersion": "1.6.42",
-    "engineVersion": "1.6.0-beta.3"
   }
 }

@@ -236,3 +236,9 @@ El cuadro principal recuerda el texto durante la sesión, incluidos envíos, err
 Los detalles del contexto de IA se abren bajo demanda y se paginan de a 25. Esto reduce el árbol que recorre el lector de pantalla; los valores autorizados del envío siguen completos.
 
 **Configuración → Modo desarrollador → Diagnóstico y registro interno** ofrece el diario de cambios y errores y trazas opcionales de reglas. El formato **Debug** del exportador/importador universal permite preparar un informe del alcance elegido y revisarlo antes de compartir; importar un diagnóstico solo lo agrega al visor, sin aplicar instrucciones. Consultá [Diagnóstico](Diagnostics.md) para retención, privacidad, GitHub y límites.
+
+### Consultar el aprendizaje con textos extensos
+
+La tabla muestra una página de registros y una vista breve de los campos largos. Usá los botones de página anterior y siguiente para recorrerlos. La búsqueda examina el texto completo. Para leer o editar un campo largo, abrí su control y recorré sus partes. Al guardar otro campo se conserva el contenido completo del anterior.
+
+En Chrome con un lector de pantalla, navegá por encabezados y controles etiquetados. Si la vista deja de responder, conservá el backup y consultá [las pruebas de la candidata](Testing-1.6.0-work.45.md).
