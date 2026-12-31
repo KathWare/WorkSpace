@@ -8,6 +8,12 @@ WorkSpace es una aplicación local y accesible para organizar notas, tareas, rec
 
 La candidata actual es **1.6.0-work.45**. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
 
+## Probar la demo en línea
+
+[**Abrir la demo de WorkSpace**](https://kathware.github.io/WorkSpace/).
+
+Probá la versión estable directamente en el navegador, sin instalar nada, con datos ficticios precargados y una base local independiente. Podés crear y editar registros y definiciones, simular reglas, exportar una copia local y restablecer el ejemplo. La demo no conecta con IA ni Dropbox y no contiene información personal.
+
 ## Descargar e instalar
 
 | Plataforma | Descarga | Cómo empezar |
