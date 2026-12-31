@@ -1,3 +1,7 @@
+## 1.6.0-work.46 — 31/12/2026 (candidata)
+
+Modos Aprendizaje, Standard y Desarrollador; normalización visual de títulos/descripciones compatibles, notas con guardado automático, solicitudes completas diferenciadas del resumen, contexto optativo de solicitudes y aprendizaje, consulta de actualizaciones sin instalación automática. Revisión de F-Droid pendiente.
+
 # Historial de Workspace
 
 ## 1.6.0-work.45 · lectura accesible del aprendizaje, build 45

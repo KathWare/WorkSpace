@@ -29,9 +29,9 @@ Configuración tiene enlaces para saltar a sus apartados:
 
 Guardar configuración conserva preferencias y conexiones. El perfil y la apariencia se aplican al cambiarlos. Crear o editar una regla, calendario o registro usa su acción específica; no se pierde el trabajo al cambiar el orden de estos apartados.
 
-### Básico y Desarrollador
+### Aprendizaje, Standard y Desarrollador
 
-Básico simplifica el uso cotidiano. Desarrollador habilita la administración de estructura, calendario, reglas y SQL. Son modos de la misma base local. Podés preparar tus secciones en Desarrollador y después trabajar en Básico. Enterprise queda para más adelante.
+Aprendizaje muestra ayuda por sección; Standard simplifica el uso cotidiano sin esos mensajes. Desarrollador habilita la administración de estructura, calendario, reglas y SQL. Son modos de la misma base local. Podés preparar tus secciones en Desarrollador y después trabajar en Básico. Enterprise queda para más adelante.
 
 El modo se elige en Configuración → General → Modo de uso. Desarrollador agrega SQL al editor visual sin crear otra base ni cambiar las identidades. Mostrar KathWare ID en las tablas permite reconocer códigos de solo lectura; no son títulos editables.
 
@@ -242,3 +242,7 @@ Los detalles del contexto de IA se abren bajo demanda y se paginan de a 25. Esto
 La tabla muestra una página de registros y una vista breve de los campos largos. Usá los botones de página anterior y siguiente para recorrerlos. La búsqueda examina el texto completo. Para leer o editar un campo largo, abrí su control y recorré sus partes. Al guardar otro campo se conserva el contenido completo del anterior.
 
 En Chrome con un lector de pantalla, navegá por encabezados y controles etiquetados. Si la vista deja de responder, conservá el backup y consultá [las pruebas de la candidata](Testing-1.6.0-work.45.md).
+
+## Candidata: modos de uso y contenido
+
+Aprendizaje muestra ayudas de sección; Standard conserva las funciones visuales sin mensajes; Desarrollador habilita consultas y edición SQL. Las preferencias anteriores siguen siendo válidas. Al editar visualmente registros compatibles con Markdown, títulos de más de 100 caracteres y descripciones de más de 320 se resumen y el texto original pasa al contenido, sin ejecutar código. No se convierte CSV/JSON ni se reescriben datos al iniciar. Las consultas de IA guardan un título de hasta 65 caracteres y conservan el texto íntegro en el campo Solicitud completa. En el panel de IA se puede incluir un historial acotado de ambas secciones, sujeto al consentimiento: hasta doce solicitudes por sección y fragmentos de 1.200 caracteres. Revisá los datos enviados y no incluyas secretos. Las notas de registros existentes se guardan localmente tras una pausa de escritura; los registros aún no creados conservan un borrador por sección durante la sesión. La vista previa de Markdown se actualiza sin abrir conexiones. Configuración permite buscar versiones oficiales manualmente o al abrir, con consentimiento, sin descargar ni instalar ejecutables automáticamente.

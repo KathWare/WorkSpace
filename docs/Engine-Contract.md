@@ -6,7 +6,7 @@ WorkSpace SQL permite INSERT INTO TYPE para los siete tipos, UPDATE/ARCHIVE/REST
 
 El SQL generado por registro utiliza UPDATE RECORD, incluidos los campos ocultos de elementos; los constructores anteriores se conservan por compatibilidad. INSERT usa valores constantes y asigna identidades nuevas localmente; UPDATE RECORD evalúa expresiones sobre el registro original. Las referencias y claves internas conservan sus protecciones. Preparar o validar no escribe. Comparar el estado y guardar ocurre en una transacción IndexedDB, también en la aplicación de propuestas de IA.
 
-Los modos actuales son Básico y Desarrollador. Las preferencias anteriores se migran sin modificar registros ni conexiones. Enterprise se posterga. Las secciones históricas siguientes conservan decisiones anteriores; este contrato y el manual vigente prevalecen.
+Los modos actuales son Aprendizaje, Standard y Desarrollador. Las preferencias anteriores se migran sin modificar registros ni conexiones. Enterprise se posterga. Las secciones históricas siguientes conservan decisiones anteriores; este contrato y el manual vigente prevalecen.
 
 ## SQL de cada tipo y ciclo de una regla
 
@@ -176,3 +176,7 @@ La sección de solicitudes usa el identificador de plantilla `ai-requests`. Sus 
 ## Preparación de contextos extensos
 
 El selector se actualiza desde sus controles propios. Escribir en la solicitud principal no reconstruye su catálogo. La conversión de registros y la representación SQL ceden tiempo al hilo de interfaz y descartan resultados si cambia el alcance. La vista previa extensa ofrece descarga completa. El guardado de borradores agrupa escrituras durante la sesión y se vacía al perder foco o al pasar al fondo. Recargar o reabrir inicia el cuadro principal vacío.
+
+## Candidata: modos de uso y contenido
+
+Aprendizaje muestra ayudas de sección; Standard conserva las funciones visuales sin mensajes; Desarrollador habilita consultas y edición SQL. Las preferencias anteriores siguen siendo válidas. Al editar visualmente registros compatibles con Markdown, títulos de más de 100 caracteres y descripciones de más de 320 se resumen y el texto original pasa al contenido, sin ejecutar código. No se convierte CSV/JSON ni se reescriben datos al iniciar. Las consultas de IA guardan un título de hasta 65 caracteres y conservan el texto íntegro en el campo Solicitud completa. En el panel de IA se puede incluir un historial acotado de ambas secciones, sujeto al consentimiento: hasta doce solicitudes por sección y fragmentos de 1.200 caracteres. Revisá los datos enviados y no incluyas secretos. Las notas de registros existentes se guardan localmente tras una pausa de escritura; los registros aún no creados conservan un borrador por sección durante la sesión. La vista previa de Markdown se actualiza sin abrir conexiones. Configuración permite buscar versiones oficiales manualmente o al abrir, con consentimiento, sin descargar ni instalar ejecutables automáticamente.

@@ -7,8 +7,8 @@ android {
         applicationId "com.kathware.workspace.clean"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 45
-        versionName "1.6.0-work.45"
+        versionCode 46
+        versionName "1.6.0-work.46"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // KWComment Archivos y directorios to omit from the packaged assets dir, modified to accommodate modern web apps.

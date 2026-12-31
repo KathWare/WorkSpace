@@ -2,11 +2,11 @@
 
 El modo Desarrollador permite crear, consultar y editar los siete tipos con WorkSpace SQL. El editor visual y la IA usan los mismos registros, validadores y transacciones. No necesitás editar el backup JSON. [Motor SQL y ejemplos](docs/SQL-Engine.md).
 
-El [motor actual](WorkSpace.html) reúne los modos Básico/Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. La candidata conjunta es 1.6.0-work.45. Consultá su [entrega](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-work.45) para ver los paquetes y su estado de firma. Se puede compartir con IA una sección completa y sus reglas, toda la base o registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
+El [motor actual](WorkSpace.html) reúne los modos Aprendizaje, Standard y Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. El código candidato es 1.6.0-work.46. Consultá [Releases](https://github.com/KathWare/WorkSpace/releases) para los paquetes verificados y su estado de firma. Se puede compartir con IA una sección completa y sus reglas, toda la base o registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
 
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
 
-La candidata actual es **1.6.0-work.45**. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
+El código candidato actual es **1.6.0-work.46**. Los enlaces de descarga de abajo identifican la última candidata compilada y verificada antes de esta entrega; las nuevas compilaciones aparecen en Releases. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
 
 ## Probar la demo en línea
 
@@ -32,7 +32,7 @@ En **Configuración → Modo desarrollador → Diagnóstico y registro interno**
 
 ## Probar la aplicación por primera vez
 
-1. Abrí WorkSpace y entrá en **Configuración → General**. Básico simplifica el uso cotidiano; Desarrollador permite administrar secciones, campos, reglas y SQL. Ambos usan la misma base local.
+1. Abrí WorkSpace y entrá en **Configuración → General**. Aprendizaje explica cada sección; Standard simplifica el uso cotidiano; Desarrollador permite administrar secciones, campos, reglas y SQL. Los tres usan la misma base local.
 2. Para una prueba sin datos personales, importá [workspace-demo.json](examples/workspace-demo.json?raw=true) desde **Configuración → Backup JSON e intercambio → Importar y exportar Workspace**. Revisá la vista previa y confirmá la importación. El ejemplo no se instala solo.
 3. Elegí una sección en el selector principal. Creá o editá un registro desde su formulario visual. Probá la búsqueda, filtros, selección y acciones en lote.
 4. Guardá una copia con **Sincronizar**, eligiendo antes el destino en Configuración. Comprobá el resultado y la fecha que muestra la app.
@@ -142,3 +142,7 @@ El mantenimiento con una IA local cuenta con un [traspaso técnico](docs/Local-A
 ## Contexto extenso y accesibilidad
 
 El cuadro de solicitud conserva las ediciones durante la sesión. La preparación del contexto extenso cede tiempo a la interfaz y ofrece descargar el SQL completo cuando la vista previa es muy grande. Para entradas largas, el conteo del proveedor se consulta después del consentimiento. Si Gemini informa que el modelo no admite la entrada, WorkSpace no inicia la generación. Los datos no se recortan. [Guía de IA](docs/AI-Guide.md) · [Diagnóstico](docs/Diagnostics.md).
+
+## Candidata: modos de uso y contenido
+
+Aprendizaje muestra ayudas de sección; Standard conserva las funciones visuales sin mensajes; Desarrollador habilita consultas y edición SQL. Las preferencias anteriores siguen siendo válidas. Al editar visualmente registros compatibles con Markdown, títulos de más de 100 caracteres y descripciones de más de 320 se resumen y el texto original pasa al contenido, sin ejecutar código. No se convierte CSV/JSON ni se reescriben datos al iniciar. Las consultas de IA guardan un título de hasta 65 caracteres y conservan el texto íntegro en el campo Solicitud completa. En el panel de IA se puede incluir un historial acotado de ambas secciones, sujeto al consentimiento: hasta doce solicitudes por sección y fragmentos de 1.200 caracteres. Revisá los datos enviados y no incluyas secretos. Las notas de registros existentes se guardan localmente tras una pausa de escritura; los registros aún no creados conservan un borrador por sección durante la sesión. La vista previa de Markdown se actualiza sin abrir conexiones. Configuración permite buscar versiones oficiales manualmente o al abrir, con consentimiento, sin descargar ni instalar ejecutables automáticamente.
