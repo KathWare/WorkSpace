@@ -1,31 +1,43 @@
 # Mapa del código de WorkSpace
 
-Motor 1.6.0-beta.3, build 42. Los enlaces indican las líneas del HTML actual. Buscá `KWComment WS:FUNCION` para funciones y `KWComment WS:MODULO` para módulos. Los callbacks breves se describen en la función contenedora.
+Motor 1.6.0-work.47, build 47. Los enlaces indican las líneas del HTML actual. Buscá `KWComment WS:FUNCION` para funciones y `KWComment WS:MODULO` para módulos. Los callbacks breves se describen en la función contenedora.
 
 ## Módulos
 
 | Marcador | Propósito | Código |
 | --- | --- | --- |
-| rules | Motor de reglas | [L2961](../WorkSpace.html#L2961) |
-| storage | Persistencia local | [L3998](../WorkSpace.html#L3998) |
-| rule-sql | SQL de reglas | [L6598](../WorkSpace.html#L6598) |
-| audit | Lectura del código público | [L8894](../WorkSpace.html#L8903) |
-| plan | Planificación y validación | [L9085](../WorkSpace.html#L9094) |
-| sql | SQL de Workspace | [L9711](../WorkSpace.html#L9755) |
-| import | Importación | [L10052](../WorkSpace.html#L10096) |
-| assistant | Asistente de IA | [L10387](../WorkSpace.html#L10431) |
-| sync-merge | Base común y combinación de sincronización | [L11869](../WorkSpace.html#L11955) |
-| packages | Paquetes de backup y reglas | [L11921](../WorkSpace.html#L12007) |
-| integrations | Integraciones | [L11979](../WorkSpace.html#L12065) |
-| learning | Aprendizaje | [L12405](../WorkSpace.html#L12491) |
-| commands | Consultas locales | [L12544](../WorkSpace.html#L12630) |
-| natural | Consultas y navegación por código | [L12721](../WorkSpace.html#L12807) |
-| requests | Solicitudes de IA y borradores | [L12817](../WorkSpace.html#L12918) |
-| database | Edición local y conciliación de identidades | [L12984](../WorkSpace.html#L13085) |
-| experience | Modos de uso y contexto SQL | [L13240](../WorkSpace.html#L13341) |
-| settings | Configuración organizada | [L13607](../WorkSpace.html#L13739) |
-| documents | Lectura y exportación de documentos | [L13660](../WorkSpace.html#L13792) |
-| diagnostics | Diagnóstico local y paquetes de revisión | [L13760](../WorkSpace.html#L13892) |
+| rules | Motor de reglas | [L2994](../WorkSpace.html#L2994) |
+| storage | Persistencia local | [L4031](../WorkSpace.html#L4031) |
+| rule-sql | SQL de reglas | [L6786](../WorkSpace.html#L6786) |
+| audit | Lectura del código público | [L9097](../WorkSpace.html#L9097) |
+| plan | Planificación y validación | [L9288](../WorkSpace.html#L9288) |
+| sql | SQL de Workspace | [L9959](../WorkSpace.html#L9959) |
+| import | Importación | [L10380](../WorkSpace.html#L10380) |
+| assistant | Asistente de IA | [L10715](../WorkSpace.html#L10715) |
+| sync-merge | Base común y combinación de sincronización | [L12513](../WorkSpace.html#L12513) |
+| packages | Paquetes de backup y reglas | [L12565](../WorkSpace.html#L12565) |
+| integrations | Integraciones | [L12623](../WorkSpace.html#L12623) |
+| learning | Aprendizaje | [L13089](../WorkSpace.html#L13089) |
+| commands | Consultas locales | [L13229](../WorkSpace.html#L13229) |
+| natural | Consultas y navegación por código | [L13406](../WorkSpace.html#L13406) |
+| requests | Solicitudes de IA y borradores | [L13517](../WorkSpace.html#L13517) |
+| database | Edición local y conciliación de identidades | [L13686](../WorkSpace.html#L13686) |
+| experience | Modos de uso y contexto SQL | [L13942](../WorkSpace.html#L13942) |
+| settings | Configuración organizada | [L14352](../WorkSpace.html#L14352) |
+| documents | Lectura y exportación de documentos | [L14436](../WorkSpace.html#L14436) |
+| diagnostics | Diagnóstico local y paquetes de revisión | [L14536](../WorkSpace.html#L14536) |
+
+
+### Nuevos módulos del asistente
+
+| Módulo | Propósito | Código |
+| --- | --- | --- |
+| wsGeminiBatch | División de contexto Gemini | [L10717](../WorkSpace.html#L10717) |
+| wsAssistantSchedule | Agenda local | [L14693](../WorkSpace.html#L14693) |
+
+| wsSavedViews | Vistas SQL guardadas | [L9963](../WorkSpace.html#L9963) |
+
+| capture | Bandeja de captura | [L14631](../WorkSpace.html#L14631) |
 
 ## Funciones y manejadores
 
@@ -700,7 +712,7 @@ Motor 1.6.0-beta.3, build 42. Los enlaces indican las líneas del HTML actual. B
 | run-2 | Ejecuta la regla o simulación preparada con sus límites de contexto. Entradas: sql, fixture. | [L8996](../WorkSpace.html#L9005) |
 | evaluate-3 | Evalúa una expresión declarativa utilizando el contexto local autorizado. Entradas: expr, record. | [L9007](../WorkSpace.html#L9016) |
 | available | Resuelve una parte acotada de la operación de su módulo (available). | [L9035](../WorkSpace.html#L9044) |
-| database | Resuelve una parte acotada de la operación de su módulo (database). | [L9037](../WorkSpace.html#L9046) |
+| database | Resuelve una parte acotada de la operación de su módulo (database). | [L13686](../WorkSpace.html#L13686) |
 | r.onupgradeneeded | Resuelve una parte acotada de la operación de su módulo (r.onupgradeneeded). | [L9042](../WorkSpace.html#L9051) |
 | r.onsuccess-19 | Resuelve una parte acotada de la operación de su módulo (r.onsuccess). | [L9043](../WorkSpace.html#L9052) |
 | db.onversionchange | Resuelve una parte acotada de la operación de su módulo (db.onversionchange). | [L9043](../WorkSpace.html#L9052) |
@@ -731,7 +743,7 @@ Motor 1.6.0-beta.3, build 42. Los enlaces indican las líneas del HTML actual. B
 | normalize-2 | Comprueba y normaliza la estructura de una propuesta interna. Entradas: value. | [L9194](../WorkSpace.html#L9238) |
 | repairProposal | Adapta formas compatibles de propuesta sin ampliar la selección autorizada. Entradas: input, context. | [L9200](../WorkSpace.html#L9244) |
 | compileSql | Interpreta las reglas SQL incluidas en una propuesta. Entradas: plan. | [L9226](../WorkSpace.html#L9270) |
-| settings | Resuelve una parte acotada de la operación de su módulo (settings). Entradas: next, patch. | [L9254](../WorkSpace.html#L9298) |
+| settings | Resuelve una parte acotada de la operación de su módulo (settings). Entradas: next, patch. | [L14352](../WorkSpace.html#L14352) |
 | checkElement | Comprueba condiciones y datos antes de continuar (checkElement). Entradas: r, pkg, rows. | [L9279](../WorkSpace.html#L9323) |
 | prepare | Prepara y valida la operación de este módulo antes de permitir su confirmación. Entradas: plan, next, definitionChanges, permittedContext, maxOperations. | [L9300](../WorkSpace.html#L9344) |
 | evaluateExpression | Resuelve una parte acotada de la operación de su módulo (evaluateExpression). Entradas: expr, record. | [L9358](../WorkSpace.html#L9402) |

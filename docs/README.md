@@ -12,3 +12,5 @@ La documentación de uso describe la versión estable 1.5.0. El historial de cam
 - [Proceso de publicación](Release-Process.md) · [Historial](../version.md).
 
 [Descargas estables](https://github.com/KathWare/WorkSpace/releases/latest) · [Aplicación](../WorkSpace.html) · [Ejemplo ficticio](../examples/workspace-demo.json).
+
+- [Asistente digital](Assistant-Architecture.md) · [Agenda](Assistant-Agenda.md) · [Captura y conectores](Connectors-Capture.md) · [Fragmentación Gemini](Gemini-Batch.md).

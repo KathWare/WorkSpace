@@ -29,3 +29,7 @@ Las herramientas de desarrollo ofrecen Ver y editar SQL desde cada fila de cualq
 ## Sesión y diagnóstico
 
 El cuadro de solicitud se conserva durante la sesión y tiene una acción de limpiar explícita. El diario Debug permanece en el perfil del navegador, separado del backup sincronizado. [Diagnóstico e intercambio](Diagnostics.md).
+
+## Asistente digital (candidata)
+
+La candidata incluye agenda local, vistas SQL proyectadas y bandeja para pegar texto/abrir archivos. El navegador no ejecuta agenda con la pestaña cerrada. [Arquitectura](Assistant-Architecture.md).

@@ -25,3 +25,7 @@ La entrega conjunta usa .github/workflows/windows-release.yml: primero verifica 
 [Manifiesto y hashes](../releases/manifest.json) · [Pruebas de la candidata](Testing-1.6.0-work.45.md) · [Proceso de publicación](Release-Process.md). Las comprobaciones del paquete no sustituyen las pruebas físicas con Ferda u otros lectores.
 
 El [diagnóstico local](Diagnostics.md) y la conservación del texto de solicitud usan el mismo motor HTML; no requieren permisos de archivos adicionales. La fluidez y los anuncios con Ferda/TalkBack requieren prueba en el dispositivo.
+
+## Asistente digital (candidata)
+
+La candidata incluye recepción de texto y enlaces por Compartir mediante traspaso temporal; no adjuntos ni recepción persistente. Validar con Ferda/TalkBack y confirmar permisos/avisos. [Captura](Connectors-Capture.md).

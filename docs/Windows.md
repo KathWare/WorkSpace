@@ -31,3 +31,7 @@ La compilación automatizada no sustituye las pruebas físicas de actualización
 La candidata requiere que finalice el flujo conjunto de GitHub Actions y se verifiquen los cuatro archivos, el certificado Android, el HTML idéntico y los manifiestos. La ejecución se registra en [Pruebas de la candidata](Testing-1.6.0-work.45.md) una vez concluida. Los manifiestos nativos del repositorio conservan los resultados anteriores hasta incorporar los artefactos nuevos, sin inventar hashes de compilación.
 
 El [diagnóstico local](Diagnostics.md) conserva su base por el mismo origen de la app. El campo de solicitud solo se limpia al iniciar otra sesión, editarlo o pedirlo explícitamente; comprobar el foco y los anuncios con NVDA forma parte de la batería manual.
+
+## Asistente digital (candidata)
+
+La candidata incluye agenda local, vistas y bandeja de captura de texto/archivos. Los recordatorios se procesan con la app abierta o al reabrir, no garantiza segundo plano. Validar con NVDA/JAWS. [Agenda](Assistant-Agenda.md).

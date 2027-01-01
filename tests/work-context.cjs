@@ -8,12 +8,12 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms)),plain=v=>JSON.parse(JSON.string
 async function until(fn){for(let i=0;i<300;i++){if(await fn())return;await pause(10)}throw Error('Tiempo agotado en contexto de trabajo');}
 // KWComment WS:FUNCION load — Carga el motor con IndexedDB y proveedores enteramente ficticios.
 async function load(){
- const net={calls:[],answer:null,raw:null,result:null},errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
+ const net={calls:[],answer:null,raw:null,result:null,metadataStatus:503},errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
  const dom=new JSDOM(html,{url:'https://work-context.test/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
   Object.assign(w,{indexedDB:new IDBFactory(),IDBKeyRange,structuredClone,TextEncoder,TextDecoder,confirm:()=>true,alert:()=>{},matchMedia:()=>({matches:false})});w.crypto.randomUUID=randomUUID;
   w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'))};
   w.URL.createObjectURL=()=> 'blob:fixture';w.URL.revokeObjectURL=()=>{};w.HTMLAnchorElement.prototype.click=function(){};
-  w.fetch=async(url,options)=>{assert.ok(url.includes('generateContent')||url.endsWith('/responses'));net.calls.push(url);const b=JSON.parse(options.body);net.prompt=b.input||b.contents[0].parts[0].text;if(net.raw!==null)return new Response(net.raw);const result=net.result??JSON.stringify(net.answer);return new Response(JSON.stringify(url.includes('generateContent')?{candidates:[{finishReason:'STOP',content:{parts:[{text:result}]}}]}:{status:'completed',output:[{type:'message',content:[{type:'output_text',text:result}]}]}));};
+  w.fetch=async(url,options)=>{net.calls.push(url);if(options.method==='GET'&&url.endsWith('/fixture-model'))return new Response(JSON.stringify({error:{message:'No disponible'}}),{status:net.metadataStatus});assert.ok(url.includes('generateContent')||url.endsWith('/responses'));const b=JSON.parse(options.body);net.prompt=b.input||b.contents[0].parts[0].text;if(net.raw!==null)return new Response(net.raw);const result=net.result??JSON.stringify(net.answer);return new Response(JSON.stringify(url.includes('generateContent')?{candidates:[{finishReason:'STOP',content:{parts:[{text:result}]}}]}:{status:'completed',output:[{type:'message',content:[{type:'output_text',text:result}]}]}));};
  }});
  const w=dom.window;await until(()=>w.workspaceReady);await w.wsLocalBackup.ready;await require('./fixture.cjs')(w);
  return {w,net,errors,close(){w.eval('db.close()');w.close()}};
@@ -63,8 +63,8 @@ async function open(app,provider='gemini'){
   choice.value='template';await choice.onchange();assert.match(w.document.getElementById('wsAiContextSize').textContent,/tokens/);assert.equal(JSON.parse(control(w,'Contexto JSON','textarea').value).records.find(r=>r.title==='Incidencia 0').notes.length,1000100);
   assert.equal(app.net.calls.length,count,'Preparar un contexto grande no llama al proveedor');assert.equal(control(w,'Revisé el objetivo','input').checked,false);
   button(w,'Cerrar asistente').click();await open(app);app.net.raw=JSON.stringify({candidates:[{finishReason:'MAX_TOKENS',content:{parts:[]}}]});
-  await button(w,'Enviar solicitud a la IA').onclick();const last=plain(await w.eval("getAll().then(rs=>rs.filter(r=>r.templateId==='ai-learning').sort((a,b)=>b.consultedAt.localeCompare(a.consultedAt))[0])"));
-  assert.match(last.failureReason,/MAX_TOKENS/);assert.equal(last.failureStage,'Lectura de la respuesta HTTP');assert.ok(!last.notes.includes('fixture-secret'));assert.ok(!last.appliedSql);
+  const preserved=plain(await w.eval("getAll().then(rs=>rs.filter(r=>r.templateId==='issues-test'||r.templateId==='private-test'))"));const callsBeforeRecovery=app.net.calls.length;await button(w,'Enviar solicitud a la IA').onclick();const last=plain(await w.eval("getAll().then(rs=>rs.filter(r=>r.templateId==='ai-learning').sort((a,b)=>b.consultedAt.localeCompare(a.consultedAt))[0])"));
+  assert.match(last.failureReason,/No se pudieron consultar los límites de Gemini/);assert.equal(last.failureStage,'Fragmentación automática');assert.equal(app.net.calls.length,callsBeforeRecovery+2);assert.match(app.net.calls.at(-1),/fixture-model$/);assert.deepEqual(plain(await w.eval("getAll().then(rs=>rs.filter(r=>r.templateId==='issues-test'||r.templateId==='private-test'))")),preserved);assert.equal(control(w,'Revisé los cambios','input').disabled,true);assert.ok(!last.notes.includes('fixture-secret'));assert.ok(!last.appliedSql);
   assert.deepEqual(app.errors,[]);console.log('PASS contexto vacío o global explícitos, bloqueo por tamaño sin recorte ni llamada, error de proveedor guardado sin clave');
  }finally{app.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

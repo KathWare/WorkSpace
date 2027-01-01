@@ -1,0 +1,12 @@
+# Captura universal y conectores (candidata)
+
+- Menú principal → Bandeja de captura: pegar texto o enlace, o abrir un documento local UTF-8 .txt, .md, .csv o .json de hasta 512 KB. Seleccionar una sección con campo Contenido; Preparar nuevo registro abre el editor normal, sin escribir un registro. Revisar los campos y Guardar. El contenido se trata como texto, no como instrucciones, consultas ni HTML ejecutable.
+- Android agrega WorkSpace al menú Compartir para texto plano, incluidos enlaces. La cola nativa es temporal, en memoria, de hasta ocho envíos. No garantiza persistencia si Android cierra el proceso; no admite enviar PDF, imágenes, audios ni adjuntos por esta vía todavía. La recepción y accesibilidad reales requieren probar en Android.
+- Configuración → Sincronización → Opciones de sincronización: ingresar la ruta completa de un documento de texto Dropbox autorizado (relativa al espacio de la aplicación Dropbox, p. ej. /notas.md), pulsar Leer documento Dropbox para revisar. El archivo debe ser UTF-8, no mayor de 512 KB, con extensión .txt, .md, .csv o .json. No se interpreta ni importa automáticamente; para un backup se utiliza la función de revisión ya existente. La conexión y los permisos ya concedidos determinan qué archivos puede leer; el código no solicita permisos adicionales. La lectura es puntual y no manda datos a proveedores de IA.
+- Seguridad Dropbox: las escrituras con revisión condicional preservan el destino original; se comprueba la identidad de la sesión y el formato antes de operaciones preparadas o de confirmar revisiones. Una autorización fallida de otra cuenta no invalida la anterior. El token no se exporta ni registra.
+
+## Contrato para conectores siguientes
+
+Separar cada proveedor en un adaptador con autorización particular, alcance y operaciones declaradas. Una lectura devuelve contenido explícitamente seleccionado para revisión o importación local, sin actuar sobre el resto de la cuenta. Las acciones de escritura requieren preparación, vista previa y confirmación; claves/tokens quedan en almacenamiento seguro del dispositivo y nunca en backups o vistas SQL. No hay servicio obligatorio ni conexiones activadas automáticamente.
+
+Google Drive y OneDrive: implementar OAuth de cliente público y scopes mínimos; Gmail, Calendar y GitHub: agregar adaptadores separados y revisar restricciones sobre datos de IA. Telegram y WhatsApp: preferir captura voluntaria de texto, respetar limitaciones de API y términos. IFTTT permanece como gestión externa. No acceder a cuentas nuevas desde este candidato.

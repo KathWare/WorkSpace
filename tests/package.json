@@ -1,13 +1,13 @@
 {
   "name": "kathware-workspace-tests",
   "private": true,
-  "version": "1.6.0-work.46",
+  "version": "1.6.0-work.47",
   "description": "Pruebas internas con datos sintéticos; el HTML no requiere dependencias.",
   "engines": {
     "node": ">=20.19"
   },
   "scripts": {
-    "test": "node engine-only.cjs && node integration.cjs && node regression.cjs && node imports.cjs && node ui-regressions.cjs && node deadlines-bulk.cjs && node manual-rules.cjs && node demo.cjs && node rev27.cjs && node rev28.cjs && node rev29.cjs && node rev30.cjs && node rev31.cjs && node rev32.cjs && node rev33.cjs && node rev34.cjs && node rev35.cjs && node stable.cjs && node work-context.cjs && node record-sql.cjs && node sql-core.cjs && node documents-packages.cjs && node health-model.cjs && node public-sql.cjs && node diagnostics-session.cjs && node ai-context-performance.cjs && node desktop.cjs && node rule-recovery.cjs && node learning-accessibility.cjs && node response-format-check.cjs && node work46.cjs"
+    "test": "node engine-only.cjs && node integration.cjs && node regression.cjs && node imports.cjs && node ui-regressions.cjs && node deadlines-bulk.cjs && node manual-rules.cjs && node demo.cjs && node rev27.cjs && node rev28.cjs && node rev29.cjs && node rev30.cjs && node rev31.cjs && node rev32.cjs && node rev33.cjs && node rev34.cjs && node rev35.cjs && node stable.cjs && node work-context.cjs && node record-sql.cjs && node sql-core.cjs && node documents-packages.cjs && node health-model.cjs && node public-sql.cjs && node diagnostics-session.cjs && node ai-context-performance.cjs && node desktop.cjs && node rule-recovery.cjs && node learning-accessibility.cjs && node response-format-check.cjs && node work46.cjs && node saved-views.cjs && node gemini-batch.cjs && node capture.cjs && node assistant-schedule.cjs && node -e \"process.env.TEST_INPUT_LIMIT='1';require('./gemini-batch.cjs')\""
   },
   "devDependencies": {
     "fake-indexeddb": "6.2.8",

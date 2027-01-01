@@ -2,11 +2,11 @@
 
 El modo Desarrollador permite crear, consultar y editar los siete tipos con WorkSpace SQL. El editor visual y la IA usan los mismos registros, validadores y transacciones. No necesitás editar el backup JSON. [Motor SQL y ejemplos](docs/SQL-Engine.md).
 
-El [motor actual](WorkSpace.html) reúne los modos Aprendizaje, Standard y Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. El código candidato es 1.6.0-work.46. Consultá [Releases](https://github.com/KathWare/WorkSpace/releases) para los paquetes verificados y su estado de firma. Se puede compartir con IA una sección completa y sus reglas, toda la base o registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
+El [motor actual](WorkSpace.html) reúne los modos Aprendizaje, Standard y Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. El código candidato es 1.6.0-work.47. Consultá [Releases](https://github.com/KathWare/WorkSpace/releases) para los paquetes verificados y su estado de firma. Se puede compartir con IA una sección completa y sus reglas, toda la base o registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
 
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
 
-El código candidato actual es **1.6.0-work.46**. Los enlaces de descarga de abajo identifican la candidata work.46 compilada y verificada; las nuevas compilaciones aparecen en Releases. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
+El código candidato actual es **1.6.0-work.47**. Los enlaces de descarga de abajo identifican la candidata work.46 compilada y verificada; las nuevas compilaciones aparecen en Releases. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
 
 ## Probar la demo en línea
 
@@ -23,6 +23,10 @@ Probá la versión estable directamente en el navegador, sin instalar nada, con 
 | Windows x64 | [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.46/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.46/WorkSpace.msi) | Ejecutá uno de los instaladores. No necesitás herramientas de desarrollo. Conservá la instalación y su perfil para actualizar. |
 
 [Última estable y archivos](https://github.com/KathWare/WorkSpace/releases/latest). Los instaladores Windows actuales no tienen firma Authenticode: el sistema puede mostrar editor desconocido o SmartScreen. Los datos de la app instalada y los de cada navegador pertenecen a perfiles distintos; usá Sincronizar o un backup para trasladarlos.
+
+## Asistente digital (candidata)
+
+Vistas SQL guardadas de solo lectura, fragmentación automática de contexto Gemini con consentimiento, bandeja de captura, documentos Dropbox autorizados y agenda de recordatorios/revisiones locales. [Arquitectura y conectores](docs/Assistant-Architecture.md) · [Contexto Gemini](docs/Gemini-Batch.md) · [Captura](docs/Connectors-Capture.md) · [Agenda](docs/Assistant-Agenda.md). Las cuentas nuevas siguen sin conectar; no se garantiza ejecución en segundo plano.
 
 ## Solicitudes y diagnóstico
 

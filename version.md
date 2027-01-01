@@ -1,3 +1,7 @@
+## 1.6.0-work.47 — 01/01/2027 (candidata)
+
+Vistas SQL guardadas de solo lectura, contexto Gemini con recuperación automática acotada, captura universal de texto y lectura explícita de documentos Dropbox, controles de sesión/revisión, agenda local y lectura por voz local. Los conectores nuevos y la ejecución nativa en segundo plano requieren autorización y pruebas. Se conserva el motor compartido, base local e identidades. [Pruebas](docs/Testing-1.6.0-work.47.md) · [Arquitectura](docs/Assistant-Architecture.md).
+
 ## 1.6.0-work.46 — 31/12/2026 (candidata)
 
 Modos Aprendizaje, Standard y Desarrollador; normalización visual de títulos/descripciones compatibles, notas con guardado automático, solicitudes completas diferenciadas del resumen, contexto optativo de solicitudes y aprendizaje, consulta de actualizaciones sin instalación automática. Revisión de F-Droid pendiente.

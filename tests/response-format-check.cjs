@@ -14,8 +14,12 @@ async function run(){
     w.HTMLDialogElement.prototype.close=function(){this.removeAttribute("open");this.dispatchEvent(new w.Event("close"))};
     w.URL.createObjectURL=()=>"blob:fixture";w.URL.revokeObjectURL=()=>{};
     w.fetch=async(url,options)=>{
-      assert.ok(url.includes("generateContent")||url.endsWith("/responses"));
-      calls.push(JSON.parse(options.body));const r=replies.shift();assert.ok(r,"Solicitud inesperada");
+      const metadata=options.method==="GET"&&url.endsWith("/fixture-model");
+      const count=url.endsWith(":countTokens");
+      assert.ok(metadata||count||url.includes("generateContent")||url.endsWith("/responses"));
+      calls.push(metadata?{metadata:true}:count?{count:true}:JSON.parse(options.body));const r=replies.shift();assert.ok(r,"Solicitud inesperada");
+      if(r.metadata)assert.ok(metadata,"Se esperaba consulta de capacidad");
+      if(r.count)assert.ok(count,"Se esperaba conteo de tokens");
       return new Response(JSON.stringify(r.body),{status:r.status||200});
     };
   }});
@@ -47,8 +51,18 @@ async function run(){
     assert.equal(calls.at(-1).generationConfig.responseJsonSchema,undefined);
     replies.push({body:gem('{"summary":"incompleto')});await send();
     assert.ok(w.document.getElementById("wsAiDialog").textContent.includes("formato JSON inválido"));
-    replies.push({body:gem(payload,"MAX_TOKENS")});await send();
-    assert.ok(w.document.getElementById("wsAiDialog").textContent.includes("MAX_TOKENS"));
+    // KWComment MAX_TOKENS inicia recuperación, pero sin metadata válida no se prepara ni aplica nada.
+    const source=JSON.stringify(await w.eval("getAll().then(rs=>rs.filter(r=>!['ai-learning','ai-requests'].includes(r.templateId)))"));
+    replies.push({body:gem(payload,"MAX_TOKENS")},{metadata:true,status:503,body:{error:{message:"No disponible"}}});
+    let countBefore=calls.length;await send();
+    assert.equal(calls.length,countBefore+2);assert.ok(calls.at(-1).metadata);
+    assert.ok(w.document.getElementById("wsAiDialog").textContent.includes("No se pudieron consultar los límites de Gemini"));
+    assert.equal(control("Revisé los cambios","input").disabled,true);
+    assert.equal(JSON.stringify(await w.eval("getAll().then(rs=>rs.filter(r=>!['ai-learning','ai-requests'].includes(r.templateId)))")),source);
+    // KWComment No confundir una cuota excedida con un límite de contexto: no enviar fragmentos ni reintentar.
+    countBefore=calls.length;replies.push({status:429,body:{error:{status:"RESOURCE_EXHAUSTED",message:"Quota exceeded"}}});await send();
+    assert.equal(calls.length,countBefore+1);assert.ok(w.document.getElementById("wsAiDialog").textContent.includes("límite de solicitudes o cuota"));
+    assert.equal(control("Revisé los cambios","input").disabled,true);
     await provider("openai");replies.push({body:oa(payload)});await send();
     assert.equal(calls.at(-1).text.format.type,"json_schema");assert.equal(calls.at(-1).text.format.strict,true);
     replies.push({body:{status:"incomplete",incomplete_details:{reason:"max_output_tokens"}}});await send();

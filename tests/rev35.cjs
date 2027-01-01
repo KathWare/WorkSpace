@@ -39,6 +39,13 @@ const button=(w,text)=>{const b=[...w.document.querySelectorAll('button')].find(
   console.log('PASS un rechazo real de transporte puede recuperarse por la alternativa oficial con revisión condicional');
   const remembered=vault.get('dropbox');await button(w,'Conectar cuenta de Dropbox').onclick();assert.equal(new URL(net.authorization).searchParams.get('scope'),'files.content.read files.content.write');const code=[...w.document.querySelectorAll('#wsDropboxSettings label')].find(l=>l.textContent.startsWith('Código de autorización')).querySelector('input');code.value='fixture-code';net.grant='files.content.write';await w.document.getElementById('saveConfig').onclick();assert.equal(vault.get('dropbox'),remembered);assert.equal(w.wsCloudSync.connected,true);
   await button(w,'Conectar cuenta de Dropbox').onclick();code.value='fixture-new-code';net.grant='files.content.read files.content.write';await w.document.getElementById('saveConfig').onclick();assert.equal(JSON.parse(vault.get('dropbox')).refresh,'fixture-new-refresh');assert.deepEqual(app.errors,[]);
+  const count=net.calls.length;
+  await assert.rejects(w.wsCloudSync.readText("/workspace-backup.json"),/Revisar backup/);
+  await assert.rejects(w.wsCloudSync.readText("/../documento.md"),/ruta completa/);
+  assert.equal(net.calls.length,count);
+  net.direct=null;net.file={fixture:"contenido no ejecutado"};
+  const docItem=await w.wsCloudSync.readText("/documento.json");assert.equal(docItem.name,"documento.json");assert.equal(JSON.parse(docItem.text).fixture,"contenido no ejecutado");
+  console.log("PASS lectura explícita Dropbox sin ejecutar ni tratar como backup");
   console.log('PASS OAuth solicita lectura/escritura; una respuesta con permisos incompletos conserva la conexión anterior y una autorización completa se recuerda');
  }finally{app.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});
