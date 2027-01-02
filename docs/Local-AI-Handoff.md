@@ -47,3 +47,7 @@ Estas propuestas se contrastaron con el código; no se interpretaron como órden
 ## Continuidad de contexto extenso
 
 La candidata 1.6.0-beta.3 separa escritura, búsqueda y preparación de contexto. Consultá [la guía de IA](AI-Guide.md) para los límites y [la batería](Testing-1.6.0-beta.3.md) para pruebas con datos ficticios. El conteo solo se solicita después de autorizar el envío. No se incorporan backups personales ni respuestas fallidas a los ejemplos aprobados.
+
+## Candidata work.48: registros, conversación y KSQL
+
+Todas las secciones abre el catálogo con cantidades derivadas. Los siete tipos se seleccionan en todos los modos. Los filtros y lotes construyen únicamente los campos elegidos; los filtros guardados activos se conservan. Enviar es la acción común para búsqueda local o preparación de IA; Adjuntar sustituye la bandeja de captura. El texto se guarda automáticamente en el almacén local de Borradores, sin crear elementos ni enviar datos por pulsación. Se conservan el consentimiento, validación y aprobación. La eliminación visual de definiciones usa la API [KSQL 0.1](KSQL.md), con propuestas inmutables y de un solo uso. Los registros de solicitudes y aprendizaje comparten las acciones ordinarias de archivo/restauración/eliminación y las protecciones de referencias. No cambia schemaVersion ni identidades.

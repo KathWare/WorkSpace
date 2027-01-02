@@ -1,6 +1,6 @@
 # WorkSpace en Android
 
-La candidata conjunta usa el mismo HTML que navegador y Windows. Descargá [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.45/WorkSpace.apk) e instalala sobre la versión anterior para conservar la base y las conexiones. El paquete mantiene com.kathware.workspace.clean y el certificado persistente. El motor es 1.6.0-work.45 y el versionCode interno es 45.
+La candidata work.48, preparada para compilación conjunta, usa el mismo HTML que navegador y Windows. Descargá [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.apk) e instalala sobre la versión anterior para conservar la base y las conexiones. El paquete mantiene com.kathware.workspace.clean y el certificado persistente. El motor es 1.6.0-work.48 y el versionCode interno es 48.
 
 Configuración reúne los apartados de uso, sincronización, accesibilidad, avisos, APIs, SQL, desarrollo y backup. Las claves se guardan mediante Android Keystore sin contraseña adicional de bóveda. El cambio conserva las claves ya recordadas y la cuenta Dropbox conectada. [Manual](Manual.md) · [APIs y permisos](API-Setup.md).
 
@@ -22,10 +22,14 @@ La variable WORKSPACE_DROPBOX_APP_KEY contiene solo la identificación pública 
 
 La entrega conjunta usa .github/workflows/windows-release.yml: primero verifica la firma persistente y compila Android, después entrega su APK/manifiesto al trabajo Windows. scripts/manifest-android.py verifica certificado, identidad, versión y bytes HTML antes de publicar. El flujo manual .github/workflows/android-release.yml utiliza las variables y secretos configurados en Actions: WORKSPACE_DROPBOX_APP_KEY, WORKSPACE_SIGNING_KEYSTORE_B64 y WORKSPACE_SIGNING_PASSWORD. La contraseña sola no contiene el almacén. Verificá apksigner, identidad, versionCode e igualdad del HTML antes de entregar.
 
-[Manifiesto y hashes](../releases/manifest.json) · [Pruebas de la candidata](Testing-1.6.0-work.45.md) · [Proceso de publicación](Release-Process.md). Las comprobaciones del paquete no sustituyen las pruebas físicas con Ferda u otros lectores.
+[Manifiesto y hashes](../releases/manifest.json) · [Pruebas de la candidata](Testing-1.6.0-work.48.md) · [Proceso de publicación](Release-Process.md). Las comprobaciones del paquete no sustituyen las pruebas físicas con Ferda u otros lectores.
 
 El [diagnóstico local](Diagnostics.md) y la conservación del texto de solicitud usan el mismo motor HTML; no requieren permisos de archivos adicionales. La fluidez y los anuncios con Ferda/TalkBack requieren prueba en el dispositivo.
 
 ## Asistente digital (candidata)
 
 La candidata incluye recepción de texto y enlaces por Compartir mediante traspaso temporal; no adjuntos ni recepción persistente. Validar con Ferda/TalkBack y confirmar permisos/avisos. [Captura](Connectors-Capture.md).
+
+## Interfaz candidata work.48
+
+Catálogo de secciones con cantidades, siete tipos siempre accesibles, filtros/lote por campos elegidos y conversación con una acción Enviar y un adjunto. KSQL 0.1 comparte el motor, identidades y validación. El texto compartido Android llega como adjunto para revisar; no crea registros automáticamente. Confirmá la compilación y sus hashes en Releases. Pruebas con NVDA/Ferda físicos y actualización real sobre la instalación anterior pendientes.

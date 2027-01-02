@@ -20,18 +20,19 @@ async function until(fn){for(let i=0;i<400;i++){if(fn())return;await pause(10)}t
 
   await require('./fixture.cjs')(w);
 
-  await until(()=>doc.getElementById("wsOpenCapture"));
-  w.eval("$('workspaceSpaceSelect').value='tasks';wsKind='element';applyWorkspaceSpace(false)");
-  const before=await w.eval("getAll().then(r=>r.length)");w.wsCapture.open("Mensaje sintético <script>throw Error('NO')</script>","Captura sintética");
-  const panel=doc.getElementById("wsCapturePanel");
-  assert.equal(panel.querySelector("textarea").value,"Mensaje sintético <script>throw Error('NO')</script>");
+  await until(()=>w.wsComposeAttachment);
+  const before=await w.eval("getAll().then(r=>r.length)");
+  const text="Mensaje sintético <script>throw Error('NO')</script>";
+  w.wsCapture.open(text,"Captura sintética");
+  assert.equal(w.wsComposeAttachment.current.name,"Captura sintética.txt");
+  assert.equal(w.wsComposeAttachment.current.size,new TextEncoder().encode(text).length);
+  assert.equal(doc.getElementById("wsCapturePanel"),null);
+  assert.equal(doc.getElementById("wsOpenCapture"),null);
   assert.equal(await w.eval("getAll().then(r=>r.length)"),before);
-  [...panel.querySelectorAll("button")].find(b=>b.textContent==="Preparar nuevo registro").click();
-  assert.equal(doc.querySelector('#wsElementInputs [data-ws-field="notes"]').value,"Mensaje sintético <script>throw Error('NO')</script>");
-  assert.equal(await w.eval("getAll().then(r=>r.length)"),before);
-  await doc.getElementById("wsElementForm").onsubmit(new w.Event("submit",{bubbles:true,cancelable:true}));await pause(500);
-  await until(()=>doc.getElementById("wsElementEditor").classList.contains("hidden"));
-  const captured=await w.eval("getAll().then(rs=>rs.find(r=>r.title==='Captura sintética'))");assert.ok(captured);assert.match(captured.notes,/Mensaje sintético/);
-  assert.deepEqual(errors,[]);console.log("PASS captura local de texto no ejecuta HTML, no guarda antes de la aprobación del editor");
+  assert.equal(doc.querySelector("dialog[open]"),null);
+  assert.throws(()=>w.wsCapture.open("Segundo","Siguiente"),/Ya hay un adjunto/);
+  assert.equal(w.wsComposeAttachment.current.name,"Captura sintética.txt");
+  w.wsComposeAttachment.set(null);assert.equal(w.wsComposeAttachment.current,null);
+  assert.deepEqual(errors,[]);console.log("PASS captura compartida usa Adjuntar, no ejecuta HTML ni crea registros y conserva el adjunto previo");
  }finally{w.eval('db.close()');dom.window.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

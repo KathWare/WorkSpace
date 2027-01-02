@@ -2,11 +2,19 @@
 
 El modo Desarrollador permite crear, consultar y editar los siete tipos con WorkSpace SQL. El editor visual y la IA usan los mismos registros, validadores y transacciones. No necesitás editar el backup JSON. [Motor SQL y ejemplos](docs/SQL-Engine.md).
 
-El [motor actual](WorkSpace.html) reúne los modos Aprendizaje, Standard y Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. El código candidato es 1.6.0-work.47. Consultá [Releases](https://github.com/KathWare/WorkSpace/releases) para los paquetes verificados y su estado de firma. Se puede compartir con IA una sección completa y sus reglas, toda la base o registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
+El [motor actual](WorkSpace.html) reúne los modos Aprendizaje, Standard y Desarrollador, SQL común, lectura PDF a Markdown, exportación PDF y backups portables con cifrado opcional. El código candidato es 1.6.0-work.48. Consultá [Releases](https://github.com/KathWare/WorkSpace/releases) para los paquetes verificados y su estado de firma. Se puede compartir con IA una sección completa y sus reglas, toda la base o registros de varias secciones. [Cómo elegir el contexto](docs/Manual.md#elegir-qué-compartir-con-la-ia).
 
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
 
-El código candidato actual es **1.6.0-work.47**. Los enlaces de descarga de abajo identifican la candidata work.47 compilada y verificada; las nuevas compilaciones aparecen en Releases. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
+El código candidato actual es **1.6.0-work.48**. Los enlaces de descarga de abajo conservan la última candidata verificada, work.47, hasta verificar la compilación conjunta work.48. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
+
+## Registros y conversación
+
+**Todas las secciones** muestra título, descripción y cantidades de reglas, clasificaciones, campos y elementos. **Tipo de registro** está siempre disponible. Los filtros y cambios en lote se agregan eligiendo un campo; la tabla conserva las mismas acciones para cada tipo. Una sección vacía se elimina desde su fila seleccionada; las referencias pendientes se explican antes de borrar.
+
+El cuadro principal tiene **Enviar** y **Adjuntar archivo**. Las búsquedas reconocidas se resuelven localmente; los demás pedidos abren la preparación del asistente. El texto se guarda automáticamente, y una pregunta no aplica cambios. La apariencia rosa y lila conserva tema oscuro, alto contraste, foco visible y controles etiquetados. [Manual de uso](docs/Manual.md).
+
+KSQL 0.1 inicia la separación del motor: API de lectura, preparación inmutable y aplicación única con aprobación, compartiendo los validadores y transacciones existentes. [Contrato y próximos pasos](docs/KSQL.md).
 
 ## Probar la demo en línea
 
@@ -26,11 +34,11 @@ Probá la versión estable directamente en el navegador, sin instalar nada, con 
 
 ## Asistente digital (candidata)
 
-Vistas SQL guardadas de solo lectura, fragmentación automática de contexto Gemini con consentimiento, bandeja de captura, documentos Dropbox autorizados y agenda de recordatorios/revisiones locales. [Arquitectura y conectores](docs/Assistant-Architecture.md) · [Contexto Gemini](docs/Gemini-Batch.md) · [Captura](docs/Connectors-Capture.md) · [Agenda](docs/Assistant-Agenda.md). Las cuentas nuevas siguen sin conectar; no se garantiza ejecución en segundo plano.
+Vistas SQL guardadas de solo lectura, fragmentación automática de contexto Gemini con consentimiento, adjuntos en la conversación, documentos Dropbox autorizados y agenda de recordatorios/revisiones locales. [Arquitectura y conectores](docs/Assistant-Architecture.md) · [Contexto Gemini](docs/Gemini-Batch.md) · [Captura](docs/Connectors-Capture.md) · [Agenda](docs/Assistant-Agenda.md). Las cuentas nuevas siguen sin conectar; no se garantiza ejecución en segundo plano.
 
 ## Solicitudes y diagnóstico
 
-El cuadro principal conserva el texto al buscar, guardar, enviar y cerrar el asistente. Podés reintentar o editar la solicitud; **Limpiar campo de solicitud** lo vacía explícitamente. Se reinicia al recargar o volver a abrir la app. El guardado del texto durante la sesión no crea un backup por pulsación.
+El cuadro principal conserva el texto al buscar, guardar, enviar y cerrar el asistente. Podés reintentar o editar la solicitud; **Limpiar campo de solicitud** lo vacía explícitamente. Se reinicia al recargar o volver a abrir la app. El texto se guarda automáticamente en Borradores del dispositivo, actualizando el mismo documento durante la sesión. No crea un elemento ni un backup por pulsación.
 
 En **Configuración → Modo desarrollador → Diagnóstico y registro interno** podés revisar cambios, errores y trazas opcionales de reglas. El exportador universal ofrece **Debug**, con alcance y vista previa: permite compartir solo el problema y añadir sus registros/reglas si lo elegís. Importar ese informe permite revisarlo sin ejecutar su SQL ni modificar la base. **Preparar reporte en GitHub** crea un borrador, no publica ni adjunta datos automáticamente. [Guía de diagnóstico](docs/Diagnostics.md).
 

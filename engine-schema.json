@@ -1,7 +1,7 @@
 {
   "format": "kathware-workspace",
   "schemaVersion": 2,
-  "workspaceVersion": "1.6.0-beta.2",
+  "workspaceVersion": "1.6.0-work.48",
   "definitions": {
     "format": "kathware-definitions",
     "schemaVersion": 1,
@@ -301,5 +301,28 @@
       "recordType"
     ],
     "documentation": "docs/SQL-Engine.md"
+  },
+  "sqlEngine": {
+    "name": "KSQL",
+    "version": "0.1.0",
+    "compatibleDialect": "WorkSpace SQL",
+    "types": [
+      "element",
+      "template",
+      "field",
+      "classification",
+      "rule",
+      "fieldType",
+      "recordType"
+    ],
+    "api": [
+      "schema",
+      "parse",
+      "query",
+      "prepare",
+      "apply",
+      "discard"
+    ],
+    "source": "src/ksql-core.js"
   }
 }

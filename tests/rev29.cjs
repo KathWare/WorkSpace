@@ -45,7 +45,7 @@ async function open(app,text,ids=null,provider='gemini'){
     assert.ok(w.document.getElementById('workspaceSpaceSelect').closest('section[aria-labelledby="wsSectionHeading"]'));
     // KWComment La revisión 33 conserva un único botón Sincronizar también en modo local.
     assert.equal(w.document.getElementById('saveBackup').hidden,false);
-    w.document.getElementById('wsSkipRecords').click();assert.equal(w.document.activeElement.id,'workspaceEmptyTitle');
+    w.document.getElementById('wsSkipRecords').click();assert.equal(w.document.activeElement.id,'tasksTitle');
     await assert.rejects(w.wsCloudSync.sync(),/modo local/);
     assert.equal(w.document.getElementById('wsExportHeading').tagName,'H4');assert.equal(w.document.getElementById('wsImportHeading').tagName,'H4');
     assert.ok(w.document.getElementById('workspaceImport').getAttribute('aria-label'));

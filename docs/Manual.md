@@ -12,7 +12,7 @@ Para una prueba inicial: importá el ejemplo, elegí su sección, editá un regi
 
 ## Navegación y configuración
 
-El selector principal elige una sección. Las acciones principales reúnen operaciones sobre los registros y accesos al manual, borradores y configuración. Los encabezados identifican cada área y las tablas conservan controles etiquetados para el teclado y el lector de pantalla. Los estados de sincronización se anuncian junto al botón Sincronizar.
+El selector principal abre **Todas las secciones** por defecto: una tabla de secciones con título, descripción y cantidades de reglas, clasificaciones, campos y elementos. Las cantidades incluyen elementos archivados y reglas globales aplicables. La preferencia de inicio guardada sigue respetándose. Elegí una sección para ver sus elementos; **Tipo de registro** cambia entre elementos, secciones, campos, clasificaciones, reglas y tipos. Este selector está disponible en Aprendizaje, Standard y Desarrollador. Las acciones principales reúnen operaciones sobre los registros y accesos al manual, borradores y configuración. Los encabezados identifican cada área y las tablas conservan controles etiquetados para el teclado y el lector de pantalla. Los estados de sincronización se anuncian junto al botón Sincronizar.
 
 Configuración tiene enlaces para saltar a sus apartados:
 
@@ -45,15 +45,21 @@ Elegí la sección principal y abrí el formulario para agregar un registro. Com
 
 ### Buscar, filtrar y ordenar
 
-Usá la búsqueda general y los filtros disponibles. Los tipos de campo determinan qué comparaciones se ofrecen. Cambiar la ordenación o el filtro modifica la vista, no los valores almacenados. Las búsquedas locales que el motor reconoce no requieren IA ni envían datos a un proveedor.
+Usá el cuadro de conversación para buscar. En **Filtros → Agregar filtro por campo**, elegí únicamente los campos que necesitás; los controles se construyen al agregarlos. **Quitar filtro** deja de aplicarlo y devuelve el campo al selector. Los filtros guardados activos vuelven a mostrarse al abrir la vista. Los tipos de campo determinan qué comparaciones se ofrecen. Cambiar la ordenación o el filtro modifica la vista, no los valores almacenados. Las búsquedas locales que el motor reconoce no requieren IA ni envían datos a un proveedor.
 
 La entrada común admite pedidos como buscar registros, consultar información o preparar un cambio. Si el pedido requiere IA, se abre la preparación del contexto; no se envía automáticamente por haber escrito el texto.
 
+### Conversación, búsquedas y adjuntos
+
+El cuadro principal tiene una sola acción **Enviar**. Pedidos reconocidos como `buscar "Texto"`, `editar EL-000001` o consultas locales se resuelven en el dispositivo. Un pedido que necesita interpretación abre el asistente con la misma solicitud y el adjunto. Revisá el contexto y autorizá su envío; enviar la pregunta no aplica cambios. El diálogo conserva conversación, validación y aprobación, y su respuesta queda también en la conversación reciente del cuadro principal. **Opciones de conversación** contiene la limpieza explícita y Quitar adjunto. El texto escrito durante una respuesta no se reemplaza.
+
 ### Selección y operaciones en lote
 
-Seleccioná las filas y abrí Acciones en lote. Podés mover o copiar a una sección de destino, duplicar, archivar, restaurar o eliminar. Elegí solo los campos y valores que querés modificar; No cambiar conserva el dato anterior. Una copia recibe identidad nueva, mientras que mover un registro conserva su identidad e historial.
+Seleccioná las filas y abrí Acciones en lote. Podés mover o copiar a una sección de destino, duplicar, archivar, restaurar o eliminar. En **Elegir campo para modificar en lote**, agregá solo los campos que quieras cambiar. Podés quitarlos antes de aplicar; No cambiar conserva el dato anterior. Una copia recibe identidad nueva, mientras que mover un registro conserva su identidad e historial.
 
 Si faltan campos o hay tipos incompatibles en el destino, revisá primero su estructura. Las reglas copiadas quedan desactivadas para revisarlas. Las referencias y los códigos se conservan o reasignan según la operación, no editando manualmente los identificadores internos.
+
+Para eliminar una sección después de unificarla, mové primero todos sus elementos, incluidos los archivados. Elegí **Todas las secciones → Tipo de registro: Secciones**, marcá su fila y usá **Acciones en lote → Eliminar**. Los campos de catálogo conservan su identidad y pierden la asociación eliminada. Si quedan reglas, clasificaciones u otras referencias, el error identifica los registros que debés mover, reasignar o quitar. No se borran sus dependencias en cascada.
 
 Archivar conserva el registro y lo aparta de las vistas habituales. Restaurar lo vuelve a incluir. Eliminar no es equivalente a archivar: revisá el alcance de la selección antes de confirmar.
 
@@ -159,7 +165,7 @@ Las consultas y decisiones se guardan como registros de Aprendizaje de IA. Los e
 
 ## Borradores y control de tiempo
 
-La entrada común puede guardar un borrador en la sección o una solicitud pendiente y recuperarla para enviarla. Esos elementos forman parte de la base de registros.
+La entrada común se guarda automáticamente, tras una pausa breve y al perder foco o pasar al fondo, en **Borradores** de este dispositivo. Se actualiza el mismo borrador durante la sesión, sin crear un registro ni un backup por pulsación. El aviso informa si falla el guardado. Al reabrir la app el cuadro comienza vacío; el texto anterior permanece en Borradores. **Opciones de conversación → Limpiar campo de solicitud** vacía el cuadro conservando el borrador recuperable. Las solicitudes se registran al autorizar un envío; las versiones anteriores conservan sus registros pendientes.
 
 El editor independiente Borradores guarda su texto en el perfil local, permite versiones anteriores, copiar y descargar Markdown. También conserva adjuntos locales para preparar solicitudes de IA. Su contenido y adjuntos tienen almacenamiento separado del backup de registros: descargá lo que quieras conservar antes de borrar los datos del sitio.
 
@@ -251,7 +257,13 @@ Aprendizaje muestra ayudas de sección; Standard conserva las funciones visuales
 
 - En el asistente IA, elegí **Vista SQL guardada** como contexto. Guardá una consulta SELECT de una sola sección, con campos explícitos, agrupación/total opcional y filtros. Ejemplo ficticio: `SELECT ("titulo" = "title") FROM TEMPLATE 'PL-CODIGO-REAL' WHERE ("title" = 'Ejemplo') LIMIT 50;`. Reemplazá el código por el de tu sección. Revisá las filas proyectadas y autorizá su envío. No se comparten registros completos ni se admiten escrituras desde esta vista. Las definiciones se guardan en el dispositivo; no forman parte del backup. Máximo 500 filas y 250.000 caracteres por vista; los archivados se incluyen si no se excluyen explícitamente.
 - Gemini: el motor puede dividir el contexto autorizado en fragmentos de lectura ante un límite de entrada o una respuesta MAX_TOKENS. El consentimiento informa el costo posible y hasta 24 envíos adicionales. Se reúne una sola síntesis, que puede perder detalle; se valida por el recorrido SQL usual, nunca aplica cambios parciales. Para cálculos exhaustivos preferí vistas y SQL local.
-- Menú principal → Bandeja de captura: pegar texto/enlace o abrir un archivo UTF-8 de hasta 512 KB (.txt, .md, .csv, .json). Revisar y preparar nuevo registro en una sección con Contenido; guardar en el editor. Android recibe texto/enlaces desde Compartir; no adjuntos. La cola es temporal.
+- **Adjuntar archivo**, junto al mensaje: TXT, Markdown, CSV o JSON de hasta 256 MiB; PDF de hasta 25 MiB con capa textual. Pulsá **Enviar** y explicá qué querés hacer. Se analiza localmente y se muestra el esquema y una muestra antes del consentimiento; no se importa ni comparte automáticamente. La IA propone cómo organizarlo y el motor valida la propuesta. El texto de Android y los documentos leídos desde Dropbox llegan a ese mismo adjunto. La cola Android sigue siendo temporal y recibe texto/enlaces, sin adjuntos nativos.
 - Configuración → Sincronización: leer un documento Dropbox autorizado por su ruta completa, revisar y decidir si usarlo. Los backups conservan su recorrido de sincronización y revisión separados; los conflictos y cambios de sesión se comprueban antes de escribir.
 - Menú principal → Agenda y actividad: recordar una vez, diariamente o semanalmente, revisar reglas manuales sin aplicarlas automáticamente, leer avisos con voz local si existe. Agenda e historial son locales del dispositivo, no sincronizados. La comprobación funciona al abrir y mientras la app está abierta; no garantiza ejecución con la app cerrada.
 - Conectores nuevos requieren autorización; no hay cuentas activadas automáticamente.
+
+## KSQL, primera base del motor
+
+KSQL 0.1 encapsula el analizador SQL existente, sus siete tipos, validadores y transacciones. No cambia el formato del backup ni crea otra base. Las propuestas públicas son inmutables y se aplican una sola vez con aprobación explícita; una edición concurrente invalida la propuesta. El editor visual de eliminación de definiciones ya usa esta ruta. La extracción del resto del motor a módulos independientes sigue en desarrollo. [API y ejemplos](KSQL.md).
+
+La apariencia usa tonos rosa y lila con tinta contrastada, tema oscuro, alto contraste, objetivos táctiles amplios y foco visible. Las acciones de fila menos frecuentes están en Más acciones; los nombres accesibles incluyen el registro. Las pruebas con lectores físicos siguen siendo necesarias.

@@ -95,7 +95,7 @@ async function env() {
       "Edición rápida usa reglas e historial y preserva campos ocultos",
     );
     ev(
-      `selectedTaskIds.clear();selectedTaskIds.add('${book.id}');syncTemplateControls(true);const box=$('extraBulk').querySelector('[data-bulk-field=done]');box.querySelector('[data-ws-field=done]').value='true';box.querySelector('[data-ws-field=done]').dispatchEvent(new Event('change',{bubbles:true}))`,
+      `selectedTaskIds.clear();selectedTaskIds.add('${book.id}');syncTemplateControls(true);$('wsBulkPicker').value='done';$('wsBulkPicker').dispatchEvent(new Event('change'));const box=$('extraBulk').querySelector('[data-bulk-field=done]');box.querySelector('[data-ws-field=done]').value='true';box.querySelector('[data-ws-field=done]').dispatchEvent(new Event('change',{bubbles:true}))`,
     );
     await ev("$('applyBulk').onclick()");
     book = await ev("getAll().then(r=>r.find(x=>x.title==='Un libro'))");

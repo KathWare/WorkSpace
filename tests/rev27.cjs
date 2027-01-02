@@ -55,9 +55,9 @@ function button(w,text,host=w.document){const b=[...host.querySelectorAll('butto
     assert.equal(w.document.getElementById('wsDropboxSettings').open,false);
     assert.equal(w.document.getElementById('saveBackup').textContent,'Sincronizar');
     const field=w.document.getElementById('wsCommandText');
-    field.value='Borrador sintético';await w.document.getElementById('wsSaveCommand').onclick();
-    assert.equal(field.value,'Borrador sintético');assert.equal(await w.eval("getAll().then(rs=>rs.find(r=>r.workspaceDraftText==='Borrador sintético')?.templateId)"),'tasks');
-    field.value='Solicitud pendiente';await button(w,'Guardar solicitud').onclick();assert.equal(field.value,'Solicitud pendiente');
+    field.value='Borrador sintético';field.dispatchEvent(new w.Event('input',{bubbles:true}));w.wsCommandDraft.remember();
+    assert.equal(field.value,'Borrador sintético');assert.equal(JSON.parse(w.localStorage.getItem(w.wsCommandDraft.draftId)).text,'Borrador sintético');
+    field.value='Solicitud pendiente';await w.wsRequests.create(field.value,true);assert.equal(field.value,'Solicitud pendiente');
     assert.equal(await w.eval("getAll().then(rs=>rs.find(r=>r.description==='Solicitud pendiente')?.requestStatus)"),'Pendiente');
     const count=await w.eval('getAll().then(rs=>rs.length)');field.value='Registro 1';
     await w.document.getElementById('wsCommandForm').onsubmit({preventDefault(){}});

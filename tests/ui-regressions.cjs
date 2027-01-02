@@ -58,6 +58,7 @@ async function load(indexedDB) {
     assert.deepEqual(JSON.parse(ev('JSON.stringify(wsFilterDraft.status.values)')), ['Pendiente']);
     assert.equal(w.document.querySelectorAll('#taskList tr[data-id]').length, 3);
     console.log('PASS filtros anteriores y registros íntegros al reabrir');
+    for(const key of ['priority','category','sprint']){const picker=w.document.getElementById('wsFilterPicker');picker.value=key;picker.dispatchEvent(new w.Event('change'));}
     const headings = [...w.document.querySelectorAll('#extraFilters h3')].map((x) => x.textContent);
     for (const title of ['Estado', 'Prioridad', 'Categoría', 'Sprint']) assert.ok(headings.includes(title), title);
     for (const label of w.document.querySelectorAll('#extraFilters label'))

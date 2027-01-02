@@ -1,8 +1,8 @@
 # WorkSpace en Windows
 
-Descargá [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.45/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.45/WorkSpace.msi). El EXE instala para la persona actual y el MSI ofrece otra forma de distribución. No necesitás instalar Rust, Visual Studio ni Node.js para usar la app.
+Descargá [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.msi). El EXE instala para la persona actual y el MSI ofrece otra forma de distribución. No necesitás instalar Rust, Visual Studio ni Node.js para usar la app.
 
-El contenedor Tauri 2 utiliza WebView2 y el mismo WorkSpace.html que Android y navegador. El motor es 1.6.0-work.45 y el contenedor es 1.6.45, manteniendo la secuencia por build de las candidatas. Mantiene com.kathware.workspace.windows, el origen https://tauri.localhost y el upgradeCode C2434529-94D6-4BD5-A728-D923F3387794. No cambiar estos valores al actualizar: identifican la instalación y su perfil de datos.
+El contenedor Tauri 2 utiliza WebView2 y el mismo WorkSpace.html que Android y navegador. El motor es 1.6.0-work.48 y el contenedor es 1.6.48, manteniendo la secuencia por build de las candidatas. Mantiene com.kathware.workspace.windows, el origen https://tauri.localhost y el upgradeCode C2434529-94D6-4BD5-A728-D923F3387794. No cambiar estos valores al actualizar: identifican la instalación y su perfil de datos.
 
 Los instaladores actuales no tienen certificado Authenticode de confianza y Windows puede mostrar editor desconocido o SmartScreen. Se publica el estado real de firma en el manifiesto de cada entrega. [Última release](https://github.com/KathWare/WorkSpace/releases/latest).
 
@@ -28,10 +28,14 @@ La compilación automatizada no sustituye las pruebas físicas de actualización
 
 ## Evidencia de las compilaciones
 
-La candidata requiere que finalice el flujo conjunto de GitHub Actions y se verifiquen los cuatro archivos, el certificado Android, el HTML idéntico y los manifiestos. La ejecución se registra en [Pruebas de la candidata](Testing-1.6.0-work.45.md) una vez concluida. Los manifiestos nativos del repositorio conservan los resultados anteriores hasta incorporar los artefactos nuevos, sin inventar hashes de compilación.
+La candidata requiere que finalice el flujo conjunto de GitHub Actions y se verifiquen los cuatro archivos, el certificado Android, el HTML idéntico y los manifiestos. La ejecución se registra en [Pruebas de la candidata](Testing-1.6.0-work.48.md) una vez concluida. Los manifiestos nativos del repositorio conservan los resultados anteriores hasta incorporar los artefactos nuevos, sin inventar hashes de compilación.
 
 El [diagnóstico local](Diagnostics.md) conserva su base por el mismo origen de la app. El campo de solicitud solo se limpia al iniciar otra sesión, editarlo o pedirlo explícitamente; comprobar el foco y los anuncios con NVDA forma parte de la batería manual.
 
 ## Asistente digital (candidata)
 
 La candidata incluye agenda local, vistas y bandeja de captura de texto/archivos. Los recordatorios se procesan con la app abierta o al reabrir, no garantiza segundo plano. Validar con NVDA/JAWS. [Agenda](Assistant-Agenda.md).
+
+## Interfaz candidata work.48
+
+Catálogo de secciones con cantidades, siete tipos siempre accesibles, filtros/lote por campos elegidos y conversación con una acción Enviar y un adjunto. KSQL 0.1 comparte el motor, identidades y validación. El texto compartido Android llega como adjunto para revisar; no crea registros automáticamente. Confirmá la compilación y sus hashes en Releases. Pruebas con NVDA/Ferda físicos y actualización real sobre la instalación anterior pendientes.

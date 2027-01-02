@@ -1,3 +1,13 @@
+# 1.6.0-work.48 — 02/01/2027 — candidata personal
+
+- Catálogo Todas las secciones predeterminado, con título, descripción y cantidades de reglas, clasificaciones, campos y elementos. Preferencias de inicio existentes conservadas.
+- Selector de los siete tipos disponible en todos los modos. Filtros y lote por campos elegidos, sin construir formularios de todos los campos. Acciones secundarias de fila agrupadas.
+- Una acción Enviar, autoguardado local recuperable y adjuntos para archivos, texto compartido Android y lectura Dropbox. Se retiran guardar borrador/solicitud del pedido y la bandeja de captura adicional; se mantienen consentimiento, revisión y aprobación.
+- Eliminación visual de definiciones por KSQL, sección ocupada protegida y errores con dependencias visibles. Los registros de historial de IA comparten archivo/restauración/eliminación; archivar sigue siendo la opción para conservarlos.
+- KSQL 0.1 modular: consulta de lectura, preparación sin escritura, vista pública inmutable, aprobación explícita, una aplicación por propuesta y rechazo de concurrencia.
+- Paleta kawaii rosa/lila, claro/oscuro/alto contraste, foco y controles etiquetados; nombres específicos en acciones de fila y metadatos de reglas.
+- Pruebas y límites: [Testing-1.6.0-work.48](docs/Testing-1.6.0-work.48.md). HTML único, APK code 48, Windows 1.6.48; solo se declara compilación verificada cuando termina Actions. Sin datos personales ni cambios a la demo/estable.
+
 ## 1.6.0-work.47 — 01/01/2027 (candidata)
 
 Vistas SQL guardadas de solo lectura, contexto Gemini con recuperación automática acotada, captura universal de texto y lectura explícita de documentos Dropbox, controles de sesión/revisión, agenda local y lectura por voz local. Los conectores nuevos y la ejecución nativa en segundo plano requieren autorización y pruebas. Se conserva el motor compartido, base local e identidades. [Pruebas](docs/Testing-1.6.0-work.47.md) · [Arquitectura](docs/Assistant-Architecture.md).

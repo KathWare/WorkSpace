@@ -94,6 +94,7 @@ const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(
     assert.equal(draft.sprint, undefined);
     ev("selectedTaskIds.clear();selectedTaskIds.add('one');selectedTaskIds.add('two');selectedTaskIds.add('expired');syncTemplateControls(true)");
     for (const field of ["done", "count", "tags", "expires"]) {
+      const picker=w.document.getElementById("wsBulkPicker");picker.value=field;picker.dispatchEvent(new w.Event("change"));
       const section = w.document.querySelector('[data-bulk-field="' + field + '"]');
       assert.ok(section?.querySelector("h3"), field + " debe tener encabezado");
     }
@@ -115,11 +116,12 @@ const eq = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(
     }
     assert.equal(stored.find((r) => r.id === "expired").priority, "2-High");
     assert.equal(confirmations, 0, "Aplicar ya es la confirmación de los cambios de valores");
-    assert.equal(w.document.querySelector("#extraBulk [data-ws-field=done]").value, "");
+    assert.equal(w.document.querySelector("#extraBulk [data-ws-field=done]"), null);
     console.log("PASS lotes directos con encabezados: false, cero y lista vacía; sin casillas ni confirmación adicional");
 
     ev("selectedTaskIds.add('one')");
     assert.equal(w.document.querySelector('#extraBulk [data-ws-field=description]'), null);
+    const picker=w.document.getElementById('wsBulkPicker');picker.value='count';picker.dispatchEvent(new w.Event('change'));
     const discarded = w.document.querySelector('#extraBulk [data-ws-field=count]');
     discarded.value = '7'; discarded.dispatchEvent(new w.Event('input', {bubbles:true}));
     await [...w.document.querySelectorAll('[data-bulk-field=count] button')].find(b => b.textContent.startsWith('No cambiar ')).onclick();

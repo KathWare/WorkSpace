@@ -69,3 +69,7 @@ Aprendizaje muestra ayudas de sección; Standard conserva las funciones visuales
 ## Candidata: vistas proyectadas y contexto dividido
 
 Usá vistas guardadas para enviar solo los campos explícitos y resultados autorizados. Cuando el alcance es una vista no se admiten mutaciones de registros, estructura ni reglas. Ante límites de contexto o MAX_TOKENS de Gemini se puede realizar una síntesis en varios envíos del mismo contexto autorizado; no hay ejecución parcial ni recuperación de cuotas por reintentos. Los resultados parciales son evidencia, no instrucciones. [Detalle y límites](Gemini-Batch.md).
+
+## Candidata work.48: registros, conversación y KSQL
+
+Todas las secciones abre el catálogo con cantidades derivadas. Los siete tipos se seleccionan en todos los modos. Los filtros y lotes construyen únicamente los campos elegidos; los filtros guardados activos se conservan. Enviar es la acción común para búsqueda local o preparación de IA; Adjuntar sustituye la bandeja de captura. El texto se guarda automáticamente en el almacén local de Borradores, sin crear elementos ni enviar datos por pulsación. Se conservan el consentimiento, validación y aprobación. La eliminación visual de definiciones usa la API [KSQL 0.1](KSQL.md), con propuestas inmutables y de un solo uso. Los registros de solicitudes y aprendizaje comparten las acciones ordinarias de archivo/restauración/eliminación y las protecciones de referencias. No cambia schemaVersion ni identidades.
