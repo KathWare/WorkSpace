@@ -39,3 +39,5 @@ La candidata incluye agenda local, vistas y bandeja de captura de texto/archivos
 ## Interfaz candidata work.48
 
 Catálogo de secciones con cantidades, siete tipos siempre accesibles, filtros/lote por campos elegidos y conversación con una acción Enviar y un adjunto. KSQL 0.1 comparte el motor, identidades y validación. El texto compartido Android llega como adjunto para revisar; no crea registros automáticamente. Confirmá la compilación y sus hashes en Releases. Pruebas con NVDA/Ferda físicos y actualización real sobre la instalación anterior pendientes.
+
+Compilación conjunta verificada: [ejecución de GitHub Actions](https://github.com/KathWare/WorkSpace/actions/runs/53244704799), código `1cfc7c22acff5036c91ddca0d788f413fc137c6a`. EXE y MSI 1.6.48 publicados, ambos con estado Authenticode `NotSigned`. Motor HTML SHA-256 `e8b1adee6be0db9cffec85c59c80f24c16bb597398d8409696306f47bc699913`, coincidente con Android y navegador. [Archivos y manifiestos](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-work.48). La prueba física con NVDA/JAWS continúa pendiente.

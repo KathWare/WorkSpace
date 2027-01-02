@@ -6,7 +6,7 @@ El [motor actual](WorkSpace.html) reúne los modos Aprendizaje, Standard y Desar
 
 WorkSpace es una aplicación local y accesible para organizar notas, tareas, recordatorios, eventos y otras colecciones mediante secciones, campos y reglas configurables. La IA es opcional. Podés trabajar con el editor visual y, si desarrollás o administrás una configuración avanzada, con el SQL interno del motor.
 
-El código candidato actual es **1.6.0-work.48**. Los enlaces de descarga de abajo conservan la última candidata verificada, work.47, hasta verificar la compilación conjunta work.48. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
+El código candidato actual es **1.6.0-work.48**. Los enlaces de descarga identifican la candidata work.48 compilada y verificada. La [última estable](https://github.com/KathWare/WorkSpace/releases/latest) continúa disponible. El HTML, Android y Windows de cada entrega conjunta comparten el mismo motor. La sincronización con Dropbox en Android fue confirmada por Katherine; la compatibilidad de cada función depende también del navegador, los permisos y el dispositivo.
 
 ## Registros y conversación
 
@@ -26,9 +26,9 @@ Probá la versión estable directamente en el navegador, sin instalar nada, con 
 
 | Plataforma | Descarga | Cómo empezar |
 | --- | --- | --- |
-| Navegador | [WorkSpace.html](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.47/WorkSpace.html) | Guardá el HTML y abrilo con Chrome o Edge. Para actualizar, reemplazalo en la misma ubicación y usá el mismo navegador y perfil. |
-| Android | [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.47/WorkSpace.apk) | Instalá la APK sobre la anterior para conservar sus datos. El sistema puede pedir permiso para instalar el archivo descargado. |
-| Windows x64 | [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.47/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.47/WorkSpace.msi) | Ejecutá uno de los instaladores. No necesitás herramientas de desarrollo. Conservá la instalación y su perfil para actualizar. |
+| Navegador | [WorkSpace.html](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.html) | Guardá el HTML y abrilo con Chrome o Edge. Para actualizar, reemplazalo en la misma ubicación y usá el mismo navegador y perfil. |
+| Android | [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.apk) | Instalá la APK sobre la anterior para conservar sus datos. El sistema puede pedir permiso para instalar el archivo descargado. |
+| Windows x64 | [WorkSpace.exe](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.exe) o [WorkSpace.msi](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.msi) | Ejecutá uno de los instaladores. No necesitás herramientas de desarrollo. Conservá la instalación y su perfil para actualizar. |
 
 [Última estable y archivos](https://github.com/KathWare/WorkSpace/releases/latest). Los instaladores Windows actuales no tienen firma Authenticode: el sistema puede mostrar editor desconocido o SmartScreen. Los datos de la app instalada y los de cada navegador pertenecen a perfiles distintos; usá Sincronizar o un backup para trasladarlos.
 

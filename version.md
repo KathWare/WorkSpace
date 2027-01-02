@@ -6,6 +6,7 @@
 - Eliminación visual de definiciones por KSQL, sección ocupada protegida y errores con dependencias visibles. Los registros de historial de IA comparten archivo/restauración/eliminación; archivar sigue siendo la opción para conservarlos.
 - KSQL 0.1 modular: consulta de lectura, preparación sin escritura, vista pública inmutable, aprobación explícita, una aplicación por propuesta y rechazo de concurrencia.
 - Paleta kawaii rosa/lila, claro/oscuro/alto contraste, foco y controles etiquetados; nombres específicos en acciones de fila y metadatos de reglas.
+- Compilación conjunta verificada en Android y Windows; cuatro archivos publicados, mismo HTML, firma Android preservada y EXE/MSI sin Authenticode. [Ejecución](https://github.com/KathWare/WorkSpace/actions/runs/53244704799).
 - Pruebas y límites: [Testing-1.6.0-work.48](docs/Testing-1.6.0-work.48.md). HTML único, APK code 48, Windows 1.6.48; solo se declara compilación verificada cuando termina Actions. Sin datos personales ni cambios a la demo/estable.
 
 ## 1.6.0-work.47 — 01/01/2027 (candidata)

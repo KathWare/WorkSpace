@@ -1,6 +1,6 @@
 # WorkSpace en Android
 
-La candidata work.48, preparada para compilación conjunta, usa el mismo HTML que navegador y Windows. Descargá [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.apk) e instalala sobre la versión anterior para conservar la base y las conexiones. El paquete mantiene com.kathware.workspace.clean y el certificado persistente. El motor es 1.6.0-work.48 y el versionCode interno es 48.
+La candidata work.48 compilada y verificada usa el mismo HTML que navegador y Windows. Descargá [WorkSpace.apk](https://github.com/KathWare/WorkSpace/releases/download/v1.6.0-work.48/WorkSpace.apk) e instalala sobre la versión anterior para conservar la base y las conexiones. El paquete mantiene com.kathware.workspace.clean y el certificado persistente. El motor es 1.6.0-work.48 y el versionCode interno es 48.
 
 Configuración reúne los apartados de uso, sincronización, accesibilidad, avisos, APIs, SQL, desarrollo y backup. Las claves se guardan mediante Android Keystore sin contraseña adicional de bóveda. El cambio conserva las claves ya recordadas y la cuenta Dropbox conectada. [Manual](Manual.md) · [APIs y permisos](API-Setup.md).
 
@@ -33,3 +33,5 @@ La candidata incluye recepción de texto y enlaces por Compartir mediante traspa
 ## Interfaz candidata work.48
 
 Catálogo de secciones con cantidades, siete tipos siempre accesibles, filtros/lote por campos elegidos y conversación con una acción Enviar y un adjunto. KSQL 0.1 comparte el motor, identidades y validación. El texto compartido Android llega como adjunto para revisar; no crea registros automáticamente. Confirmá la compilación y sus hashes en Releases. Pruebas con NVDA/Ferda físicos y actualización real sobre la instalación anterior pendientes.
+
+Compilación conjunta verificada: [ejecución de GitHub Actions](https://github.com/KathWare/WorkSpace/actions/runs/53244704799), código `1cfc7c22acff5036c91ddca0d788f413fc137c6a`. APK code 48 con el mismo certificado persistente. El HTML extraído de la APK coincide byte por byte con el del repositorio. [Entrega y hashes](https://github.com/KathWare/WorkSpace/releases/tag/v1.6.0-work.48). La prueba con lector de pantalla físico continúa pendiente.
