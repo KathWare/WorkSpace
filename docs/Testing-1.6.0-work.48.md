@@ -25,3 +25,18 @@ HTML de navegador, Android y Windows: SHA-256 `e8b1adee6be0db9cffec85c59c80f24c1
 ## Alcance de KSQL
 
 KSQL 0.1 ya prepara y aplica la eliminación visual de definiciones sobre el motor existente. La extracción completa del analizador y los restantes recorridos de edición sigue en desarrollo. No se cambia schemaVersion del backup ni se ejecuta código generado; consultas preparadas no escriben. Una sección ocupada o referenciada se rechaza con nombres visibles, sin borrado en cascada.
+
+## Distribución en Dropbox, 02/01/2027
+
+Se reemplazaron los cuatro archivos vigentes de `/Programas` por los publicados en la release work.48. La interfaz de Dropbox confirmó cuatro de cuatro cargas completadas. Los cuatro archivos conservaron sus identificadores anteriores; no se crearon copias con otro nombre.
+
+Antes de cargar se verificaron tamaños y SHA-256 de los archivos descargados contra los digests de GitHub. Después de cargar se compararon los hashes de contenido devueltos por Dropbox con los calculados sobre esos mismos archivos verificados:
+
+| Archivo | Bytes | Hash de contenido Dropbox |
+| --- | ---: | --- |
+| WorkSpace.apk | 5032091 | `3f694918aca06492da263c1cae75b03a248eb6fbd34cbeddfb8c072fbba65ccf` |
+| WorkSpace.exe | 3792541 | `1f8ca9fc7833a55953f76c140ec7257d5e6e2958464901c96fd4d14d87234b71` |
+| WorkSpace.html | 5107078 | `67f4c59b9d83369ed648215e175fb30dac95f43c3ee33d88d13926827d91c956` |
+| WorkSpace.msi | 4947968 | `f9c1cf21bfb07d4b77029807567b327d951380a4282836c7264736ed0b56fc6b` |
+
+Resultado: los cuatro contenidos remotos coinciden con la revisión publicada. Se registró como paso permanente del [proceso de entrega](Release-Process.md), sin cambiar el motor ni recompilar los paquetes.

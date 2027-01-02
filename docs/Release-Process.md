@@ -21,7 +21,9 @@ El manifiesto general declara status stable. El workflow Windows agrega ese cana
 3. Preparar Windows con el mismo HTML y actualizar manifiesto, documentación y dependencias fijadas del contenedor.
 4. Publicar en main y esperar la ejecución real de GitHub Actions. Verificar estado del runner, release, canal y archivos antes de anunciar una entrega.
 5. Descargar los archivos publicados y comprobar tamaño, digest de GitHub, SHA256SUMS y correspondencia con el motor/APK. Conservar Cargo.lock y manifiestos reales del runner.
-6. Agregar las evidencias mediante un commit documental con skip ci. Documentar alcance, límites y continuidad en Drive, sin publicar registros privados en el repositorio.
+6. En cada entrega con paquetes, reemplazar en Dropbox los cuatro archivos existentes de `/Programas`: WorkSpace.html, WorkSpace.apk, WorkSpace.exe y WorkSpace.msi. Usar los archivos verificados de la misma revisión publicada en GitHub, con los nombres fijos y conservando sus identificadores y enlaces cuando sea posible. La descarga directa de una APK desde GitHub no sustituye este paso.
+7. Comprobar los cuatro archivos remotos por tamaño y hash de contenido. Para el hash propio de Dropbox, calcularlo sobre los bytes ya verificados contra el digest SHA-256 de GitHub. Confirmar que siguen los mismos identificadores. No informar Dropbox actualizado solo porque terminó GitHub Actions o comenzó una carga; registrar cualquier resultado parcial.
+8. Agregar las evidencias mediante un commit documental con skip ci. Documentar alcance, límites y continuidad en Drive cuando corresponda al pedido, sin publicar registros privados en el repositorio.
 
 La compilación automatizada no equivale a una prueba física con todos los lectores de pantalla. La firma Authenticode se declara según su resultado real. Una entrega estable autorizada puede conservar límites documentados; no convertir funciones previstas en funciones disponibles.
 
@@ -32,6 +34,7 @@ La compilación automatizada no equivale a una prueba física con todos los lect
 | Trabajo | HTML en main y archivo descargable en la conversación, salvo indicación distinta; evitar los flujos nativos con skip ci cuando el alcance es solo HTML. |
 | Personal | HTML, APK e instaladores Windows con el mismo motor, salvo indicación distinta. |
 | Este lanzamiento | GitHub y documentación de Drive. La entrega actual publica en GitHub y documenta en Drive. Katherine autorizó intentar reemplazar los cuatro archivos existentes en Dropbox conservando sus enlaces; si la herramienta no permite sobrescribir, se conservan los destinos y se informa la limitación. El post queda como borrador. |
+| Entregas con paquetes, confirmado el 02/01/2027 | GitHub y reemplazo verificado de los cuatro archivos en Dropbox forman el recorrido completo. Una limitación del conector requiere intentar la interfaz web autorizada; si tampoco permite reemplazar, se informa el bloqueo concreto y los formatos pendientes. |
 
 El README y el manual son guías vigentes. Los cambios por versión se registran en version.md. Las candidatas y sus pruebas anteriores permanecen en el historial y sus documentos de evidencia; no renombrar tags, reescribir main ni borrar silenciosamente una entrega.
 
