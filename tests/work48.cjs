@@ -23,6 +23,7 @@ async function until(fn){for(let i=0;i<400;i++){if(fn())return;await pause(10)}t
   assert.equal(w.eval('wsKind'),'template');
   assert.equal(doc.getElementById('workspaceSpaceSelect').options[0].textContent,'Todas las secciones');
   assert.equal(doc.getElementById('wsRecordType').hidden,false);
+  for(const form of doc.querySelectorAll('form'))assert.ok(doc.getElementById(form.getAttribute('aria-labelledby')),'Formulario con encabezado accesible');
   const before=await w.eval('getAll()');
   const insert=await w.KSQL.prepare("INSERT INTO TYPE 'template' SET (\"title\" = 'Origen 48', \"templateId\" = 'ui48-source'); INSERT INTO TYPE 'template' SET (\"title\" = 'Destino 48', \"templateId\" = 'ui48-target');");
   assert.equal(Object.isFrozen(insert),true);assert.equal(Object.isFrozen(insert.changes),true);

@@ -50,7 +50,7 @@ En **Configuración → Modo desarrollador → Diagnóstico y registro interno**
 4. Guardá una copia con **Sincronizar**, eligiendo antes el destino en Configuración. Comprobá el resultado y la fecha que muestra la app.
 5. Opcionalmente, configurá una clave de IA y probá una consulta con datos ficticios. Revisá el contexto antes de autorizar cualquier envío.
 
-Para crear tu propia estructura, elegí Desarrollador y entrá en **Configuración → General → Secciones, campos y reglas**. Creá una sección y sus campos; después podés volver a Básico. Todo se configura con controles visuales: no necesitás editar un archivo JSON.
+Para crear tu propia estructura, elegí **Tipo de registro → Secciones** y **Crear registro**. Creá sus campos y reglas desde el mismo selector. Desarrollador añade el editor SQL y accesos avanzados en Configuración. Todo se configura con controles visuales: no necesitás editar un archivo JSON.
 
 ## Configuración, ordenada por apartados
 

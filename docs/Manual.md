@@ -6,7 +6,7 @@ WorkSpace organiza información en una base local. La persona trabaja con formul
 
 Descargá el archivo para tu plataforma desde [GitHub Releases](https://github.com/KathWare/WorkSpace/releases/latest): HTML para navegador, APK para Android y EXE o MSI para Windows. En el navegador conservá la ubicación del HTML, el origen y el perfil al reemplazarlo. En Android y Windows instalá sobre la versión anterior, manteniendo el perfil de la aplicación. Cada instalación conserva su propia base: cambiar de plataforma no traslada automáticamente los datos.
 
-Una instalación nueva comienza sin tus secciones ni reglas personales. Podés importar el [ejemplo ficticio](../examples/workspace-demo.json?raw=true) para probar, o crear tu estructura desde Configuración → General con el modo Desarrollador. Las actualizaciones conservan las definiciones y registros ya guardados.
+Una instalación nueva comienza sin tus secciones ni reglas personales. Podés importar el [ejemplo ficticio](../examples/workspace-demo.json?raw=true) para probar, o crear una sección desde Todas las secciones → Tipo de registro: Secciones → Crear registro. El modo Desarrollador agrega las herramientas SQL. Las actualizaciones conservan las definiciones y registros ya guardados.
 
 Para una prueba inicial: importá el ejemplo, elegí su sección, editá un registro, probá la búsqueda y guardá un backup. Antes de restaurar una base o aplicar cambios en lote, conservá una copia de tus datos.
 
@@ -31,7 +31,7 @@ Guardar configuración conserva preferencias y conexiones. El perfil y la aparie
 
 ### Aprendizaje, Standard y Desarrollador
 
-Aprendizaje muestra ayuda por sección; Standard simplifica el uso cotidiano sin esos mensajes. Desarrollador habilita la administración de estructura, calendario, reglas y SQL. Son modos de la misma base local. Podés preparar tus secciones en Desarrollador y después trabajar en Básico. Enterprise queda para más adelante.
+Aprendizaje muestra ayuda por sección; Standard simplifica el uso cotidiano sin esos mensajes. Desarrollador agrega SQL y accesos de administración avanzada. Los tres modos permiten elegir los siete tipos y usar el editor visual. Son modos de la misma base local. Podés preparar tus secciones en Desarrollador y después trabajar en Básico. Enterprise queda para más adelante.
 
 El modo se elige en Configuración → General → Modo de uso. Desarrollador agrega SQL al editor visual sin crear otra base ni cambiar las identidades. Mostrar KathWare ID en las tablas permite reconocer códigos de solo lectura; no son títulos editables.
 
